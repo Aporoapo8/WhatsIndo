@@ -199663,3 +199663,2403 @@ console.error("WhatsIndo Islam & 10-word pack error:", e);
     console.error("WhatsIndo visual diagram pack V13 error:", e);
   }
 })();
+/* =====================================================================
+   WhatsIndo 高精細イラスト＆神図解パック 第14弾（厳選3分野・49語対応）
+   - 第1弾〜第13弾と重複ゼロ・SVG内テキストゼロ（見切れ・文字かぶり構造上ゼロ）
+   - 既存UI・配色・キー操作には一切干渉しません
+   - 収録3分野（全31種描き下ろしSVG）：
+     1. お金・決済・キャッシュレス構造図（14語・4種SVG）：
+        tunai / nontunai / ATM / rekening / saldo / transfer /
+        kartu debit / kartu kredit / dompet digital / e-wallet / QRIS /
+        struk / kembalian / pinjol
+     2. 建築構造 ＆ 都市インフラ拠点図（19語・13種SVG）：
+        [建物構造] gedung / fondasi / tiang / lobi / koridor / balkon / loteng / lift / eskalator
+        [都市インフラ10種] menara / kubah / jembatan / terowongan / jalan tol / rel / stasiun / terminal / halte / zebra cross
+     3. 質感・透明度・粘度・状態の対義ペア図鑑（16語・14種SVG）：
+        halus⇔kasar / tajam⇔tumpul / bening・jernih⇔keruh /
+        kental⇔encer / tebal⇔tipis / ketat⇔longgar・renggang / licin・rata
+   ===================================================================== */
+(function() {
+  try {
+    // -----------------------------------------------------------------
+    // 1. 第14弾専用CSS（#wi-vis-diag-v14 配下のみ完全スコープ）
+    // -----------------------------------------------------------------
+    if (!document.getElementById("wi-vis-diag-v14-style")) {
+      const st = document.createElement("style");
+      st.id = "wi-vis-diag-v14-style";
+      st.textContent = `
+        #wi-vis-diag-v14 {
+          margin: 0 0 11px 0;
+          padding: 11px 12px;
+          background: #f5fbf8;
+          border: 1px solid #cfe3d8;
+          border-radius: 10px;
+          color: #142129;
+          font-size: 0.8rem;
+          line-height: 1.35;
+        }
+        #wi-vis-diag-v14 .v14-title {
+          font-size: 0.75rem;
+          font-weight: 700;
+          color: #0f766e;
+          margin-bottom: 8px;
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          gap: 6px;
+        }
+        #wi-vis-diag-v14 .v14-sub {
+          font-size: 0.68rem;
+          font-weight: 500;
+          color: #64748b;
+        }
+        #wi-vis-diag-v14 .v14-grid-2 {
+          display: grid;
+          grid-template-columns: repeat(2, 1fr);
+          gap: 6px;
+        }
+        #wi-vis-diag-v14 .v14-grid-3 {
+          display: grid;
+          grid-template-columns: repeat(3, 1fr);
+          gap: 6px;
+        }
+        #wi-vis-diag-v14 .v14-grid-4 {
+          display: grid;
+          grid-template-columns: repeat(4, 1fr);
+          gap: 6px;
+        }
+        #wi-vis-diag-v14 .v14-grid-5 {
+          display: grid;
+          grid-template-columns: repeat(5, 1fr);
+          gap: 5px;
+        }
+        #wi-vis-diag-v14 .v14-card {
+          background: #ffffff;
+          border: 1px solid #d9eae2;
+          border-radius: 8px;
+          padding: 6px 5px;
+          text-align: center;
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          justify-content: center;
+          gap: 2px;
+        }
+        #wi-vis-diag-v14 .v14-card.hl {
+          background: #e2f5ec !important;
+          border: 2px solid #0f766e !important;
+          box-shadow: 0 1px 4px rgba(15, 118, 110, 0.14);
+        }
+        #wi-vis-diag-v14 .v14-thumb {
+          width: 66px;
+          height: 50px;
+          display: block;
+          margin: 0 auto 2px auto;
+        }
+        #wi-vis-diag-v14 .v14-mini {
+          width: 56px;
+          height: 42px;
+          display: block;
+          margin: 0 auto 2px auto;
+        }
+        #wi-vis-diag-v14 .v14-id {
+          font-size: 0.74rem;
+          font-weight: 700;
+          color: #142129;
+          line-height: 1.2;
+        }
+        #wi-vis-diag-v14 .v14-card.hl .v14-id {
+          color: #065f46;
+        }
+        #wi-vis-diag-v14 .v14-ja {
+          font-size: 0.66rem;
+          font-weight: 600;
+          color: #475569;
+          line-height: 1.2;
+        }
+        #wi-vis-diag-v14 .v14-meta {
+          font-size: 0.62rem;
+          color: #64748b;
+          line-height: 1.25;
+        }
+        #wi-vis-diag-v14 .v14-tag {
+          font-size: 0.6rem;
+          font-weight: 700;
+          color: #0f766e;
+          background: #eaf6f0;
+          padding: 1px 6px;
+          border-radius: 999px;
+          white-space: nowrap;
+        }
+        #wi-vis-diag-v14 .v14-banner {
+          background: #edf7f2;
+          border: 1px solid #9fd0bd;
+          border-radius: 7px;
+          padding: 5px 9px;
+          margin-bottom: 6px;
+          font-size: 0.72rem;
+          font-weight: 700;
+          color: #065f46;
+          text-align: center;
+        }
+        #wi-vis-diag-v14 .v14-banner.hl {
+          background: #d1fae5;
+          border: 2px solid #0f766e;
+        }
+        #wi-vis-diag-v14 .v14-bldg-wrap {
+          display: grid;
+          grid-template-columns: 112px 1fr;
+          gap: 8px;
+          align-items: stretch;
+          margin-bottom: 6px;
+        }
+        #wi-vis-diag-v14 .v14-bldg-svg {
+          background: #ffffff;
+          border: 1px solid #d9eae2;
+          border-radius: 8px;
+          padding: 6px;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+        }
+        #wi-vis-diag-v14 .v14-bldg-svg svg {
+          width: 100%;
+          height: auto;
+          display: block;
+        }
+        #wi-vis-diag-v14 .v14-bldg-stack {
+          display: flex;
+          flex-direction: column;
+          justify-content: space-between;
+          gap: 5px;
+        }
+        #wi-vis-diag-v14 .v14-pair {
+          display: grid;
+          grid-template-columns: 1fr 18px 1fr;
+          gap: 4px;
+          align-items: stretch;
+        }
+        #wi-vis-diag-v14 .v14-vs {
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          font-size: 0.78rem;
+          font-weight: 800;
+          color: #0f766e;
+        }
+        @media (max-width: 580px) {
+          #wi-vis-diag-v14 .v14-grid-4,
+          #wi-vis-diag-v14 .v14-grid-5 { grid-template-columns: repeat(2, 1fr); }
+          #wi-vis-diag-v14 .v14-grid-3,
+          #wi-vis-diag-v14 .v14-grid-2,
+          #wi-vis-diag-v14 .v14-bldg-wrap { grid-template-columns: 1fr; }
+        }
+      `;
+      document.head.appendChild(st);
+    }
+
+    function hl(hw, keys) {
+      return keys.indexOf(hw) !== -1 ? " hl" : "";
+    }
+
+    // -----------------------------------------------------------------
+    // 2. 分野1：お金・決済・キャッシュレス構造図（14語・4種SVG）
+    // -----------------------------------------------------------------
+    const ITEMS_PAY = [
+      {
+        keys: ["tunai"], tag: "現金", id: "tunai", ja: "現金払い",
+        svg: `<rect x="12" y="20" width="56" height="30" rx="4" fill="#bbf7d0" stroke="#15803d" stroke-width="1.8"/>
+              <circle cx="40" cy="35" r="8" fill="#4ade80" stroke="#15803d" stroke-width="1.4"/>
+              <circle cx="72" cy="48" r="11" fill="#facc15" stroke="#a16207" stroke-width="1.8"/>
+              <circle cx="72" cy="48" r="6" fill="none" stroke="#ca8a04" stroke-width="1.2"/>`
+      },
+      {
+        keys: ["kartu debit", "kartu kredit"], tag: "カード", id: "kartu debit / kredit", ja: "即時引落 / 後払い",
+        svg: `<rect x="12" y="16" width="72" height="42" rx="6" fill="#1e3a8a" stroke="#0f172a" stroke-width="1.8"/>
+              <rect x="20" y="27" width="14" height="11" rx="2" fill="#facc15" stroke="#a16207" stroke-width="1.2"/>
+              <line x1="20" y1="47" x2="54" y2="47" stroke="#93c5fd" stroke-width="2.6" stroke-linecap="round"/>
+              <circle cx="68" cy="47" r="5" fill="#ef4444" opacity="0.9"/><circle cx="74" cy="47" r="5" fill="#f59e0b" opacity="0.85"/>`
+      },
+      {
+        keys: ["atm", "transfer"], tag: "銀行", id: "ATM / transfer", ja: "ATM・口座振込",
+        svg: `<rect x="22" y="10" width="52" height="54" rx="5" fill="#cbd5e1" stroke="#475569" stroke-width="1.8"/>
+              <rect x="30" y="18" width="36" height="20" rx="2" fill="#0284c7"/>
+              <path d="M36,28 H60 M54,23 L60,28 L54,33" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+              <rect x="30" y="45" width="36" height="5" rx="2" fill="#1e293b"/>
+              <rect x="38" y="48" width="20" height="11" fill="#4ade80" stroke="#15803d" stroke-width="1.2"/>`
+      },
+      {
+        keys: ["qris", "e-wallet", "dompet digital"], tag: "スマホ", id: "QRIS / e-wallet", ja: "QR決済・dompet digital",
+        svg: `<rect x="24" y="10" width="48" height="52" rx="6" fill="#ffffff" stroke="#0f766e" stroke-width="2"/>
+              <rect x="32" y="18" width="12" height="12" fill="none" stroke="#1e293b" stroke-width="2.4"/>
+              <rect x="52" y="18" width="12" height="12" fill="none" stroke="#1e293b" stroke-width="2.4"/>
+              <rect x="32" y="38" width="12" height="12" fill="none" stroke="#1e293b" stroke-width="2.4"/>
+              <rect x="52" y="38" width="6" height="6" fill="#0f766e"/><rect x="58" y="44" width="6" height="6" fill="#1e293b"/>
+              <line x1="20" y1="34" x2="76" y2="34" stroke="#dc2626" stroke-width="2"/>`
+      }
+    ];
+
+    function renderPaymentV14(hw) {
+      return `
+        <div class="v14-title">
+          <span>お金・決済・キャッシュレス構造図</span>
+          <span class="v14-sub">tunai ⇔ nontunai</span>
+        </div>
+
+        <div class="v14-grid-2" style="margin-bottom:6px;">
+          <div class="v14-banner${hl(hw, ["tunai"])}" style="margin-bottom:0;">tunai（現金）</div>
+          <div class="v14-banner${hl(hw, ["nontunai"])}" style="margin-bottom:0;">nontunai（キャッシュレス）</div>
+        </div>
+
+        <div class="v14-grid-4" style="margin-bottom:6px;">
+          ${ITEMS_PAY.map(it => `
+            <div class="v14-card${hl(hw, it.keys)}">
+              <span class="v14-tag">${it.tag}</span>
+              <svg class="v14-mini" viewBox="0 0 96 72">${it.svg}</svg>
+              <span class="v14-id">${it.id}</span>
+              <span class="v14-ja">${it.ja}</span>
+            </div>
+          `).join("")}
+        </div>
+
+        <div class="v14-grid-3">
+          <div class="v14-card${hl(hw, ["rekening","saldo"])}">
+            <span class="v14-id">rekening / saldo</span>
+            <span class="v14-ja">銀行口座 / 残高</span>
+          </div>
+          <div class="v14-card${hl(hw, ["struk","kembalian"])}">
+            <span class="v14-id">struk / kembalian</span>
+            <span class="v14-ja">レシート / お釣り</span>
+          </div>
+          <div class="v14-card${hl(hw, ["pinjol"])}" style="background:#fef2f2;">
+            <span class="v14-id" style="color:#b91c1c;">pinjol</span>
+            <span class="v14-ja">オンライン融資</span>
+          </div>
+        </div>`;
+    }
+
+    // -----------------------------------------------------------------
+    // 3. 分野2：建築構造 ＆ 都市インフラ拠点図（19語・13種SVG）
+    // -----------------------------------------------------------------
+    function renderBuildingV14(hw) {
+      const bldgSvg = `
+        <polygon points="10,24 48,6 86,24" fill="#cbd5e1" stroke="#475569" stroke-width="1.8" stroke-linejoin="round"/>
+        <rect x="16" y="24" width="64" height="58" fill="#ffffff" stroke="#475569" stroke-width="1.8"/>
+        <line x1="16" y1="42" x2="80" y2="42" stroke="#94a3b8" stroke-width="1.5"/>
+        <line x1="16" y1="62" x2="80" y2="62" stroke="#94a3b8" stroke-width="1.5"/>
+        <rect x="40" y="14" width="16" height="8" rx="1" fill="#fde68a" stroke="#b45309" stroke-width="1.2"/>
+        <rect x="76" y="34" width="12" height="8" fill="#bae6fd" stroke="#0284c7" stroke-width="1.4"/>
+        <rect x="24" y="48" width="48" height="10" rx="1.5" fill="#e2f5ec" stroke="#0f766e" stroke-width="1.2"/>
+        <rect x="40" y="66" width="16" height="16" fill="#0f766e"/>
+        <rect x="22" y="62" width="5" height="20" fill="#64748b"/><rect x="69" y="62" width="5" height="20" fill="#64748b"/>
+        <rect x="8" y="82" width="80" height="10" rx="2" fill="#475569"/>`;
+
+      const liftSvg = `
+        <rect x="24" y="10" width="48" height="52" rx="4" fill="#e2e8f0" stroke="#334155" stroke-width="1.8"/>
+        <line x1="48" y1="10" x2="48" y2="62" stroke="#475569" stroke-width="1.8"/>
+        <path d="M12,30 L16,22 L20,30 M12,42 L16,50 L20,42" fill="none" stroke="#0f766e" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>`;
+
+      const escSvg = `
+        <line x1="14" y1="56" x2="30" y2="56" stroke="#334155" stroke-width="4" stroke-linecap="round"/>
+        <line x1="30" y1="56" x2="66" y2="20" stroke="#334155" stroke-width="4" stroke-linecap="round"/>
+        <line x1="66" y1="20" x2="82" y2="20" stroke="#334155" stroke-width="4" stroke-linecap="round"/>
+        <path d="M32,44 L62,14 M54,14 H62 V22" fill="none" stroke="#0f766e" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+        <line x1="14" y1="42" x2="28" y2="42" stroke="#94a3b8" stroke-width="2"/><line x1="28" y1="42" x2="62" y2="8" stroke="#94a3b8" stroke-width="2"/>`;
+
+      return `
+        <div class="v14-title">
+          <span>建物の構造 ＆ 移動設備 (Gedung)</span>
+          <span class="v14-sub">屋根裏 ➔ 基礎</span>
+        </div>
+
+        <div class="v14-banner${hl(hw, ["gedung"])}">gedung（ビル・建物全体）</div>
+
+        <div class="v14-bldg-wrap">
+          <div class="v14-bldg-svg">
+            <svg viewBox="0 0 96 96">${bldgSvg}</svg>
+          </div>
+          <div class="v14-bldg-stack">
+            <div class="v14-card${hl(hw, ["loteng"])}">
+              <span class="v14-id">loteng（屋根裏・上階）</span>
+            </div>
+            <div class="v14-grid-2">
+              <div class="v14-card${hl(hw, ["balkon"])}">
+                <span class="v14-id">balkon</span>
+                <span class="v14-ja">バルコニー</span>
+              </div>
+              <div class="v14-card${hl(hw, ["koridor"])}">
+                <span class="v14-id">koridor</span>
+                <span class="v14-ja">廊下</span>
+              </div>
+            </div>
+            <div class="v14-card${hl(hw, ["lobi"])}">
+              <span class="v14-id">lobi（1Fロビー・玄関ホール）</span>
+            </div>
+            <div class="v14-grid-2">
+              <div class="v14-card${hl(hw, ["tiang"])}">
+                <span class="v14-id">tiang</span>
+                <span class="v14-ja">柱・支柱</span>
+              </div>
+              <div class="v14-card${hl(hw, ["fondasi"])}">
+                <span class="v14-id">fondasi</span>
+                <span class="v14-ja">基礎・土台</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="v14-grid-2">
+          <div class="v14-card${hl(hw, ["lift"])}">
+            <svg class="v14-mini" viewBox="0 0 96 72">${liftSvg}</svg>
+            <span class="v14-id">lift</span>
+            <span class="v14-ja">エレベーター（垂直）</span>
+          </div>
+          <div class="v14-card${hl(hw, ["eskalator"])}">
+            <svg class="v14-mini" viewBox="0 0 96 72">${escSvg}</svg>
+            <span class="v14-id">eskalator</span>
+            <span class="v14-ja">エスカレーター（斜め）</span>
+          </div>
+        </div>`;
+    }
+
+    const ITEMS_INFRA = [
+      {
+        keys: ["menara"], id: "menara", ja: "塔・タワー",
+        svg: `<polygon points="48,8 34,62 62,62" fill="#cbd5e1" stroke="#334155" stroke-width="1.8" stroke-linejoin="round"/>
+              <line x1="40" y1="36" x2="56" y2="36" stroke="#334155" stroke-width="1.8"/>
+              <line x1="37" y1="50" x2="59" y2="50" stroke="#334155" stroke-width="1.8"/>
+              <circle cx="48" cy="14" r="3" fill="#dc2626"/>`
+      },
+      {
+        keys: ["kubah"], id: "kubah", ja: "ドーム屋根",
+        svg: `<path d="M18,48 A30,28 0 0,1 78,48 Z" fill="#10b981" stroke="#065f46" stroke-width="1.8"/>
+              <rect x="14" y="48" width="68" height="12" rx="2" fill="#e2e8f0" stroke="#475569" stroke-width="1.6"/>
+              <line x1="48" y1="20" x2="48" y2="10" stroke="#ca8a04" stroke-width="2.6" stroke-linecap="round"/>`
+      },
+      {
+        keys: ["jembatan"], id: "jembatan", ja: "橋（ブリッジ）",
+        svg: `<rect x="4" y="54" width="88" height="12" rx="3" fill="#bae6fd"/>
+              <line x1="6" y1="42" x2="90" y2="42" stroke="#334155" stroke-width="4"/>
+              <line x1="26" y1="16" x2="26" y2="56" stroke="#dc2626" stroke-width="3.6"/>
+              <line x1="70" y1="16" x2="70" y2="56" stroke="#dc2626" stroke-width="3.6"/>
+              <path d="M6,40 Q26,18 48,38 Q70,18 90,40" fill="none" stroke="#ef4444" stroke-width="2"/>`
+      },
+      {
+        keys: ["terowongan"], id: "terowongan", ja: "トンネル",
+        svg: `<path d="M8,60 Q48,4 88,60 Z" fill="#16a34a" stroke="#15803d" stroke-width="1.6"/>
+              <path d="M28,60 V42 A20,18 0 0,1 68,42 V60 Z" fill="#1e293b"/>
+              <line x1="48" y1="42" x2="48" y2="58" stroke="#facc15" stroke-width="2.2" stroke-dasharray="4,3"/>`
+      },
+      {
+        keys: ["jalan tol"], id: "jalan tol", ja: "高速道路",
+        svg: `<polygon points="34,12 62,12 86,62 10,62" fill="#475569" stroke="#1e293b" stroke-width="1.6"/>
+              <line x1="48" y1="14" x2="48" y2="60" stroke="#ffffff" stroke-width="2.4" stroke-dasharray="6,5"/>
+              <rect x="20" y="20" width="56" height="8" rx="2" fill="#0f766e"/>`
+      },
+      {
+        keys: ["rel"], id: "rel", ja: "線路・レール",
+        svg: `<line x1="24" y1="14" x2="72" y2="14" stroke="#92400e" stroke-width="4"/>
+              <line x1="20" y1="28" x2="76" y2="28" stroke="#92400e" stroke-width="4.5"/>
+              <line x1="16" y1="44" x2="80" y2="44" stroke="#92400e" stroke-width="5"/>
+              <line x1="12" y1="60" x2="84" y2="60" stroke="#92400e" stroke-width="5.5"/>
+              <line x1="36" y1="8" x2="24" y2="66" stroke="#334155" stroke-width="3.6"/>
+              <line x1="60" y1="8" x2="72" y2="66" stroke="#334155" stroke-width="3.6"/>`
+      },
+      {
+        keys: ["stasiun"], id: "stasiun", ja: "鉄道駅",
+        svg: `<polygon points="10,28 48,14 86,28" fill="#0f766e"/>
+              <rect x="16" y="28" width="64" height="30" fill="#ffffff" stroke="#334155" stroke-width="1.6"/>
+              <rect x="24" y="36" width="20" height="22" rx="2" fill="#38bdf8" stroke="#0369a1" stroke-width="1.4"/>
+              <rect x="52" y="36" width="20" height="22" rx="2" fill="#38bdf8" stroke="#0369a1" stroke-width="1.4"/>
+              <circle cx="48" cy="21" r="4" fill="#ffffff"/>`
+      },
+      {
+        keys: ["terminal"], id: "terminal", ja: "バスターミナル",
+        svg: `<rect x="10" y="14" width="76" height="10" rx="2" fill="#d97706"/>
+              <line x1="18" y1="24" x2="18" y2="60" stroke="#64748b" stroke-width="3"/>
+              <line x1="78" y1="24" x2="78" y2="60" stroke="#64748b" stroke-width="3"/>
+              <rect x="26" y="32" width="44" height="22" rx="4" fill="#facc15" stroke="#854d0e" stroke-width="1.6"/>
+              <rect x="31" y="36" width="14" height="8" fill="#e0f2fe"/><rect x="50" y="36" width="14" height="8" fill="#e0f2fe"/>
+              <circle cx="35" cy="56" r="4.5" fill="#1e293b"/><circle cx="61" cy="56" r="4.5" fill="#1e293b"/>`
+      },
+      {
+        keys: ["halte"], id: "halte", ja: "バス停",
+        svg: `<line x1="28" y1="14" x2="28" y2="62" stroke="#334155" stroke-width="3.6" stroke-linecap="round"/>
+              <circle cx="28" cy="20" r="10" fill="#0284c7" stroke="#0369a1" stroke-width="1.6"/>
+              <rect x="23" y="16" width="10" height="8" rx="1.5" fill="#ffffff"/>
+              <path d="M46,28 H82 V60 M46,48 H78" fill="none" stroke="#64748b" stroke-width="3" stroke-linecap="round"/>`
+      },
+      {
+        keys: ["zebra cross"], id: "zebra cross", ja: "横断歩道",
+        svg: `<rect x="8" y="14" width="80" height="44" rx="4" fill="#334155"/>
+              <rect x="16" y="20" width="10" height="32" rx="1.5" fill="#ffffff"/>
+              <rect x="34" y="20" width="10" height="32" rx="1.5" fill="#ffffff"/>
+              <rect x="52" y="20" width="10" height="32" rx="1.5" fill="#ffffff"/>
+              <rect x="70" y="20" width="10" height="32" rx="1.5" fill="#ffffff"/>`
+      }
+    ];
+
+    function renderInfraV14(hw) {
+      return `
+        <div class="v14-title">
+          <span>都市インフラ ＆ 交通拠点図鑑</span>
+          <span class="v14-sub">街・移動の10アイテム</span>
+        </div>
+        <div class="v14-grid-5">
+          ${ITEMS_INFRA.map(it => `
+            <div class="v14-card${hl(hw, it.keys)}">
+              <svg class="v14-thumb" viewBox="0 0 96 72">${it.svg}</svg>
+              <span class="v14-id">${it.id}</span>
+              <span class="v14-ja">${it.ja}</span>
+            </div>
+          `).join("")}
+        </div>`;
+    }
+
+    // -----------------------------------------------------------------
+    // 4. 分野3：質感・透明度・粘度・状態の対義ペア図鑑（16語・14種SVG）
+    // -----------------------------------------------------------------
+    const PAIRS_TEXTURE = [
+      {
+        a: {
+          keys: ["halus"], id: "halus", ja: "滑らか",
+          svg: `<path d="M12,44 Q48,22 84,44" fill="none" stroke="#0f766e" stroke-width="4.5" stroke-linecap="round"/>
+                <path d="M22,52 Q48,38 74,52" fill="none" stroke="#5eead4" stroke-width="2.5" stroke-linecap="round"/>`
+        },
+        b: {
+          keys: ["kasar"], id: "kasar", ja: "ザラザラ",
+          svg: `<polyline points="10,48 20,26 30,48 40,24 50,48 60,26 70,48 80,24 88,46" fill="none" stroke="#b45309" stroke-width="4" stroke-linejoin="miter"/>`
+        }
+      },
+      {
+        a: {
+          keys: ["tajam"], id: "tajam", ja: "鋭い",
+          svg: `<polygon points="16,44 78,24 22,56" fill="#94a3b8" stroke="#1e293b" stroke-width="1.8" stroke-linejoin="round"/>
+                <path d="M78,16 L84,24 L76,30" fill="none" stroke="#dc2626" stroke-width="2.2" stroke-linecap="round"/>`
+        },
+        b: {
+          keys: ["tumpul"], id: "tumpul", ja: "鈍い・丸い",
+          svg: `<path d="M18,26 H62 A12,12 0 0,1 62,50 H18 Z" fill="#cbd5e1" stroke="#475569" stroke-width="1.8"/>`
+        }
+      },
+      {
+        a: {
+          keys: ["bening", "jernih"], id: "bening / jernih", ja: "透明・澄んだ",
+          svg: `<polygon points="28,12 68,12 62,60 34,60" fill="#e0f2fe" stroke="#0284c7" stroke-width="2" stroke-linejoin="round"/>
+                <path d="M40,28 L44,24 L48,28 L44,32 Z M54,42 L57,39 L60,42 L57,45 Z" fill="#ffffff"/>`
+        },
+        b: {
+          keys: ["keruh"], id: "keruh", ja: "濁った",
+          svg: `<polygon points="28,12 68,12 62,60 34,60" fill="#a16207" stroke="#78350f" stroke-width="2" stroke-linejoin="round"/>
+                <circle cx="42" cy="36" r="3" fill="#78350f"/><circle cx="54" cy="46" r="3.5" fill="#78350f"/><circle cx="48" cy="26" r="2.5" fill="#78350f"/>`
+        }
+      },
+      {
+        a: {
+          keys: ["kental"], id: "kental", ja: "濃い・ドロドロ",
+          svg: `<rect x="14" y="14" width="68" height="12" rx="4" fill="#d97706"/>
+                <path d="M24,26 V42 A8,8 0 0,0 40,42 V26 M52,26 V52 A9,9 0 0,0 70,52 V26" fill="#d97706" stroke="#92400e" stroke-width="1.5"/>`
+        },
+        b: {
+          keys: ["encer"], id: "encer", ja: "薄い・サラサラ",
+          svg: `<path d="M32,14 V44 M48,14 V54 M64,14 V42" stroke="#38bdf8" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="6,4"/>
+                <ellipse cx="48" cy="60" rx="28" ry="5" fill="#bae6fd" stroke="#0284c7" stroke-width="1.4"/>`
+        }
+      },
+      {
+        a: {
+          keys: ["tebal"], id: "tebal", ja: "厚い",
+          svg: `<rect x="18" y="18" width="60" height="36" rx="4" fill="#0f766e" stroke="#134e4a" stroke-width="1.8"/>
+                <line x1="26" y1="26" x2="70" y2="26" stroke="#99f6e4" stroke-width="2"/><line x1="26" y1="36" x2="70" y2="36" stroke="#99f6e4" stroke-width="2"/><line x1="26" y1="46" x2="70" y2="46" stroke="#99f6e4" stroke-width="2"/>`
+        },
+        b: {
+          keys: ["tipis"], id: "tipis", ja: "薄い",
+          svg: `<rect x="18" y="33" width="60" height="6" rx="2" fill="#38bdf8" stroke="#0284c7" stroke-width="1.6"/>`
+        }
+      },
+      {
+        a: {
+          keys: ["ketat"], id: "ketat", ja: "きつい・密",
+          svg: `<circle cx="32" cy="36" r="12" fill="#f97316" stroke="#9a3412" stroke-width="1.6"/>
+                <circle cx="48" cy="36" r="12" fill="#f97316" stroke="#9a3412" stroke-width="1.6"/>
+                <circle cx="64" cy="36" r="12" fill="#f97316" stroke="#9a3412" stroke-width="1.6"/>`
+        },
+        b: {
+          keys: ["longgar", "renggang"], id: "longgar / renggang", ja: "ゆるい・疎",
+          svg: `<circle cx="20" cy="36" r="9" fill="#38bdf8" stroke="#0369a1" stroke-width="1.6"/>
+                <circle cx="48" cy="36" r="9" fill="#38bdf8" stroke="#0369a1" stroke-width="1.6"/>
+                <circle cx="76" cy="36" r="9" fill="#38bdf8" stroke="#0369a1" stroke-width="1.6"/>`
+        }
+      },
+      {
+        sep: "・",
+        a: {
+          keys: ["licin"], id: "licin", ja: "ツルツル滑る",
+          svg: `<ellipse cx="48" cy="52" rx="34" ry="8" fill="#bae6fd" stroke="#0284c7" stroke-width="1.6"/>
+                <path d="M26,44 Q48,30 74,44 M68,36 L75,44 L66,46" fill="none" stroke="#dc2626" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>`
+        },
+        b: {
+          keys: ["rata"], id: "rata", ja: "平ら・平坦",
+          svg: `<line x1="10" y1="42" x2="86" y2="42" stroke="#0f766e" stroke-width="5" stroke-linecap="round"/>
+                <rect x="24" y="28" width="48" height="10" rx="2" fill="#d1fae5" stroke="#0f766e" stroke-width="1.5"/>`
+        }
+      }
+    ];
+
+    function renderTexturePairsV14(hw) {
+      return `
+        <div class="v14-title">
+          <span>質感・透明度・粘度・状態の対義ペア図鑑</span>
+          <span class="v14-sub">ペアで覚える16語</span>
+        </div>
+        <div class="v14-grid-2">
+          ${PAIRS_TEXTURE.map(p => `
+            <div class="v14-pair">
+              <div class="v14-card${hl(hw, p.a.keys)}">
+                <svg class="v14-mini" viewBox="0 0 96 72">${p.a.svg}</svg>
+                <span class="v14-id">${p.a.id}</span>
+                <span class="v14-ja">${p.a.ja}</span>
+              </div>
+              <div class="v14-vs">${p.sep || "⇔"}</div>
+              <div class="v14-card${hl(hw, p.b.keys)}">
+                <svg class="v14-mini" viewBox="0 0 96 72">${p.b.svg}</svg>
+                <span class="v14-id">${p.b.id}</span>
+                <span class="v14-ja">${p.b.ja}</span>
+              </div>
+            </div>
+          `).join("")}
+        </div>`;
+    }
+
+    // -----------------------------------------------------------------
+    // 5. マッピングテーブル（49語・V1〜V13と重複ゼロ）
+    // -----------------------------------------------------------------
+    const MAP_V14 = new Map();
+
+    [
+      "tunai","nontunai","atm","rekening","saldo","transfer",
+      "kartu debit","kartu kredit","dompet digital","e-wallet","qris",
+      "struk","kembalian","pinjol"
+    ].forEach(w => MAP_V14.set(w, renderPaymentV14));
+
+    [
+      "gedung","fondasi","tiang","lobi","koridor","balkon","loteng","lift","eskalator"
+    ].forEach(w => MAP_V14.set(w, renderBuildingV14));
+
+    [
+      "menara","kubah","jembatan","terowongan","jalan tol","rel","stasiun","terminal","halte","zebra cross"
+    ].forEach(w => MAP_V14.set(w, renderInfraV14));
+
+    [
+      "halus","kasar","licin","tajam","tumpul",
+      "bening","jernih","keruh","kental","encer",
+      "ketat","longgar","renggang","tebal","tipis","rata"
+    ].forEach(w => MAP_V14.set(w, renderTexturePairsV14));
+
+    // -----------------------------------------------------------------
+    // 6. 単語カード表示監視 ＆ 安全挿入
+    // -----------------------------------------------------------------
+    function syncVisualDiagramsV14() {
+      const dBox = document.getElementById("dict-detail-box");
+      if (!dBox) return;
+      const headSpan = dBox.querySelector("span");
+      const hw = headSpan ? headSpan.textContent.trim().toLowerCase() : "";
+      if (!hw) return;
+
+      const renderer = MAP_V14.get(hw);
+      const existing = dBox.querySelector("#wi-vis-diag-v14");
+      if (!renderer) {
+        if (existing) existing.remove();
+        return;
+      }
+      if (existing && existing.getAttribute("data-vd14-hw") === hw) return;
+      if (existing) existing.remove();
+
+      const wrap = document.createElement("div");
+      wrap.id = "wi-vis-diag-v14";
+      wrap.setAttribute("data-vd14-hw", hw);
+      wrap.innerHTML = renderer(hw);
+
+      const amberCard = dBox.querySelector(".exp-sec-card.amber");
+      if (amberCard) {
+        const contentEl = amberCard.querySelector(".exp-sec-content");
+        if (contentEl) amberCard.insertBefore(wrap, contentEl);
+        else amberCard.prepend(wrap);
+      } else {
+        const secContainer = dBox.querySelector(".exp-sec-card") && dBox.querySelector(".exp-sec-card").parentElement;
+        if (secContainer) secContainer.appendChild(wrap);
+      }
+    }
+
+    function bootVisualDiagramsV14() {
+      const dBox = document.getElementById("dict-detail-box");
+      if (dBox && !dBox.__wiVisDiagV14Obs) {
+        dBox.__wiVisDiagV14Obs = true;
+        new MutationObserver(syncVisualDiagramsV14).observe(dBox, { childList: true, subtree: true });
+        syncVisualDiagramsV14();
+      }
+    }
+
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", () => setTimeout(bootVisualDiagramsV14, 240));
+    } else {
+      setTimeout(bootVisualDiagramsV14, 240);
+    }
+  } catch (e) {
+    console.error("WhatsIndo visual diagram pack V14 error:", e);
+  }
+})();
+/* =====================================================================
+   WhatsIndo 高精細イラスト＆神図解パック 第15弾（厳選2大分野＋楽器・47語対応）
+   - 第1弾〜第14弾と重複ゼロ・SVG内テキストゼロ（見切れ・文字かぶり構造上ゼロ）
+   - 既存UI・配色・キー操作には一切干渉しません
+   - 収録内容（全45種描き下ろしSVG）：
+     4. ケガ・応急処置 ＆ 医療処置グッズ図鑑（16語・15種SVG）：
+        [ケガ・急変8種] terkilir・keseleo / patah tulang / luka bakar / berdarah /
+                        bengkak / gatal / alergi / pingsan
+        [処置・搬送7種] perban / plester / infus / jahitan / operasi / tandu / kursi roda
+     6A. 医療・法曹・教育・治安プロフェッション図鑑（11語・11種SVG）：
+        dokter / perawat / bidan / apoteker / hakim / jaksa / pengacara /
+        guru / dosen / polisi / tentara
+     6B. 交通・食・報道・ものづくりプロフェッション図鑑（11語・11種SVG）：
+        pilot / pramugari / masinis / petani / nelayan / koki / wartawan /
+        arsitek / insinyur / montir / tukang
+     6C. 楽器 ＆ オーケストラ図鑑（9語・8種SVG＋総称バナー）：
+        orkestra / gitar / piano / biola / drum / terompet / saksofon / seruling / sasando
+   ===================================================================== */
+(function() {
+  try {
+    // -----------------------------------------------------------------
+    // 1. 第15弾専用CSS（#wi-vis-diag-v15 配下のみ完全スコープ）
+    // -----------------------------------------------------------------
+    if (!document.getElementById("wi-vis-diag-v15-style")) {
+      const st = document.createElement("style");
+      st.id = "wi-vis-diag-v15-style";
+      st.textContent = `
+        #wi-vis-diag-v15 {
+          margin: 0 0 11px 0;
+          padding: 11px 12px;
+          background: #f5fbf8;
+          border: 1px solid #cfe3d8;
+          border-radius: 10px;
+          color: #142129;
+          font-size: 0.8rem;
+          line-height: 1.34;
+        }
+        #wi-vis-diag-v15 .v15-title {
+          font-size: 0.75rem;
+          font-weight: 700;
+          color: #0f766e;
+          margin-bottom: 8px;
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          gap: 6px;
+        }
+        #wi-vis-diag-v15 .v15-sub {
+          font-size: 0.68rem;
+          font-weight: 500;
+          color: #64748b;
+        }
+        #wi-vis-diag-v15 .v15-sec-sub {
+          font-size: 0.67rem;
+          font-weight: 700;
+          color: #475569;
+          margin: 7px 0 4px 0;
+        }
+        #wi-vis-diag-v15 .v15-grid-2 {
+          display: grid;
+          grid-template-columns: repeat(2, 1fr);
+          gap: 6px;
+        }
+        #wi-vis-diag-v15 .v15-grid-3 {
+          display: grid;
+          grid-template-columns: repeat(3, 1fr);
+          gap: 6px;
+        }
+        #wi-vis-diag-v15 .v15-grid-4 {
+          display: grid;
+          grid-template-columns: repeat(4, 1fr);
+          gap: 6px;
+        }
+        #wi-vis-diag-v15 .v15-card {
+          background: #ffffff;
+          border: 1px solid #d9eae2;
+          border-radius: 8px;
+          padding: 6px 5px;
+          text-align: center;
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          justify-content: center;
+          gap: 2px;
+        }
+        #wi-vis-diag-v15 .v15-card.hl {
+          background: #e2f5ec !important;
+          border: 2px solid #0f766e !important;
+          box-shadow: 0 1px 4px rgba(15, 118, 110, 0.14);
+        }
+        #wi-vis-diag-v15 .v15-thumb {
+          width: 64px;
+          height: 48px;
+          display: block;
+          margin: 0 auto 2px auto;
+        }
+        #wi-vis-diag-v15 .v15-mini {
+          width: 54px;
+          height: 40px;
+          display: block;
+          margin: 0 auto 2px auto;
+        }
+        #wi-vis-diag-v15 .v15-id {
+          font-size: 0.74rem;
+          font-weight: 700;
+          color: #142129;
+          line-height: 1.2;
+        }
+        #wi-vis-diag-v15 .v15-card.hl .v15-id {
+          color: #065f46;
+        }
+        #wi-vis-diag-v15 .v15-ja {
+          font-size: 0.65rem;
+          font-weight: 600;
+          color: #475569;
+          line-height: 1.2;
+        }
+        #wi-vis-diag-v15 .v15-banner {
+          background: #edf7f2;
+          border: 1px solid #9fd0bd;
+          border-radius: 7px;
+          padding: 5px 9px;
+          margin-bottom: 7px;
+          font-size: 0.73rem;
+          font-weight: 700;
+          color: #065f46;
+          text-align: center;
+        }
+        #wi-vis-diag-v15 .v15-banner.hl {
+          background: #d1fae5;
+          border: 2px solid #0f766e;
+        }
+        #wi-vis-diag-v15 .v15-panel {
+          background: #ffffff;
+          border: 1px solid #d9eae2;
+          border-radius: 8px;
+          padding: 6px;
+        }
+        #wi-vis-diag-v15 .v15-panel-hdr {
+          font-size: 0.66rem;
+          font-weight: 700;
+          color: #0f766e;
+          margin-bottom: 5px;
+          text-align: center;
+        }
+        @media (max-width: 580px) {
+          #wi-vis-diag-v15 .v15-grid-4 { grid-template-columns: repeat(2, 1fr); }
+          #wi-vis-diag-v15 .v15-grid-3,
+          #wi-vis-diag-v15 .v15-grid-2 { grid-template-columns: 1fr; }
+        }
+      `;
+      document.head.appendChild(st);
+    }
+
+    function hl(hw, keys) {
+      return keys.indexOf(hw) !== -1 ? " hl" : "";
+    }
+
+    // -----------------------------------------------------------------
+    // 2. 分野4：ケガ・応急処置 ＆ 医療処置グッズ図鑑（16語・15種SVG）
+    // -----------------------------------------------------------------
+    const ITEMS_INJURY = [
+      {
+        keys: ["terkilir", "keseleo"], id: "terkilir / keseleo", ja: "捻挫する",
+        svg: `<path d="M40,10 V42 L66,52 Q72,56 64,60 L34,54 V10 Z" fill="#fed7aa" stroke="#9a3412" stroke-width="1.6" stroke-linejoin="round"/>
+              <circle cx="42" cy="46" r="10" fill="none" stroke="#dc2626" stroke-width="2" stroke-dasharray="3,2"/>
+              <path d="M24,42 L31,46 L24,50 M56,34 L62,40" fill="none" stroke="#dc2626" stroke-width="2.2" stroke-linecap="round"/>`
+      },
+      {
+        keys: ["patah tulang"], id: "patah tulang", ja: "骨折",
+        svg: `<path d="M16,32 A6,6 0 1,1 22,24 H44 L40,36 L44,44 H22 A6,6 0 1,1 16,32 Z" fill="#f8fafc" stroke="#334155" stroke-width="1.8"/>
+              <path d="M80,40 A6,6 0 1,1 74,48 H52 L56,36 L52,28 H74 A6,6 0 1,1 80,40 Z" fill="#f8fafc" stroke="#334155" stroke-width="1.8"/>
+              <polyline points="46,16 50,24 44,34 52,44 46,56" fill="none" stroke="#dc2626" stroke-width="2.4" stroke-linecap="round"/>`
+      },
+      {
+        keys: ["luka bakar"], id: "luka bakar", ja: "やけど（熱傷）",
+        svg: `<path d="M14,54 Q48,44 82,54" fill="none" stroke="#fed7aa" stroke-width="14" stroke-linecap="round"/>
+              <ellipse cx="48" cy="51" rx="18" ry="6" fill="#ef4444" opacity="0.65"/>
+              <path d="M48,10 Q62,24 58,38 Q56,46 48,46 Q40,46 38,38 Q34,24 48,10 Z" fill="#f97316" stroke="#c2410c" stroke-width="1.5"/>
+              <path d="M48,22 Q54,30 52,38 Q50,43 48,43 Q46,43 44,38 Q42,30 48,22 Z" fill="#facc15"/>`
+      },
+      {
+        keys: ["berdarah"], id: "berdarah", ja: "出血する",
+        svg: `<path d="M48,12 C64,30 68,48 48,60 C28,48 32,30 48,12 Z" fill="#dc2626" stroke="#7f1d1d" stroke-width="1.8"/>
+              <path d="M40,36 Q38,44 44,50" fill="none" stroke="#fca5a5" stroke-width="2.6" stroke-linecap="round"/>`
+      },
+      {
+        keys: ["bengkak"], id: "bengkak", ja: "腫れる・むくむ",
+        svg: `<path d="M10,50 H28 Q48,16 68,50 H86" fill="#fed7aa" stroke="#9a3412" stroke-width="2"/>
+              <path d="M30,48 Q48,22 66,48 Z" fill="#f87171" opacity="0.65"/>
+              <path d="M32,20 L38,26 M48,12 V21 M64,20 L58,26" stroke="#dc2626" stroke-width="2.2" stroke-linecap="round"/>`
+      },
+      {
+        keys: ["gatal"], id: "gatal", ja: "かゆい",
+        svg: `<ellipse cx="48" cy="40" rx="32" ry="18" fill="#fef3c7" stroke="#b45309" stroke-width="1.6"/>
+              <circle cx="38" cy="38" r="3.5" fill="#ef4444"/><circle cx="50" cy="34" r="4" fill="#ef4444"/><circle cx="58" cy="44" r="3.2" fill="#ef4444"/>
+              <path d="M34,20 L42,28 M48,16 L52,26 M62,20 L56,28" stroke="#dc2626" stroke-width="2" stroke-linecap="round"/>`
+      },
+      {
+        keys: ["alergi"], id: "alergi", ja: "アレルギー",
+        svg: `<circle cx="48" cy="38" r="22" fill="#fed7aa" stroke="#9a3412" stroke-width="1.6"/>
+              <circle cx="36" cy="42" r="2.6" fill="#dc2626"/><circle cx="41" cy="46" r="2.2" fill="#dc2626"/>
+              <circle cx="55" cy="42" r="2.6" fill="#dc2626"/><circle cx="60" cy="46" r="2.2" fill="#dc2626"/>
+              <path d="M36,30 L42,33 M60,30 L54,33" stroke="#1e293b" stroke-width="2" stroke-linecap="round"/>
+              <path d="M42,50 Q48,46 54,50" fill="none" stroke="#1e293b" stroke-width="2" stroke-linecap="round"/>`
+      },
+      {
+        keys: ["pingsan"], id: "pingsan", ja: "気絶・失神",
+        svg: `<circle cx="48" cy="42" r="18" fill="#e2e8f0" stroke="#475569" stroke-width="1.6"/>
+              <path d="M38,38 L44,44 M44,38 L38,44 M52,38 L58,44 M58,38 L52,44" stroke="#334155" stroke-width="2" stroke-linecap="round"/>
+              <ellipse cx="48" cy="18" rx="22" ry="6" fill="none" stroke="#eab308" stroke-width="2.2" stroke-dasharray="5,3"/>
+              <polygon points="28,15 30,21 25,18 31,18 26,21" fill="#f59e0b"/>
+              <polygon points="68,15 70,21 65,18 71,18 66,21" fill="#f59e0b"/>`
+      }
+    ];
+
+    const ITEMS_FIRSTAID_TOP = [
+      {
+        keys: ["perban"], id: "perban", ja: "包帯・ガーゼ",
+        svg: `<circle cx="36" cy="36" r="20" fill="#ffffff" stroke="#475569" stroke-width="1.8"/>
+              <circle cx="36" cy="36" r="12" fill="none" stroke="#94a3b8" stroke-width="1.6"/>
+              <circle cx="36" cy="36" r="5" fill="#cbd5e1"/>
+              <path d="M36,56 H78 V42 H54" fill="#ffffff" stroke="#475569" stroke-width="1.8" stroke-linejoin="round"/>`
+      },
+      {
+        keys: ["plester"], id: "plester", ja: "絆創膏・テープ",
+        svg: `<g transform="rotate(-24 48 36)">
+                <rect x="14" y="24" width="68" height="24" rx="12" fill="#fed7aa" stroke="#c2410c" stroke-width="1.8"/>
+                <rect x="38" y="24" width="20" height="24" fill="#ffffff" stroke="#ea580c" stroke-width="1.3"/>
+                <circle cx="24" cy="32" r="1.5" fill="#c2410c"/><circle cx="24" cy="40" r="1.5" fill="#c2410c"/>
+                <circle cx="72" cy="32" r="1.5" fill="#c2410c"/><circle cx="72" cy="40" r="1.5" fill="#c2410c"/>
+              </g>`
+      },
+      {
+        keys: ["infus"], id: "infus", ja: "点滴",
+        svg: `<line x1="24" y1="8" x2="24" y2="64" stroke="#64748b" stroke-width="2.6" stroke-linecap="round"/>
+              <line x1="24" y1="12" x2="54" y2="12" stroke="#64748b" stroke-width="2.4"/>
+              <rect x="40" y="16" width="28" height="30" rx="5" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.8"/>
+              <rect x="42" y="26" width="24" height="18" rx="3" fill="#7dd3fc"/>
+              <path d="M54,46 V54 Q54,62 66,62 H78" fill="none" stroke="#0284c7" stroke-width="2" stroke-linecap="round"/>`
+      },
+      {
+        keys: ["jahitan"], id: "jahitan", ja: "縫合・縫い目",
+        svg: `<path d="M14,36 Q48,30 82,36" fill="none" stroke="#dc2626" stroke-width="3.2" stroke-linecap="round"/>
+              <line x1="26" y1="24" x2="26" y2="48" stroke="#1e293b" stroke-width="2.6" stroke-linecap="round"/>
+              <line x1="40" y1="23" x2="40" y2="47" stroke="#1e293b" stroke-width="2.6" stroke-linecap="round"/>
+              <line x1="56" y1="23" x2="56" y2="47" stroke="#1e293b" stroke-width="2.6" stroke-linecap="round"/>
+              <line x1="70" y1="24" x2="70" y2="48" stroke="#1e293b" stroke-width="2.6" stroke-linecap="round"/>`
+      }
+    ];
+
+    const ITEMS_FIRSTAID_BOT = [
+      {
+        keys: ["operasi"], id: "operasi", ja: "外科手術",
+        svg: `<path d="M26,12 H70 L64,22 H32 Z" fill="#38bdf8" stroke="#0369a1" stroke-width="1.6" stroke-linejoin="round"/>
+              <line x1="48" y1="22" x2="48" y2="30" stroke="#7dd3fc" stroke-width="2" stroke-dasharray="2,2"/>
+              <rect x="14" y="42" width="68" height="10" rx="3" fill="#0f766e" stroke="#134e4a" stroke-width="1.6"/>
+              <rect x="42" y="52" width="12" height="12" fill="#475569"/>
+              <rect x="30" y="61" width="36" height="4" rx="2" fill="#334155"/>`
+      },
+      {
+        keys: ["tandu"], id: "tandu", ja: "担架（たんか）",
+        svg: `<line x1="10" y1="36" x2="86" y2="36" stroke="#334155" stroke-width="4" stroke-linecap="round"/>
+              <rect x="22" y="28" width="52" height="10" rx="3" fill="#ef4444" stroke="#991b1b" stroke-width="1.5"/>
+              <line x1="28" y1="38" x2="24" y2="54" stroke="#475569" stroke-width="3"/><line x1="68" y1="38" x2="72" y2="54" stroke="#475569" stroke-width="3"/>
+              <circle cx="24" cy="56" r="4" fill="#1e293b"/><circle cx="72" cy="56" r="4" fill="#1e293b"/>`
+      },
+      {
+        keys: ["kursi roda"], id: "kursi roda", ja: "車椅子",
+        svg: `<path d="M28,16 H36 V38 H64 L72,56" fill="none" stroke="#0284c7" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle cx="42" cy="46" r="16" fill="none" stroke="#1e293b" stroke-width="3.4"/>
+              <circle cx="42" cy="46" r="4" fill="#64748b"/>
+              <circle cx="72" cy="56" r="5" fill="#1e293b"/>`
+      }
+    ];
+
+    function renderInjuryFirstAidV15(hw) {
+      const card = it => `
+        <div class="v15-card${hl(hw, it.keys)}">
+          <svg class="v15-mini" viewBox="0 0 96 72">${it.svg}</svg>
+          <span class="v15-id">${it.id}</span>
+          <span class="v15-ja">${it.ja}</span>
+        </div>`;
+
+      return `
+        <div class="v15-title">
+          <span>ケガ・応急処置 ＆ 医療処置グッズ図鑑</span>
+          <span class="v15-sub">外傷・救急16語</span>
+        </div>
+        <div class="v15-sec-sub" style="margin-top:0;">① ケガ・急変 8種</div>
+        <div class="v15-grid-4">
+          ${ITEMS_INJURY.map(card).join("")}
+        </div>
+        <div class="v15-sec-sub">② 応急処置・医療処置 7種</div>
+        <div class="v15-grid-4" style="margin-bottom:6px;">
+          ${ITEMS_FIRSTAID_TOP.map(card).join("")}
+        </div>
+        <div class="v15-grid-3">
+          ${ITEMS_FIRSTAID_BOT.map(card).join("")}
+        </div>`;
+    }
+
+    // -----------------------------------------------------------------
+    // 3. 分野6A：医療・法曹・教育・治安プロフェッション（11語・11種SVG）
+    // -----------------------------------------------------------------
+    const PROFS_MED = [
+      {
+        keys: ["dokter"], id: "dokter", ja: "医師",
+        svg: `<path d="M30,14 V30 A18,18 0 0,0 66,30 V14" fill="none" stroke="#0f766e" stroke-width="3.6" stroke-linecap="round"/>
+              <path d="M48,48 V56 Q48,62 60,60 H68" fill="none" stroke="#0f766e" stroke-width="3" stroke-linecap="round"/>
+              <circle cx="72" cy="58" r="6" fill="#38bdf8" stroke="#0369a1" stroke-width="1.8"/>`
+      },
+      {
+        keys: ["perawat"], id: "perawat", ja: "看護師",
+        svg: `<path d="M18,52 L24,22 Q48,14 72,22 L78,52 Z" fill="#ffffff" stroke="#0284c7" stroke-width="1.8" stroke-linejoin="round"/>
+              <rect x="44" y="26" width="8" height="20" fill="#dc2626"/><rect x="38" y="32" width="20" height="8" fill="#dc2626"/>`
+      },
+      {
+        keys: ["bidan"], id: "bidan", ja: "助産師",
+        svg: `<circle cx="48" cy="24" r="11" fill="#fed7aa" stroke="#c2410c" stroke-width="1.6"/>
+              <circle cx="44" cy="23" r="1.6" fill="#1e293b"/><circle cx="52" cy="23" r="1.6" fill="#1e293b"/>
+              <path d="M30,38 Q48,32 66,38 L62,62 H34 Z" fill="#fbcfe8" stroke="#db2777" stroke-width="1.6" stroke-linejoin="round"/>`
+      },
+      {
+        keys: ["apoteker"], id: "apoteker", ja: "薬剤師",
+        svg: `<g transform="rotate(-32 48 36)">
+                <rect x="18" y="24" width="30" height="24" rx="12" fill="#dc2626" stroke="#7f1d1d" stroke-width="1.6"/>
+                <rect x="48" y="24" width="30" height="24" rx="12" fill="#ffffff" stroke="#475569" stroke-width="1.6"/>
+                <line x1="48" y1="24" x2="48" y2="48" stroke="#475569" stroke-width="1.6"/>
+              </g>`
+      }
+    ];
+
+    const PROFS_LAW = [
+      {
+        keys: ["hakim"], id: "hakim", ja: "裁判官",
+        svg: `<g transform="rotate(-24 44 30)">
+                <rect x="26" y="16" width="34" height="16" rx="4" fill="#92400e" stroke="#451a03" stroke-width="1.6"/>
+                <rect x="40" y="32" width="6" height="24" rx="2" fill="#b45309" stroke="#451a03" stroke-width="1.4"/>
+              </g>
+              <rect x="24" y="56" width="48" height="8" rx="3" fill="#78350f"/>`
+      },
+      {
+        keys: ["jaksa"], id: "jaksa", ja: "検察官",
+        svg: `<rect x="22" y="12" width="52" height="48" rx="4" fill="#ffffff" stroke="#334155" stroke-width="1.8"/>
+              <line x1="30" y1="24" x2="66" y2="24" stroke="#64748b" stroke-width="2.2"/>
+              <line x1="30" y1="34" x2="66" y2="34" stroke="#64748b" stroke-width="2.2"/>
+              <circle cx="58" cy="48" r="7" fill="#dc2626" stroke="#7f1d1d" stroke-width="1.4"/>`
+      },
+      {
+        keys: ["pengacara"], id: "pengacara", ja: "弁護士",
+        svg: `<line x1="48" y1="14" x2="48" y2="58" stroke="#475569" stroke-width="3"/>
+              <line x1="20" y1="22" x2="76" y2="22" stroke="#475569" stroke-width="3" stroke-linecap="round"/>
+              <path d="M20,22 L12,42 H28 Z M76,22 L68,42 H84 Z" fill="#fde68a" stroke="#b45309" stroke-width="1.5" stroke-linejoin="round"/>
+              <rect x="34" y="56" width="28" height="6" rx="2" fill="#334155"/>`
+      }
+    ];
+
+    const PROFS_EDU = [
+      {
+        keys: ["guru"], id: "guru", ja: "学校教師",
+        svg: `<rect x="14" y="14" width="68" height="44" rx="3" fill="#065f46" stroke="#78350f" stroke-width="3"/>
+              <line x1="24" y1="28" x2="54" y2="28" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round"/>
+              <line x1="24" y1="40" x2="68" y2="40" stroke="#fde047" stroke-width="2.4" stroke-linecap="round"/>`
+      },
+      {
+        keys: ["dosen"], id: "dosen", ja: "大学教員",
+        svg: `<polygon points="48,14 82,28 48,42 14,28" fill="#1e293b" stroke="#0f172a" stroke-width="1.6" stroke-linejoin="round"/>
+              <path d="M28,34 V50 Q48,58 68,50 V34" fill="#334155" stroke="#0f172a" stroke-width="1.5"/>
+              <line x1="76" y1="30" x2="76" y2="52" stroke="#eab308" stroke-width="2.4"/>
+              <circle cx="76" cy="54" r="3" fill="#eab308"/>`
+      }
+    ];
+
+    const PROFS_SEC = [
+      {
+        keys: ["polisi"], id: "polisi", ja: "警察官",
+        svg: `<path d="M48,10 L76,22 V38 C76,52 62,60 48,64 C34,60 20,52 20,38 V22 Z" fill="#1e3a8a" stroke="#0f172a" stroke-width="1.8"/>
+              <polygon points="48,22 52,32 62,32 54,39 57,49 48,43 39,49 42,39 34,32 44,32" fill="#facc15"/>`
+      },
+      {
+        keys: ["tentara"], id: "tentara", ja: "軍人・兵士",
+        svg: `<path d="M16,46 A32,30 0 0,1 80,46 Z" fill="#3f6212" stroke="#1a2e05" stroke-width="1.8"/>
+              <ellipse cx="38" cy="30" rx="8" ry="5" fill="#65a30d"/><ellipse cx="60" cy="34" rx="7" ry="5" fill="#1a2e05"/>
+              <line x1="12" y1="46" x2="84" y2="46" stroke="#1a2e05" stroke-width="3.6" stroke-linecap="round"/>`
+      }
+    ];
+
+    function renderProfsPublicV15(hw) {
+      const card = it => `
+        <div class="v15-card${hl(hw, it.keys)}">
+          <svg class="v15-mini" viewBox="0 0 96 72">${it.svg}</svg>
+          <span class="v15-id">${it.id}</span>
+          <span class="v15-ja">${it.ja}</span>
+        </div>`;
+
+      return `
+        <div class="v15-title">
+          <span>医療・法曹・教育・治安プロフェッション図鑑</span>
+          <span class="v15-sub">役割別11職種</span>
+        </div>
+        <div class="v15-panel" style="margin-bottom:6px;">
+          <div class="v15-panel-hdr">医療 (Medis)</div>
+          <div class="v15-grid-4">${PROFS_MED.map(card).join("")}</div>
+        </div>
+        <div class="v15-panel" style="margin-bottom:6px;">
+          <div class="v15-panel-hdr">法曹 (Hukum)</div>
+          <div class="v15-grid-3">${PROFS_LAW.map(card).join("")}</div>
+        </div>
+        <div class="v15-grid-2">
+          <div class="v15-panel">
+            <div class="v15-panel-hdr">教育 (Pendidikan)</div>
+            <div class="v15-grid-2">${PROFS_EDU.map(card).join("")}</div>
+          </div>
+          <div class="v15-panel">
+            <div class="v15-panel-hdr">治安・防衛 (Keamanan)</div>
+            <div class="v15-grid-2">${PROFS_SEC.map(card).join("")}</div>
+          </div>
+        </div>`;
+    }
+
+    // -----------------------------------------------------------------
+    // 4. 分野6B：交通・食・報道・現場プロフェッション（11語・11種SVG）
+    // -----------------------------------------------------------------
+    const PROFS_TRANS = [
+      {
+        keys: ["pilot"], id: "pilot", ja: "パイロット",
+        svg: `<path d="M16,32 L48,14 L80,32 L72,44 H24 Z" fill="#1e293b" stroke="#0f172a" stroke-width="1.6"/>
+              <path d="M22,44 H74 Q48,56 22,44 Z" fill="#0f172a"/>
+              <path d="M36,28 L48,32 L60,28 L54,35 H42 Z" fill="#facc15"/>`
+      },
+      {
+        keys: ["pramugari"], id: "pramugari", ja: "客室乗務員(CA)",
+        svg: `<path d="M26,42 Q32,20 48,20 Q64,20 70,42 Z" fill="#dc2626" stroke="#7f1d1d" stroke-width="1.6"/>
+              <path d="M34,42 L48,54 L62,42" fill="none" stroke="#facc15" stroke-width="3.6" stroke-linecap="round"/>
+              <circle cx="48" cy="31" r="4" fill="#fde047"/>`
+      },
+      {
+        keys: ["masinis"], id: "masinis", ja: "列車運転士",
+        svg: `<rect x="20" y="14" width="56" height="42" rx="6" fill="#0284c7" stroke="#0369a1" stroke-width="1.8"/>
+              <rect x="28" y="22" width="40" height="16" rx="3" fill="#e0f2fe"/>
+              <circle cx="32" cy="48" r="4" fill="#fef08a"/><circle cx="64" cy="48" r="4" fill="#fef08a"/>
+              <line x1="22" y1="62" x2="74" y2="62" stroke="#475569" stroke-width="3"/>`
+      }
+    ];
+
+    const PROFS_LIFE = [
+      {
+        keys: ["petani"], id: "petani", ja: "農家",
+        svg: `<polygon points="48,12 14,44 82,44" fill="#eab308" stroke="#a16207" stroke-width="1.8" stroke-linejoin="round"/>
+              <line x1="26" y1="34" x2="70" y2="34" stroke="#a16207" stroke-width="1.4"/>
+              <path d="M32,58 Q48,46 64,58" fill="none" stroke="#16a34a" stroke-width="3.6" stroke-linecap="round"/>`
+      },
+      {
+        keys: ["nelayan"], id: "nelayan", ja: "漁師",
+        svg: `<path d="M12,48 H84 L74,60 H22 Z" fill="#92400e" stroke="#451a03" stroke-width="1.6" stroke-linejoin="round"/>
+              <path d="M34,48 Q46,16 68,26" fill="none" stroke="#475569" stroke-width="2.4" stroke-linecap="round"/>
+              <line x1="68" y1="26" x2="68" y2="44" stroke="#64748b" stroke-width="1.5"/>
+              <ellipse cx="68" cy="47" rx="7" ry="4" fill="#38bdf8"/>`
+      },
+      {
+        keys: ["koki"], id: "koki", ja: "料理人・シェフ",
+        svg: `<circle cx="34" cy="24" r="11" fill="#ffffff" stroke="#475569" stroke-width="1.6"/>
+              <circle cx="48" cy="18" r="12" fill="#ffffff" stroke="#475569" stroke-width="1.6"/>
+              <circle cx="62" cy="24" r="11" fill="#ffffff" stroke="#475569" stroke-width="1.6"/>
+              <rect x="28" y="34" width="40" height="24" rx="2" fill="#ffffff" stroke="#475569" stroke-width="1.8"/>
+              <line x1="28" y1="48" x2="68" y2="48" stroke="#cbd5e1" stroke-width="1.6"/>`
+      },
+      {
+        keys: ["wartawan"], id: "wartawan", ja: "記者・報道",
+        svg: `<circle cx="48" cy="22" r="11" fill="#334155" stroke="#0f172a" stroke-width="1.6"/>
+              <line x1="39" y1="22" x2="57" y2="22" stroke="#94a3b8" stroke-width="1.6"/>
+              <polygon points="43,33 53,33 50,62 46,62" fill="#dc2626" stroke="#7f1d1d" stroke-width="1.4"/>`
+      }
+    ];
+
+    const PROFS_CRAFT = [
+      {
+        keys: ["arsitek"], id: "arsitek", ja: "建築家",
+        svg: `<rect x="14" y="14" width="68" height="44" rx="3" fill="#1d4ed8" stroke="#1e3a8a" stroke-width="1.8"/>
+              <rect x="24" y="24" width="28" height="24" fill="none" stroke="#ffffff" stroke-width="1.6"/>
+              <polygon points="22,24 38,16 54,24" fill="none" stroke="#ffffff" stroke-width="1.6"/>
+              <line x1="60" y1="24" x2="74" y2="24" stroke="#93c5fd" stroke-width="1.6"/><line x1="60" y1="34" x2="74" y2="34" stroke="#93c5fd" stroke-width="1.6"/>`
+      },
+      {
+        keys: ["insinyur"], id: "insinyur", ja: "技師・エンジニア",
+        svg: `<path d="M18,48 A30,28 0 0,1 78,48 Z" fill="#facc15" stroke="#a16207" stroke-width="1.8"/>
+              <rect x="43" y="18" width="10" height="16" rx="2" fill="#eab308" stroke="#a16207" stroke-width="1.3"/>
+              <rect x="12" y="46" width="72" height="7" rx="3" fill="#eab308" stroke="#a16207" stroke-width="1.6"/>`
+      },
+      {
+        keys: ["montir"], id: "montir", ja: "整備士",
+        svg: `<g transform="rotate(-38 48 36)">
+                <rect x="24" y="31" width="48" height="10" rx="3" fill="#94a3b8" stroke="#334155" stroke-width="1.6"/>
+                <path d="M26,26 A10,10 0 1,0 26,46 L26,40 H18 V32 H26 Z" fill="#cbd5e1" stroke="#334155" stroke-width="1.6"/>
+                <path d="M70,26 A10,10 0 1,1 70,46 L70,40 H78 V32 H70 Z" fill="#cbd5e1" stroke="#334155" stroke-width="1.6"/>
+              </g>`
+      },
+      {
+        keys: ["tukang"], id: "tukang", ja: "職人・作業員",
+        svg: `<rect x="44" y="28" width="8" height="34" rx="3" fill="#b45309" stroke="#78350f" stroke-width="1.5"/>
+              <rect x="24" y="14" width="48" height="14" rx="3" fill="#475569" stroke="#1e293b" stroke-width="1.6"/>`
+      }
+    ];
+
+    function renderProfsFieldV15(hw) {
+      const card = it => `
+        <div class="v15-card${hl(hw, it.keys)}">
+          <svg class="v15-mini" viewBox="0 0 96 72">${it.svg}</svg>
+          <span class="v15-id">${it.id}</span>
+          <span class="v15-ja">${it.ja}</span>
+        </div>`;
+
+      return `
+        <div class="v15-title">
+          <span>交通・食・報道・現場プロフェッション図鑑</span>
+          <span class="v15-sub">専門職11種</span>
+        </div>
+        <div class="v15-sec-sub" style="margin-top:0;">① 交通 (Transportasi)</div>
+        <div class="v15-grid-3">${PROFS_TRANS.map(card).join("")}</div>
+        <div class="v15-sec-sub">② 一次産業・食・報道</div>
+        <div class="v15-grid-4">${PROFS_LIFE.map(card).join("")}</div>
+        <div class="v15-sec-sub">③ 設計・技術・修理現場</div>
+        <div class="v15-grid-4">${PROFS_CRAFT.map(card).join("")}</div>`;
+    }
+
+    // -----------------------------------------------------------------
+    // 5. 分野6C：楽器 ＆ オーケストラ図鑑（9語・8種SVG＋総称バナー）
+    // -----------------------------------------------------------------
+    const ITEMS_INSTRUMENTS = [
+      {
+        keys: ["gitar"], id: "gitar", ja: "ギター",
+        svg: `<g transform="rotate(-36 48 36)">
+                <ellipse cx="30" cy="36" rx="16" ry="18" fill="#d97706" stroke="#78350f" stroke-width="1.6"/>
+                <ellipse cx="46" cy="36" rx="12" ry="13" fill="#d97706" stroke="#78350f" stroke-width="1.6"/>
+                <circle cx="38" cy="36" r="5" fill="#451a03"/>
+                <rect x="56" y="32" width="30" height="8" rx="2" fill="#78350f"/>
+              </g>`
+      },
+      {
+        keys: ["piano"], id: "piano", ja: "ピアノ",
+        svg: `<rect x="12" y="16" width="72" height="42" rx="4" fill="#ffffff" stroke="#1e293b" stroke-width="2"/>
+              <line x1="26" y1="16" x2="26" y2="58" stroke="#94a3b8" stroke-width="1.4"/>
+              <line x1="40" y1="16" x2="40" y2="58" stroke="#94a3b8" stroke-width="1.4"/>
+              <line x1="54" y1="16" x2="54" y2="58" stroke="#94a3b8" stroke-width="1.4"/>
+              <line x1="68" y1="16" x2="68" y2="58" stroke="#94a3b8" stroke-width="1.4"/>
+              <rect x="22" y="16" width="8" height="24" fill="#1e293b"/>
+              <rect x="36" y="16" width="8" height="24" fill="#1e293b"/>
+              <rect x="64" y="16" width="8" height="24" fill="#1e293b"/>`
+      },
+      {
+        keys: ["biola"], id: "biola", ja: "バイオリン",
+        svg: `<g transform="rotate(-34 46 38)">
+                <ellipse cx="32" cy="36" rx="13" ry="15" fill="#b45309" stroke="#451a03" stroke-width="1.6"/>
+                <ellipse cx="46" cy="36" rx="10" ry="11" fill="#b45309" stroke="#451a03" stroke-width="1.6"/>
+                <rect x="54" y="33" width="26" height="6" rx="2" fill="#451a03"/>
+              </g>
+              <line x1="18" y1="14" x2="80" y2="58" stroke="#78350f" stroke-width="2.2" stroke-linecap="round"/>`
+      },
+      {
+        keys: ["drum"], id: "drum", ja: "ドラム",
+        svg: `<circle cx="48" cy="46" r="18" fill="#ef4444" stroke="#7f1d1d" stroke-width="1.8"/>
+              <circle cx="48" cy="46" r="13" fill="#fefce8" stroke="#94a3b8" stroke-width="1.3"/>
+              <ellipse cx="22" cy="20" rx="14" ry="4" fill="#facc15" stroke="#a16207" stroke-width="1.4"/>
+              <line x1="22" y1="24" x2="22" y2="62" stroke="#475569" stroke-width="2.4"/>
+              <ellipse cx="74" cy="20" rx="14" ry="4" fill="#facc15" stroke="#a16207" stroke-width="1.4"/>
+              <line x1="74" y1="24" x2="74" y2="62" stroke="#475569" stroke-width="2.4"/>`
+      },
+      {
+        keys: ["terompet"], id: "terompet", ja: "トランペット",
+        svg: `<line x1="14" y1="36" x2="64" y2="36" stroke="#eab308" stroke-width="5" stroke-linecap="round"/>
+              <polygon points="62,32 84,18 84,54 62,40" fill="#facc15" stroke="#a16207" stroke-width="1.6" stroke-linejoin="round"/>
+              <rect x="30" y="38" width="24" height="10" rx="5" fill="none" stroke="#ca8a04" stroke-width="2.8"/>
+              <line x1="36" y1="26" x2="36" y2="36" stroke="#a16207" stroke-width="2.6"/>
+              <line x1="42" y1="26" x2="42" y2="36" stroke="#a16207" stroke-width="2.6"/>
+              <line x1="48" y1="26" x2="48" y2="36" stroke="#a16207" stroke-width="2.6"/>`
+      },
+      {
+        keys: ["saksofon"], id: "saksofon", ja: "サックス",
+        svg: `<path d="M32,14 H44 V48 A12,12 0 0,0 68,48 V36" fill="none" stroke="#eab308" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+              <ellipse cx="68" cy="34" rx="9" ry="5" fill="#fde047" stroke="#a16207" stroke-width="1.6"/>
+              <circle cx="44" cy="28" r="2.2" fill="#78350f"/><circle cx="44" cy="36" r="2.2" fill="#78350f"/><circle cx="44" cy="44" r="2.2" fill="#78350f"/>`
+      },
+      {
+        keys: ["seruling"], id: "seruling", ja: "笛・フルート",
+        svg: `<g transform="rotate(-24 48 36)">
+                <rect x="10" y="31" width="76" height="10" rx="4" fill="#fde68a" stroke="#a16207" stroke-width="1.6"/>
+                <circle cx="34" cy="36" r="2" fill="#451a03"/><circle cx="44" cy="36" r="2" fill="#451a03"/>
+                <circle cx="54" cy="36" r="2" fill="#451a03"/><circle cx="64" cy="36" r="2" fill="#451a03"/><circle cx="74" cy="36" r="2" fill="#451a03"/>
+              </g>`
+      },
+      {
+        keys: ["sasando"], id: "sasando", ja: "ササンド（NTT伝統）",
+        svg: `<path d="M18,52 A32,36 0 0,1 78,52 Q48,64 18,52 Z" fill="#fde68a" stroke="#a16207" stroke-width="1.8"/>
+              <path d="M48,58 L26,24 M48,58 L38,18 M48,58 L58,18 M48,58 L70,24" stroke="#ca8a04" stroke-width="1.3"/>
+              <rect x="43" y="14" width="10" height="46" rx="3" fill="#92400e" stroke="#451a03" stroke-width="1.5"/>`
+      }
+    ];
+
+    function renderInstrumentsV15(hw) {
+      return `
+        <div class="v15-title">
+          <span>楽器 ＆ オーケストラ図鑑 (Alat Musik)</span>
+          <span class="v15-sub">西洋＋伝統楽器9語</span>
+        </div>
+        <div class="v15-banner${hl(hw, ["orkestra"])}">orkestra（オーケストラ・管弦楽団）</div>
+        <div class="v15-grid-4">
+          ${ITEMS_INSTRUMENTS.map(it => `
+            <div class="v15-card${hl(hw, it.keys)}">
+              <svg class="v15-thumb" viewBox="0 0 96 72">${it.svg}</svg>
+              <span class="v15-id">${it.id}</span>
+              <span class="v15-ja">${it.ja}</span>
+            </div>
+          `).join("")}
+        </div>`;
+    }
+
+    // -----------------------------------------------------------------
+    // 6. マッピングテーブル（47語・V1〜V14と重複ゼロ）
+    // -----------------------------------------------------------------
+    const MAP_V15 = new Map();
+
+    [
+      "terkilir","keseleo","patah tulang","luka bakar","berdarah","bengkak","gatal","alergi","pingsan",
+      "perban","plester","infus","operasi","jahitan","tandu","kursi roda"
+    ].forEach(w => MAP_V15.set(w, renderInjuryFirstAidV15));
+
+    [
+      "dokter","perawat","bidan","apoteker","hakim","jaksa","pengacara","guru","dosen","polisi","tentara"
+    ].forEach(w => MAP_V15.set(w, renderProfsPublicV15));
+
+    [
+      "pilot","pramugari","masinis","petani","nelayan","koki","wartawan","arsitek","insinyur","montir","tukang"
+    ].forEach(w => MAP_V15.set(w, renderProfsFieldV15));
+
+    [
+      "orkestra","gitar","piano","biola","drum","terompet","saksofon","seruling","sasando"
+    ].forEach(w => MAP_V15.set(w, renderInstrumentsV15));
+
+    // -----------------------------------------------------------------
+    // 7. 単語カード表示監視 ＆ 安全挿入
+    // -----------------------------------------------------------------
+    function syncVisualDiagramsV15() {
+      const dBox = document.getElementById("dict-detail-box");
+      if (!dBox) return;
+      const headSpan = dBox.querySelector("span");
+      const hw = headSpan ? headSpan.textContent.trim().toLowerCase() : "";
+      if (!hw) return;
+
+      const renderer = MAP_V15.get(hw);
+      const existing = dBox.querySelector("#wi-vis-diag-v15");
+      if (!renderer) {
+        if (existing) existing.remove();
+        return;
+      }
+      if (existing && existing.getAttribute("data-vd15-hw") === hw) return;
+      if (existing) existing.remove();
+
+      const wrap = document.createElement("div");
+      wrap.id = "wi-vis-diag-v15";
+      wrap.setAttribute("data-vd15-hw", hw);
+      wrap.innerHTML = renderer(hw);
+
+      const amberCard = dBox.querySelector(".exp-sec-card.amber");
+      if (amberCard) {
+        const contentEl = amberCard.querySelector(".exp-sec-content");
+        if (contentEl) amberCard.insertBefore(wrap, contentEl);
+        else amberCard.prepend(wrap);
+      } else {
+        const secContainer = dBox.querySelector(".exp-sec-card") && dBox.querySelector(".exp-sec-card").parentElement;
+        if (secContainer) secContainer.appendChild(wrap);
+      }
+    }
+
+    function bootVisualDiagramsV15() {
+      const dBox = document.getElementById("dict-detail-box");
+      if (dBox && !dBox.__wiVisDiagV15Obs) {
+        dBox.__wiVisDiagV15Obs = true;
+        new MutationObserver(syncVisualDiagramsV15).observe(dBox, { childList: true, subtree: true });
+        syncVisualDiagramsV15();
+      }
+    }
+
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", () => setTimeout(bootVisualDiagramsV15, 250));
+    } else {
+      setTimeout(bootVisualDiagramsV15, 250);
+    }
+  } catch (e) {
+    console.error("WhatsIndo visual diagram pack V15 error:", e);
+  }
+})();
+/* =====================================================================
+   WhatsIndo ご指名52語（＋標準綴りprevalensi）追加パック
+   - 出題対象（3語・tier: 1）：karbohidrat, umbi-umbian, berukuran
+   - 辞書専用（50語・dictOnly: true, tier: 3）：RUPS, menyala-nyala, takberwujud,
+       penumpukan, tersendat-sendat, tongkol, kakap, pepes, rujak, tuak, acar,
+       badan hukum, anjangsana, tauge（V13野菜図鑑に自動連動）, murahan, kemesraan,
+       membodohi, kebodohan, pembodohan, keangkuhan, kegetiran, mengganas, kehampaan,
+       NFA, gewang, Dawan, Tetun, Malaka, penetrasi, jalar, mendefinisikan, kapurut,
+       keladi, sup, bernasib, sorgum, jawawut, seharga, kilogram, memipih, antioksidan,
+       prevelensi, prevalensi（KBBI標準綴り併録）, umbi, menyup, pemberkatan, ton,
+       historis, setahun, bertaruh
+   - **記号ゼロ・文字バグゼロ・try-catch完全保護
+   ===================================================================== */
+(function() {
+  try {
+    const d = window.WHATSINDO_EXTERNAL_DATA;
+    if (!d || !Array.isArray(d.vocab)) return;
+
+    const dictOnlySet     = window.__wiDictOnlySet || (window.__wiDictOnlySet = new Set());
+    const persistentAdded = window.__wiPersistentAddedVocab || (window.__wiPersistentAddedVocab = new Map());
+    const vMap            = window.__wiMasterVocabMap || (window.__wiMasterVocabMap = new Map());
+    const catMap          = window.__WI_V5_VCAT || (window.__WI_V5_VCAT = new Map());
+
+    const NEW_52_PACK = [
+      {
+        "p": "n",
+        "w": "karbohidrat",
+        "r": "karbohidrat",
+        "tier": 1,
+        "topicCat": "🍽️ 食・料理",
+        "m": "炭水化物、糖質（エネルギー源となる主要栄養素：米・イモ類・サゴ・トウモロコシ・穀物などに多く含まれる）",
+        "ex": "Selain nasi, umbi-umbian, jagung, dan sagu merupakan sumber karbohidrat lokal yang penting bagi masyarakat Indonesia.",
+        "tr": "米のほかに、イモ類やトウモロコシ、サゴはインドネシア社会にとって重要な地域産の炭水化物源である。",
+        "note": "■ 【3大栄養素セット】：karbohidrat（炭水化物）、protein（タンパク質）、lemak（脂質）＋ serat（食物繊維）。"
+      },
+      {
+        "p": "n",
+        "w": "umbi-umbian",
+        "r": "umbi",
+        "tier": 1,
+        "topicCat": "🍽️ 食・料理",
+        "m": "イモ類全般、根菜類（キャッサバ・サツマイモ・タロイモ・ヤムイモなど地中で肥大する食用作物の総称）",
+        "ex": "Diversifikasi pangan nasional mendorong masyarakat kembali mengonsumsi umbi-umbian lokal seperti singkong, ubi jalar, dan keladi.",
+        "tr": "国の食料多様化政策は、キャッサバやサツマイモ、タロイモといった地元産のイモ類（umbi-umbian）を再び食べるよう市民に促している。",
+        "note": "■ 【-an 集合名詞パターン】：umbi（イモ・塊茎）➔ umbi-umbian（各種イモ類）。同様に buah-buahan（果物類）、sayur-sayuran（野菜類）、kacang-kacangan（豆類）。"
+      },
+      {
+        "p": "v",
+        "w": "berukuran",
+        "r": "ukur",
+        "tier": 1,
+        "topicCat": "🏠 日常・生活・移動",
+        "m": "〜の大きさ・サイズ・寸法である（berukuran besar / kecil / sedang＝大きい・小さい・中くらいのサイズだ）",
+        "ex": "Buah kelapa sawit yang baru dipanen itu rata-rata berukuran sebesar telur ayam dengan warna oranye kemerahan.",
+        "tr": "収穫されたばかりのそのアブラヤシの実は、平均して鶏卵ほどの大きさ（berukuran）で赤みがかったオレンジ色をしている。",
+        "note": "■ 【ukur 関連語ファミリー】：mengukur（測る）、ukuran（サイズ・寸法・尺度）、berukuran（〜のサイズである）、tolok ukur（判断基準）。"
+      },
+      {
+        "p": "singkatan",
+        "w": "RUPS",
+        "r": "Rapat Umum Pemegang Saham",
+        "dictOnly": true,
+        "tier": 3,
+        "topicCat": "💼 仕事・経済・買い物",
+        "m": "株主総会（Rapat Umum Pemegang Saham：株式会社 PT における最高意思決定機関。配当決定や取締役選任などを行う）",
+        "ex": "Para pemegang saham menyetujui pembagian dividen dan pergantian direksi dalam RUPS tahunan perusahaan tersebut.",
+        "tr": "株主たちはその企業の年次株主総会（RUPS）において、配当金の分配と取締役陣の交代を承認した。",
+        "note": "■ 【経済ニュース頻出の派生略語】：\n・RUPST：年次株主総会（RUPS Tahunan）\n・RUPSLB：臨時株主総会（RUPS Luar Biasa）"
+      },
+      {
+        "p": "v",
+        "w": "menyala-nyala",
+        "r": "nyala",
+        "dictOnly": true,
+        "tier": 3,
+        "topicCat": "🏥 健康・身体・感情",
+        "m": "①（炎や光が）メラメラと激しく燃え上がる ②（情熱・闘志・怒り・目つきが）燃えるように激しく高ぶる",
+        "ex": "Dengan semangat yang menyala-nyala, para atlet muda itu berlatih keras demi meraih medali emas.",
+        "tr": "燃えるような情熱（semangat yang menyala-nyala）を胸に、その若手選手たちは金メダル獲得を目指して猛練習している。",
+        "note": "■ 【nyala 関連語】：menyala（点く・燃える）、menyalakan（火・電気・機器を点ける）、menyala-nyala（激しく燃え盛る・情熱がみなぎる）。"
+      },
+      {
+        "p": "a",
+        "w": "takberwujud",
+        "r": "wujud",
+        "dictOnly": true,
+        "tier": 3,
+        "topicCat": "💼 仕事・経済・買い物",
+        "m": "無形の、形を持たない（aset takberwujud＝無形資産［特許・商標・ブランド価値など］⇔ berwujud＝有形の）",
+        "ex": "Hak paten, merek dagang, dan reputasi perusahaan merupakan contoh aset takberwujud yang bernilai sangat tinggi.",
+        "tr": "特許権や商標、企業の評判は、非常に高い価値を持つ無形資産（aset takberwujud）の例である。",
+        "note": "■ 【正書法のポイント】：KBBIでは否定接頭辞『tak-』を語幹派生語と結合させた1語『takberwujud』として収録。類義語：nirmateri / takbenda（warisan budaya takbenda＝無形文化遺産）。"
+      },
+      {
+        "p": "n",
+        "w": "penumpukan",
+        "r": "tumpuk",
+        "dictOnly": true,
+        "tier": 3,
+        "topicCat": "⚖️ 政治・法律・社会",
+        "m": "山積み、堆積、滞留、集中による渋滞・滞り（penumpukan sampah＝ごみの山積み、penumpukan penumpang＝乗客の滞留、penumpukan lemak＝脂肪蓄積）",
+        "ex": "Gangguan sinyal kereta api pada jam sibuk pagi hari menyebabkan penumpukan penumpang di sejumlah stasiun utama.",
+        "tr": "朝のラッシュ時間帯における鉄道の信号トラブルが、複数の主要駅で乗客の滞留（penumpukan penumpang）を引き起こした。",
+        "note": "■ 【tumpuk 関連語】：menumpuk（積み重なる・山積みになる）、tumpukan（山・積み重ね）、penumpukan（堆積・滞留プロセス）。"
+      },
+      {
+        "p": "v",
+        "w": "tersendat-sendat",
+        "r": "sendat",
+        "dictOnly": true,
+        "tier": 3,
+        "topicCat": "🏠 日常・生活・移動",
+        "m": "①（交通・流れ・工事・資金繰り・呼吸などが）滞る、つっかえてスムーズに進まない ②（話し方が）途切れ途切れになる、つかえながら話す",
+        "ex": "Distribusi bahan pangan ke wilayah pedalaman sempat tersendat-sendat akibat kerusakan jembatan utama.",
+        "tr": "内陸部への食料流通は、主要な橋の損壊により一時スムーズに進まず滞っていた（tersendat-sendat）。",
+        "note": "■ 【語幹 sendat】：つっかえる・通りが悪い（⇔ lancar＝スムーズな）。『napas tersendat-sendat（息が詰まる・途切れ途切れになる）』でも頻出。"
+      },
+      {
+        "p": "n",
+        "w": "tongkol",
+        "r": "tongkol",
+        "dictOnly": true,
+        "tier": 3,
+        "topicCat": "🍽️ 食・料理",
+        "m": "①スマ・ソウダガツオ類（ikan tongkol：インドネシアの食堂や家庭で最定番の青魚。塩茹で pindang や唐辛子炒め balado で大活躍） ②トウモロコシの芯（tongkol jagung）",
+        "ex": "Warung makan itu sangat terkenal dengan menu ikan tongkol balado yang pedas dan gurih.",
+        "tr": "その大衆食堂は、辛くて旨味たっぷりのカツオ（ikan tongkol）のバラド炒めメニューで非常に有名だ。",
+        "note": "■ 【食卓の魚3大定番】：ikan tongkol（スマ・小型カツオ類）、ikan kembung（グルクマ・サバ類）、ikan cakalang（カツオ）。"
+      },
+      {
+        "p": "n",
+        "w": "kakap",
+        "r": "kakap",
+        "dictOnly": true,
+        "tier": 3,
+        "topicCat": "🍽️ 食・料理",
+        "m": "①フエダイ・バラマンディ等の大型高級白身魚（kakap merah＝アカフエダイ、kakap putih＝バラマンディ） ②（比喩で）「大物〜、超大物」（koruptor kakap＝大物汚職犯）",
+        "ex": "Selain gulai kepala kakap yang lezat di restoran Padang, kata kakap juga sering dipakai untuk menyebut pelaku kejahatan kelas kakap.",
+        "tr": "パダン料理店の絶品「アカフエダイの頭カレー（gulai kepala kakap）」に加え、kakap という語は大物犯罪者（kelas kakap）を指すのにもよく使われる。",
+        "note": "■ 【ニュース超頻出の比喩】：魚の kakap が大きいことから、『kelas kakap（超大物クラス）』＝『koruptor kakap（大物汚職犯）』『bandar kakap（大物黒幕）』として報道で毎日使われる！"
+      },
+      {
+        "p": "n",
+        "w": "pepes",
+        "r": "pepes",
+        "dictOnly": true,
+        "tier": 3,
+        "topicCat": "🍽️ 食・料理",
+        "m": "ペペス（魚・豆腐・キノコ・鶏肉などに香辛料ペーストを塗り、バナナの葉で包んで蒸し焼きにした西ジャワ・スンダ発祥の伝統料理）",
+        "ex": "Aroma daun kemangi dan daun pisang yang dibakar membuat pepes ikan mas itu terasa semakin menggugah selera.",
+        "tr": "焼かれたバジル（kemangi）とバナナの葉の香りが、そのコイのペペス（pepes ikan mas）をいっそう食欲をそそる味にしている。",
+        "note": "■ 【定番バリエーション】：pepes ikan（魚のペペス）、pepes tahu（豆腐のペペス）、pepes jamur（キノコのペペス）。動詞：memepes（ペペス料理にする）。"
+      },
+      {
+        "p": "n",
+        "w": "rujak",
+        "r": "rujak",
+        "dictOnly": true,
+        "tier": 3,
+        "topicCat": "🍽️ 食・料理",
+        "m": "ルジャック（未熟なマンゴー・パパイヤ・パイナップル・クズイモ等の果物や野菜に、パームシュガー・唐辛子・タマリンド・ピーナッツの甘辛タレを絡めた伝統サラダ）",
+        "ex": "Pada siang hari yang terik, seporsi rujak buah segar dengan sambal gula merah pedas terasa sangat menyegarkan.",
+        "tr": "日差しの強い昼下がりには、ピリ辛のヤシ砂糖ソースをかけた新鮮なフルーツ・ルジャック（rujak buah）が一皿とても爽やかに感じられる。",
+        "note": "■ 【地域バリエーション】：rujak buah / rujak manis（果物ルジャック）、rujak cingur（スラバヤ名物：牛の鼻先肉と発酵エビペースト petis 入り）。"
+      },
+      {
+        "p": "n",
+        "w": "tuak",
+        "r": "tuak",
+        "dictOnly": true,
+        "tier": 3,
+        "topicCat": "🍽️ 食・料理",
+        "m": "トゥアック（サトウヤシやココヤシの樹液、またはもち米を発酵させて作るインドネシア各地の伝統的な地酒・ヤシ酒）",
+        "ex": "Di beberapa daerah seperti Sumatra Utara dan Bali, tuak tradisional masih sering disajikan dalam upacara adat setempat.",
+        "tr": "北スマトラやバリなどの一部地域では、伝統的なヤシ酒（tuak）が今も地元の慣習儀礼でよく振る舞われている。",
+        "note": "■ 【文化メモ】：北スマトラ・バタック族の伝統酒場は『lapo tuak』と呼ばれ、人々の語らいと歌の場として有名。"
+      },
+      {
+        "p": "n",
+        "w": "acar",
+        "r": "acar",
+        "dictOnly": true,
+        "tier": 3,
+        "topicCat": "🍽️ 食・料理",
+        "m": "アチャール（キュウリ・ニンジン・赤わけぎ・青唐辛子などを酢・砂糖・塩で漬けたさっぱりした甘酢ピクルス）",
+        "ex": "Hidangan nasi goreng, sate, dan martabak telur hampir selalu dilengkapi dengan acar timun dan wortel yang segar.",
+        "tr": "ナシゴレンやサテ、マルタバ・トゥルールの料理には、ほとんど必ず爽やかなキュウリとニンジンのアチャール（acar）が添えられる。",
+        "note": "■ 【定番の種類】：acar mentimun / acar timun（キュウリの甘酢漬け）、acar kuning（ウコンとスパイスで黄色く炒め煮にしたピクルス）。"
+      },
+      {
+        "p": "n",
+        "w": "badan hukum",
+        "r": "badan",
+        "dictOnly": true,
+        "tier": 3,
+        "topicCat": "⚖️ 政治・法律・社会",
+        "m": "法人（株式会社 PT・財団 Yayasan・協同組合 Koperasi など、法律上権利と義務の主体として認められた組織）",
+        "ex": "Koperasi desa tersebut kini telah resmi berstatus sebagai badan hukum sehingga lebih mudah mengakses pembiayaan perbankan.",
+        "tr": "その村の協同組合は現在正式に法人（badan hukum）としての地位を取得しているため、銀行からの融資にアクセスしやすくなっている。",
+        "note": "■ 【重要表現】：berbadan hukum（法人格を持つ）、PT（Perseroan Terbatas＝株式会社）、Yayasan（財団）。"
+      },
+      {
+        "p": "n",
+        "w": "anjangsana",
+        "r": "anjangsana",
+        "dictOnly": true,
+        "tier": 3,
+        "topicCat": "🏠 日常・生活・移動",
+        "m": "親善訪問、表敬訪問、慰問訪問（親睦を深めたり旧交を温めたり、施設を慰問するための訪問）",
+        "ex": "Menjelang hari ulang tahun lembaga, para pengurus mengadakan kegiatan anjangsana ke panti asuhan dan rumah para senior.",
+        "tr": "団体の創立記念日を前に、役員たちは児童養護施設や先輩方の自宅への親善・慰問訪問（anjangsana）を実施した。",
+        "note": "■ 【ニュアンス】：単なるビジネス訪問ではなく、絆を深める温かい社交・表敬・慰問（silaturahmi）の色合いが強い語。動詞：beranjangsana。"
+      },
+      {
+        "p": "n",
+        "w": "tauge",
+        "r": "taoge",
+        "dictOnly": true,
+        "tier": 3,
+        "topicCat": "🍽️ 食・料理",
+        "m": "もやし（緑豆などの発芽野菜：KBBI公式標準綴りは『taoge』だが、市場・メニュー・日常では『tauge』が圧倒的に一般的）",
+        "ex": "Soto ayam, rawon, dan gado-gado biasanya disajikan dengan taburan tauge segar yang renyah.",
+        "tr": "ソト・アヤムやラウォン、ガドガドは通常、シャキシャキした新鮮なもやし（tauge）を散らして提供される。",
+        "note": "■ 【標準綴りメモ】：KBBI公式見出しは『taoge』（または生物用語 kecambah）。野菜イラスト図鑑（V13）に自動連動済み！"
+      },
+      {
+        "p": "a",
+        "w": "murahan",
+        "r": "murah",
+        "dictOnly": true,
+        "tier": 3,
+        "topicCat": "💬 スラング・口語",
+        "m": "安っぽい、安物の、低俗な、下品な（品質・品格・内容が安っぽく価値が低いさま）",
+        "ex": "Penonton kini semakin kritis dan mulai meninggalkan tayangan hiburan murahan yang hanya mengandalkan sensasi.",
+        "tr": "視聴者は現在ますます目が肥えてきており、過激な話題性だけに頼る安っぽい（低俗な）娯楽番組から離れ始めている。",
+        "note": "■ 【murah との決定的な違い】：『murah』は単に価格が「安い（お買い得）」だが、『murahan』は「安っぽい・低級な・下品な」という強いネガティブ表現！"
+      },
+      {
+        "p": "n",
+        "w": "kemesraan",
+        "r": "mesra",
+        "dictOnly": true,
+        "tier": 3,
+        "topicCat": "🏥 健康・身体・感情",
+        "m": "親密さ、仲睦まじさ、深い愛情や心の通い合い（語幹 mesra）",
+        "ex": "Kemesraan hubungan antara kedua tokoh senior itu terlihat jelas saat mereka berbincang hangat di sela acara.",
+        "tr": "その2人の重鎮の親密な関係（kemesraan）は、行事の合間に温かく談笑する姿にはっきりと表れていた。",
+        "note": "■ 【mesra ファミリー】：mesra（親密な・仲睦まじい）、bermesra / bermesraan（親密に寄り添う）、kemesraan（親密さ・仲の良さ）。"
+      },
+      {
+        "p": "v",
+        "w": "membodohi",
+        "r": "bodoh",
+        "dictOnly": true,
+        "tier": 3,
+        "topicCat": "⚖️ 政治・法律・社会",
+        "m": "①〜を騙す、愚弄する、馬鹿にする ②〜を無知なままにさせる、愚民化する",
+        "ex": "Penyebaran informasi palsu yang disengaja di media sosial merupakan tindakan tidak etis yang membodohi masyarakat.",
+        "tr": "SNS上での意図的な偽情報の拡散は、市民を騙し愚弄する（membodohi）非倫理的な行為である。",
+        "note": "■ 【bodoh 派生3兄弟】：\n・membodohi（動詞）：騙す・無知に陥れる\n・kebodohan（名詞）：愚かさ・無知\n・pembodohan（名詞）：愚民化・騙して思考停止させる行為"
+      },
+      {
+        "p": "n",
+        "w": "kebodohan",
+        "r": "bodoh",
+        "dictOnly": true,
+        "tier": 3,
+        "topicCat": "⚖️ 政治・法律・社会",
+        "m": "愚かさ、無知、馬鹿げた過ち（ke- + bodoh + -an ⇔ kepandaian / kebijaksanaan）",
+        "ex": "Akses pendidikan yang merata menjadi kunci utama untuk memberantas kemiskinan dan kebodohan di seluruh negeri.",
+        "tr": "均等な教育アクセスこそが、国全体で貧困と無知（kebodohan）を根絶するための最大の鍵である。",
+        "note": "■ 【定番コロケーション】：memberantas kemiskinan dan kebodohan（貧困と無知を撲滅する：憲法前文・教育論説の王道表現）。"
+      },
+      {
+        "p": "n",
+        "w": "pembodohan",
+        "r": "bodoh",
+        "dictOnly": true,
+        "tier": 3,
+        "topicCat": "⚖️ 政治・法律・社会",
+        "m": "愚民化、思考力を奪うこと、大衆を騙して無知に陥れる行為（pembodohan publik＝大衆の愚民化）",
+        "ex": "Kritikus media menilai berita sensasional tanpa verifikasi fakta hanya akan menjadi bentuk pembodohan publik.",
+        "tr": "メディア批評家たちは、事実確認のない扇情的な報道は単なる大衆の愚民化（pembodohan publik）の一形態にすぎないと批判している。",
+        "note": "■ 【kebodohan との違い】：kebodohan は「無知・愚かさという状態」、pembodohan は誰かが意図的に行う「愚民化・騙す行為（peN- -an）」。"
+      },
+      {
+        "p": "n",
+        "w": "keangkuhan",
+        "r": "angkuh",
+        "dictOnly": true,
+        "tier": 3,
+        "topicCat": "🏥 健康・身体・感情",
+        "m": "傲慢さ、横柄さ、尊大さ（＝kesombongan ⇔ kerendahan hati＝謙虚さ）",
+        "ex": "Keangkuhan seorang pemimpin yang menolak kritik sering kali justru menjadi awal dari kejatuhannya sendiri.",
+        "tr": "批判を拒む指導者の傲慢さ（keangkuhan）は、しばしばかえって彼自身の没落の始まりとなる。",
+        "note": "■ 【類義語】：angkuh ＝ sombong / congkak / tinggi hati（傲慢な）。"
+      },
+      {
+        "p": "n",
+        "w": "kegetiran",
+        "r": "getir",
+        "dictOnly": true,
+        "tier": 3,
+        "topicCat": "🏥 健康・身体・感情",
+        "m": "苦渋、つらさ、ほろ苦い悲哀・苦難（kegetiran hidup＝人生の苦渋、＝kepahitan）",
+        "ex": "Novel tersebut menggambarkan kegetiran hidup para petani kecil yang terus berjuang mempertahankan lahannya.",
+        "tr": "その小説は、自分たちの農地を守ろうと戦い続ける零細農家の人生の苦渋（kegetiran hidup）を描いている。",
+        "note": "■ 【語幹 getir】：本来は柑橘の皮のような「渋み・苦み（rasa pahit agak pedas）」で、比喩的に「人生のつらさ・苦渋」を表す文学・論説の洗練表現。"
+      },
+      {
+        "p": "v",
+        "w": "mengganas",
+        "r": "ganas",
+        "dictOnly": true,
+        "tier": 3,
+        "topicCat": "🌿 自然・天気・動植物",
+        "m": "①（疫病・火事・嵐・波・犯罪などが）猛威を振るう、激化する ②（猛獣や敵が）凶暴化する",
+        "ex": "Api kebakaran hutan semakin mengganas akibat tiupan angin kencang dan musim kemarau yang berkepanjangan.",
+        "tr": "森林火災の炎は、強風と長引く乾季の影響でますます猛威を振るっている（mengganas）。",
+        "note": "■ 【語幹 ganas】：凶暴な・悪性の（hewan ganas＝猛獣、tumor ganas＝悪性腫瘍）。"
+      },
+      {
+        "p": "n",
+        "w": "kehampaan",
+        "r": "hampa",
+        "dictOnly": true,
+        "tier": 3,
+        "topicCat": "🏥 健康・身体・感情",
+        "m": "空虚さ、虚無感、虚しさ、中身が空っぽの状態（kehampaan jiwa / batin＝心の空虚感）",
+        "ex": "Di balik kesuksesan materi yang gemerlap, ia justru sering merasakan kehampaan batin yang mendalam.",
+        "tr": "華やかな物質的成功の裏で、彼はかえって深い心の空虚感（kehampaan batin）をしばしば感じていた。",
+        "note": "■ 【語幹 hampa】：空っぽの・中身がない（ruang hampa udara＝真空、pulang dengan tangan hampa＝手ぶらで帰る）。"
+      },
+      {
+        "p": "singkatan",
+        "w": "NFA",
+        "r": "National Food Agency",
+        "dictOnly": true,
+        "tier": 3,
+        "topicCat": "⚖️ 政治・法律・社会",
+        "m": "インドネシア国家食料庁の英語略称（National Food Agency ＝ 公式インドネシア語名：Badan Pangan Nasional［Bapanas］。2021年設立の食料安全保障・需給安定・地域食料多様化を統括する政府機関）",
+        "ex": "Menurut Badan Pangan Nasional (NFA), ada sekitar 945 potensi keanekaragaman hayati pangan yang tersebar di seluruh Nusantara.",
+        "tr": "国家食料庁（NFA）によると、ヌサンタラ（インドネシア群島）全域には約945種類もの食料生物多様性のポテンシャルが分布している。",
+        "note": "■ 【別略称】：インドネシア語では『Bapanas（Badan Pangan Nasional）』、英語・報道では『NFA（National Food Agency）』と表記される。"
+      },
+      {
+        "p": "n",
+        "w": "gewang",
+        "r": "gewang",
+        "dictOnly": true,
+        "tier": 3,
+        "topicCat": "🌿 自然・天気・動植物",
+        "m": "ゲワンヤシ（学名 Corypha utan：東ヌサ・トゥンガラ州ティモール島などの乾燥地帯に自生する大型ヤシ。幹の髄からデンプン粉を採って伝統食『putak / sagu gewang』や飼料に活用する）",
+        "ex": "Proses pengolahan tepung dari pohon gewang di Pasar Betun, Desa Wehali, Kecamatan Malaka Tengah, Kabupaten Malaka, Nusa Tenggara Timur, Sabtu (14/10/2023).",
+        "tr": "東ヌサ・トゥンガラ州マラカ県中央マラカ郡ウェハリ村のベトゥン市場における、ゲワンヤシの木からの製粉加工の様子（2023年10月14日・土）。",
+        "note": "■ 【文化・地域食料メモ】：干ばつに極めて強く、NTT州マラカ県などでは米が不作の時期を支える貴重な伝統炭水化物源（pangan lokal）かつ、葉は屋根材や編み籠にも使われる。"
+      },
+      {
+        "p": "n",
+        "w": "Dawan",
+        "r": "Dawan",
+        "dictOnly": true,
+        "tier": 3,
+        "topicCat": "⚖️ 政治・法律・社会",
+        "m": "ダワン族／ダワン語（別名 Atoni Meto：東ヌサ・トゥンガラ州［NTT］西ティモール最大の先住民族およびその言語）",
+        "ex": "Masyarakat suku Dawan di Pulau Timor bagian barat memiliki tradisi pertanian lahan kering serta kain tenun ikat yang khas.",
+        "tr": "ティモール島西部のダワン族（suku Dawan）社会は、乾燥地農業の伝統と独特のイカット織物を持っている。",
+        "note": "■ 【地理・民族整理】：西ティモール（NTT州）の主要2大民族は、内陸・西部中心の『Dawan（Atoni）』と、東ティモール国境沿い（ベル県・マラカ県）の『Tetun』。"
+      },
+      {
+        "p": "n",
+        "w": "Tetun",
+        "r": "Tetun",
+        "dictOnly": true,
+        "tier": 3,
+        "topicCat": "⚖️ 政治・法律・社会",
+        "m": "テトゥン族／テトゥン語（ティモール島中部〜東部に暮らす民族およびその言語。インドネシア領西ティモールのベル県・マラカ県で広く話され、隣国東ティモールの公用語でもある）",
+        "ex": "Bahasa Tetun digunakan secara luas oleh masyarakat di Kabupaten Malaka dan Belu yang berbatasan langsung dengan Timor Leste.",
+        "tr": "テトゥン語（bahasa Tetun）は、東ティモールと直接国境を接するマラカ県およびベル県の住民によって広く話されている。",
+        "note": "■ 【東ティモールとのつながり】：東ティモールではポルトガル語と並ぶ公用語（Tetum）として使われている。"
+      },
+      {
+        "p": "n",
+        "w": "Malaka",
+        "r": "Malaka",
+        "dictOnly": true,
+        "tier": 3,
+        "topicCat": "🌿 自然・天気・動植物",
+        "m": "マラカ ①東ヌサ・トゥンガラ州（NTT）西ティモールの県（Kabupaten Malaka：県都 Betun、東ティモール国境に接する） ②マラッカ海峡（Selat Malaka）およびマレーシアの歴史的港湾都市マラッカ",
+        "ex": "Kabupaten Malaka di Nusa Tenggara Timur dikenal dengan tradisi pengolahan tepung gewang serta posisi strategisnya di perbatasan Timor Leste.",
+        "tr": "東ヌサ・トゥンガラ州のマラカ県（Kabupaten Malaka）は、ゲワン粉の加工伝統と東ティモール国境という戦略的立地で知られている。",
+        "note": "■ 【2つの Malaka を文脈で判別】：NTT州の文脈ならティモール島の『Kabupaten Malaka』、海運・歴史の文脈なら国際要衝の『Selat Malaka（マラッカ海峡）』。"
+      },
+      {
+        "p": "n",
+        "w": "penetrasi",
+        "r": "penetrasi",
+        "dictOnly": true,
+        "tier": 3,
+        "topicCat": "💼 仕事・経済・買い物",
+        "m": "浸透、市場参入、普及、貫通（penetrasi pasar＝市場浸透、penetrasi internet＝ネット普及率、penetrasi produk＝製品の浸透）",
+        "ex": "Salah satu penyebabnya adalah penetrasi produk instan dan varietas padi hibrida yang menggantikan padi lokal.",
+        "tr": "その原因のひとつは、インスタント食品の浸透と、在来種の稲に取って代わったハイブリッド稲品種の普及である。",
+        "note": "■ 【ビジネス・論説の頻出語】：『penetrasi pasar（市場浸透・食い込み）』『tingkat penetrasi internet（インターネット普及率）』。"
+      },
+      {
+        "p": "v",
+        "w": "jalar",
+        "r": "jalar",
+        "dictOnly": true,
+        "tier": 3,
+        "topicCat": "🌿 自然・天気・動植物",
+        "m": "這う、つるが伸びる、広がる（動詞：menjalar＝つるが伸びる・火や病気が広がる ／ 複合語『ubi jalar』＝サツマイモ）",
+        "ex": "Tanaman ubi jalar mudah tumbuh merambat di tanah gembur dan menjadi salah satu sumber karbohidrat lokal unggulan.",
+        "tr": "サツマイモ（ubi jalar）の植物は肥えた土で容易につるを伸ばして育ち、優良な地域産炭水化物源のひとつとなっている。",
+        "note": "■ 【超定番コロケーション】：\n・ubi jalar：サツマイモ（つるが地面を這う芋）\n・api menjalar：火が延焼する\n・tanaman menjalar：つる性植物"
+      },
+      {
+        "p": "v",
+        "w": "mendefinisikan",
+        "r": "definisi",
+        "dictOnly": true,
+        "tier": 3,
+        "topicCat": "🎓 教育・学術・IT",
+        "m": "〜を定義する、明確に規定する（受動態：didefinisikan sebagai ~＝〜として定義される）",
+        "ex": "Merujuk pada UU Pangan Nomor 18 Tahun 2012, pangan lokal didefinisikan sebagai makanan yang dikonsumsi oleh masyarakat setempat sesuai dengan potensi dan kearifan lokal.",
+        "tr": "2012年食料法第18号を参照すると、地域食料（pangan lokal）は、地域のポテンシャルと伝統的知恵に従って地元社会によって消費される食品と定義されている。",
+        "note": "■ 【関連語】：definisi（定義）、mendefinisikan（定義する）、pendefinisian（定義づけ）。論文・法律記事で超頻出。"
+      },
+      {
+        "p": "n",
+        "w": "kapurut",
+        "r": "kapurut",
+        "dictOnly": true,
+        "tier": 3,
+        "topicCat": "🍽️ 食・料理",
+        "m": "カプルット／サグ・カプルット（sagu kapurut：西スマトラ州メンタワイ諸島の伝統主食。サゴヤシのデンプンをサゴの葉で細長く包んで直火で焼き上げた香ばしい焼きサゴ）",
+        "ex": "Berbagai hidangan pangan lokal suku Mentawai, seperti sagu bakar daun atau sagu kapurut, tetap dijaga sebagai warisan kuliner setempat.",
+        "tr": "葉包み焼きサゴ、すなわちサグ・カプルット（sagu kapurut）などのメンタワイ族の多様な地域食料料理は、地元の食文化遺産として今も守り続けられている。",
+        "note": "■ 【メンタワイの食文化】：サゴ（sagu）とタロイモ（keladi / subbet）は、メンタワイ諸島（シベルト島など）の人々の暮らしを支える2大伝統主食。"
+      },
+      {
+        "p": "n",
+        "w": "keladi",
+        "r": "keladi",
+        "dictOnly": true,
+        "tier": 3,
+        "topicCat": "🍽️ 食・料理",
+        "m": "タロイモ、サトイモ科のイモ類（＝talas：パプア・メンタワイ・カリマンタンなど各地の伝統主食。観葉植物のカラジウムも指す）",
+        "ex": "Di pedalaman Pulau Siberut, umbi keladi direbus lalu ditumbuk menjadi subbet sebagai makanan pokok sehari-hari.",
+        "tr": "シベルト島の奥地では、タロイモ（keladi）を茹でて潰し、日常の主食である「スッベット」に加工する。",
+        "note": "■ 【類義語＆ことわざ】：タロイモはジャワでは『talas』、スマトラや東部では『keladi』と呼ぶことが多い。ことわざ『bagai air di daun keladi（サトイモの葉の上の水＝すぐ転がり落ちて残らない・馬の耳に念仏）』も超有名！"
+      },
+      {
+        "p": "n",
+        "w": "sup",
+        "r": "sup",
+        "dictOnly": true,
+        "tier": 3,
+        "topicCat": "🍽️ 食・料理",
+        "m": "スープ（日常表記では sop とも綴る：sup ayam＝チキンスープ、sup buntut＝オックステールスープ。動詞形：menyup）",
+        "ex": "Semangkuk sup hangat berisi wortel, kentang, dan daging ayam sangat cocok disantap saat cuaca dingin.",
+        "tr": "ニンジンやジャガイモ、鶏肉が入った温かいスープ（sup）1杯は、寒い天候の時に食べるのにぴったりだ。",
+        "note": "■ 【表記メモ】：KBBI公式標準綴りは『sup』だが、レストラン看板や日常会話では『sop（sop buntut / sop iga）』も非常に多い。"
+      },
+      {
+        "p": "v",
+        "w": "bernasib",
+        "r": "nasib",
+        "dictOnly": true,
+        "tier": 3,
+        "topicCat": "🏥 健康・身体・感情",
+        "m": "〜という運命・境遇にある（bernasib baik＝幸運だ、bernasib malang / buruk＝不運だ、bernasib sama＝同じ運命をたどる）",
+        "ex": "Banyak varietas pangan lokal yang kini bernasib terpinggirkan karena kalah bersaing dengan produk makanan instan.",
+        "tr": "多くの地域食料品種が現在、インスタント食品との競争に敗れて隅に追いやられる運命にある（bernasib terpinggirkan）。",
+        "note": "■ 【nasib 関連語】：nasib（運命・境遇）、senasib（同じ境遇の：senasib sepenanggungan＝苦楽を共にする）。"
+      },
+      {
+        "p": "n",
+        "w": "sorgum",
+        "r": "sorgum",
+        "dictOnly": true,
+        "tier": 3,
+        "topicCat": "🍽️ 食・料理",
+        "m": "ソルガム、モロコシ、タカキビ（乾燥や痩せた土地に極めて強いイネ科の雑穀。NTT州などで古くから栽培され、米に代わる代替主食・グルテンフリー穀物として再注目）",
+        "ex": "Sorgum menjadi tanaman pangan alternatif yang sangat potensial dikembangkan di lahan kering Nusa Tenggara Timur.",
+        "tr": "ソルガム（sorgum）は、東ヌサ・トゥンガラ州の乾燥地帯で栽培するのに非常に有望な代替食料作物となっている。",
+        "note": "■ 【食料安全保障キーワード】：米（beras）への一極依存を減らすため、インドネシア政府が sagu・singkong・sorgum・jawawut の生産拡大を推進中。"
+      },
+      {
+        "p": "n",
+        "w": "jawawut",
+        "r": "jawawut",
+        "dictOnly": true,
+        "tier": 3,
+        "topicCat": "🍽️ 食・料理",
+        "m": "アワ（粟：イネ科の伝統雑穀。稲作普及以前から西スラウェシ州・NTT州・ジャワ等で栽培されてきた高栄養・耐乾性の地域穀物）",
+        "ex": "Biji jawawut yang kaya serat dan mineral sejak lama diolah warga setempat menjadi bubur serta kue tradisional.",
+        "tr": "食物繊維とミネラルが豊富なアワ（jawawut）の穀粒は、古くから地元住民によってお粥や伝統菓子に加工されてきた。",
+        "note": "■ 【別名メモ】：地域によっては『juwawut』『jewawut』『hotong』『tarreang』（西スラウェシ）などとも呼ばれる。"
+      },
+      {
+        "p": "other",
+        "w": "seharga",
+        "r": "harga",
+        "dictOnly": true,
+        "tier": 3,
+        "topicCat": "💼 仕事・経済・買い物",
+        "m": "〜の価格の、〜相当の（se- + harga：seharga Rp100.000＝10万ルピア相当の）",
+        "ex": "Petani itu menjual satu kilogram tepung lokal olahan rumahan seharga dua puluh lima ribu rupiah di pasar tradisional.",
+        "tr": "その農家は自家製の地域産粉1キログラムを、伝統市場で2万5千ルピアの価格で（seharga）販売している。",
+        "note": "■ 【構文パターン】：名詞 + seharga + 金額（〜相当の○○）。類似表現：senilai（〜の価値相当の）、seberat（重さ〜の）。"
+      },
+      {
+        "p": "n",
+        "w": "kilogram",
+        "r": "kilogram",
+        "dictOnly": true,
+        "tier": 3,
+        "topicCat": "💼 仕事・経済・買い物",
+        "m": "キログラム（質量の基本単位 kg：1 kilogram ＝ 1.000 gram。市場や日常では略して kilo とも言う）",
+        "ex": "Harga beras medium di pasar tradisional pekan ini berada di kisaran empat belas ribu rupiah per kilogram.",
+        "tr": "今週の伝統市場における並級米の価格は、1キログラム（kilogram）あたり1万4千ルピア前後で推移している。",
+        "note": "■ 【質量単位セット】：gram (g) ➔ ons（インドネシアでは100g！）➔ kilogram (kg) ➔ kuintal (100 kg) ➔ ton (1.000 kg)。"
+      },
+      {
+        "p": "v",
+        "w": "memipih",
+        "r": "pipih",
+        "dictOnly": true,
+        "tier": 3,
+        "topicCat": "🏠 日常・生活・移動",
+        "m": "平たくなる、薄くぺちゃんこになる（語幹 pipih＝平たい・扁平な。他動詞形：memipihkan＝押し潰して平たく伸ばす）",
+        "ex": "Adonan biji-bijian yang ditumbuk berulang kali itu perlahan memipih sebelum dijemur di bawah sinar matahari.",
+        "tr": "何度も杵で搗かれた穀物の生地は、天日干しされる前に少しずつ平たくなっていく（memipih）。",
+        "note": "■ 【pipih 関連語】：pipih（平たい・扁平な：bentuk pipih）、memipih（自動詞：平たくなる）、memipihkan（他動詞：平たく伸ばす）。"
+      },
+      {
+        "p": "n",
+        "w": "antioksidan",
+        "r": "antioksidan",
+        "dictOnly": true,
+        "tier": 3,
+        "topicCat": "🏥 健康・身体・感情",
+        "m": "抗酸化物質（体内の活性酸素による酸化ダメージを抑え、老化や生活習慣病の予防に役立つ成分）",
+        "ex": "Ubi ungu, beras hitam, dan sorgum dikenal kaya akan senyawa antioksidan yang baik untuk menjaga daya tahan tubuh.",
+        "tr": "紫イモや黒米、ソルガムは、体の免疫力を保つのに良い抗酸化物質（antioksidan）を豊富に含むことで知られている。",
+        "note": "■ 【栄養・健康ニュース頻出】：kaya akan antioksidan（抗酸化物質が豊富だ）、radikal bebas（フリーラジカル・活性酸素）。"
+      },
+      {
+        "p": "n",
+        "w": "prevelensi",
+        "r": "prevalensi",
+        "dictOnly": true,
+        "tier": 3,
+        "topicCat": "🏥 健康・身体・感情",
+        "m": "有病率、罹患割合、蔓延度（※KBBI標準綴りは『prevalensi』だが、記事・報告書等で『prevelensi』と表記揺れすることも多い。特定集団における疾患や栄養不良［stunting］等の発生割合）",
+        "ex": "Berbagai program gizi berbasis pangan lokal dijalankan untuk menekan angka prevelensi stunting pada balita.",
+        "tr": "地域食料を活用した様々な栄養プログラムが、5歳未満児の発育阻害（スタント）の有病率（prevelensi）を抑えるために実施されている。",
+        "note": "■ 【正書法注意】：KBBI公式標準綴りは『prevalensi』（英語 prevalence 由来）。検定の作文・正書法問題では必ず『prevalensi』と綴ろう！"
+      },
+      {
+        "p": "n",
+        "w": "prevalensi",
+        "r": "prevalensi",
+        "dictOnly": true,
+        "tier": 3,
+        "topicCat": "🏥 健康・身体・感情",
+        "m": "有病率、罹患割合、普及率（KBBI公式標準綴り：特定時点において一定集団の中で特定の病気や状態［stunting 等］を持つ人の割合）",
+        "ex": "Kementerian Kesehatan menargetkan penurunan prevalensi stunting nasional melalui perbaikan pola makan keluarga.",
+        "tr": "保健省は家庭の食生活改善を通じて、全国の発育阻害（スタント）有病率（prevalensi）の引き下げを目標としている。",
+        "note": "■ 【頻出コロケーション】：prevalensi stunting（発育阻害率）、prevalensi diabetes（糖尿病有病率）。"
+      },
+      {
+        "p": "n",
+        "w": "umbi",
+        "r": "umbi",
+        "dictOnly": true,
+        "tier": 3,
+        "topicCat": "🌿 自然・天気・動植物",
+        "m": "イモ、塊茎、球根、地下茎（植物の根や茎が地中で肥大してデンプンなどの養分を蓄えた部分：umbi kayu＝キャッサバ、umbi-umbian＝イモ類）",
+        "ex": "Bagian umbi tanaman keladi dan singkong menyimpan cadangan pati yang tinggi sehingga sangat mengenyangkan.",
+        "tr": "タロイモやキャッサバのイモ（umbi）の部分は高いデンプン貯蔵量を持つため、非常に腹持ちが良い。",
+        "note": "■ 【派生語】：umbi lapis（玉ねぎ等の鱗茎・球根）、umbi akar（根菜・塊根）、umbi-umbian（イモ類全般）。"
+      },
+      {
+        "p": "v",
+        "w": "menyup",
+        "r": "sup",
+        "dictOnly": true,
+        "tier": 3,
+        "topicCat": "🍽️ 食・料理",
+        "m": "〜をスープにする、スープ仕立てに煮込む（語幹 sup の動詞形。受動態：disup＝スープにされる）",
+        "ex": "Sikerei, ahli pengobatan dan pemimpin ritual suku Mentawai, menyuapi daging kelelawar yang disup didampingi \"subbet\".",
+        "tr": "メンタワイ族の伝統治療師であり儀礼指導者でもあるシケレイは、「スッベット」（タロイモ団子）を添えたスープ仕立てのコウモリ肉を食べさせる。",
+        "note": "■ 【語構成】：meN- + sup（スープ）。名詞をそのまま動詞化した表現で、受動態『yang disup（スープ仕立てにされた〜）』の形で料理描写に登場する。"
+      },
+      {
+        "p": "n",
+        "w": "pemberkatan",
+        "r": "berkat",
+        "dictOnly": true,
+        "tier": 3,
+        "topicCat": "⚖️ 政治・法律・社会",
+        "m": "祝福の儀式、祝別式、聖別（キリスト教の結婚祝福式『pemberkatan nikah』や、伝統社会における誕生・家屋・収穫の祝福儀礼）",
+        "ex": "Keluarga besar dan tetua adat berkumpul untuk menyajikan hidangan tradisional dalam ritual pemberkatan bayi di pedalaman Pulau Siberut.",
+        "tr": "大家族と伝統の長老たちが集まり、シベルト島奥地で行われる赤ちゃんの祝福儀礼（pemberkatan bayi）において伝統料理を振る舞う。",
+        "note": "■ 【berkat ファミリー】：berkat（恵み・おかげで）、memberkati（祝福する）、pemberkatan（祝福式・祝別儀礼）。"
+      },
+      {
+        "p": "n",
+        "w": "ton",
+        "r": "ton",
+        "dictOnly": true,
+        "tier": 3,
+        "topicCat": "💼 仕事・経済・買い物",
+        "m": "トン（質量の単位：1 ton ＝ 1.000 kilogram。農作物収穫量・鉱物輸出量・ごみ排出量などのニュースで必須）",
+        "ex": "Produksi beras nasional tahun ini diperkirakan mencapai lebih dari tiga puluh juta ton.",
+        "tr": "今年の国内米生産量は3,000万トン（ton）以上に達すると予測されている。",
+        "note": "■ 【単位換算】：1 ton ＝ 10 kuintal ＝ 1.000 kilogram。"
+      },
+      {
+        "p": "a",
+        "w": "historis",
+        "r": "historis",
+        "dictOnly": true,
+        "tier": 3,
+        "topicCat": "🎓 教育・学術・IT",
+        "m": "歴史的な、歴史上の、歴史的経緯に基づく（＝bersejarah：nilai historis＝歴史的価値、fakta historis＝歴史的事実）",
+        "ex": "Pangan lokal Nusantara memiliki nilai historis dan kultural yang erat kaitannya dengan identitas setiap daerah.",
+        "tr": "ヌサンタラの地域食料は、各地域のアイデンティティと密接に結びついた歴史的（historis）および文化的価値を持っている。",
+        "note": "■ 【関連語】：sejarah（歴史）、bersejarah（歴史的な）、historis（歴史上の・歴史学的観点からの）、ahistoris（非歴史的な）。"
+      },
+      {
+        "p": "n",
+        "w": "setahun",
+        "r": "tahun",
+        "dictOnly": true,
+        "tier": 3,
+        "topicCat": "🏠 日常・生活・移動",
+        "m": "1年、1年間（se- + tahun：setahun penuh＝丸1年、setahun sekali＝年に1回、dalam setahun＝1年のうちに）",
+        "ex": "Dalam setahun, petani di wilayah tersebut dapat memanen sorgum hingga dua kali meskipun curah hujan terbatas.",
+        "tr": "1年間（setahun）のうちに、その地域の農家は降水量が限られていても最大2回ソルガムを収穫することができる。",
+        "note": "■ 【期間表現セット】：sehari（1日）、seminggu（1週間）、sebulan（1ヶ月）、setahun（1年）、seabad（1世紀）。"
+      },
+      {
+        "p": "v",
+        "w": "bertaruh",
+        "r": "taruh",
+        "dictOnly": true,
+        "tier": 3,
+        "topicCat": "⚖️ 政治・法律・社会",
+        "m": "①賭けをする、賭ける（bertaruh nyawa＝命を懸ける） ②（強い確信を持って）請け合う（saya berani bertaruh＝絶対に間違いないと賭けてもいい）",
+        "ex": "Para nelayan tradisional itu kerap bertaruh nyawa melaut di tengah gelombang tinggi demi menafkahi keluarga.",
+        "tr": "その伝統漁師たちは家族を養うため、しばしば高波の海へ命を懸けて（bertaruh nyawa）漁に出る。",
+        "note": "■ 【taruh 派生語】：taruhan（賭け・賭け金）、mempertaruhkan（〜を賭ける・犠牲にする覚悟で懸ける：mempertaruhkan reputasi＝評判を懸ける）。"
+      }
+    ];
+
+    const idxListByWord = new Map();
+    for (let i = 0; i < d.vocab.length; i++) {
+      const it = d.vocab[i];
+      if (!it || !it.w) continue;
+      const k = it.w.trim().toLowerCase();
+      if (!idxListByWord.has(k)) idxListByWord.set(k, []);
+      idxListByWord.get(k).push(i);
+    }
+
+    const newlyDictOnlyKeys = new Set();
+
+    for (let i = 0; i < NEW_52_PACK.length; i++) {
+      const item = NEW_52_PACK[i];
+      if (!item || !item.w) continue;
+      const key = item.w.trim().toLowerCase();
+
+      if (item.dictOnly === true || item.tier === 3) {
+        item.dictOnly = true;
+        item.tier = 3;
+        dictOnlySet.add(key);
+        newlyDictOnlyKeys.add(key);
+      } else {
+        delete item.dictOnly;
+        item.tier = 1;
+        dictOnlySet.delete(key);
+      }
+      if (item.topicCat) {
+        catMap.set(key, item.topicCat);
+      }
+
+      if (idxListByWord.has(key)) {
+        const positions = idxListByWord.get(key);
+        for (let p = 0; p < positions.length; p++) {
+          const pos = positions[p];
+          Object.assign(d.vocab[pos], item);
+          if (item.tier === 1) {
+            delete d.vocab[pos].dictOnly;
+          }
+        }
+        const latestObj = d.vocab[positions[positions.length - 1]];
+        vMap.set(key, latestObj);
+        persistentAdded.set(key, latestObj);
+      } else {
+        d.vocab.push(item);
+        idxListByWord.set(key, [d.vocab.length - 1]);
+        vMap.set(key, item);
+        persistentAdded.set(key, item);
+      }
+    }
+
+    ["wi_wrongs_v2", "wi_stars_v2", "wi_master_stars_v5"].forEach(function(storageKey) {
+      try {
+        const raw = localStorage.getItem(storageKey);
+        if (!raw) return;
+        const list = JSON.parse(raw);
+        if (!Array.isArray(list)) return;
+        const cleaned = list.filter(function(it) {
+          if (!it || typeof it !== "object") return false;
+          const qid = String(it.id || "");
+          const m = qid.match(/^(?:voc|voc_ja2id|ctx::voc|abbr_ja|abbr_full)::(.+)$/i);
+          const w = (m ? m[1] : (it.w || it.ttsWord || "")).trim().toLowerCase();
+          return !newlyDictOnlyKeys.has(w);
+        });
+        if (cleaned.length !== list.length) {
+          localStorage.setItem(storageKey, JSON.stringify(cleaned));
+        }
+      } catch (err) {}
+    });
+  } catch (e) {
+    console.error("WhatsIndo 52-word pack error:", e);
+  }
+})();
+/* =====================================================================
+   WhatsIndo 高精細イラスト＆神図解パック 第16弾（洗濯・掃除の家事アクション図鑑・15語対応）
+   - 第1弾〜第15弾と重複ゼロ・SVG内テキストゼロ（見切れ・文字かぶり構造上ゼロ）
+   - 既存UI・配色・キー操作には一切干渉しません
+   - 収録内容（全13種描き下ろしSVG）：
+     ・総称：membersihkan
+     ・① 洗濯フロー5種：mencuci ➔ membilas ➔ mengeringkan ➔ menjemur ➔ menyetrika
+     ・② 掃除アクション4種：menyapu / mengepel / mengelap / menyikat
+     ・③ 片付け・分別・修繕4種：merapikan・membereskan / memilah / membuang / menjahit
+   ===================================================================== */
+(function() {
+  try {
+    // -----------------------------------------------------------------
+    // 1. 第16弾専用CSS（#wi-vis-diag-v16 配下のみ完全スコープ）
+    // -----------------------------------------------------------------
+    if (!document.getElementById("wi-vis-diag-v16-style")) {
+      const st = document.createElement("style");
+      st.id = "wi-vis-diag-v16-style";
+      st.textContent = `
+        #wi-vis-diag-v16 {
+          margin: 0 0 11px 0;
+          padding: 11px 12px;
+          background: #f5fbf8;
+          border: 1px solid #cfe3d8;
+          border-radius: 10px;
+          color: #142129;
+          font-size: 0.8rem;
+          line-height: 1.34;
+        }
+        #wi-vis-diag-v16 .v16-title {
+          font-size: 0.75rem;
+          font-weight: 700;
+          color: #0f766e;
+          margin-bottom: 8px;
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          gap: 6px;
+        }
+        #wi-vis-diag-v16 .v16-sub {
+          font-size: 0.68rem;
+          font-weight: 500;
+          color: #64748b;
+        }
+        #wi-vis-diag-v16 .v16-sec-sub {
+          font-size: 0.67rem;
+          font-weight: 700;
+          color: #475569;
+          margin: 7px 0 4px 0;
+        }
+        #wi-vis-diag-v16 .v16-banner {
+          background: #edf7f2;
+          border: 1px solid #9fd0bd;
+          border-radius: 7px;
+          padding: 5px 9px;
+          margin-bottom: 7px;
+          font-size: 0.73rem;
+          font-weight: 700;
+          color: #065f46;
+          text-align: center;
+        }
+        #wi-vis-diag-v16 .v16-banner.hl {
+          background: #d1fae5;
+          border: 2px solid #0f766e;
+        }
+        #wi-vis-diag-v16 .v16-flow {
+          display: flex;
+          align-items: stretch;
+          gap: 4px;
+        }
+        #wi-vis-diag-v16 .v16-flow > .v16-card {
+          flex: 1;
+          min-width: 0;
+          padding: 6px 4px;
+        }
+        #wi-vis-diag-v16 .v16-arr {
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          color: #0f766e;
+          font-weight: 800;
+          font-size: 0.82rem;
+          flex-shrink: 0;
+        }
+        #wi-vis-diag-v16 .v16-grid-4 {
+          display: grid;
+          grid-template-columns: repeat(4, 1fr);
+          gap: 6px;
+        }
+        #wi-vis-diag-v16 .v16-card {
+          background: #ffffff;
+          border: 1px solid #d9eae2;
+          border-radius: 8px;
+          padding: 6px 5px;
+          text-align: center;
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          justify-content: center;
+          gap: 2px;
+        }
+        #wi-vis-diag-v16 .v16-card.hl {
+          background: #e2f5ec !important;
+          border: 2px solid #0f766e !important;
+          box-shadow: 0 1px 4px rgba(15, 118, 110, 0.14);
+        }
+        #wi-vis-diag-v16 .v16-mini {
+          width: 58px;
+          height: 44px;
+          display: block;
+          margin: 0 auto 2px auto;
+        }
+        #wi-vis-diag-v16 .v16-id {
+          font-size: 0.73rem;
+          font-weight: 700;
+          color: #142129;
+          line-height: 1.2;
+        }
+        #wi-vis-diag-v16 .v16-card.hl .v16-id {
+          color: #065f46;
+        }
+        #wi-vis-diag-v16 .v16-ja {
+          font-size: 0.65rem;
+          font-weight: 600;
+          color: #475569;
+          line-height: 1.2;
+        }
+        @media (max-width: 580px) {
+          #wi-vis-diag-v16 .v16-grid-4 { grid-template-columns: repeat(2, 1fr); }
+          #wi-vis-diag-v16 .v16-flow { flex-wrap: wrap; }
+        }
+      `;
+      document.head.appendChild(st);
+    }
+
+    function hl(hw, keys) {
+      return keys.indexOf(hw) !== -1 ? " hl" : "";
+    }
+
+    // -----------------------------------------------------------------
+    // 2. 洗濯・掃除・片付けアクション 13種SVG（viewBox="0 0 96 72"）
+    // -----------------------------------------------------------------
+    const LAUNDRY_FLOW = [
+      {
+        keys: ["mencuci"], id: "mencuci", ja: "洗う",
+        svg: `<path d="M16,32 H80 L72,60 H24 Z" fill="#38bdf8" stroke="#0369a1" stroke-width="1.8" stroke-linejoin="round"/>
+              <path d="M22,32 Q36,24 50,32 T74,32" fill="#bae6fd" stroke="#0284c7" stroke-width="1.4"/>
+              <circle cx="32" cy="22" r="7" fill="#ffffff" stroke="#38bdf8" stroke-width="1.6"/>
+              <circle cx="48" cy="18" r="9" fill="#ffffff" stroke="#38bdf8" stroke-width="1.6"/>
+              <circle cx="64" cy="23" r="6" fill="#ffffff" stroke="#38bdf8" stroke-width="1.6"/>`
+      },
+      {
+        keys: ["membilas"], id: "membilas", ja: "すすぐ",
+        svg: `<path d="M14,14 H44 Q52,14 52,22 V26 H44 V20 H14 Z" fill="#64748b" stroke="#334155" stroke-width="1.5"/>
+              <path d="M48,28 V52 M42,32 Q36,44 38,54 M54,32 Q60,44 58,54" fill="none" stroke="#38bdf8" stroke-width="2.6" stroke-linecap="round"/>
+              <ellipse cx="48" cy="58" rx="24" ry="7" fill="#bae6fd" stroke="#0284c7" stroke-width="1.6"/>`
+      },
+      {
+        keys: ["mengeringkan"], id: "mengeringkan", ja: "乾かす",
+        svg: `<circle cx="36" cy="36" r="18" fill="none" stroke="#0284c7" stroke-width="3" stroke-dasharray="14,6"/>
+              <polyline points="48,22 54,28 46,32" fill="none" stroke="#0284c7" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M64,22 Q76,22 84,22 M62,36 Q76,36 86,36 M64,50 Q76,50 84,50" fill="none" stroke="#f59e0b" stroke-width="2.6" stroke-linecap="round"/>`
+      },
+      {
+        keys: ["menjemur"], id: "menjemur", ja: "天日干し",
+        svg: `<circle cx="78" cy="16" r="9" fill="#facc15" stroke="#ea580c" stroke-width="1.6"/>
+              <line x1="8" y1="26" x2="88" y2="26" stroke="#475569" stroke-width="2.4"/>
+              <path d="M22,26 H44 L50,34 L44,39 L41,36 V56 H25 V36 L22,39 L16,34 Z" fill="#38bdf8" stroke="#0369a1" stroke-width="1.6" stroke-linejoin="round"/>
+              <rect x="54" y="26" width="18" height="28" rx="2" fill="#fbcfe8" stroke="#db2777" stroke-width="1.6"/>`
+      },
+      {
+        keys: ["menyetrika"], id: "menyetrika", ja: "アイロンがけ",
+        svg: `<line x1="10" y1="58" x2="86" y2="58" stroke="#94a3b8" stroke-width="4" stroke-linecap="round"/>
+              <path d="M20,52 H78 Q72,30 48,30 H28 Z" fill="#38bdf8" stroke="#0369a1" stroke-width="1.8" stroke-linejoin="round"/>
+              <path d="M28,30 L34,20 H56 L62,30" fill="none" stroke="#1e293b" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M12,42 Q16,36 12,30 M20,24 Q24,18 20,12" fill="none" stroke="#94a3b8" stroke-width="2" stroke-linecap="round"/>`
+      }
+    ];
+
+    const CLEANING_ACTS = [
+      {
+        keys: ["menyapu"], id: "menyapu", ja: "ほうきで掃く",
+        svg: `<line x1="66" y1="10" x2="42" y2="42" stroke="#92400e" stroke-width="3.6" stroke-linecap="round"/>
+              <polygon points="36,38 48,46 34,62 16,52" fill="#eab308" stroke="#a16207" stroke-width="1.6" stroke-linejoin="round"/>
+              <path d="M54,58 H78 M72,53 L78,58 L72,63" fill="none" stroke="#0f766e" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>`
+      },
+      {
+        keys: ["mengepel"], id: "mengepel", ja: "モップがけ",
+        svg: `<line x1="48" y1="8" x2="48" y2="44" stroke="#475569" stroke-width="3.6" stroke-linecap="round"/>
+              <rect x="36" y="42" width="24" height="6" rx="2" fill="#0f766e"/>
+              <path d="M30,48 H66 L72,62 H24 Z" fill="#bae6fd" stroke="#0284c7" stroke-width="1.6" stroke-linejoin="round"/>
+              <line x1="36" y1="48" x2="32" y2="62" stroke="#38bdf8" stroke-width="1.6"/>
+              <line x1="48" y1="48" x2="48" y2="62" stroke="#38bdf8" stroke-width="1.6"/>
+              <line x1="60" y1="48" x2="64" y2="62" stroke="#38bdf8" stroke-width="1.6"/>`
+      },
+      {
+        keys: ["mengelap"], id: "mengelap", ja: "布で拭く",
+        svg: `<line x1="12" y1="54" x2="84" y2="54" stroke="#94a3b8" stroke-width="3.6" stroke-linecap="round"/>
+              <path d="M28,32 Q48,24 68,32 L72,48 Q48,54 24,48 Z" fill="#fef08a" stroke="#ca8a04" stroke-width="1.8" stroke-linejoin="round"/>
+              <path d="M22,18 H74 M28,13 L22,18 L28,23 M68,13 L74,18 L68,23" fill="none" stroke="#0f766e" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>`
+      },
+      {
+        keys: ["menyikat"], id: "menyikat", ja: "ブラシで磨く",
+        svg: `<line x1="12" y1="58" x2="84" y2="58" stroke="#cbd5e1" stroke-width="3.4" stroke-linecap="round"/>
+              <rect x="24" y="24" width="48" height="14" rx="5" fill="#dc2626" stroke="#7f1d1d" stroke-width="1.8"/>
+              <path d="M30,38 V54 M38,38 V54 M46,38 V54 M54,38 V54 M62,38 V54 M68,38 V54" stroke="#475569" stroke-width="2.6" stroke-linecap="round"/>`
+      }
+    ];
+
+    const TIDY_ACTS = [
+      {
+        keys: ["merapikan", "membereskan"], id: "merapikan / membereskan", ja: "整える・片付ける",
+        svg: `<rect x="20" y="46" width="56" height="14" rx="3" fill="#0f766e" stroke="#134e4a" stroke-width="1.6"/>
+              <rect x="24" y="30" width="48" height="14" rx="3" fill="#38bdf8" stroke="#0369a1" stroke-width="1.6"/>
+              <rect x="28" y="14" width="40" height="14" rx="3" fill="#facc15" stroke="#a16207" stroke-width="1.6"/>`
+      },
+      {
+        keys: ["memilah"], id: "memilah", ja: "分別・仕分け",
+        svg: `<rect x="14" y="32" width="28" height="30" rx="4" fill="#22c55e" stroke="#15803d" stroke-width="1.6"/>
+              <rect x="54" y="32" width="28" height="30" rx="4" fill="#facc15" stroke="#a16207" stroke-width="1.6"/>
+              <path d="M48,10 L28,26 M48,10 L68,26" stroke="#0f766e" stroke-width="2.4" stroke-linecap="round"/>
+              <circle cx="48" cy="10" r="4" fill="#0f766e"/>`
+      },
+      {
+        keys: ["membuang"], id: "membuang", ja: "捨てる",
+        svg: `<polygon points="30,28 66,28 61,62 35,62" fill="#cbd5e1" stroke="#475569" stroke-width="1.8" stroke-linejoin="round"/>
+              <line x1="24" y1="24" x2="72" y2="24" stroke="#334155" stroke-width="3" stroke-linecap="round"/>
+              <circle cx="48" cy="13" r="6" fill="#f97316" stroke="#c2410c" stroke-width="1.4"/>
+              <path d="M48,19 V26" stroke="#dc2626" stroke-width="2" stroke-dasharray="2,2"/>`
+      },
+      {
+        keys: ["menjahit"], id: "menjahit", ja: "縫う・繕う",
+        svg: `<line x1="14" y1="54" x2="82" y2="54" stroke="#0f766e" stroke-width="3" stroke-dasharray="7,5" stroke-linecap="round"/>
+              <line x1="26" y1="42" x2="74" y2="14" stroke="#64748b" stroke-width="3.2" stroke-linecap="round"/>
+              <ellipse cx="70" cy="16.5" rx="3" ry="1.5" transform="rotate(-30 70 16.5)" fill="#ffffff"/>
+              <path d="M72,16 Q88,26 70,38 Q56,46 66,54" fill="none" stroke="#dc2626" stroke-width="2.2" stroke-linecap="round"/>`
+      }
+    ];
+
+    function renderChoresV16(hw) {
+      const card = it => `
+        <div class="v16-card${hl(hw, it.keys)}">
+          <svg class="v16-mini" viewBox="0 0 96 72">${it.svg}</svg>
+          <span class="v16-id">${it.id}</span>
+          <span class="v16-ja">${it.ja}</span>
+        </div>`;
+
+      return `
+        <div class="v16-title">
+          <span>洗濯・掃除・片付けの家事アクション図鑑</span>
+          <span class="v16-sub">日常15動詞</span>
+        </div>
+        <div class="v16-banner${hl(hw, ["membersihkan"])}">membersihkan（掃除する・清潔にする）</div>
+        <div class="v16-sec-sub" style="margin-top:0;">① 洗濯・衣類ケアの流れ</div>
+        <div class="v16-flow">
+          ${LAUNDRY_FLOW.map((it, idx) => `${idx > 0 ? '<span class="v16-arr">→</span>' : ""}${card(it)}`).join("")}
+        </div>
+        <div class="v16-sec-sub">② 掃除 4アクション</div>
+        <div class="v16-grid-4">
+          ${CLEANING_ACTS.map(card).join("")}
+        </div>
+        <div class="v16-sec-sub">③ 片付け・分別・修繕</div>
+        <div class="v16-grid-4">
+          ${TIDY_ACTS.map(card).join("")}
+        </div>`;
+    }
+
+    // -----------------------------------------------------------------
+    // 3. マッピングテーブル（15語・V1〜V15と重複ゼロ）
+    // -----------------------------------------------------------------
+    const MAP_V16 = new Map();
+    [
+      "membersihkan",
+      "mencuci", "membilas", "mengeringkan", "menjemur", "menyetrika",
+      "menyapu", "mengepel", "mengelap", "menyikat",
+      "merapikan", "membereskan", "memilah", "membuang", "menjahit"
+    ].forEach(w => MAP_V16.set(w, renderChoresV16));
+
+    // -----------------------------------------------------------------
+    // 4. 単語カード表示監視 ＆ 安全挿入
+    // -----------------------------------------------------------------
+    function syncVisualDiagramsV16() {
+      const dBox = document.getElementById("dict-detail-box");
+      if (!dBox) return;
+      const headSpan = dBox.querySelector("span");
+      const hw = headSpan ? headSpan.textContent.trim().toLowerCase() : "";
+      if (!hw) return;
+
+      const renderer = MAP_V16.get(hw);
+      const existing = dBox.querySelector("#wi-vis-diag-v16");
+      if (!renderer) {
+        if (existing) existing.remove();
+        return;
+      }
+      if (existing && existing.getAttribute("data-vd16-hw") === hw) return;
+      if (existing) existing.remove();
+
+      const wrap = document.createElement("div");
+      wrap.id = "wi-vis-diag-v16";
+      wrap.setAttribute("data-vd16-hw", hw);
+      wrap.innerHTML = renderer(hw);
+
+      const amberCard = dBox.querySelector(".exp-sec-card.amber");
+      if (amberCard) {
+        const contentEl = amberCard.querySelector(".exp-sec-content");
+        if (contentEl) amberCard.insertBefore(wrap, contentEl);
+        else amberCard.prepend(wrap);
+      } else {
+        const secContainer = dBox.querySelector(".exp-sec-card") && dBox.querySelector(".exp-sec-card").parentElement;
+        if (secContainer) secContainer.appendChild(wrap);
+      }
+    }
+
+    function bootVisualDiagramsV16() {
+      const dBox = document.getElementById("dict-detail-box");
+      if (dBox && !dBox.__wiVisDiagV16Obs) {
+        dBox.__wiVisDiagV16Obs = true;
+        new MutationObserver(syncVisualDiagramsV16).observe(dBox, { childList: true, subtree: true });
+        syncVisualDiagramsV16();
+      }
+    }
+
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", () => setTimeout(bootVisualDiagramsV16, 260));
+    } else {
+      setTimeout(bootVisualDiagramsV16, 260);
+    }
+  } catch (e) {
+    console.error("WhatsIndo visual diagram pack V16 error:", e);
+  }
+})();
