@@ -203223,3 +203223,7151 @@ console.error("WhatsIndo Islam & 10-word pack error:", e);
     console.error("WhatsIndo V18-5 short slang pack error:", e);
   }
 })();
+/* =====================================================================
+   WhatsIndo ご指名36語 追加・強化パック ＋ 図解連動（beku 物質の三態SVG）
+   - 出題対象（6語・tier: 1）：bubuk, menimpa, tertimpa, mengambil alih,
+       beku（物質の三態・状態変化サイクルSVG連動）, membekukan
+   - 辞書専用（30語・dictOnly: true, tier: 3）：berselang, main-main,
+       kembali ambis, buli, terselip, jangkitan, penghancuran, menapaki,
+       dobrakan, tara, iringan, membegal, betul-betul, susulan, terimpikan,
+       memimpikan, embusan, kegesitan, memviralkan, pelupa, berganda,
+       penggandaan, kenetralan, defensif, keparuhan, kepalsuan, kegeraman,
+       kegugupan, altruisme, lantunan
+   - 記号ゼロ・文字バグゼロ・try-catch完全保護
+   ===================================================================== */
+(function() {
+  try {
+    const d = window.WHATSINDO_EXTERNAL_DATA;
+    if (!d || !Array.isArray(d.vocab)) return;
+
+    const dictOnlySet     = window.__wiDictOnlySet || (window.__wiDictOnlySet = new Set());
+    const persistentAdded = window.__wiPersistentAddedVocab || (window.__wiPersistentAddedVocab = new Map());
+    const vMap            = window.__wiMasterVocabMap || (window.__wiMasterVocabMap = new Map());
+    const catMap          = window.__WI_V5_VCAT || (window.__WI_V5_VCAT = new Map());
+
+    const NEW_ITEMS_36 = [
+      // ==================== 出題対象（6語・tier: 1） ====================
+      {
+        "p": "n",
+        "w": "bubuk",
+        "r": "bubuk",
+        "tier": 1,
+        "topicCat": "🍽️ 食・料理",
+        "m": "①粉末、パウダー、挽いた粉（kopi bubuk＝挽いたコーヒー粉、susu bubuk＝粉ミルク） ②（木材や穀物につく）キクイムシ・コクゾウムシ",
+        "ex": "Piring berisi leye, mulai biji hingga yang bubuk di Desa Hoelea, Kecamatan Omesuri, Kabupaten Lembata, Nusa Tenggara Timur, Minggu (13/8/2023).",
+        "tr": "2023年8月13日（日）、東ヌサ・トゥンガラ州レンバタ県オメスリ郡ホエレア村にて、粒のままのものから粉末状のものまでレィエ（在来雑穀）を盛った皿。",
+        "note": "■ 意味の広がり：\n・食品・香辛料が細かく挽かれた「粉・パウダー」を指すほか、古い木材や貯蔵穀物に穴を開けて粉を出す微小害虫（kumbang bubuk）の意味も持つ。\n■ よく使うコロケーション：\n・kopi bubuk（挽いたコーヒー粉）／ teh bubuk（茶葉粉）\n・susu bubuk（粉ミルク）／ gula bubuk（粉砂糖）\n・lada bubuk / cabai bubuk（粉こしょう／唐辛子パウダー）\n・kayu dimakan bubuk（木材がキクイムシに食われる）\n■ 関連表現：\n・serbuk（細かい粉末・花粉・削り粉：serbuk sari＝花粉、serbuk kayu＝おがくず）\n・tepung（小麦粉・米粉など料理用の製粉：tepung terigu / tepung beras）"
+      },
+      {
+        "p": "v",
+        "w": "menimpa",
+        "r": "timpa",
+        "tier": 1,
+        "topicCat": "⚖️ 政治・法律・社会",
+        "m": "①（災害・事故・不幸・危機などが人や地域に）降りかかる、襲う、見舞う ②（倒木や落下物などが上から）覆いかぶさる、直撃する",
+        "ex": "Bencana banjir bandang yang menimpa sejumlah desa di kaki gunung itu merusak puluhan rumah warga dan jembatan penghubung.",
+        "tr": "山の麓にある複数の村を襲った鉄砲水災害は、住民の家屋数十棟と連絡橋を損壊させた。",
+        "note": "■ 語構成：\n・meN- + timpa（t が鼻音化して n）。上から重いものがドサッと落ちるイメージから、災害・不幸・問題が「降りかかる・襲う」意味で広く使われる。\n■ 能動と受動の使い分け：\n・能動（menimpa）：主語が災害・物 ➔ Musibah menimpa warga（災難が住民を襲う）\n・受動（tertimpa / ditimpa）：主語が被害を受ける人・物 ➔ Warga tertimpa musibah（住民が災難に見舞われる）\n■ 関連語ファミリー：\n・tertimpa：下敷きになる、直撃を受ける、災難に見舞われる\n・timpa-menimpa：次々と重なり合って降りかかる"
+      },
+      {
+        "p": "v",
+        "w": "tertimpa",
+        "r": "timpa",
+        "tier": 1,
+        "topicCat": "⚖️ 政治・法律・社会",
+        "m": "①（倒木や崩れた屋根など落下物の）下敷きになる、直撃を受ける ②（災難・不幸・不運に）見舞われる（tertimpa musibah）",
+        "ex": "Dua mobil yang terparkir di tepi jalan rusak parah setelah tertimpa pohon tumbang akibat hujan deras disertai angin kencang.",
+        "tr": "強風を伴う豪雨による倒木の下敷きになった結果、道端に駐車されていた2台の車が大きく損壊した。",
+        "note": "■ 語構成：\n・ter- + timpa（意図せず偶発的に上から落ちてきて当たる・見舞われる状態）。\n■ よく使うコロケーション：\n・tertimpa pohon tumbang（倒木の下敷きになる）\n・tertimpa reruntuhan bangunan（建物の瓦礫の下敷きになる）\n・tertimpa musibah / kemalangan（災難・不幸に見舞われる）\n■ 慣用・ことわざ＆関連語：\n・Sudah jatuh tertimpa tangga（転んだ上にハシゴまで落ちて下敷きになる＝泣きっ面に蜂・踏んだり蹴ったり）\n・menimpa（能動：災害や落下物が〜を襲う・直撃する）"
+      },
+      {
+        "p": "v",
+        "w": "mengambil alih",
+        "r": "ambil",
+        "tier": 1,
+        "topicCat": "💼 仕事・経済・買い物",
+        "m": "（経営権・業務・指揮権・権限・責任などを）引き継ぐ、買収する、接収する、肩代わりする",
+        "ex": "Perusahaan logistik nasional itu resmi mengambil alih saham mayoritas perusahaan rintisan pengiriman barang tersebut.",
+        "tr": "その国内大手物流企業は、同配送スタートアップ企業の過半数株式を正式に買収（取得して経営権を掌握）した。",
+        "note": "■ 語構成・文法：\n・mengambil（取る）＋ alih（移る・交代する）の複合動詞。\n・受動態は diambil alih（引き継がれる・買収される）、1・2人称受動は saya ambil alih。\n・名詞形は接頭辞・接尾辞で1語に結合した pengambilalihan（買収・引き継ぎ・接収＝akuisisi）。\n■ よく使うコロケーション：\n・mengambil alih kekuasaan / kepemimpinan（権力・指揮権を掌握する）\n・mengambil alih tanggung jawab / tugas（責任・業務を引き継ぐ）\n・mengambil alih saham mayoritas（過半数株式を買収する）\n■ 関連語ファミリー：\n・ambil / mengambil（取る）／ beralih（移る・転換する）／ mengalihkan（そらす・転用する）"
+      },
+      {
+        "p": "a",
+        "w": "beku",
+        "r": "beku",
+        "tier": 1,
+        "topicCat": "🌿 自然・天気・動植物",
+        "m": "①（水・食品・地表などが）凍った、凍結した、凝固した（makanan beku＝冷凍食品、titik beku＝氷点） ②（口座・資産・組織・関係・議論などが）凍結された、膠着して動かなくなった",
+        "ex": "Permintaan terhadap makanan beku yang praktis dan tahan lama terus meningkat di kalangan pekerja perkotaan.",
+        "tr": "手軽で日持ちする冷凍食品に対する需要は、都市部の働く人々の間で増え続けている。",
+        "note": "■ 意味の広がり：\n・液体が冷えて固体になる物理的な「凍った・凝固した」状態（血が固まる darah beku にも使用）から、比喩的に「活動・資産・交渉が停止した（凍結状態）」まで広く使う。\n■ よく使うコロケーション：\n・makanan beku（冷凍食品）／ daging beku（冷凍肉）\n・titik beku（氷点・凝固点 ⇔ titik didih＝沸点）\n・hubungan yang beku（冷え切って凍結した関係）\n■ 関連語ファミリー：\n・membeku（自動詞：凍る、凝固する）\n・membekukan（他動詞：凍らせる／口座・許可・組織活動を凍結する）\n・pembekuan（名詞：冷凍、凍結処分）\n・対義語：cair（液体の・流動的な）／ mencair（溶ける）／ mencairkan（溶かす・凍結解除する）"
+      },
+      {
+        "p": "v",
+        "w": "membekukan",
+        "r": "beku",
+        "tier": 1,
+        "topicCat": "⚖️ 政治・法律・社会",
+        "m": "①（水や食品を）凍らせる、冷凍する ②（不正な銀行口座・資産・営業許可・組織活動などを）凍結する、一時停止処分にする",
+        "ex": "Otoritas keuangan memutuskan untuk membekukan ratusan rekening bank yang terindikasi terlibat dalam transaksi ilegal.",
+        "tr": "金融当局は、違法取引に関与しているとみられる数百の銀行口座を凍結することを決定した。",
+        "note": "■ 語構成・自動詞との対比：\n・meN- + beku（凍った）+ -kan（使役他動詞）。\n・membeku（自動詞：水が自然に凍る）⇔ membekukan（他動詞：何かを凍らせる／当局が口座や許可を凍結する）。\n■ よく使うコロケーション：\n・membekukan rekening bank / aset（銀行口座・資産を凍結する）\n・membekukan izin usaha / operasional（事業許可・営業許可を凍結停止する）\n・membekukan kepengurusan organisasi（組織の執行部・活動を凍結する）\n■ 関連語＆対義語：\n・beku（凍った・凍結した）／ pembekuan（凍結・冷凍）\n・対義語：mencairkan（溶かす／凍結解除して資金を支給・交付する）"
+      },
+
+      // ==================== 辞書専用（30語・dictOnly: true, tier: 3） ====================
+      {
+        "p": "v",
+        "w": "berselang",
+        "r": "selang",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "🏠 日常・生活・移動",
+        "m": "（一定の期間・時間が）経過する、間を置く（berselang + 期間＝〜の歳月を経て・〜後に）",
+        "ex": "Berselang 30 tahun, saat ini tersisa hanya 104 jenis pangan yang dikonsumsi masyarakat Pulau Siberut.",
+        "tr": "30年の歳月が経過した現在、シベルト島の人々が消費している食材はわずか104種類しか残っていない。",
+        "note": "■ 語構成・用法：\n・ber- + selang（時間や空間の合間・間隔）。文頭で「Berselang + 期間（〜経って、〜後）」の形で時間の経過を簡潔に示す書き言葉表現。\n■ よく使うコロケーション：\n・berselang beberapa hari / bulan / tahun（数日・数ヶ月・数年を経て）\n・tak berselang lama（間もなく、ほどなくして＝tidak lama kemudian）\n■ 関連語ファミリー：\n・selang（①間隔・合間：selang waktu＝時間差 ②ホース）\n・berselang-seling（交互に・互い違いに）"
+      },
+      {
+        "p": "v",
+        "w": "main-main",
+        "r": "main",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "🏠 日常・生活・移動",
+        "m": "①ふざける、遊び半分でやる、本気でない（tidak main-main＝本気だ・容赦しない） ②（気楽に）遊びに行く、ぶらぶら遊ぶ",
+        "ex": "Aparat penegak hukum menegaskan bahwa mereka tidak akan main-main dalam menindak pelaku perusakan hutan lindung.",
+        "tr": "法執行当局は、保護林の破壊行為者を取り締まるにあたり一切手加減しない（本気で臨む）と明言した。",
+        "note": "■ 語構成・ニュアンス：\n・動詞 main（遊ぶ）の畳語形。否定語 tidak / bukan と結びついて「遊び半分ではない＝本気だ・半端ではない」と強調する用法が非常に多い。\n■ よく使うコロケーション：\n・tidak main-main（本気だ、容赦しない、生半可ではない）\n・bukan main-main（冗談事ではない、並大抵ではない）\n・jangan main-main dengan kesehatan（健康を甘く見てはいけない）\n・main-main ke rumah teman（友達の家へ気軽に遊びに行く）\n■ 関連語ファミリー：\n・main / bermain（遊ぶ）／ memainkan（演奏する・演じる）／ mainan（おもちゃ）／ pemain（選手・役者）"
+      },
+      {
+        "p": "v",
+        "w": "kembali ambis",
+        "r": "ambisi",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "💬 スラング・口語",
+        "m": "再びガチモードに戻る、勉強や目標へのやる気・野心を再燃させる（kembali＋スラング ambis＝ambisius の略）",
+        "ex": "Setelah libur semester selama dua minggu, banyak mahasiswa mulai kembali ambis belajar di perpustakaan demi mempertahankan nilai.",
+        "tr": "2週間の学期休みの後、多くの学生が成績を維持するために図書館で再びガチモードに戻って勉強し始めている。",
+        "note": "■ 語構成・スラング解説：\n・kembali（再び〜に戻る）＋ ambis（形容詞 ambisius「野心的な」の若者略語＝目標に向かって超本気・ガチ勢・意識が高い）。\n・モチベーションが落ちていた状態から「また本気で頑張るモードに切り替える」ニュアンスで、大学生活・受験・SNS投稿で頻出。\n■ 関連スラング・派生語：\n・anak ambis（勉強やキャリアに超本気なガチ勢・努力家）\n・mode ambis（ガチモード、本気モード）\n・ambisi（名詞：野心、大志）／ ambisius（標準形容詞：野心的な、意欲的な）"
+      },
+      {
+        "p": "n",
+        "w": "buli",
+        "r": "buli",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "⚖️ 政治・法律・社会",
+        "m": "いじめ、イジメ行為（英語 bully 由来。公的・報道標準語は perundungan）",
+        "ex": "Pihak sekolah membentuk tim khusus untuk mencegah segala bentuk buli di lingkungan belajar maupun media sosial.",
+        "tr": "学校側は、学習環境やSNS上におけるあらゆる形態のいじめを防ぐために特別チームを編成した。",
+        "note": "■ 語法・類義語との使い分け：\n・英語 bully をインドネシア語綴りにした語で、日常会話・SNS・一般ニュースで「いじめ」として広く使われる。\n・法律文書や公的教育現場の正式なインドネシア標準語では perundungan（動詞 merundung）が使われる。\n■ よく使うコロケーション・派生語：\n・korban buli（いじめの被害者）／ pelaku buli（いじめの加害者）\n・membuli（動詞：いじめる）／ pembulian（名詞：いじめ行為）\n・類義語：perundungan（いじめ・嫌がらせ：標準語）／ rundung（語幹）"
+      },
+      {
+        "p": "v",
+        "w": "terselip",
+        "r": "selip",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "🏠 日常・生活・移動",
+        "m": "①（本の間や隙間・ポケットなどに）挟まっている、紛れ込んでいる ②（言葉・笑顔・物語の中に別の感情や意味が）ひそかに込められている、見え隠れする ③（タイヤや足が）滑る、スリップする",
+        "ex": "Selembar foto lama ternyata masih terselip di antara halaman buku catatan milik kakek.",
+        "tr": "古い写真が1枚、祖父のノートのページの間にまだ挟まっていることが分かった。",
+        "note": "■ 語構成・意味の広がり：\n・ter- + selip（意図せず隙間に挟まった・紛れ込んだ状態）。比喩的に「笑顔の裏に悲しみが隠れている（terselip rasa sedih）」のようにも使われる。\n■ よく使うコロケーション：\n・terselip di antara halaman buku（本のページの間に挟まっている）\n・terselip di sela-sela kursi（椅子の隙間に落ちている・挟まっている）\n・terselip makna / pesan moral（意味や教訓がさりげなく込められている）\n■ 関連語ファミリー：\n・menyelip（隙間に滑り込む・割り込む）／ menyelipkan（〜を隙間に差し込む・挟み込む）"
+      },
+      {
+        "p": "n",
+        "w": "jangkitan",
+        "r": "jangkit",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "🏥 健康・身体・感情",
+        "m": "（感染症・病気などの）感染、伝染、罹患、または広まった病気（＝penularan）",
+        "ex": "Petugas kesehatan segera melakukan pemeriksaan di desa itu guna memutus rantai jangkitan demam berdarah.",
+        "tr": "保健担当官はデング熱の感染連鎖を断ち切るため、直ちにその村で検査を実施した。",
+        "note": "■ 語構成：\n・語幹 jangkit（伝染する・燃え広がる）+ -an。\n■ よく使うコロケーション：\n・jangkitan penyakit menular（感染症の伝染・感染）\n・memutus rantai jangkitan（感染の連鎖を断ち切る）\n■ 関連語ファミリー：\n・berjangkit（病気や火事が流行する・広がる）\n・menjangkiti（ウイルスや病気が人・動植物に感染する、蝕む）\n・terjangkit（病気に感染している・罹患する：terjangkit virus）"
+      },
+      {
+        "p": "n",
+        "w": "penghancuran",
+        "r": "hancur",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "⚖️ 政治・法律・社会",
+        "m": "（建物・施設・証拠・生態系などの）意図的な破壊、解体、壊滅させる行為",
+        "ex": "Kelompok pecinta lingkungan mengecam keras penghancuran kawasan hutan bakau demi pembangunan resor mewah.",
+        "tr": "環境保護団体は、高級リゾート建設のためのマングローブ林地域の破壊行為を強く非難した。",
+        "note": "■ 語構成・kehancuran との決定的違い：\n・peN- + hancur（粉々に壊れる）+ -an（他動詞 menghancurkan に対応する「壊す行為・プロセス」の名詞）。\n・penghancuran：誰かが意図的に「破壊すること（行為）」\n・kehancuran：破壊された後の「崩壊・破滅（結果状態）」\n■ よく使うコロケーション：\n・penghancuran barang bukti（証拠隠滅・証拠品の破棄）\n・penghancuran habitat / ekosistem（生息地・生態系の破壊）\n・senjata penghancur massal（大量破壊兵器）\n■ 関連語ファミリー：\n・hancur（粉々になる・崩壊する）／ menghancurkan（破壊する）／ kehancuran（崩壊・破滅）"
+      },
+      {
+        "p": "v",
+        "w": "menapaki",
+        "r": "tapak",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "🏠 日常・生活・移動",
+        "m": "①（道・階段・地面などを一歩一歩）踏みしめて歩く、たどる ②（キャリア・人生・新しい段階などを）歩む、踏み出す",
+        "ex": "Setelah lulus dari perguruan tinggi, ia mulai menapaki karier sebagai jurnalis lapangan di media nasional.",
+        "tr": "大学を卒業した後、彼は全国紙メディアの現場記者としてのキャリアを歩み始めた。",
+        "note": "■ 語構成：\n・meN- + tapak（足跡・足の裏：t が鼻音化して n）+ -i（対象となる道や段階の上を踏みしめて進む他動詞）。\n■ よく使うコロケーション：\n・menapaki tangga kesuksesan（成功への階段を一歩ずつ上る）\n・menapaki jalan terjal（険しい道のりを歩む）\n・menapaki karier / babak baru（キャリア・新たな章を歩み始める）\n■ 関連語ファミリー：\n・tapak（足跡、足裏、敷地）／ telapak kaki / tangan（足の裏／手のひら）\n・menapak（足を踏みしめる、足をつける）／ tapak tilas（ゆかりの地・史跡をたどる旅）"
+      },
+      {
+        "p": "n",
+        "w": "dobrakan",
+        "r": "dobrak",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "💼 仕事・経済・買い物",
+        "m": "①（既存の枠・慣習・停滞を打ち破る）大胆な改革、突破口、画期的な一手（＝terobosan / gebrakan） ②（扉やバリケードを）ぶち破ること、強行突破",
+        "ex": "Kebijakan digitalisasi layanan publik tersebut dinilai sebagai dobrakan besar untuk memangkas birokrasi yang berbelit.",
+        "tr": "その公共サービスのデジタル化政策は、煩雑な官僚手続きを削減するための大きな突破口（大胆な改革）と評価されている。",
+        "note": "■ 語構成：\n・語幹 dobrak（ぶち破る・打破する）+ -an。物理的な「突き破り」から転じて、停滞した現状を一気に変える「画期的な改革・ブレークスルー」の意味で報道・ビジネスに頻出。\n■ よく使うコロケーション：\n・membuat / melakukan dobrakan baru（新たな突破口・大胆な改革を起こす）\n・dobrakan budaya / teknologi（文化・技術の革新）\n■ 関連語・類義語：\n・dobrak / mendobrak（ドアを蹴破る／古い慣習や壁を打破する）\n・類義語：terobosan（突破口・ブレークスルー）／ gebrakan（意表を突く大胆な一撃・新施策）"
+      },
+      {
+        "p": "n",
+        "w": "tara",
+        "r": "tara",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "⚖️ 政治・法律・社会",
+        "m": "①（価値・実力・水準などが）匹敵するもの、比肩する相手、同等（tiada tara＝比類なき・右に出る者がいない） ②（商取引・計量における）風袋（ふうたい：容器や包装の重さ）",
+        "ex": "Keindahan alam bawah laut di kepulauan Raja Ampat memang terkenal memukau dan tiada tara.",
+        "tr": "ラジャ・アンパット諸島の海中自然の美しさは、実に息をのむほどで比類がないことで有名だ。",
+        "note": "■ 意味の整理：\n・現代文ではほとんどが否定語と組んだ慣用表現『tiada tara / tiada taranya / tak ada taranya（並ぶものがない・比類なき）』で使われる。\n・貿易・計量用語では「容器・箱の重さ（風袋）」を指し、総重量（bruto）− 風袋（tara）＝ 正味重量（neto）となる。\n■ 関連語ファミリー：\n・setara（対等な、同等の、〜に相当する：setara dengan ~）\n・kesetaraan（平等、対等：kesetaraan gender＝ジェンダー平等）\n・menyetarakan（同等にする、格を合わせる）"
+      },
+      {
+        "p": "n",
+        "w": "iringan",
+        "r": "iring",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "🏠 日常・生活・移動",
+        "m": "①（歌・踊り・劇・式典などに対する）音楽の伴奏（dengan iringan musik / gamelan） ②（付き従う）随行者の一団、行列・車列（＝iring-iringan）",
+        "ex": "Para penari tradisional tampil anggun di atas panggung dengan iringan musik gamelan yang merdu.",
+        "tr": "伝統舞踊の踊り手たちは、美しいガムラン音楽の伴奏に合わせて舞台上で優雅に舞った。",
+        "note": "■ 語構成：\n・語幹 iring（付き従う・伴う）+ -an。音楽の「伴奏・BGM」と、後ろに連なる「行列」の2つの意味を押さえておくと完璧。\n■ よく使うコロケーション：\n・dengan iringan musik / piano / gamelan（音楽・ピアノ・ガムランの伴奏付きで）\n・iringan pengantin / jenazah（花嫁行列／葬列）\n■ 関連語ファミリー：\n・mengiringi（伴奏する、付き添う、見送る）\n・iring-iringan（連なって進む車列・行列）\n・seiring / seiring dengan（〜に伴って、〜と歩調を合わせて）"
+      },
+      {
+        "p": "v",
+        "w": "membegal",
+        "r": "begal",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "⚖️ 政治・法律・社会",
+        "m": "①（路上や夜道で通行人・バイク運転手を襲って車両や金品を奪う）強盗する、追い剥ぎをする ②（比喩・報道で）他人の権利・政党・成果などを強引に乗っ取る、横取りする",
+        "ex": "Polisi berhasil menangkap komplotan penjahat yang kerap membegal pengendara sepeda motor di jalan sepi pada malam hari.",
+        "tr": "警察は、夜間に人通りの少ない道路でバイク運転手をたびたび襲って強奪していた犯罪グループを逮捕した。",
+        "note": "■ 語構成・現代用法：\n・meN- + begal（路上強盗・追い剥ぎ）。インドネシアの治安ニュースではバイク強奪犯による襲撃（aksi pembegalan）が日常的に報じられる。\n・政治ニュースでは「政党や議席・権利を力ずくで乗っ取る（membegal partai / demokrasi）」という比喩表現でも頻繁に使われる。\n■ 関連語ファミリー：\n・begal（路上強盗、追い剥ぎ犯）\n・pembegalan（路上強盗事件・行為）／ dibegal（路上強盗に襲われる）"
+      },
+      {
+        "p": "other",
+        "w": "betul-betul",
+        "r": "betul",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "🏠 日常・生活・移動",
+        "m": "本当に、まったく、心から、徹底的に（＝benar-benar / sungguh-sungguh）",
+        "ex": "Sebelum menandatangani kontrak kerja, pastikan Anda sudah membaca dan memahami seluruh pasalnya betul-betul.",
+        "tr": "雇用契約書に署名する前に、すべての条項を本当にしっかりと読み理解しているか確認してください。",
+        "note": "■ 語構成・ニュアンス：\n・形容詞 betul（正しい・本当の）の畳語による強調副詞。形容詞・動詞の前後に置いて「本当に・芯から・完全に」を強める。\n■ よく使うコロケーション：\n・betul-betul mengerti / siap（本当に理解している／完全に準備ができている）\n・betul-betul tidak menyangka（まったく予想していなかった）\n■ 関連語ファミリー＆類義語：\n・betul（正しい、本当に）／ membetulkan（直す、訂正する）／ kebetulan（偶然に）／ sebetulnya（実は）\n・類義語：benar-benar / sungguh-sungguh"
+      },
+      {
+        "p": "n",
+        "w": "susulan",
+        "r": "susul",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "⚖️ 政治・法律・社会",
+        "m": "①後から続くもの、追加・追っての〜（gempa susulan＝余震、ujian susulan＝追試、bantuan susulan＝追加支援） ②追撃、追跡",
+        "ex": "Warga masih memilih bertahan di tenda pengungsian karena khawatir akan terjadinya gempa susulan pada malam hari.",
+        "tr": "住民たちは夜間に余震が発生するのではないかと懸念しているため、依然として避難テントにとどまることを選んでいる。",
+        "note": "■ 語構成・用法：\n・語幹 susul（後から追いかける・続く）+ -an。名詞の後ろに付いて「後から続く〜、追加の〜」を作る超実用語。\n■ よく使うコロケーション：\n・gempa susulan（余震：本震は gempa utama）\n・ujian susulan（追試験、再テスト）\n・gelombang susulan（第2波・後続の波）／ bantuan susulan（追加支援）\n■ 関連語ファミリー：\n・menyusul（①後を追う、追いつく ②〜に続いて、〜を受けて）／ susul-menyusul（相次ぐ、次々と続く）"
+      },
+      {
+        "p": "v",
+        "w": "terimpikan",
+        "r": "impi",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "🏥 健康・身体・感情",
+        "m": "（理想や出来事が）夢に描かれる、思い描かれる、夢見られる（tak terimpikan＝夢にも思わなかった・想像すらできなかった）",
+        "ex": "Bisa tampil di panggung internasional bersama musisi dunia merupakan pengalaman luar biasa yang sebelumnya tak pernah terimpikan olehnya.",
+        "tr": "世界の音楽家たちと国際舞台で共演できることは、以前の彼には夢にも思えなかった（想像すらできなかった）素晴らしい経験である。",
+        "note": "■ 語構成・用法：\n・ter- + impi + -kan（可能・状態の受動）。特に否定語 tak / tidak / belum を伴う『tak terimpikan（夢にも思わなかった、想像を絶する）』の形でよく使われる。\n■ 関連語ファミリー（impi 系 vs mimpi 系）：\n・impi 系：impian（憧れの夢・理想）、mengimpikan（〜を夢見る・切望する）、terimpikan（夢に見られる・思い描かれる）\n・mimpi 系：mimpi（睡眠中の夢・将来の夢）、bermimpi（夢を見る）、memimpikan（〜を夢に見る・夢見る）"
+      },
+      {
+        "p": "v",
+        "w": "memimpikan",
+        "r": "mimpi",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "🏥 健康・身体・感情",
+        "m": "①（眠っている間に〜の）夢を見る ②（将来の理想・目標・暮らしなどを）夢見る、切望する（＝mengimpikan）",
+        "ex": "Banyak keluarga muda memimpikan memiliki rumah yang nyaman dan dekat dengan akses transportasi umum.",
+        "tr": "多くの若い家族が、快適で公共交通機関へのアクセスが良い家を持つことを夢見ている。",
+        "note": "■ 語構成・使い分け：\n・meN- + mimpi（夢：m で始まるため me-）+ -kan。\n・自動詞 bermimpi は「夢を見る（目的語を直接とらない、または tentang ~ を伴う）」のに対し、他動詞 memimpikan は後ろに直接「夢見る対象」を目的語にとる。\n■ よく使うコロケーション：\n・memimpikan kehidupan yang lebih baik（より良い暮らしを夢見る）\n・memimpikan seseorang（誰かの夢を眠っている間に見る）\n■ 関連語ファミリー：\n・mimpi（夢）／ bermimpi（夢を見る）／ mimpi buruk（悪夢）\n・類義語：mengimpikan（〜を切望して夢見る）／ mendambakan（切望する）"
+      },
+      {
+        "p": "n",
+        "w": "embusan",
+        "r": "embus",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "🌿 自然・天気・動植物",
+        "m": "①（風・息・煙などの）ひと吹き、吹き付け（embusan angin＝風のそよぎ・突風、embusan napas terakhir＝最期の息） ②（噂やデマの）吹き込み・流布",
+        "ex": "Embusan angin laut yang sejuk membuat para pengunjung betah duduk santai di tepi pantai hingga senja.",
+        "tr": "涼しい海風のそよぎのおかげで、訪れた人々は夕暮れまで浜辺で心地よくくつろいでいた。",
+        "note": "■ 綴りのポイント：\n・日常では h を付けた hembusan とも書かれるが、標準表記は h のない『embusan（語幹 embus）』。\n■ よく使うコロケーション：\n・embusan angin kencang（強い風の吹き付け・突風）\n・embusan napas terakhir（最期のひと息、臨終：hingga embusan napas terakhir＝息を引き取るその瞬間まで）\n■ 関連語ファミリー：\n・berembus（風や噂が吹く・広まる）／ mengembuskan（息・煙・風を吹き出す：mengembuskan napas terakhir＝息を引き取る）"
+      },
+      {
+        "p": "n",
+        "w": "kegesitan",
+        "r": "gesit",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "🏥 健康・身体・感情",
+        "m": "機敏さ、俊敏さ、身のこなしや対応の素早さ（＝kelincahan / kecekatan）",
+        "ex": "Kegesitan penjaga gawang dalam membaca arah bola berhasil menyelamatkan timnya dari kebobolan pada menit akhir.",
+        "tr": "ボールの方向を読むゴールキーパーの俊敏さが、試合終了間際の失点からチームを救うことに成功した。",
+        "note": "■ 語構成：\n・ke- + gesit（機敏な・素早い・フットワークが軽い）+ -an（抽象名詞）。スポーツの動作だけでなく、ビジネスや救助現場での「素早い動き・機動力」にも使う。\n■ よく使うコロケーション：\n・kegesitan pemain / kiper（選手・キーパーの俊敏さ）\n・kegesitan petugas dalam bertindak（係員の素早い対応力）\n■ 関連語・類義語：\n・gesit（形容詞：機敏な、俊敏な、てきぱきした）\n・類義語：kecekatan（手際の良さ）／ kelincahan（軽快さ・敏捷性）"
+      },
+      {
+        "p": "v",
+        "w": "memviralkan",
+        "r": "viral",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "💬 スラング・口語",
+        "m": "（動画・写真・事件・話題などをSNSやネットで）バズらせる、広く拡散して世間の注目を集める",
+        "ex": "Warga sengaja merekam dan memviralkan kondisi jalan berlubang itu di media sosial agar segera diperbaiki oleh dinas terkait.",
+        "tr": "住民たちは、関係部局にすぐ補修してもらうため、穴だらけの道路の状況を意図的に撮影してSNSで拡散した（バズらせた）。",
+        "note": "■ 語構成・現代社会背景：\n・meN- + viral（バズっている・拡散した）+ -kan（使役他動詞）。\n・現代インドネシアでは「行政や警察に動いてもらうために、あえてSNSで拡散して問題提起する」文脈で『memviralkan / diviralkan』がニュースでも日常的に使われる。\n■ よく使うコロケーション：\n・memviralkan video / kasus / unggahan（動画・事件・投稿を拡散する）\n・diviralkan warganet / netizen（ネット民によって拡散される）\n■ 関連語：\n・viral（バズっている、爆発的に拡散した）／ pemviralan（拡散行為）"
+      },
+      {
+        "p": "n",
+        "w": "pelupa",
+        "r": "lupa",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "🏥 健康・身体・感情",
+        "m": "忘れっぽい人、健忘症ぎみの人（形容詞的にも「忘れっぽい」：orang yang pelupa）",
+        "ex": "Karena merasa dirinya agak pelupa, ia selalu mencatat seluruh jadwal penting di kalender ponselnya.",
+        "tr": "自分は少し忘れっぽいと感じているため、彼は大切な予定をすべてスマホのカレンダーに記録している。",
+        "note": "■ 語構成（peN- の性質・性向用法）：\n・pe- + lupa（忘れる）。接頭辞 pe- は動作主だけでなく、「〜しがちな性格・体質の人」（例：pemalu＝恥ずかしがり屋、pemarah＝怒りっぽい人、pelupa＝忘れっぽい人）を作る。\n■ 関連語ファミリー：\n・lupa（忘れる）／ melupakan（〜を忘れる・忘れ去る）\n・kelupaan（うっかり忘れる・置き忘れる：口語でも頻出）\n・terlupa / terlupakan（忘れ去られる）／ tak terlupakan（忘れられない）"
+      },
+      {
+        "p": "v",
+        "w": "berganda",
+        "r": "ganda",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "💼 仕事・経済・買い物",
+        "m": "①倍増する、何倍にも増える（berlipat ganda） ②二重になっている、複数の要素が重なっている（peran berganda＝二重の役割）",
+        "ex": "Harga beberapa bahan pokok sempat berganda menjelang hari raya akibat gangguan distribusi di jalur darat.",
+        "tr": "陸路の流通障害により、祝祭日を前にいくつかの生活必需品の価格が一時倍増した。",
+        "note": "■ 語構成：\n・ber- + ganda（二重の、倍の、ダブルスの）。自動詞として「倍増する」、また名詞を後ろから修飾して「二重の・多重の」を表す。\n■ よく使うコロケーション：\n・keuntungan / beban berganda（倍増する利益／二重の負担）\n・peran berganda / peran ganda（二重の役割）\n・meningkat berlipat ganda（何倍にも急増する）\n■ 関連語ファミリー：\n・ganda（二重の、ダブルス：ganda putra＝男子ダブルス）\n・menggandakan（複製する、倍増させる）／ penggandaan（複製、倍増）"
+      },
+      {
+        "p": "n",
+        "w": "penggandaan",
+        "r": "ganda",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "💼 仕事・経済・買い物",
+        "m": "①（書類・データ・紙幣・遺伝子などの）複製、コピー、ダビング ②倍増させること、増やす行為",
+        "ex": "Penggandaan buku pelajaran tanpa izin tertulis dari penerbit merupakan pelanggaran hak cipta yang dapat dikenai sanksi hukum.",
+        "tr": "出版社からの書面による許可のない教科書の複製（無断コピー）は、法的制裁の対象となり得る著作権侵害である。",
+        "note": "■ 語構成：\n・peN- + ganda（二重・倍）+ -an（他動詞 menggandakan の行為名詞）。\n■ よく使うコロケーション：\n・penggandaan dokumen / berkas / buku（書類・ファイル・書籍のコピー・複製）\n・penggandaan uang（お金を何倍にも増やすと謳う詐欺＝インドネシアの詐欺事件ニュースで頻出）\n・penggandaan DNA / sel（DNA・細胞の複製・増殖）\n■ 関連語ファミリー：\n・ganda（二重の）／ berganda（倍増する、二重の）／ menggandakan（複製する、倍増させる）"
+      },
+      {
+        "p": "n",
+        "w": "kenetralan",
+        "r": "netral",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "⚖️ 政治・法律・社会",
+        "m": "（選挙・報道・公務員・外交などにおける）中立性、中立の立場、不偏不党（＝netralitas）",
+        "ex": "Seluruh aparatur sipil negara wajib menjaga kenetralan dan tidak memihak pasangan calon mana pun selama masa pemilihan umum.",
+        "tr": "すべての国家公務員は、総選挙期間中、中立性を保ちいかなる候補者ペアにも肩入れしない義務がある。",
+        "note": "■ 語構成・類義語：\n・ke- + netral（中立の）+ -an。外来語由来の名詞『netralitas（中立性）』とほぼ同義で、公務員・軍・警察・メディア・外交の「中立性」を語る報道でどちらも頻出する。\n■ よく使うコロケーション：\n・menjaga kenetralan ASN / TNI / Polri（公務員・国軍・警察の中立性を守る）\n・kenetralan media massa（マスメディアの中立性）\n■ 関連語ファミリー：\n・netral（中立の、中性の）／ netralitas（中立性）／ menetralkan（中和する、中立化する、無力化する）"
+      },
+      {
+        "p": "a",
+        "w": "defensif",
+        "r": "defensif",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "⚖️ 政治・法律・社会",
+        "m": "①（スポーツ・軍事・戦略が）守備的な、防御的な（⇔ ofensif＝攻撃的な） ②（批判や指摘に対して）防衛的な、自己弁護に走る（sikap defensif）",
+        "ex": "Pada babak kedua, pelatih menginstruksikan timnya bermain lebih defensif untuk mempertahankan keunggulan satu gol.",
+        "tr": "後半戦、監督は1点のリードを守り切るため、チームにより守備的にプレーするよう指示を出した。",
+        "note": "■ 意味の広がり：\n・サッカーなどのスポーツや安全保障の「守備的・防御的」に加え、心理・議論の文脈で「批判を受けるとすぐ反発して自分の殻にこもる・言い訳に走る態度（sikap defensif）」としてもよく使われる。\n■ よく使うコロケーション：\n・bermain defensif / strategi defensif（守備的に戦う／守備戦術）\n・bersikap defensif terhadap kritik（批判に対して防衛的な態度をとる）\n・saham defensif（ディフェンシブ株＝景気に左右されにくい銘柄）\n■ 対義語・類義語：\n・対義語：ofensif（攻撃的な）／ agresif（積極果敢な・攻撃的な）"
+      },
+      {
+        "p": "n",
+        "w": "keparuhan",
+        "r": "paruh",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "🎓 教育・学術・IT",
+        "m": "半分であること、半分の状態・性質（ke- + paruh「半分」+ -an。文脈により折半・半側性）",
+        "ex": "Dalam diskusi mengenai kepemilikan bersama, mereka menyepakati asas keparuhan atas pembagian hasil panen setiap musim.",
+        "tr": "共同所有に関する議論の中で、彼らは毎シーズンの収穫物の分配について折半（半分ずつ）の原則で合意した。",
+        "note": "■ 語構成と語幹 paruh の多義に注意：\n・ke- + paruh（①半分・半期 ②鳥のくちばし）+ -an。第1義「半分（separuh）」から派生した抽象名詞。\n■ 語幹 paruh の重要コロケーション（最頻出）：\n・separuh（半分：separuh jalan＝道の半分、separuh harga＝半額）\n・paruh pertama / paruh kedua（前半／後半・上半期／下半期）\n・paruh waktu（パートタイム：kerja paruh waktu＝アルバイト ⇔ purna waktu＝フルタイム）\n・paruh baya（中年・働き盛りの年齢層）\n・waktu paruh（物理・化学の半減期）"
+      },
+      {
+        "p": "n",
+        "w": "kepalsuan",
+        "r": "palsu",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "⚖️ 政治・法律・社会",
+        "m": "①偽り、虚偽、偽物であること（⇔ keaslian＝真正性） ②（態度・笑顔・愛などの）見せかけ、うわべだけの偽善",
+        "ex": "Penyelidikan forensik akhirnya berhasil membongkar kepalsuan dokumen kepemilikan tanah yang diajukan di persidangan.",
+        "tr": "法科学鑑定の結果、公判で提出された土地所有権書類の虚偽（偽造であること）がついに暴かれた。",
+        "note": "■ 語構成・pemalsuan との使い分け：\n・ke- + palsu（偽物の・虚偽の）+ -an。\n・kepalsuan：偽物であること・嘘・見せかけという「性質・状態」\n・pemalsuan：誰かが偽造する「犯罪行為」（pemalsuan uang / tanda tangan＝通貨・署名の偽造）\n■ よく使うコロケーション：\n・membongkar kepalsuan（虚偽・化けの皮を暴く）\n・hidup dalam kepalsuan（偽り・見せかけの中で生きる）\n■ 関連語ファミリー＆対義語：\n・palsu（偽の）／ memalsukan（偽造する）／ pemalsuan（偽造行為）\n・対義語：keaslian（本物であること・真正性）／ kejujuran（誠実さ）"
+      },
+      {
+        "p": "n",
+        "w": "kegeraman",
+        "r": "geram",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "🏥 健康・身体・感情",
+        "m": "（不正・理不尽・悪事などに対する）激しい憤り、強い怒り、苛立ち",
+        "ex": "Kegeraman masyarakat memuncak setelah mengetahui bahwa dana bantuan bencana justru diselewengkan oleh oknum pejabat.",
+        "tr": "災害支援資金が一部の悪質官僚によって横領されていたと知った後、市民の激しい憤りは頂点に達した。",
+        "note": "■ 語構成・ニュアンス：\n・ke- + geram（怒りに震える・憤慨した・歯ぎしりするほど悔しい）+ -an。\n・単なる kemarahan（怒り）よりも「理不尽や悪事に対して腹の底から込み上げる憤慨・怒り」を表す報道・論説語。\n■ よく使うコロケーション：\n・memicu / menyulut kegeraman publik（世間の激しい憤りを引き起こす）\n・meluapkan kegeraman（溜まった怒り・憤りを爆発させる）\n■ 関連語ファミリー：\n・geram（憤慨した、激怒した）／ menggeram（猛獣が低く唸る、怒りで唸る）"
+      },
+      {
+        "p": "n",
+        "w": "kegugupan",
+        "r": "gugup",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "🏥 健康・身体・感情",
+        "m": "緊張、あがり、うろたえ、落ち着きのなさ",
+        "ex": "Ia menarik napas dalam-dalam untuk meredakan kegugupan sebelum melangkah naik ke podium pidato.",
+        "tr": "彼は演壇に上がる前、緊張を和らげるために大きく深呼吸をした。",
+        "note": "■ 語構成：\n・ke- + gugup（緊張してあがる・そわそわして言葉を噛む）+ -an。\n■ よく使うコロケーション：\n・mengatasi / meredakan kegugupan（緊張を乗り越える・和らげる）\n・menyembunyikan rasa kegugupan（緊張感を隠す）\n■ 関連語・類義語：\n・gugup（緊張した、あがった）／ menggugupkan（人を緊張させる・うろたえさせる）\n・類義語：kecemasan（不安）／ ketegangan（緊張感）／ grogi（口語：あがる・緊張する）"
+      },
+      {
+        "p": "n",
+        "w": "altruisme",
+        "r": "altruisme",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "🎓 教育・学術・IT",
+        "m": "利他主義、利他心（自分の利益よりも他者の幸福や利益を優先して尽くす姿勢・考え方 ⇔ egoisme＝利己主義）",
+        "ex": "Semangat altruisme tampak nyata ketika para relawan rela meninggalkan kenyamanan rumah demi membantu korban gempa.",
+        "tr": "ボランティアたちが地震の被災者を助けるために快適な自宅を離れて駆けつけたとき、利他主義の精神がはっきりと表れていた。",
+        "note": "■ 語法・対比：\n・哲学・心理学・社会学・論説文で使われる抽象名詞。見返りを求めず他人のために尽くす精神（＝tanpa pamrih）。\n■ 関連語・対義語：\n・altruis（名詞：利他主義者）／ altruistis（形容詞：利他的な、献身的な）\n・対義語：egoisme（利己主義・エゴイズム）／ egois（利己的な・自分勝手な）\n・関連インドネシア固有語：gotong royong（相互扶助）／ tanpa pamrih（無私無欲で）"
+      },
+      {
+        "p": "n",
+        "w": "lantunan",
+        "r": "lantun",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "🏠 日常・生活・移動",
+        "m": "（コーランの朗誦・祈り・詩・歌声・楽器の）朗々とした響き、調べ、朗唱",
+        "ex": "Suasana pagi di desa itu terasa sangat damai diiringi lantunan ayat suci Al-Qur'an dari masjid setempat.",
+        "tr": "地元のモスクから聞こえてくるコーランの聖句の朗々とした響きに包まれ、その村の朝の雰囲気はとても穏やかに感じられた。",
+        "note": "■ 語構成：\n・語幹 lantun（心地よく響き渡る・朗唱する）+ -an。声や音楽が美しく広がり響く上品な表現。\n■ よく使うコロケーション：\n・lantunan ayat suci Al-Qur'an / doa（コーランの聖句・祈りの朗誦）\n・lantunan lagu / musik / puisi（歌・音楽・詩の調べ・朗唱）\n■ 関連語ファミリー：\n・melantunkan（歌・詩・聖句を朗々と歌い上げる、朗唱する）\n・berlantun（響き渡る）"
+      }
+    ];
+
+    const idxListByWord = new Map();
+    for (let i = 0; i < d.vocab.length; i++) {
+      const it = d.vocab[i];
+      if (!it || !it.w) continue;
+      const key = String(it.w).trim().toLowerCase();
+      if (!idxListByWord.has(key)) idxListByWord.set(key, []);
+      idxListByWord.get(key).push(i);
+      if (key === "palsu" && String(it.r || "").trim().toLowerCase() === "awam") {
+        it.r = "palsu";
+      }
+    }
+
+    const newlyDictOnlyKeys = new Set();
+
+    for (let i = 0; i < NEW_ITEMS_36.length; i++) {
+      const item = NEW_ITEMS_36[i];
+      const key = String(item.w).trim().toLowerCase();
+
+      if (item.dictOnly) {
+        item.dictOnly = true;
+        item.tier = 3;
+        dictOnlySet.add(key);
+        newlyDictOnlyKeys.add(key);
+      } else {
+        delete item.dictOnly;
+        item.tier = 1;
+        dictOnlySet.delete(key);
+      }
+      if (item.topicCat) {
+        catMap.set(key, item.topicCat);
+      }
+
+      if (idxListByWord.has(key)) {
+        const positions = idxListByWord.get(key);
+        for (let p = 0; p < positions.length; p++) {
+          const pos = positions[p];
+          Object.assign(d.vocab[pos], item);
+          if (item.tier === 1) {
+            delete d.vocab[pos].dictOnly;
+          }
+        }
+        const latestObj = d.vocab[positions[positions.length - 1]];
+        vMap.set(key, latestObj);
+        persistentAdded.set(key, latestObj);
+      } else {
+        d.vocab.push(item);
+        idxListByWord.set(key, [d.vocab.length - 1]);
+        vMap.set(key, item);
+        persistentAdded.set(key, item);
+      }
+    }
+
+    window.__wiDataRevision = (window.__wiDataRevision || 0) + 1;
+
+    ["wi_wrongs_v2", "wi_stars_v2", "wi_master_stars_v5"].forEach(function(storageKey) {
+      try {
+        const raw = localStorage.getItem(storageKey);
+        if (!raw) return;
+        const list = JSON.parse(raw);
+        if (!Array.isArray(list)) return;
+        const cleaned = list.filter(function(it) {
+          if (!it || typeof it !== "object") return false;
+          const qid = String(it.id || "");
+          const m = qid.match(/^(?:voc|voc_ja2id|ctx::voc|abbr_ja|abbr_full)::(.+)$/i);
+          const w = (m ? m[1] : (it.w || it.ttsWord || "")).trim().toLowerCase();
+          return !newlyDictOnlyKeys.has(w);
+        });
+        if (cleaned.length !== list.length) {
+          localStorage.setItem(storageKey, JSON.stringify(cleaned));
+        }
+      } catch (err) {}
+    });
+
+    // -----------------------------------------------------------------
+    // 図解連動：beku（物質の三態 ＆ 状態変化サイクル SVG）
+    // -----------------------------------------------------------------
+    if (!document.getElementById("wi-vis-diag-beku-style")) {
+      const st = document.createElement("style");
+      st.id = "wi-vis-diag-beku-style";
+      st.textContent = `
+        #wi-vis-diag-beku {
+          margin: 0 0 11px 0;
+          padding: 11px 12px;
+          background: #f5fbf8;
+          border: 1px solid #cfe3d8;
+          border-radius: 10px;
+          color: #142129;
+          font-size: 0.8rem;
+          line-height: 1.38;
+        }
+        #wi-vis-diag-beku .bk-title {
+          font-size: 0.75rem;
+          font-weight: 700;
+          color: #0f766e;
+          margin-bottom: 8px;
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          gap: 6px;
+        }
+        #wi-vis-diag-beku .bk-sub {
+          font-size: 0.69rem;
+          font-weight: 500;
+          color: #64748b;
+        }
+        #wi-vis-diag-beku .bk-svg-wrap {
+          background: #ffffff;
+          border: 1px solid #d9eae2;
+          border-radius: 8px;
+          padding: 6px;
+          overflow: hidden;
+        }
+        #wi-vis-diag-beku .bk-svg-wrap svg {
+          display: block;
+          width: 100%;
+          height: auto;
+        }
+      `;
+      document.head.appendChild(st);
+    }
+
+    function renderBekuMatterStatesHtml() {
+      return `
+        <div class="bk-title"><span>物質の三態 ＆ 状態変化サイクル</span><span class="bk-sub">固体(padat/beku) ⇄ 液体(cair) ⇄ 気体(gas/uap)</span></div>
+        <div class="bk-svg-wrap">
+          <svg viewBox="0 0 430 144">
+            <rect x="16" y="42" width="96" height="58" rx="9" fill="#ccfbf1" stroke="#0f766e" stroke-width="2.4"/>
+            <text x="64" y="65" text-anchor="middle" font-size="12" font-weight="800" fill="#b91c1c">padat / beku</text>
+            <text x="64" y="83" text-anchor="middle" font-size="9.6" fill="#0f766e">固体・凍った状態</text>
+
+            <rect x="167" y="42" width="96" height="58" rx="9" fill="#f8fafc" stroke="#64748b" stroke-width="1.6"/>
+            <text x="215" y="67" text-anchor="middle" font-size="12.5" font-weight="800" fill="#142129">cair</text>
+            <text x="215" y="84" text-anchor="middle" font-size="10" fill="#475569">液体（水など）</text>
+
+            <rect x="318" y="42" width="96" height="58" rx="9" fill="#f8fafc" stroke="#64748b" stroke-width="1.6"/>
+            <text x="366" y="67" text-anchor="middle" font-size="12.5" font-weight="800" fill="#142129">gas / uap</text>
+            <text x="366" y="84" text-anchor="middle" font-size="10" fill="#475569">気体・蒸気</text>
+
+            <path d="M114,56 L163,56" stroke="#dc2626" stroke-width="2.2"/>
+            <polygon points="165,56 158,52 158,60" fill="#dc2626"/>
+            <text x="139" y="34" text-anchor="middle" font-size="10.2" font-weight="700" fill="#0f766e">mencair</text>
+            <text x="139" y="46" text-anchor="middle" font-size="8.8" fill="#64748b">溶ける(加熱)</text>
+
+            <path d="M165,86 L116,86" stroke="#0284c7" stroke-width="2.6"/>
+            <polygon points="114,86 121,82 121,90" fill="#0284c7"/>
+            <text x="139" y="106" text-anchor="middle" font-size="10.5" font-weight="800" fill="#b91c1c">membeku (beku)</text>
+            <text x="139" y="118" text-anchor="middle" font-size="8.8" fill="#b91c1c">凍る・凍結(冷却)</text>
+
+            <path d="M265,56 L314,56" stroke="#dc2626" stroke-width="2.2"/>
+            <polygon points="316,56 309,52 309,60" fill="#dc2626"/>
+            <text x="290" y="34" text-anchor="middle" font-size="10.2" font-weight="700" fill="#0f766e">menguap</text>
+            <text x="290" y="46" text-anchor="middle" font-size="8.8" fill="#64748b">蒸発する</text>
+
+            <path d="M316,86 L267,86" stroke="#0284c7" stroke-width="2.2"/>
+            <polygon points="265,86 272,82 272,90" fill="#0284c7"/>
+            <text x="290" y="106" text-anchor="middle" font-size="10.2" font-weight="700" fill="#0f766e">mengembun</text>
+            <text x="290" y="118" text-anchor="middle" font-size="8.8" fill="#64748b">結露する</text>
+          </svg>
+        </div>`;
+    }
+
+    function syncBekuDiagram() {
+      const dBox = document.getElementById("dict-detail-box");
+      if (!dBox) return;
+      const headSpan = dBox.querySelector("span");
+      const hw = headSpan ? headSpan.textContent.trim().toLowerCase() : "";
+      const existing = dBox.querySelector("#wi-vis-diag-beku");
+
+      if (hw !== "beku") {
+        if (existing) existing.remove();
+        return;
+      }
+      if (existing && existing.getAttribute("data-bk-hw") === hw) return;
+      if (existing) existing.remove();
+
+      const wrap = document.createElement("div");
+      wrap.id = "wi-vis-diag-beku";
+      wrap.setAttribute("data-bk-hw", hw);
+      wrap.innerHTML = renderBekuMatterStatesHtml();
+
+      const amberCard = dBox.querySelector(".exp-sec-card.amber");
+      if (amberCard) {
+        const contentEl = amberCard.querySelector(".exp-sec-content");
+        if (contentEl) amberCard.insertBefore(wrap, contentEl);
+        else amberCard.prepend(wrap);
+      } else {
+        const secContainer = dBox.querySelector(".exp-sec-card") && dBox.querySelector(".exp-sec-card").parentElement;
+        if (secContainer) secContainer.appendChild(wrap);
+      }
+    }
+
+    function bootBekuDiagram() {
+      const dBox = document.getElementById("dict-detail-box");
+      if (dBox && !dBox.__wiBekuDiagObs) {
+        dBox.__wiBekuDiagObs = true;
+        new MutationObserver(syncBekuDiagram).observe(dBox, { childList: true, subtree: true });
+        syncBekuDiagram();
+      }
+    }
+
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", function() { setTimeout(bootBekuDiagram, 180); });
+    } else {
+      setTimeout(bootBekuDiagram, 180);
+    }
+  } catch (e) {
+    console.error("WhatsIndo 36-word pack error:", e);
+  }
+})();
+/* =====================================================================
+   WhatsIndo ご指名38語 追加・強化パック（分野・スラング完全分類版）
+   - 出題対象（5語・tier: 1）：penengah, bertawakal, revitalisasi,
+       deg-degan（💬 スラング・口語）, sumpah ya（💬 スラング・口語）
+   - 辞書専用（33語・dictOnly: true, tier: 3）：berlantun, neto, perekam,
+       rekam, inisiator, inisiasi, penobatan, peleburan, pembabatan,
+       pengeroyokan, tegur, air liur, tawakal, mengikhtiarkan, pengoperasian,
+       keagungan（標準綴り補正）, keharuan, haru biru, kecanggungan,
+       swastanisasi, privatisasi, penglaris, keawetan, kehigienisan,
+       kemakluman, menghebohkan, kehebohan, partikular,
+       melangkahkan（標準綴り補正）, kepenatan, kesakralan, menghalalkan,
+       detik-detik
+   - 記号ゼロ・文字バグゼロ・try-catch完全保護
+   ===================================================================== */
+(function() {
+  try {
+    const d = window.WHATSINDO_EXTERNAL_DATA;
+    if (!d || !Array.isArray(d.vocab)) return;
+
+    const dictOnlySet     = window.__wiDictOnlySet || (window.__wiDictOnlySet = new Set());
+    const persistentAdded = window.__wiPersistentAddedVocab || (window.__wiPersistentAddedVocab = new Map());
+    const vMap            = window.__wiMasterVocabMap || (window.__wiMasterVocabMap = new Map());
+    const catMap          = window.__WI_V5_VCAT || (window.__WI_V5_VCAT = new Map());
+
+    const NEW_ITEMS_38 = [
+      // ==================== 出題対象（5語・tier: 1） ====================
+      {
+        "p": "n",
+        "w": "penengah",
+        "r": "tengah",
+        "tier": 1,
+        "topicCat": "⚖️ 政治・法律・社会",
+        "m": "仲介者、調停役、仲裁人（対立する双方の間に入って和解へ導く人・国＝mediator / juru damai）",
+        "ex": "Indonesia sering dipercaya berperan sebagai penengah dalam upaya penyelesaian konflik diplomatik di kawasan Asia Tenggara.",
+        "tr": "インドネシアは、東南アジア地域の外交紛争の解決に向けた取り組みにおいて、しばしば仲介役（調停者）としての役割を託されている。",
+        "note": "■ 語構成：\n・peN- + tengah（真ん中・中央：t が鼻音化して n）。対立するAとBの「真ん中に入る人」から仲介者・調停役を表す。\n■ よく使うコロケーション：\n・berperan / bertindak sebagai penengah（仲介役・調停者として動く）\n・pihak penengah（仲介者側、第三者調停機関）\n■ 関連語ファミリー：\n・tengah（中央、最中）／ menengahi（動詞：仲介する、仲裁する、間に入る）\n・jalan tengah（慣用句：妥協案、折衷案）／ menengah（中級の、中間の）"
+      },
+      {
+        "p": "v",
+        "w": "bertawakal",
+        "r": "tawakal",
+        "tier": 1,
+        "topicCat": "🏥 健康・身体・感情",
+        "m": "（最大限の努力と祈りを尽くした上で）最終結果を神（アッラー）に委ねる、人事を尽くして天命を待つ",
+        "ex": "Setelah belajar sungguh-sungguh dan mengerjakan soal sebaik mungkin, kini saatnya kita berdoa dan bertawakal kepada Tuhan.",
+        "tr": "懸命に勉強し精一杯問題を解き終えた今こそ、私たちは祈って神に結果を委ねる（人事を尽くして天命を待つ）時だ。",
+        "note": "■ 語構成・インドネシア人の価値観：\n・ber- + tawakal（神への信頼・委ね）。前置詞は kepada（bertawakal kepada Allah / Tuhan）を伴う。\n・単なる丸投げや諦めではなく、「ikhtiar（最大限の努力・工夫）➔ doa（祈り）➔ tawakal（神に委ねる）」の3点セットで語られる重要な美徳。\n■ 関連語ファミリー：\n・tawakal（名詞・形容詞的：神に委ねる心、タワカル）\n・ikhtiar（努力・方策）／ berikhtiar（努力する）／ mengikhtiarkan（〜のために手を尽くす）"
+      },
+      {
+        "p": "n",
+        "w": "revitalisasi",
+        "r": "revitalisasi",
+        "tier": 1,
+        "topicCat": "⚖️ 政治・法律・社会",
+        "m": "再活性化、再生事業、リニューアル整備（老朽化した市場・駅・歴史地区・河川・伝統文化などを改修し活気を取り戻すこと）",
+        "ex": "Program revitalisasi pasar tradisional di pusat kota berhasil membuat lingkungan berbelanja menjadi lebih bersih, tertata, dan nyaman.",
+        "tr": "都心部の伝統市場の再活性化（リニューアル）事業は、買い物環境をより清潔で整然と快適なものにすることに成功した。",
+        "note": "■ 語源・用法：\n・re-（再び）＋ vital（生命力のある・不可欠な）＋ -isasi（〜化）。単なる修繕（perbaikan）ではなく、機能・景観・経済的活力を丸ごと蘇らせる大規模な再生事業を指す。\n■ よく使うコロケーション：\n・revitalisasi pasar tradisional / stasiun / terminal（伝統市場・駅・バスターミナルの再生整備）\n・revitalisasi kawasan kota tua / cagar budaya（旧市街・文化財エリアの再活性化）\n・revitalisasi bahasa daerah（地方言語の復興・活性化）\n■ 関連語：\n・merevitalisasi（動詞：再活性化する、再生させる）／ vital（不可欠な、極めて重要な）"
+      },
+      {
+        "p": "a",
+        "w": "deg-degan",
+        "r": "deg",
+        "tier": 1,
+        "isSlang": true,
+        "topicCat": "💬 スラング・口語",
+        "m": "（緊張・期待・不安・恋などで心臓が）ドキドキする、ハラハラする、胸が高鳴る（標準語は berdebar-debar）",
+        "ex": "Gue langsung deg-degan banget pas mau buka halaman pengumuman hasil ujian masuk universitas tadi pagi.",
+        "tr": "今朝、大学入試の合格発表ページを開こうとした瞬間、めちゃくちゃドキドキしたよ。",
+        "note": "■ 語構成・ニュアンス：\n・心臓の鼓動音を表す擬音語「deg（ドクン）」の畳語＋接尾辞 -an。試験発表・面接・告白・ホラー映画など、緊張やワクワクで胸が鳴る場面で日常会話に超頻出する口語表現。\n■ よく使うコロケーション：\n・deg-degan parah / banget（めちゃくちゃドキドキする）\n・bikin deg-degan（ハラハラさせる、ドキドキさせる）\n■ 標準語との対応：\n・berdebar / berdebar-debar（書き言葉・標準語：胸が高鳴る、鼓動する）\n・関連語：gugup（緊張する）／ kegugupan（緊張）／ grogi（口語：あがる）"
+      },
+      {
+        "p": "other",
+        "w": "sumpah ya",
+        "r": "sumpah",
+        "tier": 1,
+        "isSlang": true,
+        "topicCat": "💬 スラング・口語",
+        "m": "マジでさぁ、本当にさぁ、誓って言うけど（話の冒頭で強い感情・驚き・呆れ・本音を強調して切り出す口語スラング）",
+        "ex": "Sumpah ya, antrean di kafe baru itu panjang banget sampai gue nunggu hampir satu jam cuma buat beli es kopi.",
+        "tr": "マジでさぁ、あの新しいカフェの行列が長すぎて、アイスコーヒー買うためだけに1時間近く待ったんだよ。",
+        "note": "■ 語構成・リアルな使い方：\n・sumpah（誓い・誓って）＋終助詞 ya（〜だよね・〜さぁ）。友達同士のWhatsAppや会話で「マジで聞いてよ」「本気でヤバいんだけど」と感情を込めて切り出す定番フレーズ。\n■ バリエーション：\n・Sumpah demi apa?!（マジで？！何に誓って本当なの？！＝強い驚き）\n・Sumpah enak banget!（マジで超うまい！）\n・Sumpah dah / Sumpah deh（マジでもう勘弁して・本当にそうなんだよ）\n■ 標準語での本来の意味：\n・sumpah（名詞：宣誓、誓い：Sumpah Pemuda＝青年の誓い、mengambil sumpah＝宣誓を行う）／ bersumpah（誓う）"
+      },
+
+      // ==================== 辞書専用（33語・dictOnly: true, tier: 3） ====================
+      {
+        "p": "v",
+        "w": "berlantun",
+        "r": "lantun",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "🏠 日常・生活・移動",
+        "m": "（歌声・音楽・詩・聖句の朗誦などが）心地よく響き渡る、朗々と流れる",
+        "ex": "Alunan melodi angklung berlantun lembut memenuhi ruang konser sehingga membuat seluruh penonton terpukau.",
+        "tr": "アンクルンの旋律がコンサートホールいっぱいに優しく響き渡り、観客全員を魅了した。",
+        "note": "■ 語構成・自動詞と他動詞の区別：\n・ber- + lantun（自動詞：音楽や声が自ら響く・流れる）。\n・melantunkan（他動詞：人が歌・詩・聖句を朗々と歌い上げる・朗唱する）。\n■ 関連語ファミリー：\n・lantunan（名詞：朗々とした響き、調べ、朗唱：lantunan doa / ayat suci / lagu）\n・melantunkan（他動詞：朗唱する、歌い上げる）"
+      },
+      {
+        "p": "n",
+        "w": "neto",
+        "r": "neto",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "💼 仕事・経済・買い物",
+        "m": "①正味重量、ネット重量（容器や包装の重さ［tara］を除いた中身だけの重さ） ②純額、手取り額（penghasilan neto＝手取り収入・純利益）",
+        "ex": "Pada kemasan beras tersebut tertera berat neto sebesar lima kilogram, tidak termasuk berat karungnya.",
+        "tr": "その米のパッケージには、袋の重さを含まない正味重量が5キログラムと記載されている。",
+        "note": "■ 綴りと計量3点セット：\n・KBBI標準綴りは t が1つの『neto』（食品袋などで netto とも書かれるが標準語は neto）。\n・総重量 bruto（グロス） − 風袋 tara（容器・包装の重さ） ＝ 正味重量 neto（ネット）。\n■ よく使うコロケーション：\n・berat neto / bobot neto（正味重量）\n・penghasilan neto / laba neto（手取り収入／純利益 ⇔ bruto＝総収入・グロス）\n■ 関連語：\n・tara（風袋・容器の重さ）／ bruto（総重量、総額：PDB＝Produk Domestik Bruto）"
+      },
+      {
+        "p": "n",
+        "w": "perekam",
+        "r": "rekam",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "🎓 教育・学術・IT",
+        "m": "①録音機、レコーダー、録画装置（alat perekam suara / video） ②録音・録画を行う人、記録担当者",
+        "ex": "Wartawan itu menyalakan alat perekam suara di atas meja sebelum memulai sesi wawancara dengan narasumber.",
+        "tr": "その記者は、取材対象者とのインタビューを始める前にテーブルの上のボイスレコーダーの電源を入れた。",
+        "note": "■ 語構成：\n・peN- + rekam（記録する・録音する）。機器（〜レコーダー）と人物（記録者）の両方を指す。\n■ よく使うコロケーション：\n・alat perekam suara（ボイスレコーダー、録音機）\n・kamera perekam（ビデオカメラ、ドライブレコーダー）／ perekam layar（画面録画ツール）\n■ 関連語ファミリー：\n・rekam（語幹：録音・記録）／ merekam（録音・録画・記録する）／ rekaman（録音・録画データ）\n・rekam jejak（経歴・実績）／ rekam medis（診療記録・カルテ）"
+      },
+      {
+        "p": "v",
+        "w": "rekam",
+        "r": "rekam",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "🎓 教育・学術・IT",
+        "m": "①（音声・映像・データなどを）録音する、録画する、記録する（語幹：merekam / direkam） ②記録、痕跡（rekam jejak＝経歴・実績、rekam medis＝カルテ）",
+        "ex": "Data sidik jari dan foto warga perlu kita rekam terlebih dahulu untuk penerbitan kartu tanda penduduk elektronik.",
+        "tr": "電子住民登録証（e-KTP）の発行のため、住民の指紋データと写真をまず私たちが記録（登録）する必要がある。",
+        "note": "■ 語幹としての重要複合語：\n・単独では命令形・1/2人称受動態（kita rekam）や名詞複合語の前半として頻出する。\n■ よく使うコロケーション：\n・rekam jejak（経歴、実績、これまでの歩み：track record）\n・rekam medis（カルテ、診療記録）／ rekam data biometrik（生体データの登録・記録）\n■ 関連語ファミリー：\n・merekam（録音・録画・記録する）／ rekaman（録音・録画データ）／ perekam（レコーダー、記録者）／ perekaman（録音・録画・データ登録作業）"
+      },
+      {
+        "p": "n",
+        "w": "inisiator",
+        "r": "inisiasi",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "💼 仕事・経済・買い物",
+        "m": "発起人、提唱者、主導者、言い出しっぺ（新しい計画・運動・制度を最初に立ち上げた人物＝pemrakarsa / penggagas）",
+        "ex": "Ia dikenal sebagai inisiator gerakan bank sampah di kampungnya yang kini telah diikuti oleh puluhan kelurahan lain.",
+        "tr": "彼は自分の町でごみ銀行運動を立ち上げた発起人として知られており、その活動は今や他の数十の町内へと広がっている。",
+        "note": "■ 語法・類義語：\n・プロジェクト・社会運動・法案・イベントなどの「最初の立ち上げ役・仕掛け人」を指す報道・ビジネス語。\n■ 関連語ファミリー＆類義語：\n・inisiasi（開始、発足、加入儀式）／ menginisiasi（〜を発起する、開始・主導する）\n・inisiatif（自発性、主導権、イニシアチブ：berinisiatif＝自ら進んで動く）\n・類義語：pemrakarsa（発起人）／ penggagas（発案者）／ pelopor（先駆者）"
+      },
+      {
+        "p": "n",
+        "w": "inisiasi",
+        "r": "inisiasi",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "💼 仕事・経済・買い物",
+        "m": "①開始、発足、最初の取り組み（＝pemrakarsaan） ②（組織・大学・伝統社会への）加入儀式、入門式、イニシエーション ③医療：初回授乳（inisiasi menyusu dini＝IMD）",
+        "ex": "Inisiasi program beasiswa daerah tersebut berawal dari kepedulian para alumni terhadap pendidikan generasi muda.",
+        "tr": "その地方奨学金プログラムの発足（開始）は、若い世代の教育に対する卒業生たちの関心から始まった。",
+        "note": "■ 意味の広がり：\n・政策・事業を「始めること（開始・立ち上げ）」に加え、文化人類学・大学生活の「加入儀式（入門式）」、さらにインドネシアの保健・医療分野では出産直後の早期母子接触・初回授乳『Inisiasi Menyusu Dini (IMD)』としても非常によく登場する。\n■ 関連語ファミリー：\n・menginisiasi（〜を開始する、発起する）／ inisiator（発起人、提唱者）／ inisiatif（イニシアチブ、自発的行動）"
+      },
+      {
+        "p": "n",
+        "w": "penobatan",
+        "r": "nobat",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "⚖️ 政治・法律・社会",
+        "m": "①（王・スルタン・首長などの）戴冠式、即位式、就任式 ②（王者・代表・名誉称号などの）公式認定、授与（penobatan juara / gelar）",
+        "ex": "Upacara penobatan sultan baru di keraton itu berlangsung khidmat dan dihadiri oleh berbagai tokoh adat dari seluruh daerah.",
+        "tr": "その王宮での新スルタンの即位式（戴冠式）は厳粛に執り行われ、各地から様々な伝統的有力者が参列した。",
+        "note": "■ 語構成：\n・peN- + nobat（本来は王の即位式で打ち鳴らす大太鼓＝楽器名）+ -an。転じて王の「即位・戴冠」、現代ではスポーツの「王者決定・表彰」や観光地・都市への「称号授与」にも広く使う。\n■ よく使うコロケーション：\n・upacara penobatan raja / sultan（国王・スルタンの戴冠式・即位式）\n・penobatan juara / gelar pahlawan nasional（王者の認定／国家英雄称号の授与）\n■ 関連語ファミリー：\n・menobatkan（〜を王位に就ける、〜を王者・代表として公式に認定する）／ dinobatkan sebagai ~（〜に選ばれる・認定される）"
+      },
+      {
+        "p": "n",
+        "w": "peleburan",
+        "r": "lebur",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "💼 仕事・経済・買い物",
+        "m": "①（金属・鉱石の）製錬、溶解（pabrik peleburan＝製錬所・スメルター） ②（企業・政党・機関・文化などの）合併、統合、融合 ③文法・音声：meN- 接辞での頭子音（k, p, t, s）の融合・脱落",
+        "ex": "Pembangunan fasilitas peleburan nikel di dalam negeri bertujuan untuk meningkatkan nilai tambah komoditas tambang sebelum diekspor.",
+        "tr": "国内でのニッケル製錬施設（スメルター）の建設は、輸出前に鉱物資源の付加価値を高めることを目的としている。",
+        "note": "■ 語構成・3大分野の用法：\n・pe- + lebur（溶ける・融合する）+ -an。\n・産業：pabrik peleburan logam / nikel（金属・ニッケル製錬所＝smelter：インドネシア資源下流化政策の最重要語！）\n・組織：peleburan kementerian / partai / perusahaan（省庁・政党・企業の統合・合併＝penggabungan）\n・言語学：peleburan bunyi / fonem（k, p, t, s が meN- と結合して消える音韻融合現象）\n■ 関連語ファミリー：\n・lebur（溶ける、跡形もなく砕ける）／ melebur（溶ける、合流・融合する）／ meleburkan（溶かす、統合・合併させる）"
+      },
+      {
+        "p": "n",
+        "w": "pembabatan",
+        "r": "babat",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "🌿 自然・天気・動植物",
+        "m": "①（森林・樹木・雑草などの）伐採、皆伐、刈り払い（pembabatan hutan） ②（比喩：悪習・不正・ライバルなどを）一掃すること",
+        "ex": "Pembabatan hutan secara liar di wilayah hulu sungai menjadi salah satu pemicu utama terjadinya banjir bandang dan tanah longsor.",
+        "tr": "河川上流域における違法な森林伐採は、鉄砲水と土砂崩れが発生する主な引き金の一つとなっている。",
+        "note": "■ 語構成：\n・peN- + babat（草木をなぎ倒して刈り払う）+ -an。環境ニュースでは森林の違法伐採（＝penebangan liar / pembalakan liar）と同義で頻繁に使われる。\n■ よく使うコロケーション：\n・pembabatan hutan liar（違法森林伐採）\n・pembabatan semak belukar（薮・雑草の刈り払い）\n■ 関連語ファミリー：\n・membabat（草木を刈り払う、森林を伐採する／比喩：ライバルを次々となぎ倒す、不正を一掃する：membabat habis）"
+      },
+      {
+        "p": "n",
+        "w": "pengeroyokan",
+        "r": "keroyok",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "⚖️ 政治・法律・社会",
+        "m": "（複数人で1人を取り囲んで襲う）集団暴行、袋叩き（kasus / aksi pengeroyokan）",
+        "ex": "Kepolisian telah menetapkan empat orang sebagai tersangka dalam kasus pengeroyokan terhadap seorang petugas parkir malam tadi.",
+        "tr": "警察は昨夜、駐車場係員1名に対する集団暴行事件において4名を容疑者として立件した。",
+        "note": "■ 語構成：\n・peN- + keroyok（大勢で取り囲んで殴る・襲う：k が鼻音化して ng）+ -an。事件・治安ニュースや刑法（KUHP）報道で日常的に目にする名詞。\n■ よく使うコロケーション：\n・kasus / tindak pidana pengeroyokan（集団暴行事件・罪）\n・korban pengeroyokan（集団暴行の被害者）\n■ 関連語ファミリー：\n・mengeroyok（大勢で1人を袋叩きにする・取り囲んで攻撃する）／ dikeroyok massa（群衆に袋叩きにされる）"
+      },
+      {
+        "p": "v",
+        "w": "tegur",
+        "r": "tegur",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "🏠 日常・生活・移動",
+        "m": "①（過ちや違反を）注意する、たしなめる、戒める（語幹：menegur / ditegur） ②（知人に）声をかける、挨拶を交わす（tegur sapa）",
+        "ex": "Budaya saling tegur sapa antarwarga membuat suasana kehidupan di lingkungan perumahan ini terasa sangat akrab dan hangat.",
+        "tr": "住民同士が互いに声をかけ合い挨拶を交わす文化のおかげで、この住宅街の暮らしの雰囲気はとても親しみやすく温かく感じられる。",
+        "note": "■ 2つのコア意味の整理：\n・①「挨拶する・親しく声をかける」（tegur sapa＝挨拶・声かけ、bertegur sapa＝挨拶を交わす）\n・②「マナー違反やミスを注意する・叱責する」（menegur＝注意する、teguran＝注意・警告・戒告処分）\n■ 関連語ファミリー：\n・menegur（注意する／声をかける）／ teguran（注意、警告：teguran tertulis＝書面による戒告）\n・bertegur sapa（お互いに挨拶を交わす、口をきく）"
+      },
+      {
+        "p": "n",
+        "w": "air liur",
+        "r": "air",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "🏥 健康・身体・感情",
+        "m": "唾液、よだれ（＝air ludah。比喩で「食欲をそそられること」：menerbitkan air liur）",
+        "ex": "Aroma bumbu rendang yang sedang dimasak di dapur itu begitu harum hingga membuat air liur menetes.",
+        "tr": "台所で煮込まれているルンダンのスパイスの香りがとても芳ばしく、思わずよだれが出そうになる。",
+        "note": "■ 語法・コロケーション：\n・医学・日常の「唾液（saliva）」のほか、美味しい料理を見て「よだれが出るほど美味しそう」という表現でよく使われる。\n・kelenjar air liur（唾液腺）／ menelan air liur（ごくりと唾を飲み込む＝羨ましがる・美味しそうに見つめる）\n・menerbitkan / mengundang air liur（よだれを誘う、食欲をそそる）\n■ 関連語：\n・liur（よだれ、唾液）／ berliur（よだれを垂らす）／ ludah / air ludah（つば、唾液）"
+      },
+      {
+        "p": "n",
+        "w": "tawakal",
+        "r": "tawakal",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "🏥 健康・身体・感情",
+        "m": "タワカル、人事を尽くして天命を待つ心（最大限の努力［ikhtiar］と祈り［doa］を尽くした上で最終結果を神に委ねる信頼の姿勢）",
+        "ex": "Setelah berusaha keras dan berdoa menjelang ujian, kita tinggal bersikap tawakal dan menerima hasilnya dengan lapang dada.",
+        "tr": "試験に向けて懸命に努力して祈ったあとは、タワカル（神に委ねる心）を持って広い心で結果を受け入れるだけだ。",
+        "note": "■ インドネシア人の人生観・3点セット：\n・ikhtiar（イクティアル）：人間としての最大限の努力・工夫\n・doa（ドア）：神への祈り\n・tawakal（タワカル）：努力と祈りの上で最終結果を神に委ねる心\n■ 関連語ファミリー：\n・bertawakal（動詞：神に結果を委ねる：bertawakal kepada Tuhan / Allah）\n・mengikhtiarkan（〜のために手を尽くす、工夫して努力する）"
+      },
+      {
+        "p": "v",
+        "w": "mengikhtiarkan",
+        "r": "ikhtiar",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "🏠 日常・生活・移動",
+        "m": "（目標達成や問題解決のために）手を尽くす、工夫して努力する、何とか手配・調達しようとする（＝mengusahakan / mengupayakan）",
+        "ex": "Pemerintah desa terus mengikhtiarkan bantuan bibit unggul dan perbaikan saluran irigasi bagi para petani yang terdampak kekeringan.",
+        "tr": "村役場は干ばつの影響を受けた農家のため、優良種子の支援と灌漑水路の改修を手配しようと手を尽くし続けている。",
+        "note": "■ 語構成・自動詞との違い：\n・meng- + ikhtiar（努力・工夫・方策）+ -kan（後ろに直接目的語をとる他動詞）。\n・berikhtiar（自動詞：努力する、手段を講じる）⇔ mengikhtiarkan（他動詞：〜を実現・調達しようと手を尽くす）。\n■ 関連語ファミリー＆類義語：\n・ikhtiar（努力、方策、自由選択）／ berikhtiar（努力する）\n・類義語：mengupayakan（〜のために力を尽くす）／ mengusahakan（〜を手配・努力する）"
+      },
+      {
+        "p": "n",
+        "w": "pengoperasian",
+        "r": "operasi",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "💼 仕事・経済・買い物",
+        "m": "（鉄道・空港・機械・システム・施設などの）運用、稼働、運行、操作",
+        "ex": "Pengoperasian jalur kereta api baru itu diharapkan dapat memangkas waktu tempuh antarwilayah hingga separuhnya.",
+        "tr": "その新しい鉄道路線の運行（稼働）により、地域間の所要時間が半分に短縮されることが期待されている。",
+        "note": "■ 語構成：\n・peN- + operasi（運転・運用・操作）+ -an（他動詞 mengoperasikan に対応する行為名詞）。インフラ・交通・IT・工場のニュースで頻出。\n■ よく使うコロケーション：\n・pengoperasian kereta / bandara / pelabuhan（列車・空港・港湾の運行・運用）\n・pengoperasian mesin / sistem digital（機械・デジタルシステムの操作・稼働）\n■ 関連語ファミリー：\n・operasi（①運用・作戦 ②手術）／ beroperasi（自動詞：稼働する、営業・運行している）\n・mengoperasikan（他動詞：操作する、運行・稼働させる）／ operasional（運用の、業務上の：biaya operasional＝運営費）"
+      },
+      {
+        "p": "n",
+        "w": "keagungan",
+        "r": "agung",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "⚖️ 政治・法律・社会",
+        "m": "偉大さ、壮大さ、威厳、気高さ、崇高さ（keagungan Tuhan / alam / budaya）",
+        "ex": "Arsitektur Candi Borobudur yang megah mencerminkan keagungan peradaban Nusantara pada masa lampau.",
+        "tr": "壮麗なボロブドゥール寺院の建築は、往時のヌサンタラ文明の偉大さ（壮大さ）を映し出している。",
+        "note": "■ 語構成・綴り注意：\n・ke- + agung（偉大な、崇高な、最高の）+ -an。標準綴りは『keagungan』（ng の後に余分な n は入らない）。\n■ よく使うコロケーション：\n・keagungan Tuhan / Sang Pencipta（神・創造主の偉大さ）\n・keagungan alam / sejarah / budaya（自然・歴史・文化の壮大さ・気高さ）\n■ 関連語ファミリー：\n・agung（偉大な、崇高な：Mahkamah Agung＝最高裁判所、Jaksa Agung＝検事総長）\n・mengagungkan（崇める、称える、極端に持ち上げる）"
+      },
+      {
+        "p": "n",
+        "w": "keharuan",
+        "r": "haru",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "🏥 健康・身体・感情",
+        "m": "深い感動、胸がいっぱいになる思い、感無量（suasana penuh keharuan）",
+        "ex": "Tangis bahagia dan rasa keharuan menyelimuti ruang pertemuan saat keluarga yang lama terpisah itu akhirnya kembali bersua.",
+        "tr": "長らく離れ離れになっていた家族がついに再会した瞬間、喜びの涙と深い感動が会場を包み込んだ。",
+        "note": "■ 語構成：\n・ke- + haru（胸を打たれて感動する・しんみりする）+ -an（抽象名詞）。\n■ よく使うコロケーション：\n・suasana penuh keharuan（深い感動に包まれた雰囲気）\n・tidak mampu menahan rasa keharuan（こみ上げる感動を抑えきれない）\n■ 関連語ファミリー：\n・haru（感動、感慨）／ terharu（感動する、胸を打たれる）／ mengharukan（感動させる、涙を誘う）\n・haru biru（感極まった思い／古義：大混乱・騒乱）"
+      },
+      {
+        "p": "a",
+        "w": "haru biru",
+        "r": "haru",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "🏥 健康・身体・感情",
+        "m": "①（悲喜こもごもで）感無量の、胸が張り裂けそうなほど感極まった ②（本来の古義・辞書第1義）大騒ぎの、騒然とした、大混乱の（＝huru-hara / kacau-balau）",
+        "ex": "Upacara pelepasan para lulusan berlangsung penuh haru biru ketika mereka saling berpelukan dan mengenang masa belajar bersama.",
+        "tr": "卒業生たちが互いに抱き合い共に学んだ日々を振り返ったとき、卒業式は深い感慨と感動（感無量）に包まれた。",
+        "note": "■ 2つの意味のギャップに注意：\n・現代インドネシア語の日常・記事では、haru（感動）に引き寄せられて「悲しみと喜びが入り混じった深い感動・感無量（penuh haru biru）」の意味で圧倒的によく使われる。\n・一方、KBBIの本来の第1義は「大騒ぎ・騒乱・大混乱（kerusuhan / huru-hara）」であるため、古典や硬い文章を読む際は文脈で見分けることが大切。\n■ 関連語：\n・haru / keharuan（感動）／ terharu（感動する）／ huru-hara（騒乱、大騒動）"
+      },
+      {
+        "p": "n",
+        "w": "kecanggungan",
+        "r": "canggung",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "🏥 健康・身体・感情",
+        "m": "ぎこちなさ、気まずさ、不自然さ、不慣れな様子（mencairkan kecanggungan＝気まずさを和らげる）",
+        "ex": "Candaan ringan dari pemandu acara berhasil mencairkan kecanggungan di antara para peserta yang baru pertama kali bertemu.",
+        "tr": "司会者のちょっとした冗談のおかげで、初対面の参加者たちの間に漂っていたぎこちなさ（気まずさ）がうまく和らいだ。",
+        "note": "■ 語構成：\n・ke- + canggung（ぎこちない、気まずい、不器用な・不慣れな）+ -an。\n■ よく使うコロケーション：\n・mencairkan / menghilangkan kecanggungan（気まずさ・ぎこちなさを和らげる・解消する）\n・merasa ada kecanggungan（どこか気まずさを感じる）\n■ 関連語・対義語：\n・canggung（形容詞：ぎこちない、気まずい、不慣れな）\n・対義語：keluwesan（しなやかさ、柔軟さ、社交の巧みさ）／ keakraban（親しみやすさ）"
+      },
+      {
+        "p": "n",
+        "w": "swastanisasi",
+        "r": "swasta",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "💼 仕事・経済・買い物",
+        "m": "民営化（国営企業や公的事業の所有・経営を民間企業へ移管・売却すること＝privatisasi）",
+        "ex": "Rencana swastanisasi sebagian layanan pengelolaan air bersih menuai beragam tanggapan dari kalangan ekonom dan masyarakat.",
+        "tr": "上水管理サービスの一部の民営化計画は、経済学者や市民の間から様々な反応（賛否）を引き起こした。",
+        "note": "■ 語構成・類義語：\n・swasta（民間の、私立の）＋ -nisasi（〜化）。国営（BUMN）から民間へ移す「民営化」を表す経済・政治ニュースの定番語。\n■ 関連語＆対義語：\n・swasta（民間の：perusahaan swasta＝民間企業、universitas swasta＝私立大学）\n・類義語：privatisasi（民営化：特に国営企業の株式売却・IPOを含む経済用語）\n・対義語：nasionalisasi（国有化）"
+      },
+      {
+        "p": "n",
+        "w": "privatisasi",
+        "r": "privat",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "💼 仕事・経済・買い物",
+        "m": "民営化、民間移管（国営企業 BUMN の株式売却や公的インフラの経営権を民間部門へ移行すること＝swastanisasi）",
+        "ex": "Kebijakan privatisasi beberapa badan usaha milik negara ditempuh pemerintah guna meningkatkan efisiensi kinerja serta menarik investasi baru.",
+        "tr": "複数の国営企業の民営化政策は、業績の効率性を高めるとともに新たな投資を呼び込むために政府によって講じられた。",
+        "note": "■ 用法・swastanisasi との使い分け：\n・英語 privatization 由来。インドネシアの法律（UU BUMN）や経済報道では、国営企業の株式公開・売却による民営化に『privatisasi BUMN』が公式用語として使われる。\n■ よく使うコロケーション：\n・privatisasi BUMN（国営企業の民営化）\n・privatisasi sektor publik / energi（公共・エネルギー部門の民営化）\n■ 関連語・対義語：\n・類義語：swastanisasi（民営化）／ 対義語：nasionalisasi（国有化）"
+      },
+      {
+        "p": "n",
+        "w": "penglaris",
+        "r": "laris",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "💼 仕事・経済・買い物",
+        "m": "①商売繁盛をもたらすもの、縁起物、客を呼び込む決め手（標準語形は pelaris） ②（インドネシアの民間信仰・都市伝説で）食堂や店を繁盛させるための呪術・お守り（ilmu penglaris）",
+        "ex": "Pelayanan yang ramah dan cita rasa masakan yang konsisten sebenarnya sudah cukup menjadi penglaris alami bagi sebuah rumah makan.",
+        "tr": "親切な接客と安定した料理の味こそが、本来レストランにとって十分な自然の商売繁盛の秘訣（客寄せの決め手）になる。",
+        "note": "■ 綴りとインドネシア文化背景：\n・KBBIの標準語形は『pelaris』だが、日常会話・SNS・怪談・ニュースでは鼻音が入った『penglaris』が圧倒的に広く使われる。\n・インドネシアの日常やホラー話題では「あそこの屋台、異常に行列できてるけど penglaris（呪術的な客寄せ魔術）使ってるんじゃ…？」という都市伝説トークの超定番語でもある。\n■ 関連語ファミリー：\n・laris / laris manis（飛ぶように売れる、大繁盛する）／ terlaris（ベストセラーの、一番売れている）"
+      },
+      {
+        "p": "n",
+        "w": "keawetan",
+        "r": "awet",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "🏠 日常・生活・移動",
+        "m": "長持ちすること、耐久性、日持ちの良さ、保存性（keawetan produk / makanan / bangunan）",
+        "ex": "Selain memperhatikan desainnya, konsumen juga mempertimbangkan keawetan bahan sebelum membeli peralatan rumah tangga.",
+        "tr": "消費者はデザインに目を向けるだけでなく、家庭用品を購入する前に素材の耐久性（長持ちするか）も考慮する。",
+        "note": "■ 語構成：\n・ke- + awet（長持ちする、丈夫な、若々しく老けない：awet muda＝若々しい）+ -an。\n■ よく使うコロケーション：\n・keawetan baterai / mesin / produk（バッテリー・機械・製品の持ちの良さ・耐久性）\n・keawetan bahan makanan（食材の日持ち・保存性）\n■ 関連語ファミリー：\n・awet（長持ちする、丈夫な）／ mengawetkan（保存加工する、防腐処理する）／ pengawet（保存料、防腐剤：tanpa bahan pengawet＝保存料無添加）／ pengawetan（保存処理）"
+      },
+      {
+        "p": "n",
+        "w": "kehigienisan",
+        "r": "higienis",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "🏥 健康・身体・感情",
+        "m": "衛生状態、衛生的であること、清潔さ（＝kebersihan / higienitas）",
+        "ex": "Pengelola kantin sekolah wajib menjaga kehigienisan peralatan masak dan bahan pangan agar kesehatan para siswa tetap terlindungi.",
+        "tr": "学校食堂の管理者は、生徒たちの健康がしっかり守られるよう、調理器具と食材の衛生状態を保つ義務がある。",
+        "note": "■ 語構成：\n・ke- + higienis（衛生的な、清潔な）+ -an。飲食店・食品工場・医療現場・公衆衛生のニュースで頻出する名詞。\n■ よく使うコロケーション：\n・menjaga kehigienisan makanan / dapur（食品・厨房の衛生を保つ）\n・standar kehigienisan（衛生基準）\n■ 関連語＆類義語：\n・higienis（形容詞：衛生的な）／ higienitas（衛生性）／ kebersihan（清潔さ）／ sanitasi（公衆衛生設備・サニテーション）"
+      },
+      {
+        "p": "n",
+        "w": "kemakluman",
+        "r": "maklum",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "💼 仕事・経済・買い物",
+        "m": "ご理解、ご了承、ご賢察（公式のお知らせ・謝罪文・公文書の結びで最頻出する丁寧語）",
+        "ex": "Demikian pemberitahuan mengenai penyesuaian jam layanan ini kami sampaikan; atas perhatian dan kemaklumannya, kami ucapkan terima kasih.",
+        "tr": "以上、営業時間変更のお知らせをお伝えいたします。皆様のご留意とご了承のほど、よろしくお願い申し上げます。",
+        "note": "■ 語構成・ビジネス＆公文書の黄金フレーズ：\n・ke- + maklum（理解している、もっともだと納得する）+ -an。\n・学校・企業・役所・電車遅延などの公式案内文の結び『Atas perhatian dan kemaklumannya, kami ucapkan terima kasih（ご理解とご了承を賜り感謝申し上げます）』はそのまま丸暗記しておくと超便利。\n■ 関連語ファミリー：\n・maklum（理解できる、〜なのも無理はない）／ memaklumi（〜を理解する、事情をくんで大目に見る）"
+      },
+      {
+        "p": "v",
+        "w": "menghebohkan",
+        "r": "heboh",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "⚖️ 政治・法律・社会",
+        "m": "（ニュース・事件・発言・動画などが世間やSNSを）大騒ぎさせる、騒然とさせる、話題騒然にさせる",
+        "ex": "Penemuan arca kuno di area proyek pelebaran jalan itu sempat menghebohkan warga setempat dan warganet di media sosial.",
+        "tr": "道路拡幅工事現場での古代石像の発見は、地元住民やSNSのネットユーザーたちを一時大騒ぎさせた。",
+        "note": "■ 語構成：\n・meN- + heboh（大騒ぎの、騒然とした、大げさな）+ -kan（使役他動詞）。ポジティブな驚きにもスキャンダル・事件にも幅広く使える報道定番動詞。\n■ よく使うコロケーション：\n・menghebohkan publik / jagat maya / media sosial（世間・ネット空間・SNSを騒然とさせる）\n・kabar yang menghebohkan（世間を騒がせるニュース）\n■ 関連語ファミリー：\n・heboh（大騒ぎの、騒々しい）／ kehebohan（大騒ぎ、騒動）"
+      },
+      {
+        "p": "n",
+        "w": "kehebohan",
+        "r": "heboh",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "⚖️ 政治・法律・社会",
+        "m": "大騒ぎ、騒動、騒然とした盛り上がり（menimbulkan / memicu kehebohan）",
+        "ex": "Kehadiran secara mendadak bintang film terkenal di pasar tradisional itu langsung memicu kehebohan di kalangan para pengunjung.",
+        "tr": "有名映画スターが伝統市場へ突然現れたことで、買い物客たちの間にたちまち大騒ぎが巻き起こった。",
+        "note": "■ 語構成：\n・ke- + heboh（騒然とした）+ -an（抽象名詞）。\n■ よく使うコロケーション：\n・menimbulkan / memicu kehebohan（大騒ぎ・騒動を引き起こす）\n・kehebohan di media sosial（SNS上の大騒ぎ・バズり騒動）\n■ 関連語ファミリー：\n・heboh（騒々しい、大騒ぎする）／ menghebohkan（世間を騒がせる、話題騒然にする）"
+      },
+      {
+        "p": "a",
+        "w": "partikular",
+        "r": "partikular",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "🎓 教育・学術・IT",
+        "m": "特定の、個別の、特殊な（⇔ universal＝普遍的な・一般的な。哲学・社会学・論理学・学術論文で頻出）",
+        "ex": "Dalam kajian antropologi, peneliti perlu memahami nilai-nilai partikular setiap daerah tanpa mengabaikan prinsip kemanusiaan yang universal.",
+        "tr": "人類学の研究において、研究者は普遍的な人道原則を見失うことなく、各地域に固有の個別的な価値観を理解する必要がある。",
+        "note": "■ 用法・対比：\n・英語 particular 由来。日常会話の「特別な（khusus / tertentu）」よりも硬く、学術・社会学・哲学で「普遍（universal）」に対する「個別・特殊（partikular）」を対比させるときに使う。\n■ 関連語＆対義語：\n・partikularisme（個別主義、自集団の特殊利益を優先する姿勢）\n・対義語：universal（普遍的な、全世界共通の）／ umum（一般的な）"
+      },
+      {
+        "p": "v",
+        "w": "melangkahkan",
+        "r": "langkah",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "🏠 日常・生活・移動",
+        "m": "（足を）一歩踏み出す、歩を進める（melangkahkan kaki＝足を踏み出す・出発する・新たな段階へ進む）",
+        "ex": "Dengan penuh keyakinan, ia melangkahkan kakinya memasuki gedung universitas impiannya pada hari pertama perkuliahan.",
+        "tr": "大きな自信を胸に、彼は講義初日、憧れの大学の建物へと一歩足を踏み入れた。",
+        "note": "■ 語構成・綴り注意：\n・me- + langkah（歩み・一歩・措置）+ -kan（後ろに kaki「足」を目的語にとる他動詞）。標準綴りは k が2つ入る『melangkahkan』。\n・自動詞 melangkah（歩く、踏み出す）に対し、他動詞 melangkahkan は『melangkahkan kaki（足を踏み出す）』のセットで文学的・感動的な描写によく使われる。\n■ 関連語ファミリー：\n・langkah（一歩、対策・措置：mengambil langkah tegas＝断固たる措置をとる）／ melangkah（歩む、進む）"
+      },
+      {
+        "p": "n",
+        "w": "kepenatan",
+        "r": "penat",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "🏥 健康・身体・感情",
+        "m": "（仕事・勉強・長旅などによる心身の）強い疲労、疲れ、倦怠感（＝kelelahan / keletihan）",
+        "ex": "Berjalan santai di taman kota pada akhir pekan sangat ampuh untuk melepas kepenatan setelah sepekan penuh bekerja.",
+        "tr": "週末に都市公園をゆっくり散歩することは、1週間みっちり働いた後の疲れ（疲労感）を癒やすのにとても効果的だ。",
+        "note": "■ 語構成：\n・ke- + penat（くたくたに疲れた、気だるい）+ -an。\n■ よく使うコロケーション：\n・melepas / menghilangkan / meredakan kepenatan（疲れを癒やす、息抜きする、疲労を和らげる）\n・kepenatan fisik dan pikiran（心身の疲労）\n■ 関連語＆類義語：\n・penat（形容詞：疲れた、くたびれた）／ 類義語：kelelahan（疲労）／ keletihan（ぐったりとした疲れ）"
+      },
+      {
+        "p": "n",
+        "w": "kesakralan",
+        "r": "sakral",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "⚖️ 政治・法律・社会",
+        "m": "神聖さ、厳粛さ、犯しがたい尊厳（menjaga kesakralan＝神聖さを守る）",
+        "ex": "Pengunjung diimbau mengenakan pakaian yang sopan dan menjaga ketenangan demi menghormati kesakralan upacara adat di pura tersebut.",
+        "tr": "来場者は、その寺院での伝統儀式の神聖さを尊重するため、礼儀正しい服装を着用し静粛を保つよう呼びかけられている。",
+        "note": "■ 語構成：\n・ke- + sakral（神聖な、厳粛な、宗教的に尊い）+ -an。寺院・モスク・結婚式・伝統儀礼・独立記念式典などの「厳かで侵してはならない神聖さ」を表す。\n■ よく使うコロケーション：\n・menjaga / menghormati kesakralan（神聖さを守る・尊重する）\n・mengurangi kesakralan acara（式典の厳粛さを損なう）\n■ 関連語：\n・sakral（形容詞：神聖な、厳粛な）／ menyakralkan（〜を神聖視する）／ 類義語：kesucian（清らかさ・神聖さ）"
+      },
+      {
+        "p": "v",
+        "w": "menghalalkan",
+        "r": "halal",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "⚖️ 政治・法律・社会",
+        "m": "①（イスラム法・宗教上）合法・許容（ハラール）と認める（⇔ mengharamkan＝禁じる） ②（比喩・慣用句）『menghalalkan segala cara（目的のためには手段を選ばない・どんな汚い手でも正当化する）』",
+        "ex": "Seorang atlet sejati menjunjung tinggi sportivitas dan tidak akan menghalalkan segala cara demi meraih kemenangan.",
+        "tr": "真のアスリートはスポーツマンシップを重んじ、勝利を掴むために手段を選ばない（不正まで正当化する）ようなことは決してしない。",
+        "note": "■ 語構成・最重要慣用句：\n・meN- + halal（イスラム法で許容された・合法の）+ -kan。\n・ニュースや論説文で圧倒的に頻出するのは『menghalalkan segala cara（あらゆる手段を合法化する＝目的のためなら手段を選ばない）』という慣用表現。\n■ 関連語＆対義語：\n・halal（ハラールの、合法の）／ kehalalan（ハラール性：sertifikasi kehalalan＝ハラール認証）\n・対義語：haram（禁忌の、禁じられた）／ mengharamkan（禁じる、ハラームとする）"
+      },
+      {
+        "p": "n",
+        "w": "detik-detik",
+        "r": "detik",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "🏠 日常・生活・移動",
+        "m": "（歴史的出来事・年越し・試合終了・災害発生・臨終などの）決定的瞬間、まさにその直前の数秒間（detik-detik menjelang ~）",
+        "ex": "Seluruh hadirin berdiri dengan sikap tegap saat menyaksikan detik-detik pengibaran bendera Merah Putih di halaman istana.",
+        "tr": "宮殿の中庭で紅白旗が掲揚されるその決定的な瞬間を見つめながら、参列者全員が背筋を伸ばして起立した。",
+        "note": "■ 語構成・ニュアンス：\n・時間単位 detik（秒）の畳語形。「1秒1秒が刻まれる緊迫・感動の瞬間」を描写するニュース・実況・歴史記述の超定番表現。\n■ よく使うコロケーション：\n・detik-detik proklamasi kemerdekaan（独立宣言の瞬間）\n・detik-detik pergantian tahun（年越しのカウントダウンの瞬間）\n・detik-detik terakhir pertandingan（試合終了間際のラスト数秒）\n・detik-detik menegangkan（息をのむ緊迫の瞬間）\n■ 関連語：\n・detik（秒）／ sedetik（ほんの一瞬、1秒）／ berdetik（時計がチクタク刻む）"
+      }
+    ];
+
+    const idxListByWord = new Map();
+    for (let i = 0; i < d.vocab.length; i++) {
+      const it = d.vocab[i];
+      if (!it || !it.w) continue;
+      const key = String(it.w).trim().toLowerCase();
+      if (!idxListByWord.has(key)) idxListByWord.set(key, []);
+      idxListByWord.get(key).push(i);
+    }
+
+    const newlyDictOnlyKeys = new Set();
+
+    for (let i = 0; i < NEW_ITEMS_38.length; i++) {
+      const item = NEW_ITEMS_38[i];
+      const key = String(item.w).trim().toLowerCase();
+
+      if (item.dictOnly) {
+        item.dictOnly = true;
+        item.tier = 3;
+        dictOnlySet.add(key);
+        newlyDictOnlyKeys.add(key);
+      } else {
+        delete item.dictOnly;
+        item.tier = 1;
+        dictOnlySet.delete(key);
+      }
+      if (item.topicCat) {
+        catMap.set(key, item.topicCat);
+      }
+
+      if (idxListByWord.has(key)) {
+        const positions = idxListByWord.get(key);
+        for (let p = 0; p < positions.length; p++) {
+          const pos = positions[p];
+          Object.assign(d.vocab[pos], item);
+          if (item.tier === 1) {
+            delete d.vocab[pos].dictOnly;
+          }
+        }
+        const latestObj = d.vocab[positions[positions.length - 1]];
+        vMap.set(key, latestObj);
+        persistentAdded.set(key, latestObj);
+      } else {
+        d.vocab.push(item);
+        idxListByWord.set(key, [d.vocab.length - 1]);
+        vMap.set(key, item);
+        persistentAdded.set(key, item);
+      }
+    }
+
+    window.__wiDataRevision = (window.__wiDataRevision || 0) + 1;
+
+    ["wi_wrongs_v2", "wi_stars_v2", "wi_master_stars_v5"].forEach(function(storageKey) {
+      try {
+        const raw = localStorage.getItem(storageKey);
+        if (!raw) return;
+        const list = JSON.parse(raw);
+        if (!Array.isArray(list)) return;
+        const cleaned = list.filter(function(it) {
+          if (!it || typeof it !== "object") return false;
+          const qid = String(it.id || "");
+          const m = qid.match(/^(?:voc|voc_ja2id|ctx::voc|abbr_ja|abbr_full)::(.+)$/i);
+          const w = (m ? m[1] : (it.w || it.ttsWord || "")).trim().toLowerCase();
+          return !newlyDictOnlyKeys.has(w);
+        });
+        if (cleaned.length !== list.length) {
+          localStorage.setItem(storageKey, JSON.stringify(cleaned));
+        }
+      } catch (err) {}
+    });
+  } catch (e) {
+    console.error("WhatsIndo 38-word pack error:", e);
+  }
+})();
+/* =====================================================================
+   WhatsIndo ご指名20語 ＋ 厳選派生・関連6語（計26語）追加パック
+   - 出題対象（7語・tier: 1）：apa adanya, sialnya, semikonduktor,
+       bahasa cinta, semesta, mendekap（厳選追加）, kelewatan（厳選追加・口語）
+   - 辞書専用（19語・dictOnly: true, tier: 3）：menggembalakan, bermoral,
+       moralitas, imoral（厳選追加）, memetakan, memercik, memercikkan,
+       mengalun, bertutur, terlewati, menghunuskan, menghunus（厳選追加）,
+       gempita, gegap gempita（厳選追加）, wahai, tangis, rebah, dekap,
+       kesialan（厳選追加）
+   - 記号ゼロ・文字バグゼロ・try-catch完全保護
+   ===================================================================== */
+(function() {
+  try {
+    const d = window.WHATSINDO_EXTERNAL_DATA;
+    if (!d || !Array.isArray(d.vocab)) return;
+
+    const dictOnlySet     = window.__wiDictOnlySet || (window.__wiDictOnlySet = new Set());
+    const persistentAdded = window.__wiPersistentAddedVocab || (window.__wiPersistentAddedVocab = new Map());
+    const vMap            = window.__wiMasterVocabMap || (window.__wiMasterVocabMap = new Map());
+    const catMap          = window.__WI_V5_VCAT || (window.__WI_V5_VCAT = new Map());
+
+    const NEW_ITEMS_26 = [
+      // ==================== 出題対象（7語・tier: 1） ====================
+      {
+        "p": "other",
+        "w": "apa adanya",
+        "r": "ada",
+        "tier": 1,
+        "topicCat": "🏠 日常・生活・移動",
+        "m": "ありのまま（に）、飾らずに、そのままの姿で（menerima apa adanya＝ありのままを受け入れる、berbicara apa adanya＝ありのまま正直に話す）",
+        "ex": "Aku suka kamu apa adanya.",
+        "tr": "ありのままの君が好きだよ。",
+        "note": "■ 語構成・ニュアンス：\n・apa（何）＋ ada（ある）＋ -nya。取り繕ったり誇張したりせず「本来の姿そのまま」を表す超定番表現。恋愛・人間関係だけでなく、報告や証言で「事実をありのまま伝える」場面でもよく使う。\n■ よく使うコロケーション：\n・menerima seseorang apa adanya（人をありのまま受け入れる）\n・menceritakan / mengatakan apa adanya（包み隠さずありのまま話す）\n・tampil apa adanya（飾らず自然体でいる）\n■ 混同注意（ada ファミリー）：\n・apa adanya：ありのままに、飾らずに（ポジティブ・自然体）\n・seadanya：有り合わせの、質素な・最低限の（例：makan seadanya＝有り合わせのもので食べる）"
+      },
+      {
+        "p": "other",
+        "w": "sialnya",
+        "r": "sial",
+        "tier": 1,
+        "topicCat": "🏠 日常・生活・移動",
+        "m": "運悪く、あいにく、不運なことに、よりによって（文頭や節頭で残念な展開を導く副詞＝sayangnya / celakanya）",
+        "ex": "Saya sudah berangkat lebih pagi agar tidak terlambat, tetapi sialnya ban sepeda motor saya bocor di tengah jalan.",
+        "tr": "遅刻しないようにいつもより早く出発したのに、運悪く（あいにく）途中でバイクのタイヤがパンクしてしまった。",
+        "note": "■ 語構成・用法：\n・形容詞 sial（不運な・ツイてない）+ -nya。会話から小説・コラムまで「せっかく〜したのに、よりによって…」と不運な出来事を切り出すのに超便利な副詞。\n■ よく使うパターン：\n・Sialnya, ...（運悪く〜／あいにく〜）\n・Lebih sialnya lagi, ...（さらに運の悪いことに〜）\n■ 関連語ファミリー＆対義語：\n・sial（不運な、縁起が悪い）／ kesialan（名詞：不運、災難）／ sialan（口語・罵り：ちくしょう、最低の）\n・対義語：untungnya / mujurnya（幸いなことに、運良く）"
+      },
+      {
+        "p": "n",
+        "w": "semikonduktor",
+        "r": "semikonduktor",
+        "tier": 1,
+        "topicCat": "🎓 教育・学術・IT",
+        "m": "半導体（導体と絶縁体の中間の性質を持つ物質・電子部品。スマホ・AI・自動車の頭脳となるチップの基盤）",
+        "ex": "Pecahnya gelembung semikonduktor membuat para pemegang saham Kioxia dilanda kepanikan.",
+        "tr": "半導体バブルの崩壊により、キオクシアの株主たちはパニックに見舞われた。",
+        "note": "■ 語構成・経済＆テクノロジー背景：\n・semi-（半〜）＋ konduktor（導体：⇔ isolator＝絶縁体）。AI・データセンター・電気自動車の普及に伴い、経済・株式・地政学ニュースで毎日登場する最重要テクノロジー語彙。\n■ よく使うコロケーション：\n・industri / pabrik semikonduktor（半導体産業／半導体工場）\n・cip semikonduktor（半導体チップ）／ kelangkaan semikonduktor（半導体不足）\n・rantai pasok semikonduktor（半導体サプライチェーン）\n■ 関連経済語：\n・gelembung ekonomi / pasar（経済バブル）／ pemegang saham（株主）／ dilanda kepanikan（パニックに見舞われる）"
+      },
+      {
+        "p": "n",
+        "w": "bahasa cinta",
+        "r": "bahasa",
+        "tier": 1,
+        "topicCat": "🏥 健康・身体・感情",
+        "m": "愛情表現のタイプ、ラブランゲージ（人が愛を感じたり伝えたりする主な方法。英語 love language のインドネシア語訳）",
+        "ex": "Memahami bahasa cinta pasangan sangat penting untuk membangun komunikasi yang sehat dan menjaga keharmonisan hubungan.",
+        "tr": "パートナーの愛情表現のタイプ（ラブランゲージ）を理解することは、健全なコミュニケーションを築き、関係の調和を保つ上でとても大切だ。",
+        "note": "■ 5つの Bahasa Cinta（5 Love Languages の代表例）：\n・1. Kata-kata Afirmasi（Words of Affirmation／肯定的な言葉）：感謝・褒め言葉・励ましを言葉で伝える（例：Aku bangga padamu）\n・2. Waktu Berkualitas（Quality Time／充実した時間）：スマホを置いて2人でじっくり向き合う時間を大切にする\n・3. Menerima Hadiah（Receiving Gifts／贈り物）：高価さより「自分のことを思い出してくれた」気持ちがこもったプレゼント\n・4. Tindakan Pelayanan（Acts of Service／奉仕の行動）：送迎・料理・手伝いなど具体的な行動で支える\n・5. Sentuhan Fisik（Physical Touch／スキンシップ）：手をつなぐ・ハグ・肩をポンと叩くなど身体的な温もり\n■ 関連語：\n・pasangan（パートナー、恋人・配偶者）／ keharmonisan（調和、円満さ）"
+      },
+      {
+        "p": "n",
+        "w": "semesta",
+        "r": "semesta",
+        "tier": 1,
+        "topicCat": "🌿 自然・天気・動植物",
+        "m": "①宇宙全体、森羅万象、全世界（alam semesta） ②すべての、あらゆる、普遍的な（形容詞的用法：semesta alam）",
+        "ex": "Sejak kecil ia selalu kagum memandangi bintang di langit malam dan bertanya-tanya tentang luasnya alam semesta.",
+        "tr": "幼い頃から彼は夜空の星を見上げてはいつも感動し、広大な宇宙全体について思いを巡らせていた。",
+        "note": "■ 意味の広がり：\n・科学・哲学の「宇宙（alam semesta＝universe）」だけでなく、歌詞・エッセイ・SNSでは「運命や世界全体が味方してくれる（semesta mendukung）」のようにロマンチックな比喩でも大人気。\n■ よく使うコロケーション：\n・alam semesta（宇宙、全世界、森羅万象）\n・semesta mendukung（宇宙・世界全体が味方してくれる・応援してくれる）\n・rahmat bagi semesta alam（全世界への慈悲）\n■ 関連語：\n・jagat / jagat raya（宇宙、全世界）／ antariksa（宇宙空間）／ angkasa（大空、宇宙）"
+      },
+      {
+        "p": "v",
+        "w": "mendekap",
+        "r": "dekap",
+        "tier": 1,
+        "topicCat": "🏥 健康・身体・感情",
+        "m": "①（人や子どもを胸に）ぎゅっと抱きしめる、抱擁する（＝memeluk erat） ②（物や本を胸に）しっかり抱え込む",
+        "ex": "Ibu langsung mendekap anaknya erat-erat setelah mereka akhirnya bertemu kembali di stasiun kereta.",
+        "tr": "鉄道駅でようやく再会した瞬間、母は子どもをぎゅっと強く抱きしめた。",
+        "note": "■ 語構成・memeluk とのニュアンス差：\n・meN- + dekap（抱擁・胸に抱く）。通常の「ハグする（memeluk）」よりも、胸元へギュッと包み込むように抱きしめる温かさや切実さが強い表現。\n■ 混同注意（1文字違い！）：\n・mendekap（語幹 dekap）：胸にぎゅっと抱きしめる\n・mendekam（語幹 dekam）：（刑務所などに）収監されてじっと閉じこもる（mendekam di penjara）\n■ 関連語ファミリー：\n・dekap（語幹：抱擁、抱きしめる）／ dekapan（名詞：抱擁、腕の中：dalam dekapan ibu＝母の腕の中で）"
+      },
+      {
+        "p": "a",
+        "w": "kelewatan",
+        "r": "lewat",
+        "tier": 1,
+        "isSlang": true,
+        "topicCat": "💬 スラング・口語",
+        "m": "①度が過ぎている、やりすぎだ、あんまりだ、非常識だ（＝keterlaluan） ②（降りる駅や目的地を）うっかり通り過ぎてしまう、乗り過ごす",
+        "ex": "Candaan dia kali ini benar-benar kelewatan sampai membuat teman sekelas kami tersinggung dan menangis.",
+        "tr": "今回のあいつの冗談は本当に度が過ぎていて、クラスメイトを傷つけて泣かせてしまった。",
+        "note": "■ 語構成・2つの超実用意味：\n・ke- + lewat（通る・過ぎる）+ -an。標準語の『keterlaluan（度が過ぎる）』と同じく、日常会話で「それはやりすぎ！ひどすぎる！」とツッコむときの定番語。\n・電車やバスで「降りる駅を乗り過ごした！（Aduh, kelewatan stasiunnya!）」という場面でも毎日使う。\n■ 関連語ファミリー：\n・lewat（通る、〜経由で、〜過ぎ）／ melewati（〜を通過する、乗り越える）／ melewatkan（見逃す、逃す）／ terlewati（うっかり飛ばされる・乗り越えられる）"
+      },
+
+      // ==================== 辞書専用（19語・dictOnly: true, tier: 3） ====================
+      {
+        "p": "v",
+        "w": "menggembalakan",
+        "r": "gembala",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "🌿 自然・天気・動植物",
+        "m": "①（牛・羊・ヤギなどの家畜を草原へ連れて行って）放牧する、世話をしながら見守る ②（比喩・宗教で信徒や人々を）導く、牧会する",
+        "ex": "Setiap sore, para petani di desa perbukitan itu menggembalakan kambing dan sapi mereka di padang rumput yang luas.",
+        "tr": "毎日夕方になると、その丘陵地の村の農家たちは広い草原でヤギや牛を放牧している。",
+        "note": "■ 語構成：\n・meN- + gembala（羊飼い・牧童）+ -kan。物理的な家畜の放牧だけでなく、キリスト教などの文脈で牧師が信徒を導く比喩としても使われる。\n■ よく使うコロケーション：\n・menggembalakan ternak / domba / sapi（家畜・羊・牛を放牧する）\n■ 関連語ファミリー：\n・gembala（羊飼い、牧童）／ penggembalaan（放牧、牧草地：padang penggembalaan）"
+      },
+      {
+        "p": "a",
+        "w": "bermoral",
+        "r": "moral",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "⚖️ 政治・法律・社会",
+        "m": "道徳心のある、倫理的な、品行方正な（⇔ tidak bermoral / amoral / imoral）",
+        "ex": "Pendidikan karakter di sekolah bertujuan mencetak generasi muda yang cerdas secara intelektual sekaligus bermoral mulia.",
+        "tr": "学校での人格教育は、知的に優秀であると同時に気高い道徳心を備えた若い世代を育成することを目的としている。",
+        "note": "■ 語構成：\n・ber- + moral（道徳・倫理）。形容詞的に名詞を修飾して「道徳的な、倫理観のある（manusia bermoral / pemimpin yang bermoral）」を表す。\n■ 関連語ファミリー＆対比：\n・moral（道徳、教訓）／ moralitas（道徳性、倫理観）\n・imoral（不道徳な、倫理に反する）／ amoral（道徳観念と無関係な、無道徳の）"
+      },
+      {
+        "p": "n",
+        "w": "moralitas",
+        "r": "moral",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "⚖️ 政治・法律・社会",
+        "m": "道徳性、倫理観、モラル（善悪の判断基準や道徳的水準）",
+        "ex": "Kasus korupsi yang terus berulang menimbulkan keprihatinan mendalam mengenai merosotnya moralitas sebagian penyelenggara negara.",
+        "tr": "繰り返される汚職事件は、一部の国家運営者の道徳性（モラル）の低下に対する深い懸念を引き起こしている。",
+        "note": "■ 用法：\n・moral（道徳・教訓そのもの）に対し、moralitas は社会や個人における「道徳のあり方・倫理的水準・モラル意識」を論じる論文・社説でよく使われる。\n■ よく使うコロケーション：\n・merosotnya / krisis moralitas（モラルの低下・倫理危機）\n・standar moralitas（道徳基準）／ menjaga moralitas bangsa（国家の道徳性を守る）\n■ 関連語ファミリー：\n・moral（道徳）／ bermoral（道徳的な）／ imoral（不道徳な）／ amoral（無道徳の）"
+      },
+      {
+        "p": "a",
+        "w": "imoral",
+        "r": "moral",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "⚖️ 政治・法律・社会",
+        "m": "不道徳な、反倫理的な、モラルに反する（道徳の基準を知りながら意図的に背くさま）",
+        "ex": "Masyarakat mengecam keras tindakan imoral yang memanfaatkan dana sumbangan kemanusiaan demi kepentingan pribadi.",
+        "tr": "社会は、人道支援の寄付金を私利私欲のために悪用する不道徳な行為を強く非難した。",
+        "note": "■ amoral との厳密な使い分け（論説・学術頻出）：\n・imoral：善悪の基準に「反している（不道徳な・悪質な）」\n・amoral：善悪の基準と「無関係・無頓着である（無道徳の）」\n■ 関連語ファミリー：\n・moral（道徳）／ bermoral（道徳的な）／ moralitas（道徳性）／ amoral（無道徳の）"
+      },
+      {
+        "p": "v",
+        "w": "memetakan",
+        "r": "peta",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "🎓 教育・学術・IT",
+        "m": "①（地形・地域・災害危険区域などを）地図に描く、マッピングする ②（問題点・リスク・市場・潜在力などを体系的に）整理・把握する、洗い出す",
+        "ex": "Badan penanggulangan bencana terus memetakan wilayah rawan tanah longsor menjelang puncak musim penghujan.",
+        "tr": "災害対策庁は雨季のピークを前に、土砂崩れの危険地域を引き続きマッピング（把握・地図化）している。",
+        "note": "■ 語構成：\n・meN- + peta（地図：p が鼻音化して m）+ -kan。物理的な地図作成だけでなく、ビジネス・行政・研究で「課題・ニーズ・リスクの全体像を可視化して整理する」意味で超頻出。\n■ よく使うコロケーション：\n・memetakan wilayah rawan bencana（災害危険地域をマッピングする）\n・memetakan masalah / potensi / kebutuhan（課題・ポテンシャル・ニーズを整理・洗い出す）\n■ 関連語ファミリー：\n・peta（地図）／ pemetaan（名詞：マッピング、実態調査・整理）／ peta jalan（ロードマップ）"
+      },
+      {
+        "p": "v",
+        "w": "memercik",
+        "r": "percik",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "🌿 自然・天気・動植物",
+        "m": "（水しぶき・油・泥・火花などが）飛び散る、はねる、ぱちぱちと散る（自動詞）",
+        "ex": "Minyak panas di dalam wajan langsung memercik ketika ikan yang masih basah dimasukkan tanpa ditiriskan terlebih dahulu.",
+        "tr": "水気を切らずに濡れたままの魚を入れた瞬間、フライパンの中の熱い油が勢いよくはねた（飛び散った）。",
+        "note": "■ 語構成・自動詞と他動詞のペア：\n・meN- + percik（しぶき・火花：p が鼻音化して m）。\n・memercik（自動詞：水・油・火花が自ら飛び散る・はねる）\n・memercikkan（他動詞：何かを振りかける・跳ねかける／比喩：火種を散らす）\n■ 関連語ファミリー：\n・percikan（名詞：しぶき、飛び散った滴、火花：percikan api＝火花・紛争の火種、percikan air＝水しぶき）"
+      },
+      {
+        "p": "v",
+        "w": "memercikkan",
+        "r": "percik",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "🌿 自然・天気・動植物",
+        "m": "①（水・聖水・液体などを指先や道具で）振りかける、ぱらぱらとかける ②（車輪や動きが泥や水を）跳ね上げる、飛び散らせる ③（火花・対立の火種などを）散らす",
+        "ex": "Dalam upacara adat Bali, pemangku memercikkan air suci tirta kepada seluruh umat yang hadir sebagai simbol penyucian.",
+        "tr": "バリ島の伝統儀式では、祭司が清めの象徴として参列した信徒全員に聖水（ティルタ）を振りかける。",
+        "note": "■ 語構成・使い分け：\n・meN- + percik + -kan（後ろに「振りかける液体・飛ばす対象」を目的語にとる他動詞）。\n・memercik（自動詞：油や水がはねる）⇔ memercikkan（他動詞：水や火花を飛び散らせる・振りかける）⇔ memerciki（他動詞：人や場所に向かって水等をかける）。\n■ 関連語ファミリー：\n・memercik（飛び散る、はねる）／ percikan（しぶき、火花）"
+      },
+      {
+        "p": "v",
+        "w": "mengalun",
+        "r": "alun",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "🏠 日常・生活・移動",
+        "m": "①（音楽・メロディ・歌声などが波のように）ゆったりと流れる、響き渡る ②（海の波や稲穂が）うねる、波打つ",
+        "ex": "Musik keroncong mengalun lembut dari sudut kafe tua itu sehingga menciptakan suasana malam yang tenang dan syahdu.",
+        "tr": "その古いカフェの片隅からクロンチョン音楽が穏やかに流れ、静かで情緒あふれる夜の雰囲気を作り出していた。",
+        "note": "■ 語構成：\n・meng- + alun（ゆったりとした波のうねり）。海のうねりのように「音楽・歌声・朗誦が心地よく揺らぎながら流れる」描写で小説・エッセイに頻出。\n■ よく使うコロケーション：\n・musik / lagu / melodi mengalun lembut（音楽・メロディが柔らかく流れる）\n■ 関連語ファミリー：\n・alunan（名詞：旋律、音楽の調べ、波のうねり：alunan musik / biola）\n・alun-alun（ジャワの街の中心にある大広場 ※別語源の定着語）"
+      },
+      {
+        "p": "v",
+        "w": "bertutur",
+        "r": "tutur",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "🏠 日常・生活・移動",
+        "m": "（丁寧に・物語を紡ぐように）語る、話す、口を開く（bertutur kata＝言葉遣いをする、会話する）",
+        "ex": "Nenek selalu bertutur dengan suara lembut ketika menceritakan kisah rakyat masa kecilnya kepada cucu-cucunya.",
+        "tr": "祖母は孫たちに幼い頃の民話を語って聞かせるとき、いつも優しい声で話してくれる。",
+        "note": "■ 語構成・berbicara との違い：\n・ber- + tutur（言葉・話し方・語り）。日常の「喋る（berbicara / ngobrol）」より上品で、「言葉遣い・語り口」や「物語を語ること（tradisi bertutur＝口承伝統）」に焦点が当たる。\n■ よく使うコロケーション：\n・bertutur kata dengan sopan（礼儀正しい言葉遣いで話す）\n・gaya bertutur（語り口、話法）\n■ 関連語ファミリー：\n・tutur / tutur kata（言葉遣い、話しぶり）／ menuturkan（他動詞：詳しく語る、述べる）／ penutur（話者：penutur asli＝ネイティブスピーカー）"
+      },
+      {
+        "p": "v",
+        "w": "terlewati",
+        "r": "lewat",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "🏠 日常・生活・移動",
+        "m": "①（項目・段階・機会・駅などがうっかり）飛ばされる、見落とされる、通り過ぎてしまう ②（困難・試練・時期などが）乗り越えられる、過ぎ去る",
+        "ex": "Periksa kembali seluruh daftar pertanyaan dengan teliti agar tidak ada satu pun bagian penting yang terlewati.",
+        "tr": "重要な箇所が一つも見落とされない（飛ばされない）よう、質問リスト全体を丁寧に再確認してください。",
+        "note": "■ 語構成：\n・ter- + lewat + -i（非意図的受動または可能・完了状態）。他動詞 melewati（通過する・乗り越える）の ter- 形。\n■ よく使うコロケーション：\n・jangan sampai ada yang terlewati（見落とし・抜け漏れがないように）\n・masa sulit telah terlewati（苦しい時期をようやく乗り越えた）\n■ 関連語ファミリー：\n・lewat（通る）／ melewati（通過する、乗り越える）／ melewatkan（見逃す、スルーする）／ kelewatan（度が過ぎる、乗り過ごす）"
+      },
+      {
+        "p": "v",
+        "w": "menghunuskan",
+        "r": "hunus",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "🏠 日常・生活・移動",
+        "m": "①（剣・クリス・短剣などを鞘から）引き抜く、突き出す、振りかざす ②（比喩・詩語で視線・光・言葉などを）鋭く放つ、射抜くように向ける",
+        "ex": "Kala mata t'lah menghunuskan Arti pulang jadi hal yang berarti",
+        "tr": "瞳が（鋭く想いを）解き放ったとき、「帰る場所」の意味がかけがえのないものになる。",
+        "note": "■ 語構成・詩的表現のニュアンス：\n・meng- + hunus（鞘から抜き放つ）+ -kan。本来は剣や短剣（pedang / keris）を抜き放つ動詞だが、歌詞や文学作品では「鋭い眼差しや感情を真っ直ぐ放つ・突き刺す」という強い比喩でも使われる。\n■ 歌詞の短縮表記メモ：\n・t'lah ＝ telah（すでに〜した：歌や詩でリズムを整えるための短縮形）、kala ＝ ketika（〜のとき：文語・詩語）。\n■ 関連語ファミリー：\n・menghunus（剣や刃物を抜く：menghunus pedang / keris）／ terhunus（抜身の、抜き放たれた：pedang terhunus）"
+      },
+      {
+        "p": "v",
+        "w": "menghunus",
+        "r": "hunus",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "⚖️ 政治・法律・社会",
+        "m": "（剣・クリス・ナイフ・武器などを鞘や腰から）抜き放つ、引き抜く（menghunus pedang / keris / senjata tajam）",
+        "ex": "Dalam adegan puncak drama sejarah itu, sang kesatria menghunus keris pusakanya untuk mempertahankan desa dari serangan musuh.",
+        "tr": "その歴史劇のクライマックスの場面で、騎士は敵の襲撃から村を守るため家宝のクリス（短剣）を抜き放った。",
+        "note": "■ 語構成・用法：\n・meng- + hunus。歴史物語・武術（Pencak Silat）・治安報道（凶器を抜き出す）でよく使われる基本他動詞。\n■ 関連語ファミリー：\n・menghunuskan（抜き放って向ける／詩的に視線や想いを鋭く放つ）／ terhunus（鞘から抜かれた状態の：senjata terhunus）"
+      },
+      {
+        "p": "a",
+        "w": "gempita",
+        "r": "gempita",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "🏠 日常・生活・移動",
+        "m": "（歓声・拍手・祝祭・音楽などが）盛大で賑やかな、轟き渡るような、華々しく盛り上がった（定番ペア：gegap gempita）",
+        "ex": "Sorak sorai penonton yang gempita menggema di seluruh stadion ketika gol kemenangan tercipta pada detik terakhir.",
+        "tr": "終了間際の決勝ゴールが決まった瞬間、轟くような観客の大歓声がスタジアム中に響き渡った。",
+        "note": "■ 用法・定番セット：\n・単独でも「賑やかで大盛り上がりの（meriah sekali）」として使うが、圧倒的に多いのは対句『gegap gempita（歓声や熱気で湧き上がる・盛大な）』の形。\n■ よく使うコロケーション：\n・suasana yang gempita / gegap gempita（熱気と歓声に満ちた盛大な雰囲気）\n・sambutan yang gempita（盛大な歓迎）\n■ 関連語：\n・gegap gempita（熱狂的で盛大な）／ meriah（賑やかな、華やかな）"
+      },
+      {
+        "p": "a",
+        "w": "gegap gempita",
+        "r": "gempita",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "🏠 日常・生活・移動",
+        "m": "（大歓声・祝賀・イベントなどが）熱狂的で盛大な、鳴り響くほど賑やかな（＝sangat meriah dan riuh rendah）",
+        "ex": "Perayaan malam tahun baru di pusat kota berlangsung dengan sangat gegap gempita disertai pesta kembang api.",
+        "tr": "都心部での大晦日の祝賀イベントは、花火大会を伴って非常に盛大かつ賑やかに行われた。",
+        "note": "■ 語法：\n・gegap（耳を聾するほど騒がしい・轟く）＋ gempita（盛大で賑やかな）の強調複合語。独立記念日、国際大会の開会式、凱旋パレードなどのニュース・記事で超定番。\n■ よく使うコロケーション：\n・berlangsung dengan gegap gempita（非常に盛大に執り行われる）\n・di tengah gegap gempita perayaan（祝祭の熱気と賑わいのただ中で）"
+      },
+      {
+        "p": "other",
+        "w": "wahai",
+        "r": "wahai",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "🏠 日常・生活・移動",
+        "m": "おお〜よ、〜たちよ（演説・詩・歌詞・宗教講話・格調高い呼びかけの冒頭に置く感動詞）",
+        "ex": "Wahai generasi muda bangsa, teruslah menuntut ilmu dan berkarya demi masa depan negeri yang lebih cerah!",
+        "tr": "おお、国の若き世代よ、より明るい祖国の未来のために学び続け、創造し続けよ！",
+        "note": "■ ニュアンス・使用場面：\n・日常の「ねぇ（hai / eh）」ではなく、演説・式典・詩・歌詞・祈り・物語の中で聴衆や対象へ重みと情熱を込めて呼びかける文語的な感動詞。\n■ よく使うフレーズ：\n・Wahai sahabatku / saudaraku（おお我が友よ／同胞よ）\n・Wahai anak muda / generasi penerus（おお若者よ／次世代よ）"
+      },
+      {
+        "p": "n",
+        "w": "tangis",
+        "r": "tangis",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "🏥 健康・身体・感情",
+        "m": "泣き声、涙、すすり泣き（文語・文学・報道複合語：isak tangis＝すすり泣き、tangis haru＝感動の涙、pecah tangis＝わっと泣き出す）",
+        "ex": "Tangis haru langsung pecah di ruang tunggu ketika keluarga mendengar kabar bahwa operasi berjalan dengan lancar.",
+        "tr": "手術が無事に終わったという知らせを家族が聞いた瞬間、待合室で感動の涙（泣き声）が一気に溢れ出た。",
+        "note": "■ 語幹名詞としての定番表現：\n・日常の動詞は menangis（泣く）だが、名詞 tangis は感情を凝縮した報道・小説・歌詞のコロケーションで非常に映える。\n■ よく使うコロケーション：\n・isak tangis（すすり泣き、嗚咽）\n・tangis haru / tangis bahagia（感動の涙／うれし涙）\n・menahan tangis（涙をこらえる）／ pecah tangis（わっと泣き崩れる）\n■ 関連語ファミリー：\n・menangis（泣く）／ menangisi（〜のことで泣く、嘆き悲しむ）／ tangisan（泣き声、泣くこと）"
+      },
+      {
+        "p": "v",
+        "w": "rebah",
+        "r": "rebah",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "🏠 日常・生活・移動",
+        "m": "①（疲れてベッドや床に）横になる、寝そべる ②（木・稲穂・建物などが風や衝撃で）倒れる、傾いて崩れ落ちる",
+        "ex": "Setibanya di rumah setelah perjalanan panjang, ia langsung rebah di atas kasur untuk melepaskan lelah.",
+        "tr": "長旅を終えて家に到着するとすぐに、彼は疲れを癒やすためマットレスの上に横になった。",
+        "note": "■ 2つの意味と派生語ファミリー：\n・人間が「横になる・身を横たえる」と、稲や木などが「倒伏する・倒れる」の2義を持つ。\n・若者スラングで大流行した『rebahan（ベッドやソファでゴロゴロする）』の語幹！\n■ 関連語ファミリー：\n・merebahkan（他動詞：体を横たえる merebahkan diri / badan、木などを倒す）\n・rebahan（口語：ゴロゴロして休む：kaum rebahan＝ゴロゴロ族）"
+      },
+      {
+        "p": "n",
+        "w": "dekap",
+        "r": "dekap",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "🏥 健康・身体・感情",
+        "m": "抱擁、胸にぎゅっと抱きしめること（語幹。動詞形 mendekap＝抱きしめる、名詞形 dekapan＝抱擁・腕の中）",
+        "ex": "Dalam dekap hangat keluarganya, seluruh rasa lelah dan cemas yang ia rasakan sepanjang minggu seketika sirna.",
+        "tr": "家族の温かい抱擁の中で、一週間ずっと感じていた疲れや不安がすべて一瞬で消え去った。",
+        "note": "■ 語法・ファミリー整理：\n・単独の dekap は詩・歌詞・文語表現や1/2人称受動（kudekap）で使われ、通常文では mendekap / dekapan が一般的。\n■ 関連語ファミリー：\n・mendekap（他動詞：胸にぎゅっと抱きしめる、抱え込む）\n・dekapan（名詞：抱擁、腕の中：dalam dekapan＝抱擁の中で）\n・berdekap tangan（腕を組む：berpeluk tubuh）"
+      },
+      {
+        "p": "n",
+        "w": "kesialan",
+        "r": "sial",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "🏠 日常・生活・移動",
+        "m": "不運、ツキのなさ、災難、不吉な出来事（＝kemalangan / nasib buruk）",
+        "ex": "Rentetan kesialan yang dialaminya hari itu justru membuatnya belajar untuk tetap tenang menghadapi situasi tak terduga.",
+        "tr": "その日に彼が経験した立て続けの不運は、かえって予期せぬ状況でも冷静に向き合うことを彼に学ばせた。",
+        "note": "■ 語構成：\n・ke- + sial（不運な、ツイてない）+ -an（抽象名詞）。\n■ よく使うコロケーション：\n・membawa kesialan（不運をもたらす、縁起が悪い）\n・menghindari / membuang kesialan（厄払いする、不運を避ける）\n■ 関連語ファミリー＆対義語：\n・sial（不運な）／ sialnya（運悪く、あいにく）／ sialan（口語：ちくしょう、最低な）\n・対義語：keberuntungan（幸運）／ kemujuran（幸運・ツキ）"
+      }
+    ];
+
+    const idxListByWord = new Map();
+    for (let i = 0; i < d.vocab.length; i++) {
+      const it = d.vocab[i];
+      if (!it || !it.w) continue;
+      const key = String(it.w).trim().toLowerCase();
+      if (!idxListByWord.has(key)) idxListByWord.set(key, []);
+      idxListByWord.get(key).push(i);
+    }
+
+    const newlyDictOnlyKeys = new Set();
+
+    for (let i = 0; i < NEW_ITEMS_26.length; i++) {
+      const item = NEW_ITEMS_26[i];
+      const key = String(item.w).trim().toLowerCase();
+
+      if (item.dictOnly) {
+        item.dictOnly = true;
+        item.tier = 3;
+        dictOnlySet.add(key);
+        newlyDictOnlyKeys.add(key);
+      } else {
+        delete item.dictOnly;
+        item.tier = 1;
+        dictOnlySet.delete(key);
+      }
+      if (item.topicCat) {
+        catMap.set(key, item.topicCat);
+      }
+
+      if (idxListByWord.has(key)) {
+        const positions = idxListByWord.get(key);
+        for (let p = 0; p < positions.length; p++) {
+          const pos = positions[p];
+          Object.assign(d.vocab[pos], item);
+          if (item.tier === 1) {
+            delete d.vocab[pos].dictOnly;
+          }
+        }
+        const latestObj = d.vocab[positions[positions.length - 1]];
+        vMap.set(key, latestObj);
+        persistentAdded.set(key, latestObj);
+      } else {
+        d.vocab.push(item);
+        idxListByWord.set(key, [d.vocab.length - 1]);
+        vMap.set(key, item);
+        persistentAdded.set(key, item);
+      }
+    }
+
+    window.__wiDataRevision = (window.__wiDataRevision || 0) + 1;
+
+    ["wi_wrongs_v2", "wi_stars_v2", "wi_master_stars_v5"].forEach(function(storageKey) {
+      try {
+        const raw = localStorage.getItem(storageKey);
+        if (!raw) return;
+        const list = JSON.parse(raw);
+        if (!Array.isArray(list)) return;
+        const cleaned = list.filter(function(it) {
+          if (!it || typeof it !== "object") return false;
+          const qid = String(it.id || "");
+          const m = qid.match(/^(?:voc|voc_ja2id|ctx::voc|abbr_ja|abbr_full)::(.+)$/i);
+          const w = (m ? m[1] : (it.w || it.ttsWord || "")).trim().toLowerCase();
+          return !newlyDictOnlyKeys.has(w);
+        });
+        if (cleaned.length !== list.length) {
+          localStorage.setItem(storageKey, JSON.stringify(cleaned));
+        }
+      } catch (err) {}
+    });
+  } catch (e) {
+    console.error("WhatsIndo 26-word pack error:", e);
+  }
+})();
+/* =====================================================================
+   WhatsIndo ご指名36語 ＋ 厳選派生・関連5語（計41語）追加・強化パック
+   - 出題対象（9語・tier: 1）：kemauan, mode, menyamai, sedikit banyak,
+       disegani, segan, larut, tertatih-tatih（厳選追加）,
+       mengisyaratkan（厳選追加）
+   - 辞書専用（32語・dictOnly: true, tier: 3）：tertatih, air mancur,
+       air sadah, air lunak（厳選追加）, peretasan, berpatroli,
+       kediktatoran, mengkambinghitamkan, tertumpuk, bersosialisasi,
+       romantisme, romansa, bahasa isyarat, spekulan, berspekulasi,
+       pintar-pintar, kepintaran, feodalisme, diindonesiakan,
+       mengindonesiakan, ketertinggalan, ketenteraman,
+       pipis（💬 スラング・口語）, berak（💬 スラング・口語）,
+       pelarut, melarutkan（厳選追加）, mencelakakan, anorganik,
+       keseriusan, penyelam, selam, kapal selam（厳選追加）
+   - 記号ゼロ・文字バグゼロ・try-catch完全保護
+   ===================================================================== */
+(function() {
+  try {
+    const d = window.WHATSINDO_EXTERNAL_DATA;
+    if (!d || !Array.isArray(d.vocab)) return;
+
+    const dictOnlySet     = window.__wiDictOnlySet || (window.__wiDictOnlySet = new Set());
+    const persistentAdded = window.__wiPersistentAddedVocab || (window.__wiPersistentAddedVocab = new Map());
+    const vMap            = window.__wiMasterVocabMap || (window.__wiMasterVocabMap = new Map());
+    const catMap          = window.__WI_V5_VCAT || (window.__WI_V5_VCAT = new Map());
+
+    const NEW_ITEMS_41 = [
+      // ==================== 出題対象（9語・tier: 1） ====================
+      {
+        "p": "n",
+        "w": "kemauan",
+        "r": "mau",
+        "tier": 1,
+        "topicCat": "🏥 健康・身体・感情",
+        "m": "意志、意欲、やる気、願い（強い意志で何かを成し遂げようとする気持ち＝kehendak / tekad）",
+        "ex": "Di mana ada kemauan, di situ pasti ada jalan bagi siapa pun yang tidak mudah menyerah.",
+        "tr": "意志あるところには、容易に諦めない者にとって必ず道が開ける。",
+        "note": "■ 語構成・定番表現：\n・ke- + mau（〜したい・望む）+ -an。有名な格言『Di mana ada kemauan, di situ ada jalan（意志あるところに道あり）』の核となる重要名詞。\n■ よく使うコロケーション：\n・kemauan keras / kuat（強い意志、固い決意）\n・atas kemauan sendiri（自らの意志で、自発的に）\n・kemauan politik（政治的意思＝political will）\n■ 関連語ファミリー：\n・mau（〜したい）／ mau tak mau（いや応なしに）／ semaunya（勝手気ままに）"
+      },
+      {
+        "p": "n",
+        "w": "mode",
+        "r": "mode",
+        "tier": 1,
+        "topicCat": "🏠 日常・生活・移動",
+        "m": "①ファッション、流行、スタイル（dunia mode＝ファッション界、peragaan mode＝ファッションショー） ②（スマホ・機器などの）モード、動作設定（mode pesawat＝機内モード、mode senyap＝マナーモード）",
+        "ex": "Sebelum pesawat lepas landas, pramugari mengingatkan seluruh penumpang agar mengaktifkan mode pesawat pada ponsel mereka.",
+        "tr": "飛行機が離陸する前に、客室乗務員は全乗客に対しスマホの機内モードをオンにするよう呼びかけた。",
+        "note": "■ 2つのコア用法：\n・オランダ語・フランス語由来の「流行・ファッション（mode busana）」と、英語由来のIT・機器操作の「モード（mode gelap＝ダークモード、mode hemat daya＝省電力モード）」の両方が超頻出。\n■ よく使うコロケーション：\n・dunia mode / perancang mode（ファッション界／ファッションデザイナー）\n・mode pesawat / mode senyap / mode gelap（機内モード／サイレントモード／ダークモード）\n■ 関連語ファミリー：\n・modis（形容詞：ファッショナブルな、流行に乗ったおしゃれな）"
+      },
+      {
+        "p": "v",
+        "w": "menyamai",
+        "r": "sama",
+        "tier": 1,
+        "topicCat": "🏠 日常・生活・移動",
+        "m": "（他者の実力・記録・水準・価格などに）並ぶ、匹敵する、追いつく、同等になる",
+        "ex": "Dengan kemenangan pada turnamen ini, atlet muda tersebut berhasil menyamai rekor perolehan medali emas milik seniornya.",
+        "tr": "今大会での優勝により、その若手選手は先輩の金メダル獲得記録に並ぶことに成功した。",
+        "note": "■ menyamai vs menyamakan の決定的違い（超重要）：\n・menyamai（-i）：主語が目標のレベルに「並ぶ・匹敵する」（例：menyamai rekor＝記録に並ぶ、tidak ada yang bisa menyamai＝右に出る者がいない）\n・menyamakan（-kan）：AとBを「同じにする・同一視する」（例：menyamakan A dengan B）\n■ 関連語ファミリー：\n・sama（同じ）／ menyamakan（同じにする・同一視する）／ persamaan（共通点・方程式）／ kesamaan（一致・共通性）"
+      },
+      {
+        "p": "other",
+        "w": "sedikit banyak",
+        "r": "sedikit",
+        "tier": 1,
+        "topicCat": "🏠 日常・生活・移動",
+        "m": "多かれ少なかれ、少なからず、ある程度は（＝sedikit banyaknya）",
+        "ex": "Kenaikan harga bahan bakar minyak sedikit banyak pasti akan memengaruhi biaya produksi para pelaku usaha kecil.",
+        "tr": "石油燃料価格の上昇は、多かれ少なかれ確実に小規模事業者の生産コストに影響を与えるだろう。",
+        "note": "■ 用法・ニュアンス：\n・sedikit（少し）＋ banyak（多い）の組み合わせで、「程度の差はあれ確実に影響・関与がある（多かれ少なかれ）」を表す論説・ニュース・会話の超定番副詞句。\n■ バリエーション：\n・sedikit banyak / sedikit banyaknya（多かれ少なかれ）\n■ 関連語ファミリー（混同注意）：\n・sedikit demi sedikit（少しずつ、徐々に：塵も積もれば山となる）\n・sedikit-sedikit（何かにつけてすぐ〜する：sedikit-sedikit marah＝何かあるとすぐ怒る）"
+      },
+      {
+        "p": "v",
+        "w": "disegani",
+        "r": "segan",
+        "tier": 1,
+        "topicCat": "⚖️ 政治・法律・社会",
+        "m": "（人格・実力・威厳の高さから周囲に）一目置かれる、敬服される、畏敬の念を抱かれる",
+        "ex": "Beliau dikenal sebagai hakim yang jujur dan tegas sehingga sangat disegani oleh rekan sejawat maupun masyarakat luas.",
+        "tr": "彼は誠実で毅然とした裁判官として知られており、同僚からも広く社会からも大いに一目置かれている（敬服されている）。",
+        "note": "■ 語構成・ニュアンス：\n・di- + segan + -i（能動は menyegani＝一目置く・畏敬する）。単なる恐怖（ditakuti）ではなく、実力・誠実さ・威厳ゆえに「軽んじられない・尊敬される」という最上級の人物評価。\n■ よく使うコロケーション：\n・disegani kawan maupun lawan（味方からも敵からも一目置かれる）\n・sosok / pemimpin yang disegani（一目置かれる人物・指導者）\n■ 関連語ファミリー：\n・segan（①敬意・遠慮を感じる ②気が進まない・ためらう）／ tidak segan-segan（躊躇せず断固として〜する）"
+      },
+      {
+        "p": "a",
+        "w": "segan",
+        "r": "segan",
+        "tier": 1,
+        "topicCat": "🏥 健康・身体・感情",
+        "m": "①（目上の人や実力者に対して）敬意と遠慮を感じる、気後れする ②（〜するのを）ためらう、気が進まない（＝enggan）",
+        "ex": "Polisi menegaskan tidak akan segan menindak tegas siapa pun yang terbukti melanggar peraturan lalu lintas.",
+        "tr": "警察は、交通規則に違反したことが立証された者は誰であれ躊躇なく厳しく取り締まると明言した。",
+        "note": "■ 2つの意味と超頻出フレーズ：\n・①「気後れする・遠慮する」（segan bertanya＝質問するのをためらう：Malu bertanya sesat di jalan と並ぶ感覚）\n・②否定語と組んだ『tidak segan / tidak segan-segan（躊躇せず・容赦なく〜する）』がニュースで超頻出！\n■ 関連語ファミリー：\n・disegani（一目置かれる、敬服される）／ segan-menyegani（互いに敬意を持って接する）\n・ことわざ：Hidup segan, mati tak mau（生きる気力もないが死ぬのも嫌だ＝中途半端で無気力な状態）"
+      },
+      {
+        "p": "a",
+        "w": "larut",
+        "r": "larut",
+        "tier": 1,
+        "topicCat": "🌿 自然・天気・動植物",
+        "m": "①（砂糖・塩・物質が液体に）溶ける、溶解する ②（夜が）更ける（larut malam＝夜更け・深夜） ③（悲しみ・雰囲気・議論などに）深く沈む、没入する",
+        "ex": "Garam dapur sangat mudah larut di dalam air hangat apabila diaduk secara perlahan.",
+        "tr": "食塩はゆっくりかき混ぜると、ぬるま湯にとても簡単に溶ける。",
+        "note": "■ 3大用法を完全マスター：\n・①科学・日常：mudah larut dalam air（水に溶けやすい）\n・②時間：hingga larut malam（深夜まで、夜更けまで）\n・③感情・比喩：larut dalam kesedihan / suasana（悲しみや雰囲気にどっぷり浸る）\n■ 関連語ファミリー：\n・melarutkan（他動詞：〜を溶かす）／ pelarut（溶媒・溶剤）／ larutan（溶液：larutan garam＝食塩水）\n・berlarut-larut（問題や紛争が泥沼化して長引く）"
+      },
+      {
+        "p": "v",
+        "w": "tertatih-tatih",
+        "r": "tatih",
+        "tier": 1,
+        "topicCat": "🏠 日常・生活・移動",
+        "m": "①（幼児や怪我人・高齢者が）よちよち歩きで、ふらふらとよろめきながら歩く ②（企業・チーム・経済などが）苦戦しながらやっとの思いで何とか進む、よたよたしながら踏ん張る",
+        "ex": "Meski sempat tertatih-tatih pada awal musim, tim sepak bola itu akhirnya berhasil bangkit dan lolos ke babak semifinal.",
+        "tr": "シーズン序盤は一時苦戦しながらよろめいていたものの、そのサッカーチームは最終的に立ち直って準決勝進出を果たした。",
+        "note": "■ 語構成・実用度：\n・語幹 tatih（幼児の歩行練習をさせる・ふらつく）＋ ter- の畳語形。単独の tertatih よりも圧倒的に『tertatih-tatih』の形がニュース・スポーツ・小説で使われる。\n■ よく使うコロケーション：\n・berjalan tertatih-tatih（よちよち・よろめきながら歩く）\n・bangkit dari kondisi tertatih-tatih（苦境・低迷状態から立ち直る）\n■ 関連語：\n・tertatih（ふらつく、よろめく）"
+      },
+      {
+        "p": "v",
+        "w": "mengisyaratkan",
+        "r": "isyarat",
+        "tier": 1,
+        "topicCat": "⚖️ 政治・法律・社会",
+        "m": "①（発言・態度・動きなどで〜を）示唆する、ほのめかす、匂わせる ②（手振りや目配せで）合図する、サインを送る",
+        "ex": "Pernyataan bank sentral pagi tadi mengisyaratkan kemungkinan penurunan suku bunga acuan pada kuartal mendatang.",
+        "tr": "今朝の中央銀行の声明は、来四半期における政策金利引き下げの可能性を示唆した。",
+        "note": "■ 語構成・報道超頻出動詞：\n・meng- + isyarat（合図・サイン・兆候）+ -kan。政治家・中央銀行・監督などが「直接は明言しないが、暗にほのめかす・示唆する」という文脈でニュースに毎日登場する超重要語！\n■ よく使うコロケーション：\n・mengisyaratkan bahwa ~（〜ということを示唆する）\n・mengisyaratkan kesiapan / pengunduran diri（準備ができていること／辞任をほのめかす）\n■ 関連語ファミリー：\n・isyarat（合図、サイン、兆候）／ bahasa isyarat（手話）"
+      },
+
+      // ==================== 辞書専用（32語・dictOnly: true, tier: 3） ====================
+      {
+        "p": "v",
+        "w": "tertatih",
+        "r": "tatih",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "🏠 日常・生活・移動",
+        "m": "よろめく、ふらつきながら歩く、苦しみながら何とか進む（通常は畳語 tertatih-tatih の形でよく使われる）",
+        "ex": "Setelah kakinya terkilir saat mendaki, ia melangkah tertatih sambil berpegangan pada bahu temannya.",
+        "tr": "登山中に足を捻挫した後、彼は友人の肩につかまりながらよろめきつつ歩を進めた。",
+        "note": "■ 語構成：\n・ter- + tatih（幼児の手を引いて歩かせる）。実際の文章では反復・継続を表す畳語『tertatih-tatih』のほうがより一般的。\n■ 関連語：\n・tertatih-tatih（よちよち歩きで、よろめきながら／比喩：苦戦しながら何とか進む）"
+      },
+      {
+        "p": "n",
+        "w": "air mancur",
+        "r": "air",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "🏠 日常・生活・移動",
+        "m": "噴水（公園や広場・ロータリーなどで水が噴き上がる設備。air mancur menari＝音楽噴水）",
+        "ex": "Pada malam akhir pekan, taman kota selalu dipadati warga yang ingin menikmati pertunjukan air mancur berwarna-warni.",
+        "tr": "週末の夜になると、都市公園は色とりどりの噴水ショーを楽しみたい市民でいつも賑わっている。",
+        "note": "■ 語構成・air 複合語の比較：\n・air（水）＋ mancur（勢いよく噴き出す：語幹 pancur）。\n・air mancur（噴水）⇔ air terjun（滝）⇔ mata air（泉・湧き水）。"
+      },
+      {
+        "p": "n",
+        "w": "air sadah",
+        "r": "air",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "🌿 自然・天気・動植物",
+        "m": "硬水（カルシウムやマグネシウム等のミネラルを多く含み、石鹸が泡立ちにくく湯垢がつきやすい水 ⇔ air lunak＝軟水）",
+        "ex": "Air sumur di daerah perbukitan kapur umumnya berupa air sadah yang mengandung kadar mineral cukup tinggi.",
+        "tr": "石灰岩の丘陵地帯の井戸水は、一般にミネラル含有量がかなり高い硬水である。",
+        "note": "■ 科学・生活知識：\n・インドネシアの石灰岩地帯（グヌンキドゥル等）や欧州の硬水を説明する理科・環境用語。\n・対義語は『air lunak（軟水）』。また『kesadahan air（水の硬度）』も使われる。"
+      },
+      {
+        "p": "n",
+        "w": "air lunak",
+        "r": "air",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "🌿 自然・天気・動植物",
+        "m": "軟水（カルシウムやマグネシウムの含有量が少なく、石鹸がよく泡立つ水 ⇔ air sadah＝硬水）",
+        "ex": "Sebagian besar air keran di Jepang tergolong air lunak sehingga sabun mudah berbusa dan rasanya terasa lembut saat diminum.",
+        "tr": "日本の水道水の大部分は軟水に分類されるため、石鹸が泡立ちやすく飲んだときも口当たりが柔らかく感じられる。",
+        "note": "■ 対比：\n・air lunak（軟水：日本の多くの水道水・雨水など）⇔ air sadah（硬水：石灰質地域の地下水など）。"
+      },
+      {
+        "p": "n",
+        "w": "peretasan",
+        "r": "retas",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "🎓 教育・学術・IT",
+        "m": "ハッキング、不正アクセス、サイバー侵入（kasus / upaya peretasan data）",
+        "ex": "Lembaga tersebut segera memperkuat sistem keamanan siber setelah mendeteksi upaya peretasan terhadap basis data pengguna.",
+        "tr": "その機関はユーザーデータベースに対するハッキングの試みを検知した後、直ちにサイバーセキュリティ体制を強化した。",
+        "note": "■ retas ファミリー（ITニュース定番）：\n・meretas（本来は「縫い目や壁を切り開く」➔ 現代では「システムをハッキングする」）\n・peretas（ハッカー＝hacker）／ peretasan（ハッキング行為・不正侵入）"
+      },
+      {
+        "p": "v",
+        "w": "berpatroli",
+        "r": "patroli",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "⚖️ 政治・法律・社会",
+        "m": "パトロールする、巡回警備を行う（警察・警備員・軍・森林監視員などが治安維持のため見回る）",
+        "ex": "Petugas kepolisian rutin berpatroli di kawasan permukiman dan pusat perbelanjaan menjelang libur panjang guna menjaga keamanan.",
+        "tr": "警察官は大型連休を前に治安を維持するため、住宅地や商業エリアを定期的にパトロールしている。",
+        "note": "■ 語構成：\n・ber- + patroli（パトロール・巡回）。\n■ よく使うコロケーション：\n・berpatroli keliling / rutin（巡回パトロール・定期パトロールをする）\n・berpatroli di perairan perbatasan（国境海域を哨戒する）\n■ 関連語：\n・patroli（名詞：パトロール、巡回警備：mobil patroli＝パトカー、patroli siber＝サイバーパトロール）"
+      },
+      {
+        "p": "n",
+        "w": "kediktatoran",
+        "r": "diktator",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "⚖️ 政治・法律・社会",
+        "m": "独裁政治、独裁体制、独裁主義（1人の指導者や一派が絶対権力を握る統治形態 ⇔ demokrasi＝民主主義）",
+        "ex": "Sejarah mencatat bahwa banyak bangsa berjuang panjang untuk melepaskan diri dari belenggu kediktatoran menuju sistem demokrasi.",
+        "tr": "歴史が記す通り、多くの民族が独裁体制のくびきから脱し民主主義制度へ移行するために長い闘いを経てきた。",
+        "note": "■ 語構成：\n・ke- + diktator（独裁者）+ -an。\n■ よく使うコロケーション：\n・rezim kediktatoran（独裁政権）／ pemerintahan kediktatoran（独裁政治）\n■ 関連語＆対義語：\n・diktator（独裁者）／ diktatorial（独裁的な）／ otoritarianisme（権威主義）\n・対義語：demokrasi（民主主義）"
+      },
+      {
+        "p": "v",
+        "w": "mengkambinghitamkan",
+        "r": "kambing hitam",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "⚖️ 政治・法律・社会",
+        "m": "（自分の失敗や問題の責任を押しつけるため他者を）スケープゴートにする、悪者・身代わりに仕立て上げる（KBBI標準綴りは k が脱落する mengambinghitamkan）",
+        "ex": "Daripada saling mengkambinghitamkan ketika proyek gagal, seluruh anggota tim seharusnya fokus mencari akar masalah dan solusinya.",
+        "tr": "プロジェクトが失敗したときに互いに責任をなすりつけ合う（悪者に仕立て上げる）のではなく、チーム全員が根本原因と解決策を探すことに集中すべきだ。",
+        "note": "■ 綴りの重要ポイント（KBBI規定）：\n・複合語 kambing hitam（黒いヤギ＝スケープゴート）に meN- -kan が付くと1語に結合する。\n・公式文法（KBBI）では頭文字 k が鼻音化脱落する『mengambinghitamkan』が標準形だが、実際のニュース記事や会話では k を残した『mengkambinghitamkan』も非常によく見かける。\n■ 関連語：\n・kambing hitam（慣用句：スケープゴート、身代わり）／ mengambinghitamkan（KBBI標準綴り）"
+      },
+      {
+        "p": "v",
+        "w": "tertumpuk",
+        "r": "tumpuk",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "🏠 日常・生活・移動",
+        "m": "積み重なっている、山積みになっている、うずたかく積もっている（書類・ごみ・仕事・在庫など）",
+        "ex": "Berkas laporan dari berbagai daerah sudah tertumpuk tinggi di atas meja karena proses pemeriksaan sempat terhenti dua hari.",
+        "tr": "確認作業が2日間止まっていたため、各地からの報告書ファイルが机の上に高く山積みになっている。",
+        "note": "■ 語構成・ファミリー整理：\n・ter- + tumpuk（積み重なった完了・結果状態）。\n■ 関連語ファミリー：\n・menumpuk（積み重ねる／仕事やごみが山積みになる）／ bertumpuk（積み重なっている）\n・tumpukan（山、束：tumpukan buku / sampah）／ penumpukan（堆積、滞留、山積み状態）"
+      },
+      {
+        "p": "v",
+        "w": "bersosialisasi",
+        "r": "sosial",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "🏠 日常・生活・移動",
+        "m": "①（人と）交流する、社交する、人付き合いをする ②（新しい環境・地域・集団に）馴染む、社会化する",
+        "ex": "Mengikuti kegiatan organisasi kampus sangat membantu mahasiswa baru untuk bersosialisasi dan memperluas jaringan pertemanan.",
+        "tr": "大学のサークル・団体活動に参加することは、新入生が人と交流し交友関係を広げるのに大いに役立つ。",
+        "note": "■ 自動詞と他動詞の決定的違い（インドネシア語特有！）：\n・bersosialisasi（自動詞）：人と交流する・社交する・社会に馴染む（英語 socialize と同じ）\n・mensosialisasikan / menyosialisasikan（他動詞）：インドネシア特有の超頻出用法「新制度・ルール・政策を広く周知・啓発する」！\n■ 関連語：\n・sosial（社会の、社交的な）／ sosialisasi（①社会化・交流 ②政策などの周知・啓発活動）"
+      },
+      {
+        "p": "n",
+        "w": "romantisme",
+        "r": "romantis",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "🎓 教育・学術・IT",
+        "m": "①ロマン主義（18〜19世紀の芸術・文学思潮） ②ロマンチシズム、甘い情緒、現実を美化して捉えること（romantisme masa lalu＝過去の美化・ノスタルジー）",
+        "ex": "Novel sejarah itu tidak hanya menampilkan romantisme masa lalu, tetapi juga menggambarkan pahitnya perjuangan rakyat kecil.",
+        "tr": "その歴史小説は過去の甘いロマンチシズム（美化）を描くだけでなく、庶民の苦しい闘いも描写している。",
+        "note": "■ 用法：\n・文学史の「ロマン主義」のほか、現代の評論・SNSでは「過去や恋愛・田舎暮らしを実際以上に美しく理想化してしまうこと（romantisme kemiskinan＝貧困の美化など）」というやや批評的なニュアンスでもよく使われる。\n■ 関連語：\n・romantis（ロマンチックな）／ romansa（ロマンス、恋愛物語）"
+      },
+      {
+        "p": "n",
+        "w": "romansa",
+        "r": "romansa",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "🏥 健康・身体・感情",
+        "m": "ロマンス、恋愛物語、恋愛関係、恋の情緒（film / novel bergenre romansa＝恋愛映画・恋愛小説）",
+        "ex": "Film bergenre romansa yang berlatar kota Yogyakarta itu berhasil menarik lebih dari dua juta penonton di bioskop.",
+        "tr": "ジョグジャカルタ市を舞台にしたそのロマンス映画は、映画館で200万人以上の観客を動員することに成功した。",
+        "note": "■ 用法：\n・映画・ドラマ・小説のジャンル名（genre romansa）や、恋人同士の恋物語（kisah romansa）を表す。\n■ 関連語：\n・romantis（ロマンチックな）／ romantisme（ロマン主義、ロマンチシズム・美化）"
+      },
+      {
+        "p": "n",
+        "w": "bahasa isyarat",
+        "r": "isyarat",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "⚖️ 政治・法律・社会",
+        "m": "手話（手や指の動き・表情で意思を伝える言語。インドネシアでは BISINDO［インドネシア手話］や SIBI が知られる）",
+        "ex": "Stasiun televisi nasional kini menyediakan juru bahasa isyarat di sudut layar pada setiap siaran berita utama.",
+        "tr": "国営・全国テレビ局は現在、主要なニュース番組のたびに画面の隅に手話通訳者を配置している。",
+        "note": "■ インドネシアの手話メモ：\n・juru bahasa isyarat（手話通訳者）\n・BISINDO（Bahasa Isyarat Indonesia：ろう者コミュニティで自然に育まれたインドネシア手話）\n・SIBI（Sistem Isyarat Bahasa Indonesia：学校教育向けの標準手話体系）\n■ 関連語：\n・isyarat（合図、サイン）／ mengisyaratkan（示唆する、合図する）／ teman tuli（ろう者）"
+      },
+      {
+        "p": "n",
+        "w": "spekulan",
+        "r": "spekulasi",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "💼 仕事・経済・買い物",
+        "m": "投機家、相場師（価格の短期変動を狙って株・為替・不動産・商品などを売買し利ざやを稼ぐ人）",
+        "ex": "Aksi borong oleh para spekulan properti di kawasan calon ibu kota baru menyebabkan harga tanah melonjak tajam dalam waktu singkat.",
+        "tr": "新首都予定地エリアでの不動産投機家たちによる買い占め行為により、土地価格が短期間で急騰した。",
+        "note": "■ 経済・株式ニュースの定番語：\n・投資家（investor＝中長期的な成長を見込んで投資する人）と対比して、短期の値動きや値上がり益を狙う「投機家（spekulan）」をやや警戒的なニュアンスで呼ぶことが多い。\n■ よく使うコロケーション：\n・spekulan tanah / saham / valas（土地・株式・外国為替の投機家）\n■ 関連語ファミリー：\n・spekulasi（投機／憶測）／ berspekulasi（投機する／憶測する）／ spekulatif（投機的な、憶測に基づく）"
+      },
+      {
+        "p": "v",
+        "w": "berspekulasi",
+        "r": "spekulasi",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "💼 仕事・経済・買い物",
+        "m": "①（根拠の薄いまま）憶測する、当て推量する、あれこれ推測する ②（株・為替・商品などでリスクを取って）投機する、相場を張る",
+        "ex": "Pihak kepolisian meminta masyarakat agar tidak berspekulasi mengenai motif kejadian sebelum hasil penyelidikan resmi diumumkan.",
+        "tr": "警察当局は、公式の捜査結果が発表される前に事件の動機について憶測しないよう市民に求めた。",
+        "note": "■ 2つの重要文脈：\n・①事件・政治・スポーツ報道：『jangan berspekulasi（憶測で語らないでくれ）』\n・②金融・マーケット：『berspekulasi di pasar saham / kripto（株式・暗号資産市場で投機する）』\n■ 関連語ファミリー：\n・spekulasi（憶測／投機）／ spekulan（投機家）／ spekulatif（投機的な、推測的な）"
+      },
+      {
+        "p": "other",
+        "w": "pintar-pintar",
+        "r": "pintar",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "🏠 日常・生活・移動",
+        "m": "①（後ろに動詞を伴い）上手に〜する、抜かりなく賢く立ち回る（pintar-pintar + 動詞） ②（複数主語について）みんな頭が良い、優秀だ",
+        "ex": "Sebagai mahasiswa perantau, kita harus pintar-pintar mengatur keuangan bulanan agar tidak kehabisan uang di akhir bulan.",
+        "tr": "親元を離れて暮らす大学生として、月末に金欠にならないよう毎月の家計を上手に（抜かりなく）やりくりしなければならない。",
+        "note": "■ 会話＆エッセイの超実用パターン：\n・『harus pintar-pintar + 動詞』で「〜をうまくやりくりする／抜かりなく賢く選ぶ」というこなれた表現になる（＝pandai-pandai）。\n・例：pintar-pintar memilih teman（付き合う友達を賢く選ぶ）、pintar-pintar membagi waktu（時間の配分を上手にこなす）。\n■ 関連語ファミリー：\n・pintar（賢い、頭が良い、器用な）／ kepintaran（賢さ、抜け目なさ）"
+      },
+      {
+        "p": "n",
+        "w": "kepintaran",
+        "r": "pintar",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "🎓 教育・学術・IT",
+        "m": "①賢さ、頭の良さ、知能、技能の巧みさ（＝kepandaian / kecerdasan） ②（口語：ke- + 形容詞 + -an の「〜すぎる」用法で）賢すぎる、頭が良すぎる",
+        "ex": "Kepintaran seseorang tidak hanya diukur dari nilai ujian tertulis, tetapi juga dari kemampuannya memecahkan masalah nyata.",
+        "tr": "人の賢さは筆記試験の点数だけで測られるのではなく、現実の問題を解決する能力によっても測られる。",
+        "note": "■ 語構成：\n・ke- + pintar（賢い）+ -an。標準語では抽象名詞「賢さ・知性」。ジャカルタ口語では『kepintaran / kepinteran』で「（皮肉も含めて）賢すぎる・小賢しい」の意味にもなる。\n■ 関連語：\n・pintar（賢い、器用な）／ pintar-pintar（上手に〜する、みんな賢い）／ kecerdasan（知性、知能：kecerdasan buatan＝AI）"
+      },
+      {
+        "p": "n",
+        "w": "feodalisme",
+        "r": "feodal",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "⚖️ 政治・法律・社会",
+        "m": "①封建制度、封建主義（領主と農民・主従関係に基づく歴史的社会体制） ②（現代の組織・職場・官僚社会に残る）前近代的な上下関係意識、権威主義的な体質",
+        "ex": "Budaya feodalisme di lingkungan kerja sering kali membuat karyawan muda enggan menyampaikan kritik membangun kepada atasannya.",
+        "tr": "職場環境における封建的な体質（過度な上下意識）は、しばしば若手社員が上司へ建設的な批判を伝えるのをためらわせる。",
+        "note": "■ 現代インドネシアでの使われ方：\n・歴史用語の「封建制」だけでなく、現代社会論で「上司や年長者に絶対服従を求める古い体質（budaya feodal / mental feodalisme）」を批判するキーワードとして超頻出。\n■ 関連語：\n・feodal（形容詞：封建的な、前近代的な上下意識の強い）／ feodalistis（封建主義的な）"
+      },
+      {
+        "p": "v",
+        "w": "diindonesiakan",
+        "r": "Indonesia",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "🎓 教育・学術・IT",
+        "m": "（外来語・書籍・作品・文化・制度などが）インドネシア語化される、インドネシア語に訳される、インドネシア風にローカライズされる",
+        "ex": "Banyak istilah teknologi berbahasa Inggris yang kini telah diindonesiakan secara resmi, seperti gawai untuk gadget dan daring untuk online.",
+        "tr": "gadget を gawai、online を daring とするように、英語のテクノロジー用語の多くが現在公式にインドネシア語化されている。",
+        "note": "■ 綴りルール（EYD標準表記）：\n・固有名詞 Indonesia に接頭辞・接尾辞 di- -kan が付くと小文字で1語につなげて『diindonesiakan』と書くのがインドネシア語正書法（EYD）のルール（非公式に diIndonesiakan / di-Indonesia-kan と書かれることもある）。\n■ 関連語ファミリー：\n・mengindonesiakan（能動：インドネシア語化する、インドネシア風にする）／ pengindonesiaan（インドネシア語化・インドネシア化）"
+      },
+      {
+        "p": "v",
+        "w": "mengindonesiakan",
+        "r": "Indonesia",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "🎓 教育・学術・IT",
+        "m": "（外来語・作品・名称・文化などを）インドネシア語化する、インドネシア語へ翻訳する、インドネシア風に定着させる",
+        "ex": "Badan Bahasa terus berupaya mengindonesiakan berbagai istilah asing baru agar kosakata bahasa Indonesia tetap kaya dan relevan.",
+        "tr": "言語庁はインドネシア語の語彙を豊かで現代に即したものに保つため、様々な新しい外来語をインドネシア語化する取り組みを続けている。",
+        "note": "■ 語構成：\n・meng- + Indonesia + -kan（正書法 EYD により固有名詞に接辞が付いて1語化すると小文字で mengindonesiakan となる）。\n■ 関連語ファミリー：\n・diindonesiakan（受動：インドネシア語化される）／ pengindonesiaan（名詞：インドネシア語化・ローカライズ）"
+      },
+      {
+        "p": "n",
+        "w": "ketertinggalan",
+        "r": "tinggal",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "⚖️ 政治・法律・社会",
+        "m": "（経済・教育・技術・試合のスコアなどにおける）立ち遅れ、後進性、ビハインド、遅れをとっている状態",
+        "ex": "Pembangunan akses internet dan jalan desa sangat penting untuk mengejar ketertinggalan daerah terpencil dari wilayah perkotaan.",
+        "tr": "インターネット網と村道インフラの整備は、へき地が都市部からとっている立ち遅れを挽回する（追いつく）ために非常に重要だ。",
+        "note": "■ 語構成・ニュース定番句：\n・ke- + tertinggal（取り残された・遅れをとった）+ -an。\n・『mengejar ketertinggalan（遅れを取り戻す・ビハインドを挽回する）』は経済開発でもスポーツ中継（1点ビハインドを追う）でも超頻出！\n■ 関連語ファミリー：\n・tertinggal（取り残された、遅れた：daerah tertinggal＝後進地域）／ ketinggalan（置き忘れる、乗り遅れる、時代遅れの：ketinggalan zaman）"
+      },
+      {
+        "p": "n",
+        "w": "ketenteraman",
+        "r": "tenteram",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "⚖️ 政治・法律・社会",
+        "m": "平穏、安寧、安らぎ、静穏（心の平安や社会の治安・落ち着き＝kedamaian / ketenangan）",
+        "ex": "Toleransi dan sikap saling menghormati antarwarga menjadi kunci utama untuk menjaga ketenteraman hidup bermasyarakat.",
+        "tr": "住民同士の寛容さと互いに尊重し合う姿勢は、社会生活の平穏（安寧）を守るための最大の鍵となる。",
+        "note": "■ 語構成・綴り注意：\n・ke- + tenteram（穏やかな、平穏な）+ -an。口語では e を落とした ketentraman とも書かれるが、KBBI標準綴りは e が入る『ketenteraman』。\n■ よく使うコロケーション：\n・ketenteraman jiwa / batin（心の平穏・安らぎ）\n・keamanan dan ketenteraman umum（公安と社会の平穏）\n■ 関連語ファミリー：\n・tenteram（平穏な、安らかな）／ menenteramkan（安心させる、心を落ち着かせる）"
+      },
+      {
+        "p": "v",
+        "w": "pipis",
+        "r": "pipis",
+        "tier": 3,
+        "dictOnly": true,
+        "isSlang": true,
+        "topicCat": "💬 スラング・口語",
+        "m": "（口語・幼児語で）おしっこをする、おしっこ（標準・丁寧表現は buang air kecil、やや直接的な語は kencing）",
+        "ex": "Sebelum berangkat perjalanan jauh dengan mobil, ibu mengingatkan adik kecil untuk pipis terlebih dahulu di kamar mandi.",
+        "tr": "車で長距離移動に出発する前に、母は幼い弟にまずトイレでおしっこをしておくよう声をかけた。",
+        "note": "■ 排泄表現の丁寧度レベル整理：\n・丁寧・標準（大人・公的）：buang air kecil（小用を足す、略称 BAK）\n・柔らかい日常口語・幼児語：pipis（おしっこする：mau pipis＝おしっこしたい）\n・直接的・やや粗い口語：kencing（小便する：医学語 kencing manis＝糖尿病にも使用）"
+      },
+      {
+        "p": "v",
+        "w": "berak",
+        "r": "berak",
+        "tier": 3,
+        "dictOnly": true,
+        "isSlang": true,
+        "topicCat": "💬 スラング・口語",
+        "m": "（直接的・やや粗い口語で）大便をする、うんちをする（丁寧・標準表現は buang air besar）",
+        "ex": "Kalau berbicara di tempat umum atau di depan orang yang lebih tua, sebaiknya gunakan istilah buang air besar daripada kata berak.",
+        "tr": "公共の場や目上の人の前で話すときは、berak という言葉よりも buang air besar という表現を使うのが望ましい。",
+        "note": "■ 丁寧度と使い分け注意：\n・KBBIにも収録されている古来の基本語だが、現代の日常会話ではかなり直接的・粗野な響き（日本語の「クソをする」に近い強さ）があるため、目上の人や公の場では避けるのがマナー。\n・丁寧・標準表現：buang air besar（略称 BAB＝大便をする）\n・柔らかい口語・子ども向け：pup / eek（うんちする）"
+      },
+      {
+        "p": "n",
+        "w": "pelarut",
+        "r": "larut",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "🎓 教育・学術・IT",
+        "m": "溶媒、溶剤（他の物質を溶かすための液体・物質：air merupakan pelarut universal＝水は万能溶媒である）",
+        "ex": "Di laboratorium kimia, air dan etanol merupakan jenis pelarut yang paling sering digunakan dalam berbagai percobaan.",
+        "tr": "化学実験室では、水とエタノールが様々な実験で最もよく使われる種類の溶媒である。",
+        "note": "■ 語構成・理科3点セット：\n・pe- + larut（溶ける）。\n・pelarut：溶媒（溶かす側の液体＝solvent）\n・zat terlarut：溶質（溶かされる側の物質＝solute）\n・larutan：溶液（溶け合った液体全体＝solution）\n■ 関連語ファミリー：\n・larut（溶ける／夜が更ける／没入する）／ melarutkan（溶かす）／ larutan（溶液）"
+      },
+      {
+        "p": "v",
+        "w": "melarutkan",
+        "r": "larut",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "🎓 教育・学術・IT",
+        "m": "（砂糖・塩・粉末・薬品などを液体に）溶かす、溶解させる",
+        "ex": "Tambahkan air hangat secukupnya untuk melarutkan dua sendok madu dan perasan jeruk nipis sebelum diminum.",
+        "tr": "飲む前に、スプーン2杯の蜂蜜とライムの絞り汁を溶かすため適量のぬるま湯を加えてください。",
+        "note": "■ 語構成：\n・me- + larut（溶ける）+ -kan（使役他動詞）。自動詞 larut（溶ける）に対する「（人間や液体が）〜を溶かす」。\n■ 関連語ファミリー：\n・larut（溶ける）／ pelarut（溶媒）／ larutan（溶液）"
+      },
+      {
+        "p": "v",
+        "w": "mencelakakan",
+        "r": "celaka",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "⚖️ 政治・法律・社会",
+        "m": "（人や自分を）災難に陥れる、事故・危険な目に遭わせる、破滅させる",
+        "ex": "Mengemudi dalam keadaan mengantuk sangat berbahaya karena dapat mencelakakan diri sendiri maupun pengguna jalan lain.",
+        "tr": "眠気を抱えたまま運転することは、自分自身だけでなく他の道路利用者をも事故（危険な目）に遭わせかねないため非常に危険だ。",
+        "note": "■ 語構成：\n・meN- + celaka（不運・災難・事故）+ -kan。物理的な事故・怪我に巻き込むだけでなく、陰謀や悪意で人を「破滅させる・陥れる」意味でも使われる。\n■ よく使うコロケーション：\n・mencelakakan diri sendiri / orang lain（自分自身・他人を危険な目に遭わせる）\n・berniat mencelakakan（害を加えようと企む）\n■ 関連語ファミリー：\n・celaka（災難、不運な、しまった！）／ kecelakaan（事故：kecelakaan lalu lintas＝交通事故）"
+      },
+      {
+        "p": "a",
+        "w": "anorganik",
+        "r": "organ",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "🌿 自然・天気・動植物",
+        "m": "無機の、非生物由来の（sampah anorganik＝プラスチック・缶・ガラスなどの無機ごみ・不燃ごみ ⇔ organik＝有機の）",
+        "ex": "Warga diimbau memilah sampah organik dari sisa makanan dan sampah anorganik seperti botol plastik sejak dari rumah.",
+        "tr": "住民たちは、生ごみなどの有機ごみとペットボトルのような無機ごみを家庭の段階から分別するよう呼びかけられている。",
+        "note": "■ 日常＆環境ニュースの必須対比：\n・sampah anorganik（プラスチック・金属・ガラスなど自然に分解されにくい無機ごみ）⇔ sampah organik（生ごみ・落ち葉など堆肥化できる有機ごみ）\n・pupuk anorganik / kimia（化学肥料・無機肥料）⇔ pupuk organik（有機肥料）\n■ 関連語：\n・organik（有機の、オーガニックの）"
+      },
+      {
+        "p": "n",
+        "w": "keseriusan",
+        "r": "serius",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "💼 仕事・経済・買い物",
+        "m": "真剣さ、本気度、誠意、または問題の深刻さ（menunjukkan keseriusan＝本気度を示す）",
+        "ex": "Kehadiran langsung seluruh pimpinan dalam pertemuan itu menunjukkan keseriusan pemerintah untuk menyelesaikan masalah tersebut.",
+        "tr": "その会合に全幹部が直接出席したことは、その問題を解決しようとする政府の本気度（真剣さ）を示している。",
+        "note": "■ 語構成：\n・ke- + serius（真剣な、本気の、深刻な）+ -an。\n■ よく使うコロケーション：\n・menunjukkan / membuktikan keseriusan（本気度・真剣さを示す・証明する）\n・keseriusan dalam menjalani hubungan（交際に対する真剣さ）\n■ 関連語ファミリー：\n・serius（真剣な、深刻な）／ seriusan（スラング：マジで？本当？）"
+      },
+      {
+        "p": "n",
+        "w": "penyelam",
+        "r": "selam",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "🌿 自然・天気・動植物",
+        "m": "ダイバー、潜水士、潜水夫（penyelam profesional / penyelam tradisional）",
+        "ex": "Tim penyelam gabungan dikerahkan untuk mencari kotak hitam pesawat yang jatuh di perairan dangkal tersebut.",
+        "tr": "その浅瀬の海域に墜落した飛行機のブラックボックスを捜索するため、合同潜水士チームが出動した。",
+        "note": "■ 語構成：\n・peN- + selam（潜る：s が鼻音化して ny）。レジャーのスキューバダイバーから救助隊・海軍の潜水士まで広く指す。\n■ 関連語ファミリー：\n・selam（語幹：潜水）／ menyelam（潜る、ダイビングする）／ menyelami（深く潜る／人の気持ちや問題を深く理解する）／ kapal selam（潜水艦）"
+      },
+      {
+        "p": "v",
+        "w": "selam",
+        "r": "selam",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "🌿 自然・天気・動植物",
+        "m": "潜水、潜ること（語幹：menyelam＝潜る、olahraga selam＝ダイビング競技、kapal selam＝潜水艦、juru selam＝潜水士）",
+        "ex": "Peralatan selam seperti masker, kaki katak, dan tabung oksigen harus diperiksa dengan teliti sebelum turun ke laut.",
+        "tr": "マスク、フィン（足ひれ）、酸素ボンベなどのダイビング器材は、海へ潜る前に念入りに点検しなければならない。",
+        "note": "■ 語幹としての重要複合語：\n・peralatan selam / pakaian selam（ダイビング器材／ウェットスーツ）\n・kapal selam（潜水艦）／ olahraga selam（ダイビング・潜水競技）\n■ 関連語ファミリー：\n・menyelam（潜る：ことわざ Sambil menyelam minum air＝一石二鳥）／ menyelami（深く探る・理解する）／ penyelam（ダイバー、潜水士）"
+      },
+      {
+        "p": "n",
+        "w": "kapal selam",
+        "r": "selam",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "⚖️ 政治・法律・社会",
+        "m": "潜水艦（水中を潜航して航行する艦船）",
+        "ex": "Angkatan Laut mengadakan latihan gabungan yang melibatkan kapal perang permukaan serta kapal selam di perairan timur.",
+        "tr": "海軍は東部海域で水上艦艇ならびに潜水艦が参加する合同演習を実施した。",
+        "note": "■ 関連語：\n・kapal（船）／ selam（潜水）／ menyelam（潜る）／ penyelam（潜水士・ダイバー）／ kapal induk（空母）"
+      }
+    ];
+
+    const idxListByWord = new Map();
+    for (let i = 0; i < d.vocab.length; i++) {
+      const it = d.vocab[i];
+      if (!it || !it.w) continue;
+      const key = String(it.w).trim().toLowerCase();
+      if (!idxListByWord.has(key)) idxListByWord.set(key, []);
+      idxListByWord.get(key).push(i);
+    }
+
+    const newlyDictOnlyKeys = new Set();
+
+    for (let i = 0; i < NEW_ITEMS_41.length; i++) {
+      const item = NEW_ITEMS_41[i];
+      const key = String(item.w).trim().toLowerCase();
+
+      if (item.dictOnly) {
+        item.dictOnly = true;
+        item.tier = 3;
+        dictOnlySet.add(key);
+        newlyDictOnlyKeys.add(key);
+      } else {
+        delete item.dictOnly;
+        item.tier = 1;
+        dictOnlySet.delete(key);
+      }
+      if (item.topicCat) {
+        catMap.set(key, item.topicCat);
+      }
+
+      if (idxListByWord.has(key)) {
+        const positions = idxListByWord.get(key);
+        for (let p = 0; p < positions.length; p++) {
+          const pos = positions[p];
+          Object.assign(d.vocab[pos], item);
+          if (item.tier === 1) {
+            delete d.vocab[pos].dictOnly;
+          }
+        }
+        const latestObj = d.vocab[positions[positions.length - 1]];
+        vMap.set(key, latestObj);
+        persistentAdded.set(key, latestObj);
+      } else {
+        d.vocab.push(item);
+        idxListByWord.set(key, [d.vocab.length - 1]);
+        vMap.set(key, item);
+        persistentAdded.set(key, item);
+      }
+    }
+
+    window.__wiDataRevision = (window.__wiDataRevision || 0) + 1;
+
+    ["wi_wrongs_v2", "wi_stars_v2", "wi_master_stars_v5"].forEach(function(storageKey) {
+      try {
+        const raw = localStorage.getItem(storageKey);
+        if (!raw) return;
+        const list = JSON.parse(raw);
+        if (!Array.isArray(list)) return;
+        const cleaned = list.filter(function(it) {
+          if (!it || typeof it !== "object") return false;
+          const qid = String(it.id || "");
+          const m = qid.match(/^(?:voc|voc_ja2id|ctx::voc|abbr_ja|abbr_full)::(.+)$/i);
+          const w = (m ? m[1] : (it.w || it.ttsWord || "")).trim().toLowerCase();
+          return !newlyDictOnlyKeys.has(w);
+        });
+        if (cleaned.length !== list.length) {
+          localStorage.setItem(storageKey, JSON.stringify(cleaned));
+        }
+      } catch (err) {}
+    });
+  } catch (e) {
+    console.error("WhatsIndo 41-word pack error:", e);
+  }
+})();
+/* =====================================================================
+   WhatsIndo Sランク最優先動詞 第1弾（前編・44語）追加パック
+   - 内容：検定急所「-i / -kan / memper-」対比ペア全21語 ＋
+           例文出現トップクラスの重要基本動詞（ber- / meN-）23語
+   - 出題対象（20語・tier: 1）：membenarkan, menanami, mengirimi,
+       menyeberangkan, memeriksakan, mengharuskan, memperlemah,
+       mempertajam, memperdaya, menenteramkan, berlatih, bersembunyi,
+       berdamai, berselisih, berawal, menyantap, membentang,
+       mengudara, menghela napas, meronta
+   - 辞書専用（24語・dictOnly: true, tier: 3）：berdiskusi, berkonsultasi,
+       beraktivitas, berbunyi, berdebat, bermula, bertumbuh, menyanyikan,
+       melapor, merokok, melengkung, melaut, beternak, mempertinggi,
+       memperendah, memperpendek, mempertontonkan, memperdengarkan,
+       menyerahi, menghadiahi, membukakan, menyirami, menyiramkan, menakuti
+   - 記号ゼロ・文字バグゼロ・try-catch完全保護
+   ===================================================================== */
+(function() {
+  try {
+    const d = window.WHATSINDO_EXTERNAL_DATA;
+    if (!d || !Array.isArray(d.vocab)) return;
+
+    const dictOnlySet     = window.__wiDictOnlySet || (window.__wiDictOnlySet = new Set());
+    const persistentAdded = window.__wiPersistentAddedVocab || (window.__wiPersistentAddedVocab = new Map());
+    const vMap            = window.__wiMasterVocabMap || (window.__wiMasterVocabMap = new Map());
+    const catMap          = window.__WI_V5_VCAT || (window.__WI_V5_VCAT = new Map());
+
+    const NEW_ITEMS_S1 = [
+      // ==================== 出題対象（20語・tier: 1） ====================
+      {
+        "p": "v",
+        "w": "membenarkan",
+        "r": "benar",
+        "tier": 1,
+        "topicCat": "⚖️ 政治・法律・社会",
+        "m": "①（報道・情報・証言などが事実であると）認める、肯定する ②（間違いや故障を）正す、直す（＝membetulkan） ③（行為を）正当化する",
+        "ex": "Juru bicara kepolisian membenarkan bahwa pelaku penipuan daring tersebut telah ditangkap dini hari tadi.",
+        "tr": "警察の報道官は、そのオンライン詐欺の実行犯が今朝未明に逮捕されたことを事実だと認めた。",
+        "note": "■ 語構成・3大用法：\n・meN- + benar（正しい・本当の）+ -kan。報道で最も多いのは第1義「事実であると認める（⇔ membantah＝否定する）」。\n■ よく使うコロケーション：\n・membenarkan kabar / informasi（ニュースや情報が事実だと認める）\n・membenarkan tindakan yang salah（誤った行為を正当化する）\n■ 関連語ファミリー：\n・benar（正しい）／ kebenaran（真実）／ pembenaran（正当化、言い訳）／ membetulkan（誤りや故障を直す）"
+      },
+      {
+        "p": "v",
+        "w": "menanami",
+        "r": "tanam",
+        "tier": 1,
+        "topicCat": "🌿 自然・天気・動植物",
+        "m": "（畑・庭・空き地などの土地に植物を）植えつける（目的語は「場所・土地」：menanami + 土地 + dengan + 植物）",
+        "ex": "Para petani menanami lahan kering di lereng bukit itu dengan jagung dan singkong pada awal musim hujan.",
+        "tr": "農家たちは雨季の初めに、その丘の斜面の乾燥した農地にトウモロコシとキャッサバを植えつけた。",
+        "note": "■ menanam / menanami / menanamkan の3大使い分け：\n・menanam + 植物：植物を植える（menanam padi）\n・menanami + 土地 (+ dengan 植物)：土地に〜を植える（menanami sawah dengan padi）\n・menanamkan + 資本・価値観：投資する・心に植えつける（menanamkan modal / nilai moral）\n■ 関連語ファミリー：\n・tanaman（植物、作物）／ penanaman（植樹、投資：penanaman modal）"
+      },
+      {
+        "p": "v",
+        "w": "mengirimi",
+        "r": "kirim",
+        "tier": 1,
+        "topicCat": "🏠 日常・生活・移動",
+        "m": "（人に手紙・荷物・お金などを）送る、届ける（直後の目的語は「受け取る人」：mengirimi + 人 + 物）",
+        "ex": "Setiap awal bulan, kakak selalu mengirimi orang tua di kampung halaman sebagian dari gajinya.",
+        "tr": "毎月月初めに、兄は故郷の両親へ自分の給料の一部を必ず送っている。",
+        "note": "■ mengirim / mengirimkan / mengirimi の3大使い分け：\n・mengirim + 物 (+ kepada 人)：物を送る\n・mengirimkan + 物 + kepada / untuk 人：物を誰かへ送り届ける\n・mengirimi + 人 + 物：人に物を送る（直後に「人」が来る！）\n■ 関連語ファミリー：\n・kiriman（荷物、郵送物）／ pengirim（送り主）／ pengiriman（配送、発送）"
+      },
+      {
+        "p": "v",
+        "w": "menyeberangkan",
+        "r": "seberang",
+        "tier": 1,
+        "topicCat": "🏠 日常・生活・移動",
+        "m": "（人や車・荷物を道路・川・海峡の向こう岸へ）渡らせる、運んで渡す（使役他動詞）",
+        "ex": "Petugas lalu lintas membantu menyeberangkan para siswa sekolah dasar di depan gerbang sekolah setiap pagi.",
+        "tr": "交通係員は毎朝、学校の正門前で小学生たちが道路を渡るのを手伝っている（渡らせている）。",
+        "note": "■ menyeberang / menyeberangi / menyeberangkan の3大使い分け：\n・menyeberang（自動詞）：自分が渡る（menyeberang jalan）\n・menyeberangi + 場所（他動詞）：道路・川・海を横断する（menyeberangi selat）\n・menyeberangkan + 人・物（使役他動詞）：誰かや車を向こう岸へ渡らせる（kapal feri menyeberangkan penumpang）\n■ 関連語ファミリー：\n・seberang（向かい側、対岸）／ penyeberangan（横断歩道、フェリー航路）"
+      },
+      {
+        "p": "v",
+        "w": "memeriksakan",
+        "r": "periksa",
+        "tier": 1,
+        "topicCat": "🏥 健康・身体・感情",
+        "m": "（自分の体調・子ども・車などを医師や専門家に）診察してもらう、検査に出す（memeriksakan diri ke dokter）",
+        "ex": "Apabila demam tidak turun setelah tiga hari, sebaiknya segera memeriksakan diri ke dokter atau puskesmas terdekat.",
+        "tr": "3日経っても熱が下がらない場合は、すぐに医師か最寄りの地域保健センターで診察を受けるのが望ましい。",
+        "note": "■ memeriksa vs memeriksakan の決定的違い：\n・memeriksa：医師や警察などが自ら「診察する・検査する・取り調べる」\n・memeriksakan：患者側が医師などに「診察・検査してもらう」（memeriksakan diri / kesehatan / mata ke dokter）\n■ 関連語ファミリー：\n・memeriksa（調べる、診察する）／ pemeriksaan（検査、診察、捜査）"
+      },
+      {
+        "p": "v",
+        "w": "mengharuskan",
+        "r": "harus",
+        "tier": 1,
+        "topicCat": "⚖️ 政治・法律・社会",
+        "m": "（規則・状況・仕事などが人に〜を）義務づける、必要とする、余儀なくさせる（＝mewajibkan）",
+        "ex": "Peraturan keselamatan penerbangan mengharuskan seluruh penumpang mengenakan sabuk pengaman selama lepas landas dan mendarat.",
+        "tr": "航空安全規則は、すべての乗客に離着陸の間シートベルトを着用することを義務づけている。",
+        "note": "■ 語構成・構文：\n・meng- + harus（〜しなければならない）+ -kan。無生物主語（aturan / kondisi / pekerjaan）をとって『mengharuskan + 人 + untuk + 動詞』の形でニュース・論説に頻出。\n■ 関連語ファミリー＆類義語：\n・harus（〜しなければならない）／ keharusan（必然性、義務）／ seharusnya（本来〜すべきだ）\n・類義語：mewajibkan（義務づける）／ menuntut（要求する）"
+      },
+      {
+        "p": "v",
+        "w": "memperlemah",
+        "r": "lemah",
+        "tier": 1,
+        "topicCat": "⚖️ 政治・法律・社会",
+        "m": "（組織・通貨・免疫力・立場・機能などを）さらに弱める、弱体化させる（⇔ memperkuat＝強化する）",
+        "ex": "Konflik internal yang berkepanjangan dikhawatirkan akan memperlemah daya saing perusahaan di pasar regional.",
+        "tr": "長引く内部対立は、地域市場における同社の競争力をさらに弱めるのではないかと懸念されている。",
+        "note": "■ 語構成・対義語：\n・memper- + 形容詞 lemah（弱い）。melemahkan（弱める）とほぼ同義で、すでに弱いものや既存の力を「いっそう弱体化させる」ニュアンス。\n■ 関連語ファミリー＆対義語：\n・lemah（弱い）／ melemah（自動詞：弱まる、通貨安になる）／ pelemahan（弱体化、下落）／ kelemahan（弱点）\n・対義語：memperkuat（強化する）"
+      },
+      {
+        "p": "v",
+        "w": "mempertajam",
+        "r": "tajam",
+        "tier": 1,
+        "topicCat": "💼 仕事・経済・買い物",
+        "m": "①（刃物・鉛筆を）さらに鋭く研ぐ ②（能力・分析・戦略・嗅覚などを）研ぎ澄ます、磨き上げる ③（対立・格差などを）先鋭化させる、いっそう深める",
+        "ex": "Pelatihan intensif tersebut dirancang untuk mempertajam kemampuan analisis data serta pengambilan keputusan para manajer muda.",
+        "tr": "その集中研修は、若手マネージャーたちのデータ分析能力と判断力をさらに研ぎ澄ますために設計されている。",
+        "note": "■ 語構成・3つの重要文脈：\n・memper- + 形容詞 tajam（鋭い）。ポジティブには「能力・記録をさらに磨く（mempertajam rekor＝記録を更新する）」、ネガティブには「対立や格差を先鋭化させる（mempertajam perbedaan / konflik）」。\n■ 関連語ファミリー：\n・tajam（鋭い、辛辣な）／ menajamkan（研ぐ、尖らせる）／ ketajaman（鋭さ、鋭敏さ）"
+      },
+      {
+        "p": "v",
+        "w": "memperdaya",
+        "r": "daya",
+        "tier": 1,
+        "topicCat": "⚖️ 政治・法律・社会",
+        "m": "（巧妙な手口や甘い言葉で人を）欺く、騙す、翻弄する（＝menipu / mengelabui）",
+        "ex": "Pelaku penipuan itu menggunakan identitas palsu dan janji keuntungan besar untuk memperdaya para korbannya.",
+        "tr": "その詐欺犯は、被害者たちを欺くために偽の身分と大きな利益の約束を用いた。",
+        "note": "■ 語構成・用法：\n・memper- + daya（力・策略：tipu daya＝策略・計略）。受動態『terperdaya / diperdaya（まんまと騙される・罠にはまる）』も事件ニュースで超頻出。\n■ よく使うコロケーション：\n・memperdaya korban / lawan（被害者を騙す／相手を翻弄する）\n・terperdaya oleh bujuk rayu（甘い誘い文句に騙される）\n■ 関連語：\n・tipu daya（計略、詐欺の手口）／ memberdayakan（エンパワーメントする ※意味が全く違うので注意！）"
+      },
+      {
+        "p": "v",
+        "w": "menenteramkan",
+        "r": "tenteram",
+        "tier": 1,
+        "topicCat": "🏥 健康・身体・感情",
+        "m": "（人の心・不安・混乱した地域などを）安心させる、落ち着かせる、平穏にする（＝menenangkan）",
+        "ex": "Suara gemericik air dan pemandangan sawah yang hijau di desa itu sangat menenteramkan hati serta pikiran.",
+        "tr": "その村のせせらぎの音と緑の水田の景色は、心と思考をとても穏やかに落ち着かせてくれる。",
+        "note": "■ 語構成・綴り注意：\n・meN- + tenteram（穏やかな・平穏な：t が鼻音化して n）+ -kan。標準綴りは e が入る『menenteramkan』。\n■ よく使うコロケーション：\n・menenteramkan hati / jiwa / pikiran（心や精神を落ち着かせる・安らげる）\n・menenteramkan warga yang panik（パニックになった住民を安心させる）\n■ 関連語ファミリー：\n・tenteram（平穏な、安らかな）／ ketenteraman（平穏、安寧）"
+      },
+      {
+        "p": "v",
+        "w": "berlatih",
+        "r": "latih",
+        "tier": 1,
+        "topicCat": "🏠 日常・生活・移動",
+        "m": "（スポーツ・楽器・外国語・発表などを自ら）練習する、トレーニングする、稽古する",
+        "ex": "Para atlet nasional berlatih keras setiap pagi dan sore menjelang keberangkatan ke kejuaraan Asia.",
+        "tr": "ナショナルチームの選手たちは、アジア選手権への出発を前に毎朝晩懸命に練習している。",
+        "note": "■ 語構成・melatih との使い分け：\n・berlatih（自動詞）：自分自身が練習する・トレーニングする\n・melatih（他動詞）：コーチなどが他人・動物・能力を指導する・鍛える\n■ 関連語ファミリー：\n・latihan（練習、トレーニング、演習問題）／ pelatih（コーチ、トレーナー）／ pelatihan（研修、職業訓練）"
+      },
+      {
+        "p": "v",
+        "w": "bersembunyi",
+        "r": "sembunyi",
+        "tier": 1,
+        "topicCat": "🏠 日常・生活・移動",
+        "m": "（人目・危険・警察などから自ら）隠れる、身を潜める",
+        "ex": "Buronan kasus perampokan itu sempat bersembunyi di sebuah gubuk kosong di pinggiran hutan sebelum akhirnya ditangkap polisi.",
+        "tr": "その強盗事件の逃亡犯は、最終的に警察に逮捕されるまで森の端の空き小屋に一時身を潜めていた。",
+        "note": "■ 語構成・menyembunyikan との対比：\n・bersembunyi（自動詞）：自分自身が隠れる\n・menyembunyikan（他動詞）：物・秘密・人を隠す\n■ 関連語ファミリー：\n・sembunyi-sembunyi（こっそり、内緒で）／ persembunyian（隠れ家、潜伏先）"
+      },
+      {
+        "p": "v",
+        "w": "berdamai",
+        "r": "damai",
+        "tier": 1,
+        "topicCat": "⚖️ 政治・法律・社会",
+        "m": "①（争っていた相手と）和解する、仲直りする、講和する ②（過去のつらい経験や自分自身と）折り合いをつける、受け入れる（berdamai dengan keadaan / diri sendiri）",
+        "ex": "Setelah melalui proses mediasi yang panjang, kedua belah pihak akhirnya sepakat untuk berdamai secara kekeluargaan.",
+        "tr": "長い調停プロセスを経て、双方はついに話し合い（内々）で和解することに合意した。",
+        "note": "■ 語構成・現代的な比喩用法：\n・ber- + damai（平和な）。紛争の「和解（berdamai dengan ~）」だけでなく、心理学やSNSで『berdamai dengan masa lalu / diri sendiri（過去や自分自身と折り合いをつける）』という表現が超人気。\n■ 関連語ファミリー：\n・damai（平和な）／ mendamaikan（仲裁して和解させる）／ perdamaian（平和、和平）／ kedamaian（平穏、安らぎ）"
+      },
+      {
+        "p": "v",
+        "w": "berselisih",
+        "r": "selisih",
+        "tier": 1,
+        "topicCat": "⚖️ 政治・法律・社会",
+        "m": "①（意見・利害が）対立する、争う、仲違いする（berselisih paham） ②（数値・時刻・価格などに）差がある、食い違う",
+        "ex": "Meskipun sempat berselisih paham mengenai pembagian anggaran, kedua divisi akhirnya menemukan titik temu.",
+        "tr": "予算配分をめぐって一時意見が対立したものの、両部門は最終的に合意点を見いだした。",
+        "note": "■ 語構成・2つの重要意味：\n・ber- + selisih（差・隔たり・食い違い）。「対立・口論（berselisih paham）」と「数値の差（berselisih tipis＝僅差である）」の両方がニュースで頻出。\n■ 関連語ファミリー：\n・selisih（差、差額：selisih harga / waktu）／ perselisihan（紛争、対立、いさかい）／ selisih paham（意見の相違、誤解による対立）"
+      },
+      {
+        "p": "v",
+        "w": "berawal",
+        "r": "awal",
+        "tier": 1,
+        "topicCat": "🏠 日常・生活・移動",
+        "m": "（出来事・物語・事業・対立などが〜から）始まる、端を発する（berawal dari ~）",
+        "ex": "Usaha kedai kopi yang kini memiliki puluhan cabang itu berawal dari sebuah gerobak kecil di pinggir jalan.",
+        "tr": "現在数十店舗の支店を持つそのコーヒーショップ事業は、道端の小さな屋台から始まった。",
+        "note": "■ 語構成・berasal との使い分け：\n・berawal dari ~ / bermula dari ~：出来事・歴史・事業が「〜から始まる（時間的起点・発端）」\n・berasal dari ~：人・文化・原料が「〜出身である・〜に由来する」\n■ 関連語ファミリー：\n・awal（最初、始まり）／ mengawali（〜を始める、幕を開ける）／ berawal dari（〜に端を発する）"
+      },
+      {
+        "p": "v",
+        "w": "menyantap",
+        "r": "santap",
+        "tier": 1,
+        "topicCat": "🍽️ 食・料理",
+        "m": "（料理を美味しそうに）食べる、召し上がる、味わう（makan の上品・書き言葉・グルメ記事定番表現）",
+        "ex": "Menyantap semangkuk soto ayam hangat saat hujan turun pada sore hari terasa sangat nikmat.",
+        "tr": "夕方に雨が降る中、温かいソト・アヤムを一杯味わって食べるのは実に美味しい。",
+        "note": "■ 語構成・ニュアンス：\n・meN- + santap（s が鼻音化して ny）。単なる makan より丁寧かつ「じっくり美味しくいただく」ニュアンスがあり、グルメ記事・小説・公式晩餐会のニュースで頻出。\n■ 関連語ファミリー：\n・santapan（料理、ごちそう：santapan rohani＝心の糧）／ menyantap hidangan（料理をいただく）"
+      },
+      {
+        "p": "v",
+        "w": "membentang",
+        "r": "bentang",
+        "tier": 1,
+        "topicCat": "🌿 自然・天気・動植物",
+        "m": "（山脈・海岸・道路・橋・領土・景色などが広大に）広がる、横たわる、伸びている（自動詞）",
+        "ex": "Kepulauan Indonesia membentang luas dari Sabang di ujung barat hingga Merauke di ujung timur.",
+        "tr": "インドネシア諸島は、西端のサバンから東端のメラウケまで広大に広がっている。",
+        "note": "■ 語構成・他動詞との対比：\n・mem- + bentang（広げる）。\n・membentang（自動詞：景色や道路が自ら広々と伸びている）\n・membentangkan（他動詞：人が旗・地図・敷物・翼を大きく広げる）\n■ 関連語：\n・bentang alam（地形、自然景観）／ terbentang（広々と横たわっている）"
+      },
+      {
+        "p": "v",
+        "w": "mengudara",
+        "r": "udara",
+        "tier": 1,
+        "topicCat": "🎓 教育・学術・IT",
+        "m": "①（ラジオ・テレビ番組が）放送される、オンエアされる ②（飛行機・鳥などが）空へ飛び立つ、離陸して飛行する",
+        "ex": "Program berita pagi berbahasa daerah itu mulai mengudara setiap hari pukul enam pagi melalui stasiun radio lokal.",
+        "tr": "その地方語による朝のニュース番組は、地元のラジオ局を通じて毎日朝6時に放送開始されている。",
+        "note": "■ 語構成・2つの超実用意味：\n・meng- + udara（空気・空・電波）。航空の「離陸して空を飛ぶ（⇔ mendarat＝着陸する）」と、メディアの「オンエアされる（on air）」の2義を押さえると一気に読解の幅が広がる。\n■ 関連語ファミリー：\n・udara（空気、大気、空）／ bandar udara（空港＝bandara）／ angkutan udara（航空輸送）"
+      },
+      {
+        "p": "v",
+        "w": "menghela napas",
+        "r": "hela",
+        "tier": 1,
+        "topicCat": "🏥 健康・身体・感情",
+        "m": "（安堵・疲労・落胆・覚悟などで）深く息を吸い込む、ため息をつく（menghela napas panjang / lega）",
+        "ex": "Setelah mendengar bahwa seluruh penumpang selamat dari kecelakaan itu, ia menghela napas lega.",
+        "tr": "乗客全員がその事故から無事だったと聞いて、彼は安堵のため息をついた。",
+        "note": "■ 語構成・ニュアンス：\n・menghela（引く・引きずる：語幹 hela）＋ napas（息：KBBI標準綴りは f ではなく p）。\n・menghela napas panjang（大きく長い息をつく・深くため息をつく）\n・menghela napas lega（ホッと安堵の息を吐く）\n■ 関連語：\n・bernapas（呼吸する）／ mengembuskan napas（息を吐き出す）"
+      },
+      {
+        "p": "v",
+        "w": "meronta",
+        "r": "ronta",
+        "tier": 1,
+        "topicCat": "⚖️ 政治・法律・社会",
+        "m": "（捕まえられた手や束縛から逃れようとして）暴れる、もがく、必死に抵抗する（meronta-ronta）",
+        "ex": "Pencopet yang tertangkap basah oleh warga itu terus meronta berusaha melepaskan diri sebelum petugas keamanan tiba.",
+        "tr": "住民に現行犯で取り押さえられたそのスリは、警備員が到着する前に逃げ出そうと必死にもがき暴れ続けた。",
+        "note": "■ 語構成・用法：\n・me- + ronta。激しい抵抗を表すときは畳語『meronta-ronta（ジタバタ暴れる・必死にもがく）』も非常に多い。事件ニュース・小説・子どもがぐずる場面まで幅広く登場。\n■ よく使うコロケーション：\n・meronta ingin melepaskan diri（振りほどこうともがく）\n・menangis sambil meronta-ronta（泣きながらジタバタ暴れる）"
+      },
+
+      // ==================== 辞書専用（24語・dictOnly: true, tier: 3） ====================
+      {
+        "p": "v",
+        "w": "berdiskusi",
+        "r": "diskusi",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "🎓 教育・学術・IT",
+        "m": "（テーマや問題について互いに）議論する、話し合う、ディスカッションする（berdiskusi dengan ~ tentang ~）",
+        "ex": "Para mahasiswa duduk melingkar di taman kampus untuk berdiskusi mengenai topik presentasi minggu depan.",
+        "tr": "学生たちは来週のプレゼンのテーマについて話し合うため、キャンパスの庭で輪になって座っている。",
+        "note": "■ 自動詞と他動詞の区別：\n・berdiskusi（自動詞）：〜について話し合う（前置詞 tentang / mengenai を伴える）\n・mendiskusikan（他動詞）：直後に目的語をとる（tentang は付けない！）\n■ 関連語：diskusi（議論、ディスカッション）"
+      },
+      {
+        "p": "v",
+        "w": "berkonsultasi",
+        "r": "konsultasi",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "💼 仕事・経済・買い物",
+        "m": "（医師・指導教員・弁護士・専門家などに）相談する、助言を求める（berkonsultasi dengan ~）",
+        "ex": "Mahasiswa tingkat akhir itu rutin berkonsultasi dengan dosen pembimbingnya untuk menyempurnakan bab pembahasan skripsi.",
+        "tr": "その最終学年の学生は、卒論の考察の章を仕上げるため定期的に指導教員に相談している。",
+        "note": "■ 語構成：\n・ber- + konsultasi（相談・コンサルテーション）。前置詞 dengan を伴って「〜に相談する」。\n■ 関連語：konsultan（コンサルタント）／ mengonsultasikan（他動詞：〜を相談にかける）"
+      },
+      {
+        "p": "v",
+        "w": "beraktivitas",
+        "r": "aktivitas",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "🏠 日常・生活・移動",
+        "m": "活動する、仕事や日常の営みを行う（kembali beraktivitas＝日常の活動に戻る）",
+        "ex": "Setelah banjir surut dan jalan utama dibersihkan, warga setempat mulai kembali beraktivitas seperti biasa sejak pagi hari.",
+        "tr": "洪水が引いて幹線道路が清掃された後、地域住民は朝から普段通り日常の活動に戻り始めている。",
+        "note": "■ 綴り注意：\n・KBBI標準綴りは v を使う『beraktivitas』（aktif の f が -itas の前で v に変わる！）。\n■ よく使うコロケーション：beraktivitas di luar ruangan（屋外で活動する）、kembali beraktivitas normal（通常の活動に戻る）。"
+      },
+      {
+        "p": "v",
+        "w": "berbunyi",
+        "r": "bunyi",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "🏠 日常・生活・移動",
+        "m": "①（ベル・アラーム・電話・雷などが）鳴る、音を立てる ②（条文・スローガン・手紙などが）〜と書かれている、〜という文言である",
+        "ex": "Pasal pertama dalam perjanjian tersebut berbunyi bahwa kedua pihak sepakat menjaga kerahasiaan data selama lima tahun.",
+        "tr": "その契約の第1条には、双方が5年間データの機密を保持することで合意すると記されている。",
+        "note": "■ 2つの重要用法：\n・①物理的に「音が鳴る」（bel / alarm berbunyi）\n・②法律・掲示・手紙の「〜という文面になっている（Pasal itu berbunyi...）」は検定・読解の重要表現！\n■ 関連語：bunyi（音、文言）／ membunyikan（鳴らす）"
+      },
+      {
+        "p": "v",
+        "w": "berdebat",
+        "r": "debat",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "⚖️ 政治・法律・社会",
+        "m": "討論する、ディベートする、互いに論拠をぶつけて言い争う",
+        "ex": "Kedua kandidat presiden berdebat secara terbuka mengenai strategi ketahanan pangan dan energi terbarukan di hadapan publik.",
+        "tr": "両大統領候補は、国民の前で食料安全保障と再生可能エネルギーの戦略について公開討論を行った。",
+        "note": "■ 関連語ファミリー：\n・debat（討論、ディベート：debat capres＝大統領候補討論会）／ perdebatan（論争、激論）／ memperdebatkan（他動詞：〜を論争の的にする）"
+      },
+      {
+        "p": "v",
+        "w": "bermula",
+        "r": "mula",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "🏠 日常・生活・移動",
+        "m": "（事件・歴史・習慣・対立などが〜に）端を発する、〜から始まる（bermula dari ~＝berawal dari ~）",
+        "ex": "Perselisihan besar antara kedua keluarga itu ternyata bermula dari kesalahpahaman kecil mengenai batas tanah.",
+        "tr": "その両家間の大きな対立は、実は土地の境界に関する小さな誤解から始まったことが判明した。",
+        "note": "■ 関連語ファミリー：\n・mula-mula（最初は）／ semula（元々は）／ permulaan（始まり、初期）／ pemula（初心者）／ 類義語：berawal"
+      },
+      {
+        "p": "v",
+        "w": "bertumbuh",
+        "r": "tumbuh",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "💼 仕事・経済・買い物",
+        "m": "（経済・産業・植物・組織・人間などが）成長する、育つ、拡大する（＝tumbuh / berkembang）",
+        "ex": "Sektor ekonomi kreatif di berbagai daerah terus bertumbuh pesat seiring dengan meluasnya akses internet berkecepatan tinggi.",
+        "tr": "高速インターネットへのアクセス拡大に伴い、各地のクリエイティブ経済セクターは急速に成長し続けている。",
+        "note": "■ 関連語ファミリー：\n・tumbuh（育つ、生える、成長する）／ menumbuhkan（育てる、芽生えさせる）／ pertumbuhan（成長：pertumbuhan ekonomi）／ tumbuhan（植物）"
+      },
+      {
+        "p": "v",
+        "w": "menyanyikan",
+        "r": "nyanyi",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "🏠 日常・生活・移動",
+        "m": "（特定の歌・国歌・曲を）歌う（後ろに曲名や lagu を直接目的語にとる他動詞）",
+        "ex": "Sebelum pertandingan internasional dimulai, seluruh pemain dan penonton berdiri menyanyikan lagu kebangsaan bersama-sama.",
+        "tr": "国際試合が始まる前、全選手と観客が起立して一緒に国歌を斉唱した。",
+        "note": "■ bernyanyi vs menyanyikan の使い分け：\n・bernyanyi（自動詞）：歌を歌う（目的語なし：Ia suka bernyanyi）\n・menyanyikan + 曲（他動詞）：特定の曲を歌う（menyanyikan lagu Indonesia Raya）\n■ 関連語：nyanyian（歌、歌声）／ penyanyi（歌手）"
+      },
+      {
+        "p": "v",
+        "w": "melapor",
+        "r": "lapor",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "⚖️ 政治・法律・社会",
+        "m": "（警察・役所・町内会長・上司などに）届け出る、報告する、通報する（自動詞：melapor kepada / ke ~）",
+        "ex": "Setiap warga pendatang baru diimbau segera melapor kepada ketua rukun tetangga setempat dalam waktu dua puluh empat jam.",
+        "tr": "新しく転入してきた住民は、24時間以内に地元の町内会長（RT）へ速やかに届け出るよう呼びかけられている。",
+        "note": "■ melapor vs melaporkan の使い分け：\n・melapor（自動詞）：〜へ届け出る・報告に行く（melapor ke polisi）\n・melaporkan + 事柄（他動詞）：事件・被害・結果を報告する（melaporkan kehilangan）\n■ 関連語：laporan（報告書）／ pelapor（通報者）／ pelaporan（報告・届出）"
+      },
+      {
+        "p": "v",
+        "w": "merokok",
+        "r": "rokok",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "🏥 健康・身体・感情",
+        "m": "タバコを吸う、喫煙する（dilarang merokok＝禁煙）",
+        "ex": "Pengelola stasiun menyediakan area khusus di luar gedung karena aturan melarang penumpang merokok di peron kereta.",
+        "tr": "規則で乗客が駅のホームで喫煙することが禁じられているため、駅の管理者は建物の外に専用エリアを設けている。",
+        "note": "■ よく使う表現：\n・dilarang merokok（禁煙）／ kebiasaan merokok（喫煙習慣）\n■ 関連語：rokok（タバコ：rokok kretek＝丁子入りタバコ、rokok elektrik＝電子タバコ）／ perokok（喫煙者：perokok aktif / pasif）"
+      },
+      {
+        "p": "v",
+        "w": "melengkung",
+        "r": "lengkung",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "🌿 自然・天気・動植物",
+        "m": "弓なりに曲がる、アーチを描く、湾曲している",
+        "ex": "Setelah hujan sore mereda, tampak pelangi yang melengkung indah di atas perbukitan sebelah timur.",
+        "tr": "夕立が収まった後、東側の丘陵の上に美しいアーチを描く虹が現れた。",
+        "note": "■ 語構成：\n・me- + lengkung（湾曲・アーチ）。橋・虹・道路・背中・刃などがカーブを描いている様子を表す。\n■ 関連語：lengkung（アーチ、湾曲）／ melengkungkan（曲げる、反らせる）／ lengkungan（カーブ、曲線）"
+      },
+      {
+        "p": "v",
+        "w": "melaut",
+        "r": "laut",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "🌿 自然・天気・動植物",
+        "m": "（漁師などが漁をするために）海へ出る、出漁する、沖へ出る",
+        "ex": "Akibat gelombang tinggi dan angin kencang selama sepekan terakhir, banyak nelayan pesisir yang terpaksa tidak melaut.",
+        "tr": "ここ1週間の高波と強風のため、沿岸部の多くの漁師が出漁を見合わせざるを得なくなっている。",
+        "note": "■ 語構成：\n・me- + laut（海）。気象ニュース（BMKG警報）や漁業・水産記事で『nelayan tidak berani melaut（漁師が海へ出られない）』として超頻出！\n■ 関連語：laut（海）／ lautan（大海原）／ pelaut（船乗り）／ kelautan（海洋の）"
+      },
+      {
+        "p": "v",
+        "w": "beternak",
+        "r": "ternak",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "🌿 自然・天気・動植物",
+        "m": "（牛・ヤギ・鶏・魚などの家畜を業として）飼育する、牧畜・養殖を行う",
+        "ex": "Selain bertani padi di sawah, banyak warga desa tersebut juga beternak ayam kampung dan kambing untuk menambah penghasilan.",
+        "tr": "水田で稲作をするほかに、その村の多くの住民は収入を増やすため地鶏やヤギの飼育（牧畜）も行っている。",
+        "note": "■ 綴り注意（ber- の r 脱落ルール！）：\n・語幹 ternak の第1音節に r（ter-）が含まれるため、ber- の r が落ちて『beternak』になる（bekerja / beserta と同じ重要正書法ルール！）。\n■ 関連語：ternak（家畜）／ peternak（畜産農家）／ peternakan（畜産業、牧場）"
+      },
+      {
+        "p": "v",
+        "w": "mempertinggi",
+        "r": "tinggi",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "🏠 日常・生活・移動",
+        "m": "（堤防・塀・水準・品質・能率などを）さらに高くする、いっそう引き上げる",
+        "ex": "Untuk mengantisipasi banjir rob saat pasang maksimum, pemerintah kota mulai mempertinggi tanggul di sepanjang pantai utara.",
+        "tr": "大潮時の高潮浸水に備えるため、市政府は北部海岸沿いの堤防をさらに高くする工事を始めた。",
+        "note": "■ 語構成・対比：\n・memper- + tinggi（高い）。すでに高い堤防や基準を「さらに高くする」。\n■ 対義語：memperendah（さらに低くする）／ 関連語：meninggi（高くなる）、ketinggian（高さ、標高）"
+      },
+      {
+        "p": "v",
+        "w": "memperendah",
+        "r": "rendah",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "🏠 日常・生活・移動",
+        "m": "（高さ・価格・基準・リスクなどを）さらに低くする、引き下げる（⇔ mempertinggi）",
+        "ex": "Penggunaan teknologi otomatisasi di lini produksi bertujuan untuk memperendah biaya operasional sekaligus mengurangi tingkat kesalahan.",
+        "tr": "生産ラインにおける自動化技術の活用は、運営コストをさらに引き下げると同時にミス率を減らすことを目的としている。",
+        "note": "■ 綴り＆意味注意：\n・memper- + rendah（低い）で r が重なり1つになって『memperendah』（物理・数値・コストを低くする）。\n・『merendahkan』は「（他人を）見下す・貶める（merendahkan orang lain）」の意味でもよく使われるのでニュアンスの違いに注意！"
+      },
+      {
+        "p": "v",
+        "w": "memperpendek",
+        "r": "pendek",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "🏠 日常・生活・移動",
+        "m": "（距離・所要時間・手続き・ズボンの丈などを）さらに短くする、短縮する（⇔ memperpanjang）",
+        "ex": "Pembangunan terowongan menembus bukit itu berhasil memperpendek jarak tempuh antarprovinsi hingga tiga puluh kilometer.",
+        "tr": "丘を貫くトンネルの建設は、州間の移動距離を30キロメートルも短縮することに成功した。",
+        "note": "■ 語構成：\n・memper- + pendek（短い）。\n■ 関連語＆対義語：pendek（短い）／ memendekkan（短くする）／ 対義語：memperpanjang（延長する、さらに長くする）"
+      },
+      {
+        "p": "v",
+        "w": "mempertontonkan",
+        "r": "tonton",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "🏠 日常・生活・移動",
+        "m": "①（芸・試合・ショーなどを観客に）見せる、披露する ②（富・権力・醜態などをわざと人前で）見せびらかす、さらけ出す",
+        "ex": "Kedua tim bulu tangkis itu mempertontonkan permainan yang sangat sengit dan menghibur sepanjang babak final.",
+        "tr": "両バドミントンチームは決勝戦を通じて、非常に白熱した見応えのあるプレーを披露した（見せた）。",
+        "note": "■ 語構成：\n・memper- + tonton（見る・観賞する）+ -kan。スポーツの好プレーを「披露する」にも、SNSで高級品を「見せびらかす（mempertontonkan kemewahan）」にも使える。\n■ 関連語：menonton（見る）／ penonton（観客）／ tontonan（見世物、視聴番組）"
+      },
+      {
+        "p": "v",
+        "w": "memperdengarkan",
+        "r": "dengar",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "🏠 日常・生活・移動",
+        "m": "（音楽・録音・朗誦・証言音声などを他人に）聞かせる、再生して聴かせる",
+        "ex": "Dalam sesi uji dengar tersebut, panitia memperdengarkan rekaman percakapan asli sebagai bahan evaluasi bersama.",
+        "tr": "その試聴セッションで、委員会は共通の評価資料として元の会話録音を再生して聞かせた。",
+        "note": "■ mendengar / mendengarkan / memperdengarkan の違い：\n・mendengar（耳に入る、聞く）／ mendengarkan（注意して聴く）／ memperdengarkan（他人に音楽や音声を聴かせる）\n■ 関連語：pendengar（聴衆）／ pendengaran（聴覚）／ terdengar（聞こえる）"
+      },
+      {
+        "p": "v",
+        "w": "menyerahi",
+        "r": "serah",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "💼 仕事・経済・買い物",
+        "m": "（人に任務・権限・責任・物を）委ねる、任せる、手渡す（直後の目的語は「人」：menyerahi + 人 + 任務）",
+        "ex": "Direktur utama menyerahi manajer proyek baru itu tanggung jawab penuh untuk memimpin ekspansi pasar di luar Jawa.",
+        "tr": "社長はその新しいプロジェクトマネージャーに、ジャワ島外での市場拡大を率いる全責任を委ねた。",
+        "note": "■ menyerahkan vs menyerahi の構文対比：\n・menyerahkan + [任務・物] + kepada [人]：任務や物を人へ引き渡す・委ねる\n・menyerahi + [人] + [任務・物]：人に任務や物を委ねる（直後に「人」が来る！）\n■ 関連語：menyerah（降伏する）／ penyerahan（引き渡し、授与）"
+      },
+      {
+        "p": "v",
+        "w": "menghadiahi",
+        "r": "hadiah",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "🏠 日常・生活・移動",
+        "m": "（人にプレゼント・賞・罰などを）贈る、与える（直後の目的語は「受け取る人」：menghadiahi + 人 + 贈り物）",
+        "ex": "Ayah menghadiahi adik sebuah sepeda baru karena ia berhasil meraih peringkat pertama di kelasnya.",
+        "tr": "弟がクラスで1位を獲得できたので、父は弟に新しい自転車をプレゼントした。",
+        "note": "■ menghadiahkan vs menghadiahi の構文対比：\n・menghadiahkan + [物] + kepada [人]：物を人に贈る\n・menghadiahi + [人] + [物]：人に物を贈る（直後に「人」が来る！）\n・スポーツ中継では「審判が選手にイエローカードを与える（wasit menghadiahi kartu kuning）」にも使われる。"
+      },
+      {
+        "p": "v",
+        "w": "membukakan",
+        "r": "buka",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "🏠 日常・生活・移動",
+        "m": "（他の人のためにドア・瓶・道・機会などを）開けてあげる、切り開いてやる（受益の -kan）",
+        "ex": "Dengan sopan, petugas hotel itu segera membukakan pintu mobil bagi para tamu yang baru tiba di lobi.",
+        "tr": "ホテルの係員はロビーに到着したばかりの宿泊客のため、礼儀正しく素早く車のドアを開けてあげた。",
+        "note": "■ membuka vs membukakan：\n・membuka + 物：自分でドアや本を開ける\n・membukakan + (人) + 物：誰かのために開けてあげる（membukakan pintu untuk tamu / membukakan jalan bagi generasi muda＝次世代のために道を切り開く）"
+      },
+      {
+        "p": "v",
+        "w": "menyirami",
+        "r": "siram",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "🌿 自然・天気・動植物",
+        "m": "（草花・庭・地面などに繰り返し・まんべんなく）水やりをする、水をまく（目的語は「水をかけられる対象」：menyirami tanaman）",
+        "ex": "Setiap pagi sebelum berangkat kerja, ibu selalu menyirami seluruh pot bunga dan tanaman hias di teras rumah.",
+        "tr": "毎朝出勤する前に、母は家のテラスにあるすべての植木鉢と観葉植物に欠かさず水やりをしている。",
+        "note": "■ menyiram / menyirami / menyiramkan の3大使い分け：\n・menyiram + 対象：水をかける（menyiram bunga / toilet）\n・menyirami + 対象（-i）：複数の花や広い庭にまんべんなく水やりする\n・menyiramkan + 液体（-kan）：水・ソース・油などを（〜の上へ）回しかける・浴びせる"
+      },
+      {
+        "p": "v",
+        "w": "menyiramkan",
+        "r": "siram",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "🍽️ 食・料理",
+        "m": "（水・タレ・スープ・ソース・液体などを〜の上から）かける、回しかける、浴びせる（目的語は「かける液体」：menyiramkan + 液体 + ke / pada ~）",
+        "ex": "Sebelum disajikan, koki menyiramkan saus kacang hangat ke atas potongan tahu dan sayuran rebus.",
+        "tr": "盛り付けて出す前に、料理人は切った豆腐と茹で野菜の上から温かいピーナッツソースを回しかけた。",
+        "note": "■ 構文の鉄則：\n・直後の目的語が「液体（air / saus / kuah / bensin）」なら『menyiramkan』、直後の目的語が「かけられる植物・場所（tanaman / jalan）」なら『menyirami』！"
+      },
+      {
+        "p": "v",
+        "w": "menakuti",
+        "r": "takut",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "🏥 健康・身体・感情",
+        "m": "①（誰かを）怖がらせる、脅かす（＝menakut-nakuti） ②（対象を）恐れる、怖がる",
+        "ex": "Jangan menakuti anak kecil dengan cerita hantu menjelang tidur agar mereka tidak mengalami mimpi buruk.",
+        "tr": "悪夢を見ないように、寝る前に幽霊話で小さな子どもを怖がらせてはいけない。",
+        "note": "■ menakuti / menakut-nakuti / menakutkan の区別：\n・menakuti / menakut-nakuti + 人：意図的に人を怖がらせる・脅かす\n・menakutkan（形容詞的）：恐ろしい、ゾッとする（film yang menakutkan＝怖い映画）\n■ 関連語：takut（怖い）／ ketakutan（恐怖）／ penakut（怖がり、臆病者）"
+      }
+    ];
+
+    const idxListByWord = new Map();
+    for (let i = 0; i < d.vocab.length; i++) {
+      const it = d.vocab[i];
+      if (!it || !it.w) continue;
+      const key = String(it.w).trim().toLowerCase();
+      if (!idxListByWord.has(key)) idxListByWord.set(key, []);
+      idxListByWord.get(key).push(i);
+    }
+
+    const newlyDictOnlyKeys = new Set();
+
+    for (let i = 0; i < NEW_ITEMS_S1.length; i++) {
+      const item = NEW_ITEMS_S1[i];
+      const key = String(item.w).trim().toLowerCase();
+
+      if (item.dictOnly) {
+        item.dictOnly = true;
+        item.tier = 3;
+        dictOnlySet.add(key);
+        newlyDictOnlyKeys.add(key);
+      } else {
+        delete item.dictOnly;
+        item.tier = 1;
+        dictOnlySet.delete(key);
+      }
+      if (item.topicCat) {
+        catMap.set(key, item.topicCat);
+      }
+
+      if (idxListByWord.has(key)) {
+        const positions = idxListByWord.get(key);
+        for (let p = 0; p < positions.length; p++) {
+          const pos = positions[p];
+          Object.assign(d.vocab[pos], item);
+          if (item.tier === 1) {
+            delete d.vocab[pos].dictOnly;
+          }
+        }
+        const latestObj = d.vocab[positions[positions.length - 1]];
+        vMap.set(key, latestObj);
+        persistentAdded.set(key, latestObj);
+      } else {
+        d.vocab.push(item);
+        idxListByWord.set(key, [d.vocab.length - 1]);
+        vMap.set(key, item);
+        persistentAdded.set(key, item);
+      }
+    }
+
+    window.__wiDataRevision = (window.__wiDataRevision || 0) + 1;
+
+    ["wi_wrongs_v2", "wi_stars_v2", "wi_master_stars_v5"].forEach(function(storageKey) {
+      try {
+        const raw = localStorage.getItem(storageKey);
+        if (!raw) return;
+        const list = JSON.parse(raw);
+        if (!Array.isArray(list)) return;
+        const cleaned = list.filter(function(it) {
+          if (!it || typeof it !== "object") return false;
+          const qid = String(it.id || "");
+          const m = qid.match(/^(?:voc|voc_ja2id|ctx::voc|abbr_ja|abbr_full)::(.+)$/i);
+          const w = (m ? m[1] : (it.w || it.ttsWord || "")).trim().toLowerCase();
+          return !newlyDictOnlyKeys.has(w);
+        });
+        if (cleaned.length !== list.length) {
+          localStorage.setItem(storageKey, JSON.stringify(cleaned));
+        }
+      } catch (err) {}
+    });
+  } catch (e) {
+    console.error("WhatsIndo S1 pack error:", e);
+  }
+})();
+/* =====================================================================
+   WhatsIndo Sランク最優先動詞 第1弾（後編・32語）追加パック
+   - 内容：日常・ビジネス・宗教・社会・相互動作の重要 ber- 動詞32語
+           （前編44語と合わせてSランク全76語を完全網羅！）
+   - 出題対象（14語・tier: 1）：berkomentar, berinteraksi, berkolaborasi,
+       bertransaksi, berpartisipasi, beribadah, berpuasa, berwirausaha,
+       berhemat, berutang, bercita-cita, berjaga-jaga, berhimpun, bercabang
+   - 辞書専用（18語・dictOnly: true, tier: 3）：beramal, berdonasi,
+       bersedekah, berzakat, berkurban, berjalan-jalan, berteman, bermusuhan,
+       bermaafan, berpelukan, bergandengan, berpegangan, berkhayal, bersiap,
+       bersiap-siap, berwaspada, bermesraan, bermasyarakat
+   - 記号ゼロ・文字バグゼロ・try-catch完全保護
+   ===================================================================== */
+(function() {
+  try {
+    const d = window.WHATSINDO_EXTERNAL_DATA;
+    if (!d || !Array.isArray(d.vocab)) return;
+
+    const dictOnlySet     = window.__wiDictOnlySet || (window.__wiDictOnlySet = new Set());
+    const persistentAdded = window.__wiPersistentAddedVocab || (window.__wiPersistentAddedVocab = new Map());
+    const vMap            = window.__wiMasterVocabMap || (window.__wiMasterVocabMap = new Map());
+    const catMap          = window.__WI_V5_VCAT || (window.__WI_V5_VCAT = new Map());
+
+    const NEW_ITEMS_S2 = [
+      // ==================== 出題対象（14語・tier: 1） ====================
+      {
+        "p": "v",
+        "w": "berkomentar",
+        "r": "komentar",
+        "tier": 1,
+        "topicCat": "⚖️ 政治・法律・社会",
+        "m": "コメントする、論評する、意見を述べる（enggan berkomentar＝コメントを控える・語らない）",
+        "ex": "Pihak manajemen masih enggan berkomentar mengenai rencana pergantian direksi sebelum rapat pemegang saham selesai dilaksanakan.",
+        "tr": "経営陣は株主総会が終わるまで、取締役交代の計画についてまだコメントを控えている。",
+        "note": "■ 自動詞と他動詞の使い分け：\n・berkomentar（自動詞）：コメントする（後ろに mengenai / tentang ~ を伴える）\n・mengomentari（他動詞）：直後に目的語をとって「〜にコメントする・論評する」\n■ よく使うコロケーション：\n・enggan berkomentar（コメントを渋る・控える：ニュース超頻出）\n・berkomentar di kolom komentar（コメント欄に書き込む）\n■ 関連語：komentar（コメント、論評）"
+      },
+      {
+        "p": "v",
+        "w": "berinteraksi",
+        "r": "interaksi",
+        "tier": 1,
+        "topicCat": "🏠 日常・生活・移動",
+        "m": "（人や異文化・環境・システムと）交流する、やり取りする、相互作用する（berinteraksi dengan ~）",
+        "ex": "Kegiatan pertukaran pelajar membuka peluang luas bagi mahasiswa untuk berinteraksi langsung dengan masyarakat setempat.",
+        "tr": "交換留学プログラムは、学生たちが地域社会の人々と直接交流するための広い機会を切り開いてくれる。",
+        "note": "■ 語構成・用法：\n・ber- + interaksi（交流・相互作用）。前置詞は dengan を伴う。\n■ よく使うコロケーション：\n・berinteraksi secara langsung / daring（対面で／オンラインで交流する）\n・berinteraksi sosial（社会的交流を行う）\n■ 関連語ファミリー：\n・interaksi（交流、相互作用）／ interaktif（双方向の、インタラクティブな）"
+      },
+      {
+        "p": "v",
+        "w": "berkolaborasi",
+        "r": "kolaborasi",
+        "tier": 1,
+        "topicCat": "💼 仕事・経済・買い物",
+        "m": "協働する、共同で取り組む、コラボレーションする（berkolaborasi dengan ~ untuk ~）",
+        "ex": "Berbagai perguruan tinggi mulai berkolaborasi dengan perusahaan manufaktur untuk mengembangkan teknologi energi ramah lingkungan.",
+        "tr": "様々な大学が、環境に優しいエネルギー技術を開発するために製造業企業と協働し始めている。",
+        "note": "■ 語構成・ニュアンス：\n・ber- + kolaborasi（協働・コラボ）。単なる bekerja sama より「異なる強みを持つ組織・クリエイター・企業同士が手を組んで新しい価値を生む」現代的ビジネス・文化表現。\n■ 関連語：\n・kolaborasi（協働、コラボ）／ kolaboratif（協働的な）／ mengolaborasikan（他動詞：〜をコラボさせる）"
+      },
+      {
+        "p": "v",
+        "w": "bertransaksi",
+        "r": "transaksi",
+        "tier": 1,
+        "topicCat": "💼 仕事・経済・買い物",
+        "m": "（金融・買い物・オンライン決済などで）取引する、売買・決済を行う",
+        "ex": "Penggunaan kode QR standar nasional semakin memudahkan masyarakat bertransaksi secara cepat dan aman tanpa uang tunai.",
+        "tr": "国家標準QRコード（QRIS）の利用により、市民は現金なしで素早く安全に決済（取引）することがますます容易になっている。",
+        "note": "■ よく使うコロケーション：\n・bertransaksi secara nontunai / daring（キャッシュレスで／オンラインで取引する）\n・aman dan nyaman bertransaksi（安全かつ快適に取引する）\n■ 関連語：\n・transaksi（取引、決済：transaksi elektronik / transaksi mencurigakan＝不審な取引）"
+      },
+      {
+        "p": "v",
+        "w": "berpartisipasi",
+        "r": "partisipasi",
+        "tier": 1,
+        "topicCat": "⚖️ 政治・法律・社会",
+        "m": "（選挙・行事・活動・議論などに）参加する、参画する（berpartisipasi dalam ~＝turut serta / ikut serta）",
+        "ex": "KPU mengajak seluruh warga yang telah memenuhi syarat untuk berpartisipasi aktif dalam pemilihan umum bulan depan.",
+        "tr": "総選挙委員会は、要件を満たすすべての市民に対し来月の総選挙へ積極的に参加するよう呼びかけている。",
+        "note": "■ 語構成・前置詞：\n・ber- + partisipasi（参加・参画）。前置詞『dalam（〜において）』を伴う書き言葉・公式表現。\n■ よく使うコロケーション：\n・berpartisipasi aktif dalam kegiatan（活動に積極的に参画する）\n■ 関連語＆類義語：\n・partisipasi（参加、投票率：tingkat partisipasi pemilih）／ partisipan（参加者）／ 類義語：turut serta / ikut serta"
+      },
+      {
+        "p": "v",
+        "w": "beribadah",
+        "r": "ibadah",
+        "tier": 1,
+        "topicCat": "⚖️ 政治・法律・社会",
+        "m": "礼拝する、祈りを捧げる、宗教上の務めを行う（kebebasan beribadah＝礼拝の自由）",
+        "ex": "Konstitusi menjamin kebebasan setiap warga negara untuk memeluk agama dan beribadah sesuai dengan keyakinannya masing-masing.",
+        "tr": "憲法はすべての国民が各自の信仰に従って宗教を信仰し礼拝する自由を保障している。",
+        "note": "■ インドネシア社会・憲法（UUD 1945 第29条）の最重要表現：\n・イスラム教の礼拝（salat）だけでなく、キリスト教・ヒンドゥー教・仏教などすべての宗教の礼拝行為を包括する標準語。\n■ よく使うコロケーション：\n・kebebasan beribadah（礼拝の自由）／ khusyuk beribadah（心を込めて敬虔に礼拝する）\n■ 関連語：\n・ibadah（礼拝、信仰行為）／ tempat ibadah / rumah ibadah（礼拝施設：モスク・教会・寺院など）"
+      },
+      {
+        "p": "v",
+        "w": "berpuasa",
+        "r": "puasa",
+        "tier": 1,
+        "topicCat": "🏠 日常・生活・移動",
+        "m": "断食する、飲食を絶つ（ラマダン月の宗教的断食や、健康検査前・ダイエットのファスティングにも使用）",
+        "ex": "Selama bulan Ramadan, umat Islam berpuasa menahan lapar, dahaga, dan hawa nafsu sejak terbit fajar hingga terbenam matahari.",
+        "tr": "ラマダン月の間、イスラム教徒は夜明けから日没まで空腹・渇き・欲望を抑えて断食を行う。",
+        "note": "■ 文化・生活必須語：\n・インドネシアのラマダン（bulan puasa）だけでなく、血液検査前の絶食や間欠的断食（puasa intermiten）にも使う。\n■ 関連表現セット：\n・sahur（断食前の早朝食事）／ berbuka puasa（日没後に断食を明ける）／ bukber（buka bersama＝皆で一緒に断食明けの食事をとる）"
+      },
+      {
+        "p": "v",
+        "w": "berwirausaha",
+        "r": "wirausaha",
+        "tier": 1,
+        "topicCat": "💼 仕事・経済・買い物",
+        "m": "起業する、自ら事業を営む、アントレプレナーとして活動する",
+        "ex": "Kampus menyediakan inkubator bisnis bagi mahasiswa yang berminat berwirausaha sejak masih duduk di bangku kuliah.",
+        "tr": "大学は、在学中から起業に関心のある学生のためにビジネス・インキュベーターを提供している。",
+        "note": "■ 語構成：\n・ber- + wirausaha（wira＝勇敢な・英雄 ＋ usaha＝事業 ➔ 起業家・自営業者＝wiraswasta）。\n■ 関連語ファミリー：\n・wirausaha / wirausahawan（起業家、実業家）／ kewirausahaan（起業家精神、アントレプレナーシップ＝entrepreneurship）"
+      },
+      {
+        "p": "v",
+        "w": "berhemat",
+        "r": "hemat",
+        "tier": 1,
+        "topicCat": "💼 仕事・経済・買い物",
+        "m": "節約する、倹約して暮らす、無駄遣いを控える（自動詞）",
+        "ex": "Di tengah kenaikan biaya hidup, banyak keluarga muda mulai berhemat dengan lebih sering memasak sendiri di rumah.",
+        "tr": "生活費が上昇する中、多くの若い家庭が自宅で自炊する頻度を増やして節約し始めている。",
+        "note": "■ berhemat vs menghemat の使い分け：\n・berhemat（自動詞）：（生活全般で）節約する・倹約する（後ろに目的語なし）\n・menghemat + 目的語（他動詞）：お金・電気・水・時間を節約する（menghemat listrik / uang / waktu）\n■ 関連語：\n・hemat（倹約的な、省エネの）／ penghematan（節約、コスト削減）"
+      },
+      {
+        "p": "v",
+        "w": "berutang",
+        "r": "utang",
+        "tier": 1,
+        "topicCat": "💼 仕事・経済・買い物",
+        "m": "①借金する、負債を抱えている ②（比喩：恩義がある）『berutang budi（恩を受けている、恩義がある）』",
+        "ex": "Keluarga kami merasa sangat berutang budi kepada para tetangga yang sigap membantu saat rumah kami kebanjiran.",
+        "tr": "私たちの家が浸水した際に素早く助けてくれた近所の方々に対し、私たち家族は深い恩義を感じている。",
+        "note": "■ 綴りと慣用表現：\n・KBBI標準綴りは h のない『utang / berutang』（口語では hutang / berhutang とも書かれる）。\n・『berutang budi（恩義がある）』や『berutang nyawa（命の恩人である・命の借りがある）』は検定・読解でも頻出！\n■ 関連語：utang（借金、負債：utang luar negeri＝対外債務）／ melunasi utang（借金を完済する）"
+      },
+      {
+        "p": "v",
+        "w": "bercita-cita",
+        "r": "cita",
+        "tier": 1,
+        "topicCat": "🎓 教育・学術・IT",
+        "m": "（将来の夢・高い志・理想を）抱く、〜になることを目指す（bercita-cita menjadi ~）",
+        "ex": "Sejak kecil ia bercita-cita menjadi peneliti bahasa yang dapat menjembatani pemahaman budaya antara Indonesia dan Jepang.",
+        "tr": "幼い頃から彼は、インドネシアと日本の文化理解の架け橋となれる言語研究者になるという夢を抱いている。",
+        "note": "■ 語構成・構文：\n・ber- + cita-cita（将来の夢・志・理想）。『bercita-cita menjadi + 職業』や『bercita-cita untuk + 動詞』の形で自己紹介・面接・作文にそのまま使える。\n■ 関連語：cita-cita（志、将来の夢）／ mencita-citakan（他動詞：〜を理想として追い求める）"
+      },
+      {
+        "p": "v",
+        "w": "berjaga-jaga",
+        "r": "jaga",
+        "tier": 1,
+        "topicCat": "⚖️ 政治・法律・社会",
+        "m": "①（もしもの事態・災害・危険に備えて）警戒して待機する、用心して備える ②見張りをする、警備につく",
+        "ex": "Petugas SAR dan relawan terus berjaga-jaga di sekitar posko pengungsian mengingat curah hujan masih cukup tinggi.",
+        "tr": "降水量が依然としてかなり高いことを踏まえ、救助隊員とボランティアは避難所周辺で警戒待機を続けている。",
+        "note": "■ 語構成：\n・ber- + jaga の畳語形。防災・治安ニュースで『untuk berjaga-jaga（万が一に備えて）』という表現が非常に多い。\n■ 関連語ファミリー：\n・jaga / menjaga（守る、見守る）／ penjaga（番人、警備員、キーパー）／ penjagaan（警備）／ terjaga（保たれている／目が覚めている）"
+      },
+      {
+        "p": "v",
+        "w": "berhimpun",
+        "r": "himpun",
+        "tier": 1,
+        "topicCat": "⚖️ 政治・法律・社会",
+        "m": "（人・団体・資金などが一か所に）集結する、集まる、結集する（＝berkumpul / bergabung）",
+        "ex": "Ribuan peserta dari berbagai daerah mulai berhimpun di lapangan utama sejak subuh untuk mengikuti upacara peringatan hari kemerdekaan.",
+        "tr": "各地から集まった数千人の参加者が、独立記念式典に出席するため夜明けからメイン広場に集結し始めている。",
+        "note": "■ 語構成・ニュアンス：\n・ber- + himpun（集める・まとめる）。日常の berkumpul より改まった書き言葉で、式典・デモ・業界団体の結集（berhimpun dalam organisasi）によく使う。\n■ 関連語ファミリー：\n・menghimpun（集める、募る、まとめる）／ penghimpunan（収集、資金調達）／ himpunan / perhimpunan（団体、協会、集合）"
+      },
+      {
+        "p": "v",
+        "w": "bercabang",
+        "r": "cabang",
+        "tier": 1,
+        "topicCat": "🌿 自然・天気・動植物",
+        "m": "①（木・道・川・髪先などが）枝分かれする、分岐する ②（店や企業が）支店・支部を持つ ③（慣用：lidah bercabang＝二枚舌を使う）",
+        "ex": "Jalan utama menuju kawasan pegunungan itu bercabang dua setelah melewati jembatan besar di perbatasan kecamatan.",
+        "tr": "山岳エリアへ向かうその幹線道路は、郡境の大きな橋を渡った先で二股に分岐している。",
+        "note": "■ 語構成・3つの重要用法：\n・ber- + cabang（枝・支店・種目）。物理的な「分岐（jalan bercabang / rambut bercabang＝枝毛）」、企業の「支店展開」、慣用句『lidah bercabang（二枚舌の・嘘つき）』まで押さえると完璧！\n■ 関連語：cabang（枝、支店、スポーツ種目）／ percabangan（分岐点）"
+      },
+
+      // ==================== 辞書専用（18語・dictOnly: true, tier: 3） ====================
+      {
+        "p": "v",
+        "w": "beramal",
+        "r": "amal",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "⚖️ 政治・法律・社会",
+        "m": "善行を積む、慈善・寄付を行う（beramal saleh＝善い行いをする）",
+        "ex": "Acara konser musik tersebut juga menjadi sarana bagi para penonton untuk beramal demi membantu pembangunan sekolah di daerah terpencil.",
+        "tr": "その音楽コンサートイベントは、観客たちがへき地の学校建設を支援するために寄付（慈善行為）を行う場にもなっている。",
+        "note": "■ 関連語ファミリー：\n・amal（善行、チャリティ：konser amal＝チャリティコンサート）／ mengamalkan（知識や理念を実践する）／ pengamalan（実践）"
+      },
+      {
+        "p": "v",
+        "w": "berdonasi",
+        "r": "donasi",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "⚖️ 政治・法律・社会",
+        "m": "（被災者支援やクラウドファンディングなどに）寄付する、募金する",
+        "ex": "Kini masyarakat dapat berdonasi secara transparan melalui berbagai pelantar digital untuk membantu korban bencana alam.",
+        "tr": "現在、市民は自然災害の被災者を支援するために様々なデジタルプラットフォームを通じて透明性高く寄付することができる。",
+        "note": "■ 関連語ファミリー：\n・donasi（寄付、募金）／ donatur（寄付者、支援者）／ mendonasikan（他動詞：金品を寄付する）"
+      },
+      {
+        "p": "v",
+        "w": "bersedekah",
+        "r": "sedekah",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "⚖️ 政治・法律・社会",
+        "m": "（貧しい人や困っている人に自発的に）施しをする、喜捨する、分け与える",
+        "ex": "Setiap hari Jumat pagi, komunitas pemuda itu rutin bersedekah dengan membagikan puluhan paket sarapan kepada pekerja harian di jalanan.",
+        "tr": "毎週金曜日の朝、その若者コミュニティは路上の日雇い労働者たちに数十セットの朝食を配る施し（慈善活動）を定期的に行っている。",
+        "note": "■ zakat との違い：\n・zakat（義務として定められた喜捨）に対し、sedekah / bersedekah は金額や時期を問わず自発的な善意で行う施し（笑顔を向けることすら sedekah とされる）。"
+      },
+      {
+        "p": "v",
+        "w": "berzakat",
+        "r": "zakat",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "⚖️ 政治・法律・社会",
+        "m": "ザカート（イスラム教の五行の一つである義務的喜捨・施し）を納める",
+        "ex": "Menjelang Idulfitri, lembaga amil zakat membuka loket pelayanan khusus agar warga semakin mudah berzakat tepat waktu.",
+        "tr": "レバラン（断食明け大祭）を控え、ザカート管理機関は住民が期限内にザカートを納めやすくなるよう専用窓口を開設している。",
+        "note": "■ 文化知識：\n・イスラム教徒がレバラン前に納める『zakat fitrah（米や相当額の現金）』や、一定以上の資産・所得に課される『zakat mal（財産ザカート）』がある。"
+      },
+      {
+        "p": "v",
+        "w": "berkurban",
+        "r": "kurban",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "⚖️ 政治・法律・社会",
+        "m": "（イスラム教の犠牲祭 Iduladha に牛やヤギなどの動物を神への捧げものとして）供犠する、捧げる",
+        "ex": "Pada hari raya Iduladha, warga yang mampu secara ekonomi dianjurkan berkurban dan membagikan dagingnya kepada tetangga yang membutuhkan.",
+        "tr": "犠牲祭（イドゥル・アドハ）の日には、経済的に余裕のある市民は家畜を供犠し、その肉を必要としている近隣住民へ分け与えることが勧められている。",
+        "note": "■ 混同注意（kurban vs korban）：\n・berkurban（語幹 kurban）：宗教儀礼の「供犠を行う」\n・berkorban（語幹 korban）：誰かのために「犠牲を払う・身を捧げる」"
+      },
+      {
+        "p": "v",
+        "w": "berjalan-jalan",
+        "r": "jalan",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "🏠 日常・生活・移動",
+        "m": "散歩する、ぶらぶら歩き回る、気楽に出かけて観光・散策する（＝jalan-jalan）",
+        "ex": "Pada sore hari yang sejuk, banyak warga lokal dan wisatawan berjalan-jalan santai menikmati suasana di kawasan kota lama.",
+        "tr": "涼しい夕方になると、多くの地元住民や観光客が旧市街の雰囲気を楽しみながらのんびり散策している。",
+        "note": "■ 語構成：\n・ber- + jalan の畳語形。目的を決めずにリラックスして歩き回るニュアンス。会話では接頭辞を省いた『jalan-jalan』も超頻出。"
+      },
+      {
+        "p": "v",
+        "w": "berteman",
+        "r": "teman",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "🏠 日常・生活・移動",
+        "m": "友達になる、友人付き合いをする、親しく付き合う（berteman dengan ~）",
+        "ex": "Sejak mengikuti klub bahasa di kampus, ia mulai berteman akrab dengan banyak mahasiswa dari berbagai jurusan.",
+        "tr": "大学の語学サークルに入って以来、彼は様々な学科の多くの学生と親しい友達になった。",
+        "note": "■ 関連語ファミリー：\n・teman（友達）／ menemani（付き添う、一緒にいる）／ pertemanan（友情、交友関係）／ berteman akrab（親友になる）"
+      },
+      {
+        "p": "v",
+        "w": "bermusuhan",
+        "r": "musuh",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "⚖️ 政治・法律・社会",
+        "m": "敵対する、いがみ合う、仲が悪い（相互の ber- -an：bermusuhan dengan ~）",
+        "ex": "Kedua negara bertetangga yang dulu sempat bermusuhan itu kini justru menjalin kerja sama perdagangan yang sangat erat.",
+        "tr": "かつて一時敵対していたその両隣国は、今ではむしろ非常に緊密な貿易協力関係を結んでいる。",
+        "note": "■ 語構成：\n・ber- + musuh（敵）+ -an（相互動作「互いに敵対し合う」）。\n■ 関連語：musuh（敵、ライバル）／ memusuhi（一方的に敵視する）／ permusuhan（敵意、敵対関係）"
+      },
+      {
+        "p": "v",
+        "w": "bermaafan",
+        "r": "maaf",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "🏠 日常・生活・移動",
+        "m": "互いに許し合う、謝罪し合ってわだかまりを解く（＝bermaaf-maafan / saling memaafkan）",
+        "ex": "Tradisi saling bermaafan pada hari raya menjadi momen istimewa untuk mempererat kembali tali silaturahmi antaranggota keluarga.",
+        "tr": "祝祭日に互いに許し合う伝統は、家族間の絆を再び強める特別な機会となっている。",
+        "note": "■ 語構成：\n・ber- + maaf（許し）+ -an（相互行為）。レバラン時の決まり文句『Mohon maaf lahir dan batin（心身ともにすべての過ちをお許しください）』とセットで覚えると完璧。"
+      },
+      {
+        "p": "v",
+        "w": "berpelukan",
+        "r": "peluk",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "🏥 健康・身体・感情",
+        "m": "抱き合う、ハグし合う（相互の ber- -an）",
+        "ex": "Para pemain langsung berlari dan berpelukan di tengah lapangan begitu wasit meniup peluit panjang tanda pertandingan berakhir.",
+        "tr": "審判が試合終了の長いホイッスルを吹いた瞬間、選手たちはすぐさまピッチ中央へ駆け寄って抱き合った。",
+        "note": "■ 関連語ファミリー：\n・memeluk（抱きしめる／宗教を信仰する：memeluk agama）／ pelukan（抱擁）／ 類義語：mendekap（胸にぎゅっと抱きしめる）"
+      },
+      {
+        "p": "v",
+        "w": "bergandengan",
+        "r": "gandeng",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "🏠 日常・生活・移動",
+        "m": "①手をつなぐ、腕を組んで並ぶ（bergandengan tangan） ②（比喩）手を取り合って協力する ③（車両などが）連結している",
+        "ex": "Seluruh elemen masyarakat perlu bergandengan tangan untuk mengatasi dampak perubahan iklim secara bersama-sama.",
+        "tr": "社会のあらゆる構成員が手を取り合って、気候変動の影響に共に立ち向かう必要がある。",
+        "note": "■ 関連語ファミリー：\n・menggandeng（手を取る／ビジネスで企業・パートナーと提携する：超頻出！）／ gandengan（連結車両、ペア・相棒）"
+      },
+      {
+        "p": "v",
+        "w": "berpegangan",
+        "r": "pegang",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "🏠 日常・生活・移動",
+        "m": "①（手すり・つり革・人の手などに）つかまる、握り合う ②（原則・信念・約束を）拠り所にする、固く守る（berpegangan pada prinsip）",
+        "ex": "Para penumpang kereta yang berdiri diimbau selalu berpegangan pada pegangan tangan agar tidak terjatuh saat kereta mengerem mendadak.",
+        "tr": "立っている電車の乗客は、急ブレーキ時に転倒しないよう常につり革・手すりにつかまるよう呼びかけられている。",
+        "note": "■ 関連語ファミリー：\n・memegang（握る、保持する）／ pegangan（手すり、拠り所、指針）／ berpegang teguh（原則を固く守り抜く）"
+      },
+      {
+        "p": "v",
+        "w": "berkhayal",
+        "r": "khayal",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "🏥 健康・身体・感情",
+        "m": "空想する、妄想にふける、頭の中で思い描く（＝mengkhayal）",
+        "ex": "Jangan hanya duduk berkhayal tentang kesuksesan tanpa mau mengambil langkah nyata untuk mewujudkannya.",
+        "tr": "成功を実現するための具体的な一歩を踏み出そうともせず、ただ座って空想にふけっていてはいけない。",
+        "note": "■ 関連語ファミリー：\n・khayal（空想の、架空の）／ khayalan（空想、幻想）／ mengkhayal（空想する）"
+      },
+      {
+        "p": "v",
+        "w": "bersiap",
+        "r": "siap",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "🏠 日常・生活・移動",
+        "m": "（行動・出発・試合・変化などに備えて）身構える、準備態勢に入る（＝bersiap-siap）",
+        "ex": "Para pelari sudah bersiap di garis start sambil memusatkan perhatian menunggu bunyi tembakan pistol aba-aba.",
+        "tr": "ランナーたちはすでにスタートラインで身構え、合図のピストル音を待ちながら意識を集中させている。",
+        "note": "■ bersiap vs menyiapkan の区別：\n・bersiap / bersiap-siap（自動詞）：自分自身が準備する・身構える\n・menyiapkan / mempersiapkan（他動詞）：食事・資料・会場などの準備を整える"
+      },
+      {
+        "p": "v",
+        "w": "bersiap-siap",
+        "r": "siap",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "🏠 日常・生活・移動",
+        "m": "（出かける前や行事の前に）支度をする、あれこれ準備を整える（bersiap より日常的・動作が連続する感じ）",
+        "ex": "Sejak pukul lima pagi, seluruh anggota keluarga sudah sibuk bersiap-siap untuk berangkat mudik ke kampung halaman.",
+        "tr": "朝5時から家族全員が故郷へ帰省する出発に向けて忙しく支度をしている。",
+        "note": "■ 日常会話：\n・出かける前の「今支度してるよ（Lagi bersiap-siap / lagi siap-siap nih）」は毎日使う超定番フレーズ。"
+      },
+      {
+        "p": "v",
+        "w": "berwaspada",
+        "r": "waspada",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "⚖️ 政治・法律・社会",
+        "m": "警戒する、油断せず用心する（berwaspada terhadap ~）",
+        "ex": "Otoritas keuangan mengingatkan nasabah agar selalu berwaspada terhadap tautan mencurigakan yang dikirim melalui pesan singkat.",
+        "tr": "金融当局は、ショートメッセージで送られてくる不審なリンクに対し常に警戒するよう口座利用者に注意喚起している。",
+        "note": "■ 関連語ファミリー：\n・waspada（警戒している、油断しない：status waspada＝警戒レベル）／ mewaspadai（他動詞：〜を警戒する）／ kewaspadaan（警戒心）"
+      },
+      {
+        "p": "v",
+        "w": "bermesraan",
+        "r": "mesra",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "🏥 健康・身体・感情",
+        "m": "（恋人や夫婦が）仲睦まじくする、いちゃつく、親密に寄り添う（相互の ber- -an）",
+        "ex": "Pasangan muda itu tampak duduk bermesraan di bangku taman sambil menyaksikan matahari terbenam di tepi danau.",
+        "tr": "その若いカップルは湖畔に沈む夕日を眺めながら、公園のベンチで仲睦まじく寄り添って座っている。",
+        "note": "■ 関連語ファミリー：\n・mesra（親密な、仲睦まじい）／ bermesra（親密に振る舞う）／ kemesraan（親密さ、仲の良さ）"
+      },
+      {
+        "p": "v",
+        "w": "bermasyarakat",
+        "r": "masyarakat",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "⚖️ 政治・法律・社会",
+        "m": "社会生活を営む、地域社会の一員として共存する（kehidupan bermasyarakat＝社会生活）",
+        "ex": "Saling menghormati perbedaan suku dan agama merupakan fondasi utama dalam kehidupan bermasyarakat yang harmonis.",
+        "tr": "民族や宗教の違いを互いに尊重し合うことは、調和のとれた社会生活における最も重要な土台である。",
+        "note": "■ よく使うセット表現：\n・hidup bermasyarakat, berbangsa, dan bernegara（社会・民族・国家の一員としての生活＝インドネシアの公民・演説の定番3点セット！）\n■ 関連語：masyarakat（社会、市民）／ kemasyarakatan（社会的な）／ memasyarakatkan（普及させる）"
+      }
+    ];
+
+    const idxListByWord = new Map();
+    for (let i = 0; i < d.vocab.length; i++) {
+      const it = d.vocab[i];
+      if (!it || !it.w) continue;
+      const key = String(it.w).trim().toLowerCase();
+      if (!idxListByWord.has(key)) idxListByWord.set(key, []);
+      idxListByWord.get(key).push(i);
+    }
+
+    const newlyDictOnlyKeys = new Set();
+
+    for (let i = 0; i < NEW_ITEMS_S2.length; i++) {
+      const item = NEW_ITEMS_S2[i];
+      const key = String(item.w).trim().toLowerCase();
+
+      if (item.dictOnly) {
+        item.dictOnly = true;
+        item.tier = 3;
+        dictOnlySet.add(key);
+        newlyDictOnlyKeys.add(key);
+      } else {
+        delete item.dictOnly;
+        item.tier = 1;
+        dictOnlySet.delete(key);
+      }
+      if (item.topicCat) {
+        catMap.set(key, item.topicCat);
+      }
+
+      if (idxListByWord.has(key)) {
+        const positions = idxListByWord.get(key);
+        for (let p = 0; p < positions.length; p++) {
+          const pos = positions[p];
+          Object.assign(d.vocab[pos], item);
+          if (item.tier === 1) {
+            delete d.vocab[pos].dictOnly;
+          }
+        }
+        const latestObj = d.vocab[positions[positions.length - 1]];
+        vMap.set(key, latestObj);
+        persistentAdded.set(key, latestObj);
+      } else {
+        d.vocab.push(item);
+        idxListByWord.set(key, [d.vocab.length - 1]);
+        vMap.set(key, item);
+        persistentAdded.set(key, item);
+      }
+    }
+
+    window.__wiDataRevision = (window.__wiDataRevision || 0) + 1;
+
+    ["wi_wrongs_v2", "wi_stars_v2", "wi_master_stars_v5"].forEach(function(storageKey) {
+      try {
+        const raw = localStorage.getItem(storageKey);
+        if (!raw) return;
+        const list = JSON.parse(raw);
+        if (!Array.isArray(list)) return;
+        const cleaned = list.filter(function(it) {
+          if (!it || typeof it !== "object") return false;
+          const qid = String(it.id || "");
+          const m = qid.match(/^(?:voc|voc_ja2id|ctx::voc|abbr_ja|abbr_full)::(.+)$/i);
+          const w = (m ? m[1] : (it.w || it.ttsWord || "")).trim().toLowerCase();
+          return !newlyDictOnlyKeys.has(w);
+        });
+        if (cleaned.length !== list.length) {
+          localStorage.setItem(storageKey, JSON.stringify(cleaned));
+        }
+      } catch (err) {}
+    });
+  } catch (e) {
+    console.error("WhatsIndo S2 pack error:", e);
+  }
+})();
+/* =====================================================================
+   WhatsIndo Bランク重要未収録語 第2弾（全48語）追加パック
+   - 内容：報道・経済・法務・外交・科学・生物・文化・スポーツの重要盲点48語
+   - 出題対象（20語・tier: 1）：nasionalisasi, bruto, bilateral,
+       multilateral, demografi, ritel, disabilitas, komplotan,
+       ruang gerak, bongkar muat, peti kemas, margasatwa, terapan,
+       tabir, aksara, rohani, ruas, debat, telak, alas kaki
+   - 辞書専用（28語・dictOnly: true, tier: 3）：unilateral, forensik,
+       hak paten, uang pangkal, baku tembak, jubir, miras,
+       suaka margasatwa, mamalia, reptil, primata, steril, geografis,
+       kawin silang, arang, kakao, keripik, tekstur, pustaka, akademik,
+       aula, sesi, kontingen, diskualifikasi, sorak-sorai,
+       semalam suntuk, permaisuri, putra mahkota
+   - 記号ゼロ・文字バグゼロ・try-catch完全保護
+   ===================================================================== */
+(function() {
+  try {
+    const d = window.WHATSINDO_EXTERNAL_DATA;
+    if (!d || !Array.isArray(d.vocab)) return;
+
+    const dictOnlySet     = window.__wiDictOnlySet || (window.__wiDictOnlySet = new Set());
+    const persistentAdded = window.__wiPersistentAddedVocab || (window.__wiPersistentAddedVocab = new Map());
+    const vMap            = window.__wiMasterVocabMap || (window.__wiMasterVocabMap = new Map());
+    const catMap          = window.__WI_V5_VCAT || (window.__WI_V5_VCAT = new Map());
+
+    const NEW_ITEMS_B48 = [
+      // ==================== 出題対象（20語・tier: 1） ====================
+      {
+        "p": "n",
+        "w": "nasionalisasi",
+        "r": "nasional",
+        "tier": 1,
+        "topicCat": "💼 仕事・経済・買い物",
+        "m": "国有化（外国企業や民間企業の所有・経営権を国家へ移管すること ⇔ swastanisasi / privatisasi＝民営化）",
+        "ex": "Pada akhir dekade 1950-an, pemerintah Indonesia melaksanakan kebijakan nasionalisasi terhadap sejumlah perusahaan perkebunan milik asing.",
+        "tr": "1950年代後半、インドネシア政府は外国所有の複数のプランテーション企業に対して国有化政策を実施した。",
+        "note": "■ 歴史・経済の重要対比：\n・インドネシア近現代史（スカルノ期のオランダ系企業国有化）や経済ニュースの定番語。\n■ 対義語＆関連語：\n・対義語：privatisasi / swastanisasi（民営化）\n・関連語：menasionalisasi（動詞：国有化する）／ nasional（国家の）／ nasionalisme（愛国心、ナショナリズム）"
+      },
+      {
+        "p": "n",
+        "w": "bruto",
+        "r": "bruto",
+        "tier": 1,
+        "topicCat": "💼 仕事・経済・買い物",
+        "m": "①総重量、グロス重量（容器・包装の重さ［tara］を含んだ全体の重さ ⇔ neto＝正味重量） ②総額、税引き前総収入（penghasilan bruto / PDB＝Produk Domestik Bruto）",
+        "ex": "Untuk menghitung pajak penghasilan tahunan, wajib pajak perlu mencantumkan total pendapatan bruto sebelum dikurangi berbagai potongan.",
+        "tr": "年間の所得税を計算するため、納税者は各種控除を差し引く前の総収入（グロス所得）の合計を記載する必要がある。",
+        "note": "■ 計量・経済の3点セット：\n・bruto（総重量・総額：グロス） − tara（風袋・容器の重さ） ＝ neto（正味重量・手取り額：ネット）\n■ よく使うコロケーション：\n・berat bruto（総重量）／ pendapatan bruto（総収入・額面収入）\n・Produk Domestik Bruto / PDB（国内総生産＝GDP）"
+      },
+      {
+        "p": "a",
+        "w": "bilateral",
+        "r": "bilateral",
+        "tier": 1,
+        "topicCat": "⚖️ 政治・法律・社会",
+        "m": "二国間の、二者間の（hubungan bilateral＝二国間関係、kerja sama bilateral＝二国間協力）",
+        "ex": "Kunjungan kenegaraan perdana menteri tersebut bertujuan untuk mempererat hubungan bilateral di bidang perdagangan dan pendidikan.",
+        "tr": "その首相の国賓訪問は、貿易および教育分野における二国間関係を一層緊密にすることを目的としている。",
+        "note": "■ 外交ニュースの3大対比（接頭辞で一発整理）：\n・unilateral（uni＝1）：一方的な、単独の\n・bilateral（bi＝2）：二国間の、二者間の\n・multilateral（multi＝多）：多国間の（例：forum multilateral seperti PBB dan ASEAN）"
+      },
+      {
+        "p": "a",
+        "w": "multilateral",
+        "r": "multilateral",
+        "tier": 1,
+        "topicCat": "⚖️ 政治・法律・社会",
+        "m": "多国間の、多者間の（3か国以上や複数の国際機関が参加する枠組み・協議・協定）",
+        "ex": "Sebagai negara anggota G20 dan ASEAN, Indonesia aktif berperan dalam berbagai forum kerja sama multilateral di tingkat global.",
+        "tr": "G20およびASEANの加盟国として、インドネシアは世界レベルの様々な多国間協力フォーラムで積極的に役割を果たしている。",
+        "note": "■ よく使うコロケーション：\n・kerja sama / perjanjian multilateral（多国間協力／多国間協定）\n・lembaga multilateral（多国間機関＝国連・WTO・IMFなど）\n■ 対比：bilateral（二国間の）／ unilateral（一方的な）"
+      },
+      {
+        "p": "n",
+        "w": "demografi",
+        "r": "demografi",
+        "tier": 1,
+        "topicCat": "⚖️ 政治・法律・社会",
+        "m": "人口統計、人口動態、人口構造（出生・死亡・移動・年齢構成など人口に関する学問・データ）",
+        "ex": "Perubahan struktur demografi yang ditandai dengan besarnya proporsi penduduk usia produktif menjadi peluang besar bagi pertumbuhan ekonomi.",
+        "tr": "生産年齢人口の割合の大きさによって特徴づけられる人口構造の変化は、経済成長にとって大きな好機となっている。",
+        "note": "■ インドネシア経済論説の超頻出セット：\n・bonus demografi（人口ボーナス＝働く世代が子どもや高齢者より多い黄金期）\n・data demografi（人口動態データ）／ perubahan demografi（人口構造の変化）\n■ 関連語：demografis（形容詞：人口統計学的な）"
+      },
+      {
+        "p": "n",
+        "w": "ritel",
+        "r": "ritel",
+        "tier": 1,
+        "topicCat": "💼 仕事・経済・買い物",
+        "m": "小売、リテール（一般消費者向けに商品を直接販売する業態・市場 ⇔ grosir＝卸売）",
+        "ex": "Perusahaan ritel modern tersebut berencana membuka puluhan gerai baru di berbagai kota menengah di luar Pulau Jawa tahun ini.",
+        "tr": "その近代的小売企業は今年、ジャワ島外の複数の中規模都市に数十の新規店舗を出店する計画だ。",
+        "note": "■ 経済・株式ニュースの定番語：\n・英語 retail 由来。スーパーやコンビニなどの「小売業（industri ritel）」に加え、株式市場では個人投資家を『investor ritel（⇔ investor institusi＝機関投資家）』と呼ぶ！\n■ 関連語＆対比：\n・penjualan ritel（小売売上高）／ 対比：grosir（卸売、まとめ買い）／ eceran（バラ売り、小売）"
+      },
+      {
+        "p": "n",
+        "w": "disabilitas",
+        "r": "disabilitas",
+        "tier": 1,
+        "topicCat": "⚖️ 政治・法律・社会",
+        "m": "障がい、身体・知的・精神機能の制限（penyandang disabilitas＝障がいのある人・障がい者）",
+        "ex": "Pemerintah kota terus memperbaiki trotoar dan fasilitas stasiun agar semakin ramah serta mudah diakses oleh penyandang disabilitas.",
+        "tr": "市政府は、障がいのある人々にとってより優しく利用しやすいものにするため、歩道や駅設備の改修を続けている。",
+        "note": "■ 現代の標準・配慮表現：\n・かつて使われた cacat（欠陥・身体障害）に代わり、現在の法律・報道・公的機関では敬意ある標準語として『penyandang disabilitas（障がいのある方）』または『difabel』が使われる。\n■ 関連語：aksesibilitas（アクセシビリティ）／ inklusif（包摂的な、バリアフリーな）"
+      },
+      {
+        "p": "n",
+        "w": "komplotan",
+        "r": "komplot",
+        "tier": 1,
+        "topicCat": "⚖️ 政治・法律・社会",
+        "m": "（強盗・詐欺・窃盗などの）犯罪グループ、一味、共犯者集団（＝kawanan / sindikat）",
+        "ex": "Tim gabungan kepolisian akhirnya berhasil meringkus komplotan pencuri kendaraan bermotor yang kerap beraksi pada malam hari.",
+        "tr": "警察の合同チームはついに、夜間にたびたび犯行に及んでいたバイク・自動車窃盗団（一味）を取り押さえることに成功した。",
+        "note": "■ 語構成・ニュアンス：\n・語幹 komplot（共謀する）+ -an。善い仲間ではなく、必ず悪事・犯罪を共謀する集団に使う治安ニュースの定番語。\n■ 関連語：\n・berkomplot（共謀する、グルになる）／ persekongkolan（共謀、談合）／ sindikat（犯罪シンジケート・組織）"
+      },
+      {
+        "p": "n",
+        "w": "ruang gerak",
+        "r": "ruang",
+        "tier": 1,
+        "topicCat": "⚖️ 政治・法律・社会",
+        "m": "活動の余地、動きの自由、行動範囲（mempersempit ruang gerak＝活動の余地を狭める・締め上げる）",
+        "ex": "Penerapan sistem pembayaran nontunai dan pelaporan transaksi digital terbukti efektif mempersempit ruang gerak pelaku pencucian uang.",
+        "tr": "キャッシュレス決済とデジタル取引報告制度の導入は、マネーロンダリング実行犯の活動の余地を狭めるのに効果的だと証明された。",
+        "note": "■ 超頻出コロケーション：\n・mempersempit / membatasi ruang gerak（行動の余地を狭める・制限する）\n・memberi ruang gerak yang lebih luas（より広い裁量・活動の自由を与える）\n■ 関連語：ruang（空間、部屋、余地）／ gerak（動き、動作）"
+      },
+      {
+        "p": "n",
+        "w": "bongkar muat",
+        "r": "bongkar",
+        "tier": 1,
+        "topicCat": "💼 仕事・経済・買い物",
+        "m": "（港湾・空港・倉庫・トラックでの貨物の）荷役、積み下ろし作業（bongkar＝荷下ろし ＋ muat＝積み込み）",
+        "ex": "Aktivitas bongkar muat barang di pelabuhan utama itu berlangsung selama dua puluh empat jam penuh demi kelancaran distribusi nasional.",
+        "tr": "その主要港湾での貨物の積み下ろし（荷役）作業は、国内流通の円滑化のため24時間体制で行われている。",
+        "note": "■ 物流・貿易ニュースの必須複合語：\n・membongkar（荷下ろしする・解体する）＋ memuat（積み込む）の対義語ペアが1つの名詞句になった表現。\n■ よく使うコロケーション：\n・aktivitas / proses bongkar muat（荷役作業）／ biaya bongkar muat（荷役料）／ buruh bongkar muat（港湾荷役労働者）"
+      },
+      {
+        "p": "n",
+        "w": "peti kemas",
+        "r": "peti",
+        "tier": 1,
+        "topicCat": "💼 仕事・経済・買い物",
+        "m": "（海上・陸上輸送用の大型金属）コンテナ（＝kontainer。pelabuhan / terminal peti kemas＝コンテナ港・ターミナル）",
+        "ex": "Puluhan truk pengangkut peti kemas tampak mengantre rapi di pintu masuk pelabuhan untuk memuat komoditas ekspor.",
+        "tr": "輸出品を積み込むため、数十台のコンテナ運搬トラックが港の入口に整然と列を作っている。",
+        "note": "■ 語構成：\n・peti（箱・ケース）＋ kemas（梱包する・まとめる）➔ 英語 container に対応する公式インドネシア語！貿易・海運ニュースで kontainer と並んで超頻出。\n■ 関連語：mengemas（梱包する、パッケージングする）／ kemasan（包装、パッケージ）"
+      },
+      {
+        "p": "n",
+        "w": "margasatwa",
+        "r": "satwa",
+        "tier": 1,
+        "topicCat": "🌿 自然・天気・動植物",
+        "m": "野生動物、野獣（森林や自然界に生息する動物全般。定番語：suaka margasatwa＝野生動物保護区、taman margasatwa＝動物園）",
+        "ex": "Perburuan liar dan penyempitan hutan menjadi ancaman serius bagi kelestarian berbagai jenis margasatwa di Pulau Sumatra.",
+        "tr": "密猟と森林の縮小は、スマトラ島における様々な野生動物の存続にとって深刻な脅威となっている。",
+        "note": "■ 語源・用法：\n・サンスクリット語由来（marga＋satwa）。通常の「動物（hewan / binatang）」より改まった環境・生態系・公的施設名に使われる。\n■ よく使うコロケーション：\n・suaka margasatwa（野生動物保護区）／ taman margasatwa（動物園：ジャカルタの Taman Margasatwa Ragunan が有名！）"
+      },
+      {
+        "p": "a",
+        "w": "terapan",
+        "r": "terap",
+        "tier": 1,
+        "topicCat": "🎓 教育・学術・IT",
+        "m": "応用の、実用向けの（ilmu terapan＝応用科学、linguistik terapan＝応用言語学、sarjana terapan＝専門職学士 ⇔ murni＝純粋な）",
+        "ex": "Universitas vokasi tersebut fokus pada riset ilmu terapan yang hasilnya dapat langsung dimanfaatkan oleh pelaku industri lokal.",
+        "tr": "その職業専門大学は、研究成果が地元産業の事業者に直接活用できる応用科学の研究に注力している。",
+        "note": "■ 語構成・大学＆学術頻出語：\n・語幹 terap（当てはめる・適用する）+ -an。理論中心の ilmu murni（純粋科学）に対する「実社会で応用する分野（ilmu terapan / seni terapan＝応用芸術）」。\n■ 関連語ファミリー：\n・menerapkan（適用する、導入する）／ penerapan（適用、導入）"
+      },
+      {
+        "p": "n",
+        "w": "tabir",
+        "r": "tabir",
+        "tier": 1,
+        "topicCat": "🏠 日常・生活・移動",
+        "m": "①幕、カーテン、仕切り、ベール ②（比喩：真相を隠す）ベール（menguak tabir misteri＝謎のベールを剥ぐ） ③遮蔽物（tabir surya＝日焼け止め）",
+        "ex": "Setelah penyelidikan panjang selama setahun, tim investigasi akhirnya berhasil menguak tabir di balik kasus hilangnya kapal kargo itu.",
+        "tr": "1年にわたる長い調査の末、調査チームはついにその貨物船失踪事件の背後にあった謎のベールを剥ぐ（真相を解明する）ことに成功した。",
+        "note": "■ 2大定番コロケーション：\n・menguak / membuka tabir（秘密や謎のベールを剥ぐ、真相を暴く）\n・tabir surya（日焼け止めクリーム＝sunscreen：太陽 surya を遮る幕 tabir！）"
+      },
+      {
+        "p": "n",
+        "w": "aksara",
+        "r": "aksara",
+        "tier": 1,
+        "topicCat": "🎓 教育・学術・IT",
+        "m": "文字、文字体系（aksara Latin＝ラテン文字、aksara Jawa＝ジャワ文字、aksara Jepang＝日本語の文字、tunaaksara＝非識字）",
+        "ex": "Pemerintah daerah memasukkan pelajaran aksara daerah ke dalam kurikulum sekolah agar warisan tulis tradisional tetap lestari.",
+        "tr": "地方政府は、伝統的な文字遺産が永続的に保たれるよう、地方固有文字の授業を学校のカリキュラムに取り入れている。",
+        "note": "■ huruf との使い分け：\n・huruf：a, b, c のような個々の1文字（アルファベット）\n・aksara：ジャワ文字・バリ文字・漢字・かな・アラビア文字といった「文字体系・表記システム全体」\n■ 関連語：tunaaksara / buta aksara（非識字、文盲）／ keberaksaraan（識字率、リテラシー）"
+      },
+      {
+        "p": "a",
+        "w": "rohani",
+        "r": "rohani",
+        "tier": 1,
+        "topicCat": "🏥 健康・身体・感情",
+        "m": "精神的な、心の、霊的な（kesehatan jasmani dan rohani＝心身の健康 ⇔ jasmani＝肉体的な）",
+        "ex": "Olahraga teratur, istirahat cukup, dan ketenangan batin sangat penting untuk menjaga kesehatan jasmani maupun rohani.",
+        "tr": "定期的な運動、十分な休養、そして心の平穏は、肉体的にも精神的にも健康を保つために極めて重要だ。",
+        "note": "■ 鉄板の対義語ペア：\n・jasmani（肉体的な・身体の）⇔ rohani（精神的な・心の・霊的な）\n■ よく使うコロケーション：\n・sehat jasmani dan rohani（心身ともに健康である）／ santapan rohani（心の糧・宗教講話）\n■ 関連語：roh（霊、魂）／ rohaniwan（聖職者、宗教指導者）／ kerohanian（精神性、信仰心）"
+      },
+      {
+        "p": "n",
+        "w": "ruas",
+        "r": "ruas",
+        "tier": 1,
+        "topicCat": "🏠 日常・生活・移動",
+        "m": "①（道路・高速道路・線路の）区間（ruas jalan / ruas tol） ②（竹・サトウキビ・指・背骨などの）節と節の間、関節部（ruas jari / ruas tulang belakang）",
+        "ex": "Pelebaran beberapa ruas jalan tol utama diharapkan mampu memperlancar arus mudik Lebaran tahun depan.",
+        "tr": "主要高速道路の複数区間の拡幅により、来年のレバラン帰省ラッシュの交通の流れが円滑になることが期待されている。",
+        "note": "■ ニュース＆日常の2大用法：\n・交通報道では『di sejumlah ruas jalan ibu kota（首都の複数の道路区間で）』がほぼ毎日登場！\n・植物・身体では「竹の節間（ruas bambu）」「指の節（ruas jari）」を指す。"
+      },
+      {
+        "p": "n",
+        "w": "debat",
+        "r": "debat",
+        "tier": 1,
+        "topicCat": "⚖️ 政治・法律・社会",
+        "m": "討論、ディベート、公開討論会（lomba debat＝ディベート大会、debat capres＝大統領候補討論会）",
+        "ex": "Mengikuti lomba debat tingkat universitas merupakan cara efektif untuk melatih kemampuan berpikir kritis dan berbicara di depan umum.",
+        "tr": "大学レベルのディベート大会に参加することは、批判的思考力と人前で話す力を鍛える効果的な方法だ。",
+        "note": "■ よく使うコロケーション：\n・debat publik / debat terbuka（公開討論会）／ debat kusir（水掛け論、根拠のない不毛な口論）\n・スラング：valid no debat（議論の余地なくガチで確か・最高！）\n■ 関連語ファミリー：berdebat（討論する）／ perdebatan（論争、激しい議論）"
+      },
+      {
+        "p": "a",
+        "w": "telak",
+        "r": "telak",
+        "tier": 1,
+        "topicCat": "🏠 日常・生活・移動",
+        "m": "（勝利・敗北・打撃・批判などが）圧倒的な、決定的な、完膚なきまでの、見事に急所を突いた（menang telak / kalah telak）",
+        "ex": "Tim bulu tangkis Indonesia meraih kemenangan telak tiga kosong atas tim lawan pada pertandingan pembuka grup.",
+        "tr": "インドネシアのバドミントンチームは、グループ初戦で相手チームに対し3対0の圧倒的な勝利（完勝）を収めた。",
+        "note": "■ スポーツ＆論説の定番強調形容詞：\n・menang telak（圧勝する、完勝する）⇔ kalah telak（大敗する、完敗する）\n・pukulan telak（致命的な大打撃、クリーンヒット）／ kritik telak（ぐうの音も出ない鋭い批判）"
+      },
+      {
+        "p": "n",
+        "w": "alas kaki",
+        "r": "alas",
+        "tier": 1,
+        "topicCat": "🏠 日常・生活・移動",
+        "m": "履物（靴・サンダル・スリッパなど足に履くものの総称：tanpa alas kaki＝裸足で）",
+        "ex": "Pengunjung diminta melepas alas kaki sebelum memasuki area utama tempat ibadah dan meletakkannya dengan rapi di rak yang tersedia.",
+        "tr": "訪問者は礼拝施設のメインエリアに入る前に履物を脱ぎ、備え付けの棚へきれいに並べて置くよう求められている。",
+        "note": "■ 語構成・経済＆日常用法：\n・alas（敷物・土台）＋ kaki（足）。日常の貼り紙『Harap lepas alas kaki（土足厳禁・履物を脱いでください）』のほか、経済ニュースでは『industri tekstil dan alas kaki（繊維・履物［製靴］産業）』という輸出主力産業名として超頻出！"
+      },
+
+      // ==================== 辞書専用（28語・dictOnly: true, tier: 3） ====================
+      {
+        "p": "a",
+        "w": "unilateral",
+        "r": "unilateral",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "⚖️ 政治・法律・社会",
+        "m": "一方的な、単独の、片務的な（他国の合意を得ず単独で行う措置や宣言：tindakan unilateral＝一方的措置）",
+        "ex": "Banyak negara mengecam penerapan sanksi ekonomi secara unilateral yang dilakukan tanpa persetujuan forum internasional.",
+        "tr": "多くの国々が、国際フォーラムの承認なしに行われた一方的な経済制裁の適用を非難した。",
+        "note": "■ 対比：\n・unilateral（一方的な・単独の：＝sepihak）⇔ bilateral（二国間の）⇔ multilateral（多国間の）"
+      },
+      {
+        "p": "n",
+        "w": "forensik",
+        "r": "forensik",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "⚖️ 政治・法律・社会",
+        "m": "法医学、法科学、フォレンジック（犯罪捜査・裁判の証拠鑑定のための科学技術：laboratorium forensik＝科捜研、forensik digital）",
+        "ex": "Hasil pemeriksaan laboratorium forensik membantu penyidik memastikan penyebab kebakaran gedung perkantoran tersebut.",
+        "tr": "科学捜査研究所（法科学ラボ）の検査結果は、捜査官がそのオフィスビル火災の原因を特定するのに役立った。",
+        "note": "■ よく使うコロケーション：\n・kedokteran forensik（法医学）／ laboratorium forensik / Puslabfor（科学捜査研究所）／ audit forensik（不正会計のフォレンジック監査）"
+      },
+      {
+        "p": "n",
+        "w": "hak paten",
+        "r": "hak",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "💼 仕事・経済・買い物",
+        "m": "特許権（新しい技術的発明に対して国が与える独占的実施権）",
+        "ex": "Para peneliti universitas segera mendaftarkan hak paten atas temuan baterai ramah lingkungan hasil riset mereka selama tiga tahun.",
+        "tr": "大学の研究者たちは、3年間の研究の成果である環境配慮型バッテリーの発明について直ちに特許権を登録申請した。",
+        "note": "■ 知的財産権（HKI）の3大区別：\n・hak paten（特許権：技術・発明）／ hak cipta（著作権：書籍・音楽・ソフト）／ merek dagang（商標権：ブランド名・ロゴ）"
+      },
+      {
+        "p": "n",
+        "w": "uang pangkal",
+        "r": "uang",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "🎓 教育・学術・IT",
+        "m": "入学金、初回一時金（大学や学校への入学時に一度だけ納める施設拡充費・入学一時金）",
+        "ex": "Selain biaya kuliah per semester, beberapa jalur seleksi mandiri perguruan tinggi juga menetapkan uang pangkal pada awal masuk.",
+        "tr": "学期ごとの授業料に加え、大学のいくつかの独自入試枠では入学時に一時金（入学金）も設定されている。",
+        "note": "■ インドネシア大学事情：\n・UKT（Uang Kuliah Tunggal：学期ごとの統一授業料）と並び、独自入試（jalur mandiri）で話題になる IPI / uang pangkal（入学時一時金）。"
+      },
+      {
+        "p": "n",
+        "w": "baku tembak",
+        "r": "baku",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "⚖️ 政治・法律・社会",
+        "m": "銃撃戦、撃ち合い（治安部隊と武装勢力・犯人グループなどが互いに発砲し合うこと）",
+        "ex": "Ketegangan di kawasan perbatasan sempat meningkat setelah terjadi baku tembak antara aparat keamanan dan kelompok bersenjata.",
+        "tr": "治安当局と武装グループの間で銃撃戦が発生した後、国境地域の緊張が一時高まった。",
+        "note": "■ 東部インドネシア起源の「baku＝互いに」：\n・標準語の baku（標準の）とは別系統で、マルク・ミナハサ由来で「お互いに（saling）」を表す接頭的用法！\n・baku tembak（銃撃戦）／ baku hantam（殴り合い）／ baku bantu（助け合い）"
+      },
+      {
+        "p": "n",
+        "w": "jubir",
+        "r": "juru",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "⚖️ 政治・法律・社会",
+        "m": "報道官、スポークスマン（juru bicara の短縮アクロニム）",
+        "ex": "Dalam konferensi pers sore tadi, jubir kementerian luar negeri menegaskan komitmen Indonesia terhadap perdamaian kawasan.",
+        "tr": "今夕の記者会見で、外務省報道官は地域の平和に対するインドネシアのコミットメントを強調した。",
+        "note": "■ アクロニム：\n・JUru BICaRa ➔ jubir。新聞見出し・テレビのテロップでは正式形の juru bicara よりも文字数が短い『jubir』が圧倒的によく使われる！"
+      },
+      {
+        "p": "n",
+        "w": "miras",
+        "r": "minum",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "⚖️ 政治・法律・社会",
+        "m": "酒類、アルコール飲料、特に違法・密造酒（minuman keras の短縮アクロニム）",
+        "ex": "Kepolisian melakukan razia di sejumlah warung ilegal dan menyita ratusan botol miras oplosan yang sangat membahayakan nyawa.",
+        "tr": "警察は複数の違法店舗で一斉摘発を行い、人命を極めて危険にさらす数百本の粗悪密造酒を押収した。",
+        "note": "■ インドネシア社会ニュースの定番略語：\n・MInuman keRAS ➔ miras。特に工業用アルコール等を混ぜた危険な違法混ぜ酒は『miras oplosan』と呼ばれ、取り締まりニュースで頻出する。"
+      },
+      {
+        "p": "n",
+        "w": "suaka margasatwa",
+        "r": "suaka",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "🌿 自然・天気・動植物",
+        "m": "野生動物保護区（希少な野生動物とその生息地を守るために法的に指定された自然保護エリア）",
+        "ex": "Kawasan hutan rawa di pesisir timur Sumatra itu ditetapkan sebagai suaka margasatwa untuk melindungi habitat harimau dan gajah.",
+        "tr": "スマトラ島東岸の湿地林エリアは、トラやゾウの生息地を守るため野生動物保護区に指定されている。",
+        "note": "■ 自然保護区の使い分け：\n・suaka margasatwa（動物保護が中心の野生動物保護区）／ cagar alam（動植物・生態系全体の厳正自然保護区）／ taman nasional（研究・観光も認める国立公園）"
+      },
+      {
+        "p": "n",
+        "w": "mamalia",
+        "r": "mamalia",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "🌿 自然・天気・動植物",
+        "m": "哺乳類（乳を飲ませて子を育てる脊椎動物：mamalia laut＝海棲哺乳類）",
+        "ex": "Paus dan lumba-lumba termasuk kelompok mamalia laut yang bernapas menggunakan paru-paru, bukan insang seperti ikan.",
+        "tr": "クジラやイルカは魚のようなエラではなく肺を使って呼吸する海棲哺乳類のグループに属する。",
+        "note": "■ 脊椎動物の分類セット：\n・mamalia（哺乳類）／ reptil（爬虫類）／ amfibi（両生類）／ unggas / aves（鳥類）／ ikan / pisces（魚類）"
+      },
+      {
+        "p": "n",
+        "w": "reptil",
+        "r": "reptil",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "🌿 自然・天気・動植物",
+        "m": "爬虫類（コモドドラゴン・ワニ・ヘビ・トカゲ・カメなどの変温動物＝binatang melata）",
+        "ex": "Komodo yang hidup di Nusa Tenggara Timur merupakan spesies reptil kadal terbesar di dunia yang masih bertahan hingga kini.",
+        "tr": "東ヌサ・トゥンガラ州に生息するコモドオオトカゲは、現存する世界最大の爬虫類トカゲ種である。",
+        "note": "■ 関連語：\n・reptilia（爬虫綱・爬虫類）／ binatang melata（這う動物＝爬虫類）"
+      },
+      {
+        "p": "n",
+        "w": "primata",
+        "r": "primata",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "🌿 自然・天気・動植物",
+        "m": "霊長類（オランウータン・テナガザル・テングザル・メガネザル・ヒトなど）",
+        "ex": "Hutan hujan tropis Kalimantan menjadi habitat penting bagi berbagai spesies primata langka seperti orangutan dan bekantan.",
+        "tr": "カリマンタンの熱帯雨林は、オランウータンやテングザルといった様々な希少霊長類の重要な生息地となっている。",
+        "note": "■ インドネシアの固有霊長類：\n・orangutan（オランウータン）／ bekantan（カリマンタンのテングザル）／ tarsius（スラウェシのメガネザル）／ owa（テナガザル）"
+      },
+      {
+        "p": "a",
+        "w": "steril",
+        "r": "steril",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "🏥 健康・身体・感情",
+        "m": "①無菌の、殺菌済みの（peralatan medis yang steril） ②（警備・交通などで関係者以外）完全立ち入り禁止・クリーンな状態（area steril） ③不妊の",
+        "ex": "Perawat membersihkan luka pasien dengan hati-hati lalu membalutnya menggunakan kain kasa yang benar-benar steril.",
+        "tr": "看護師は患者の傷を丁寧に洗浄した後、完全に無菌のガーゼを使って包帯を巻いた。",
+        "note": "■ ニュース特有の用法：\n・医療の「無菌」だけでなく、ジャカルタのバス専用レーン（jalur Transjakarta）から一般車を完全に排除して専用化することを『sterilisasi jalur busway（バスレーンの一般車排除・クリーン化）』と呼ぶ！"
+      },
+      {
+        "p": "a",
+        "w": "geografis",
+        "r": "geografi",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "🌿 自然・天気・動植物",
+        "m": "地理的な、地理学上の（letak geografis＝地理的位置、indikasi geografis＝地理的表示）",
+        "ex": "Letak geografis Indonesia yang berada di antara dua samudra dan dua benua menjadikannya jalur perdagangan internasional yang strategis.",
+        "tr": "2つの大洋と2つの大陸の間に位置するインドネシアの地理的位置は、同国を戦略的な国際貿易航路としている。",
+        "note": "■ 関連語ファミリー：\n・geografi（名詞：地理、地理学）／ geografis（形容詞：地理的な）／ geopolitik（地政学）"
+      },
+      {
+        "p": "n",
+        "w": "kawin silang",
+        "r": "kawin",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "🌿 自然・天気・動植物",
+        "m": "（動植物の）交雑、交配、品種改良（異なる品種や種を掛け合わせること＝persilangan）",
+        "ex": "Varietas padi unggul yang tahan terhadap kekeringan itu dihasilkan melalui proses kawin silang di balai penelitian pertanian.",
+        "tr": "干ばつに強いその優良稲品種は、農業研究センターでの交配（交雑）プロセスを通じて生み出された。",
+        "note": "■ 関連語：\n・kawin（結婚する／動物が交尾・交配する）／ silang（交差する：silang pendapat＝意見の対立）／ hibrida（ハイブリッド、雑種）"
+      },
+      {
+        "p": "n",
+        "w": "arang",
+        "r": "arang",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "🍽️ 食・料理",
+        "m": "炭、木炭（arang kayu / arang tempurung kelapa＝ヤシ殻炭。サテ焼きの必需品！）",
+        "ex": "Tusukan sate ayam itu dipanggang di atas bara arang tempurung kelapa sehingga aromanya terasa sangat harum dan khas.",
+        "tr": "その焼き鳥（サテ・アヤム）の串はヤシ殻の炭火の上で焼かれるため、とても芳ばしく独特の香りが広がる。",
+        "note": "■ ことわざ・関連語：\n・Kalah jadi abu, menang jadi arang（負ければ灰、勝っても炭＝争いは双方に損しかない）\n・arang aktif（活性炭）／ briket arang（成形炭＝インドネシアの重要輸出品）"
+      },
+      {
+        "p": "n",
+        "w": "kakao",
+        "r": "kakao",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "🍽️ 食・料理",
+        "m": "カカオ（チョコレートの原料となる熱帯作物。スラウェシ島などがインドネシア有数の大産地）",
+        "ex": "Biji kakao fermentasi dari petani Sulawesi Selatan semakin diminati oleh produsen cokelat kelas dunia karena cita rasanya yang khas.",
+        "tr": "南スラウェシ州の農家による発酵カカオ豆は、その独特の風味から世界一流のチョコレートメーカーにますます人気を集めている。",
+        "note": "■ 経済メモ：\n・インドネシアは世界有数のカカオ生産国であり、コーヒー（kopi）・アブラヤシ（kelapa sawit）・ゴム（karet）と並ぶプランテーション主力輸出品目（komoditas perkebunan）。"
+      },
+      {
+        "p": "n",
+        "w": "keripik",
+        "r": "keripik",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "🍽️ 食・料理",
+        "m": "チップス、薄切り揚げスナック（keripik singkong＝キャッサバチップス、keripik pisang＝バナナチップス、keripik tempe＝テンペチップス）",
+        "ex": "Keripik singkong balado dan keripik pisang cokelat merupakan oleh-oleh khas yang paling sering dibeli wisatawan.",
+        "tr": "ピリ辛バラド味のキャッサバチップスとチョコバナナチップスは、観光客が最もよく買う定番のお土産だ。",
+        "note": "■ kerupuk との違い：\n・keripik：芋・バナナ・テンペ・果物などを薄くスライスしてカリッと揚げたチップス\n・kerupuk：タピオカ粉にエビや魚を練り込んでふわっと大きく揚げた揚げせんべい"
+      },
+      {
+        "p": "n",
+        "w": "tekstur",
+        "r": "tekstur",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "🍽️ 食・料理",
+        "m": "（料理の）食感、歯ごたえ、（布・肌・土・表面などの）質感、きめ、テクスチャー",
+        "ex": "Bakso sapi buatan sendiri ini memiliki tekstur yang kenyal dan padat meski dibuat tanpa bahan pengenyal kimia.",
+        "tr": "この自家製の牛肉バクソ（肉団子）は、化学的な弾力剤を使わずに作られているにもかかわらず、もちもちと詰まった食感がある。",
+        "note": "■ グルメ描写でよく使う組み合わせ：\n・tekstur lembut / kenyal / renyah / kasar（柔らかい／もちもち／サクサク／ザラザラの食感・質感）"
+      },
+      {
+        "p": "n",
+        "w": "pustaka",
+        "r": "pustaka",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "🎓 教育・学術・IT",
+        "m": "書物、文献、蔵書（daftar pustaka＝参考文献一覧、tinjauan pustaka＝先行研究レビュー）",
+        "ex": "Setiap sumber buku dan jurnal yang dikutip dalam skripsi wajib dicantumkan secara lengkap pada halaman daftar pustaka.",
+        "tr": "卒業論文の中で引用されたすべての書籍および学術誌の出典は、参考文献一覧のページに漏れなく記載しなければならない。",
+        "note": "■ 大学・卒論の必須ファミリー：\n・daftar pustaka（参考文献リスト）／ studi pustaka / kajian pustaka（文献調査・先行研究検討）\n・perpustakaan（図書館）／ pustakawan（司書）"
+      },
+      {
+        "p": "a",
+        "w": "akademik",
+        "r": "akademi",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "🎓 教育・学術・IT",
+        "m": "学業の、学術的な、大学運営上の（kalender akademik＝学年暦、prestasi akademik＝学業成績、cuti akademik＝休学）",
+        "ex": "Berdasarkan kalender akademik terbaru, masa pendaftaran ulang semester genap akan dibuka mulai pekan kedua bulan Januari.",
+        "tr": "最新の学年暦によると、後期（偶数学期）の履修登録・再登録期間は1月の第2週から開始される。",
+        "note": "■ akademis とのニュアンス差：\n・akademik：大学制度・カリキュラム・手続きに関する「学事・学業の（tahun akademik / naskah akademik＝法案趣旨説明書）」\n・akademis：内容や議論が「学術的・理論的である（bersifat akademis）」"
+      },
+      {
+        "p": "n",
+        "w": "aula",
+        "r": "aula",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "🎓 教育・学術・IT",
+        "m": "講堂、大ホール、多目的ホール（大学・学校・役所・ホテル内の大きな集会室）",
+        "ex": "Acara wisuda dan seminar internasional universitas tahun ini diselenggarakan di aula utama yang mampu menampung seribu tamu.",
+        "tr": "今年の大学の卒業式および国際セミナーは、1,000人の来賓を収容できるメイン講堂で開催される。",
+        "note": "■ キャンパス生活必須語：\n・ruang aula / gedung aula（講堂・ホール）。ラテン語・オランダ語由来。"
+      },
+      {
+        "p": "n",
+        "w": "sesi",
+        "r": "sesi",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "💼 仕事・経済・買い物",
+        "m": "（会議・授業・試験・講演・株式市場取引などの）セッション、回、部、時間帯（sesi tanya jawab＝質疑応答コーナー、sesi foto＝写真撮影タイム）",
+        "ex": "Setelah pemaparan materi selesai, moderator membuka sesi tanya jawab selama dua puluh menit bagi seluruh peserta seminar.",
+        "tr": "資料の説明が終わった後、司会者はセミナー参加者全員のために20分間の質疑応答セッションを設けた。",
+        "note": "■ よく使うコロケーション：\n・sesi tanya jawab（質疑応答タイム）／ sesi foto bersama（集合写真撮影）\n・sesi perdagangan saham（株式市場の立会時間：前場 sesi I ／ 後場 sesi II）"
+      },
+      {
+        "p": "n",
+        "w": "kontingen",
+        "r": "kontingen",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "🏠 日常・生活・移動",
+        "m": "（オリンピックや国体などの）派遣選手団、代表団、（PKO等の）派遣部隊",
+        "ex": "Kontingen Indonesia membawa pulang puluhan medali emas dan berhasil menempati peringkat tiga besar dalam pesta olahraga se-Asia Tenggara.",
+        "tr": "インドネシア選手団は数十個の金メダルを持ち帰り、東南アジア競技大会（SEA Games）で総合トップ3入りを果たした。",
+        "note": "■ スポーツ＆国際報道定番語：\n・kontingen Olimpiade / SEA Games / PON（五輪・SEA Games・インドネシア国体の選手団）\n・kontingen Garuda（国連平和維持活動 PKO に派遣されるインドネシア国軍のガルーダ部隊）"
+      },
+      {
+        "p": "n",
+        "w": "diskualifikasi",
+        "r": "kualifikasi",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "⚖️ 政治・法律・社会",
+        "m": "（競技・選挙・入札・審査などにおける）失格、資格剥奪",
+        "ex": "Pelari tersebut menerima sanksi diskualifikasi dari panitia pertandingan karena melakukan pelanggaran start sebanyak dua kali.",
+        "tr": "そのランナーは2度のフライング（スタート違反）を犯したため、大会委員会から失格処分を受けた。",
+        "note": "■ 関連語ファミリー：\n・mendiskualifikasi（動詞：失格にする）／ didiskualifikasi（失格になる）／ kualifikasi（資格、予選：babak kualifikasi）"
+      },
+      {
+        "p": "n",
+        "w": "sorak-sorai",
+        "r": "sorak",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "🏠 日常・生活・移動",
+        "m": "大歓声、沸き上がる歓呼の声、熱狂的な声援（＝riuh sorak）",
+        "ex": "Gol penentu pada menit tambahan langsung disambut sorak-sorai puluhan ribu pendukung yang memadati tribun stadion.",
+        "tr": "アディショナルタイムの決勝ゴールは、スタジアムのスタンドを埋め尽くした数万人のサポーターの大歓声で迎えられた。",
+        "note": "■ 語構成：\n・語幹 sorak（歓声）の変音畳語（母音交代による反復強調）。動詞は bersorak / bersorak-sorai（大歓声を上げる）。"
+      },
+      {
+        "p": "other",
+        "w": "semalam suntuk",
+        "r": "malam",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "🏠 日常・生活・移動",
+        "m": "一晩中、夜通し、朝までぶっ通しで（＝sepanjang malam / semalaman）",
+        "ex": "Pertunjukan wayang kulit tradisional di alun-alun desa itu digelar semalam suntuk mulai pukul sembilan malam hingga menjelang subuh.",
+        "tr": "その村の広場での伝統的なワヤン・クリット（影絵芝居）公演は、夜9時から夜明け前まで一晩中（夜通し）上演された。",
+        "note": "■ 文化・定番表現：\n・suntuk は「時間いっぱいに・隅々まで」の意味。伝統芸能ワヤン・クリットや、試験前・締め切り前の徹夜（bekerja / belajar semalam suntuk）の描写に頻出！\n・類義語：sehari suntuk（一日中）、semalaman（一晩中）。"
+      },
+      {
+        "p": "n",
+        "w": "permaisuri",
+        "r": "permaisuri",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "⚖️ 政治・法律・社会",
+        "m": "王妃、皇后、正妃（国王・皇帝・スルタンの正室）",
+        "ex": "Dalam sejarah kerajaan Nusantara, permaisuri tidak jarang memegang peran penting sebagai penasihat raja dalam urusan diplomasi.",
+        "tr": "ヌサンタラの王国の歴史において、王妃は外交問題における国王の助言者として重要な役割を担うことも少なくなかった。",
+        "note": "■ 王室ファミリー整理：\n・raja / sultan（国王・スルタン）／ ratu（女王・王妃）／ permaisuri（正妃・皇后）／ putra mahkota（皇太子）／ pangeran（王子）／ putri（王女）／ selir（側室）"
+      },
+      {
+        "p": "n",
+        "w": "putra mahkota",
+        "r": "putra",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "⚖️ 政治・法律・社会",
+        "m": "皇太子、王太子（王位継承権第1位の王子。女性の場合は putri mahkota＝王女・皇太女）",
+        "ex": "Setelah raja wafat, putra mahkota secara resmi dinobatkan sebagai pemimpin baru kerajaan dalam upacara adat yang khidmat.",
+        "tr": "国王の崩御後、皇太子は厳粛な伝統儀式において王国の新たな指導者として正式に即位した。",
+        "note": "■ 語構成：\n・putra（息子・王子）＋ mahkota（王冠）。歴史記事・国際王室ニュース・ジョグジャカルタ王宮の話題で頻出。"
+      }
+    ];
+
+    const idxListByWord = new Map();
+    for (let i = 0; i < d.vocab.length; i++) {
+      const it = d.vocab[i];
+      if (!it || !it.w) continue;
+      const key = String(it.w).trim().toLowerCase();
+      if (!idxListByWord.has(key)) idxListByWord.set(key, []);
+      idxListByWord.get(key).push(i);
+    }
+
+    const newlyDictOnlyKeys = new Set();
+
+    for (let i = 0; i < NEW_ITEMS_B48.length; i++) {
+      const item = NEW_ITEMS_B48[i];
+      const key = String(item.w).trim().toLowerCase();
+
+      if (item.dictOnly) {
+        item.dictOnly = true;
+        item.tier = 3;
+        dictOnlySet.add(key);
+        newlyDictOnlyKeys.add(key);
+      } else {
+        delete item.dictOnly;
+        item.tier = 1;
+        dictOnlySet.delete(key);
+      }
+      if (item.topicCat) {
+        catMap.set(key, item.topicCat);
+      }
+
+      if (idxListByWord.has(key)) {
+        const positions = idxListByWord.get(key);
+        for (let p = 0; p < positions.length; p++) {
+          const pos = positions[p];
+          Object.assign(d.vocab[pos], item);
+          if (item.tier === 1) {
+            delete d.vocab[pos].dictOnly;
+          }
+        }
+        const latestObj = d.vocab[positions[positions.length - 1]];
+        vMap.set(key, latestObj);
+        persistentAdded.set(key, latestObj);
+      } else {
+        d.vocab.push(item);
+        idxListByWord.set(key, [d.vocab.length - 1]);
+        vMap.set(key, item);
+        persistentAdded.set(key, item);
+      }
+    }
+
+    window.__wiDataRevision = (window.__wiDataRevision || 0) + 1;
+
+    ["wi_wrongs_v2", "wi_stars_v2", "wi_master_stars_v5"].forEach(function(storageKey) {
+      try {
+        const raw = localStorage.getItem(storageKey);
+        if (!raw) return;
+        const list = JSON.parse(raw);
+        if (!Array.isArray(list)) return;
+        const cleaned = list.filter(function(it) {
+          if (!it || typeof it !== "object") return false;
+          const qid = String(it.id || "");
+          const m = qid.match(/^(?:voc|voc_ja2id|ctx::voc|abbr_ja|abbr_full)::(.+)$/i);
+          const w = (m ? m[1] : (it.w || it.ttsWord || "")).trim().toLowerCase();
+          return !newlyDictOnlyKeys.has(w);
+        });
+        if (cleaned.length !== list.length) {
+          localStorage.setItem(storageKey, JSON.stringify(cleaned));
+        }
+      } catch (err) {}
+    });
+  } catch (e) {
+    console.error("WhatsIndo B48 pack error:", e);
+  }
+})();
+/* =====================================================================
+   WhatsIndo Aランク派生名詞・状態語 第3弾（前編・39語）追加パック
+   - 内容：行為・結果名詞（peN-an / per-an / -an）17語 ＋
+           性質・抽象名詞（ke-an）10語 ＋ 状態・完了（ter-）12語
+   - 出題対象（16語・tier: 1）：pendakian, persembunyian, penundaan,
+       penyewaan, perasan, keandalan, keluwesan, kematangan, kerapuhan,
+       kerumitan, ketegasan, terintegrasi, terisolasi, terverifikasi,
+       terpana, tertimbun
+   - 辞書専用（23語・dictOnly: true, tier: 3）：peliputan, penganugerahan,
+       penyerbukan, pengeboran, pencetakan, pemidanaan, perkalian, tontonan,
+       belanjaan, keluaran, kurungan, pahatan, keabadian, kejauhan,
+       ketinggian, kelebaran, terakreditasi, tersertifikasi, terpublikasi,
+       tertegun, terkurung, tergores, terpotong
+   - 記号ゼロ・文字バグゼロ・try-catch完全保護
+   ===================================================================== */
+(function() {
+  try {
+    const d = window.WHATSINDO_EXTERNAL_DATA;
+    if (!d || !Array.isArray(d.vocab)) return;
+
+    const dictOnlySet     = window.__wiDictOnlySet || (window.__wiDictOnlySet = new Set());
+    const persistentAdded = window.__wiPersistentAddedVocab || (window.__wiPersistentAddedVocab = new Map());
+    const vMap            = window.__wiMasterVocabMap || (window.__wiMasterVocabMap = new Map());
+    const catMap          = window.__WI_V5_VCAT || (window.__WI_V5_VCAT = new Map());
+
+    const NEW_ITEMS_A1 = [
+      // ==================== 出題対象（16語・tier: 1） ====================
+      {
+        "p": "n",
+        "w": "pendakian",
+        "r": "daki",
+        "tier": 1,
+        "topicCat": "🌿 自然・天気・動植物",
+        "m": "①登山、山登り、登攀（jalur pendakian＝登山ルート・登山道） ②上り坂、急勾配",
+        "ex": "Balai Taman Nasional menutup sementara jalur pendakian menuju puncak gunung tersebut demi keselamatan wisatawan selama musim hujan.",
+        "tr": "国立公園管理局は、雨季の間の観光客の安全のため、同山頂へ向かう登山ルートを一時閉鎖した。",
+        "note": "■ 語構成：\n・peN- + daki（登る）+ -an（他動詞 mendaki に対応する行為名詞）。\n■ よく使うコロケーション：\n・jalur pendakian（登山道、登山ルート）／ pos pendakian（登山口・チェックポイント）\n■ 関連語ファミリー：\n・mendaki（登る）／ pendaki（登山者、クライマー）"
+      },
+      {
+        "p": "n",
+        "w": "persembunyian",
+        "r": "sembunyi",
+        "tier": 1,
+        "topicCat": "⚖️ 政治・法律・社会",
+        "m": "隠れ家、潜伏先、身を潜める場所（tempat persembunyian）",
+        "ex": "Setelah melacak selama dua pekan, aparat kepolisian akhirnya menggerebek tempat persembunyian buronan kasus penipuan itu.",
+        "tr": "2週間にわたる追跡の末、警察当局はついにその詐欺事件の逃亡犯の潜伏先（隠れ家）を急襲した。",
+        "note": "■ 語構成（per- -an＝場所）：\n・自動詞 bersembunyi（自ら隠れる）に対応する「隠れる場所」の名詞。\n・なお、他動詞 menyembunyikan（物を隠す）に対応する行為名詞は penyembunyian（隠蔽・隠匿）。\n■ 関連語ファミリー：\n・bersembunyi（隠れる）／ menyembunyikan（隠す）／ sembunyi-sembunyi（こっそり）"
+      },
+      {
+        "p": "n",
+        "w": "penundaan",
+        "r": "tunda",
+        "tier": 1,
+        "topicCat": "💼 仕事・経済・買い物",
+        "m": "延期、先送り、保留、繰り延べ（penundaan jadwal / penerbangan / pembayaran）",
+        "ex": "Maskapai penerbangan menyampaikan permohonan maaf kepada penumpang atas penundaan jadwal keberangkatan akibat cuaca buruk.",
+        "tr": "航空会社は、悪天候による出発スケジュールの延期について乗客へお詫びを伝えた。",
+        "note": "■ 語構成：\n・peN- + tunda（延期する：t が鼻音化して n）+ -an。\n■ よく使うコロケーション：\n・penundaan jadwal / sidang / pertandingan（日程・公判・試合の延期）\n・penundaan pembayaran utang（債務支払いの猶予・モラトリアム）\n■ 関連語ファミリー：\n・menunda（延期する、先延ばしにする）／ tertunda（延期になる、滞っている）"
+      },
+      {
+        "p": "n",
+        "w": "penyewaan",
+        "r": "sewa",
+        "tier": 1,
+        "topicCat": "💼 仕事・経済・買い物",
+        "m": "賃貸、レンタル、貸し出し業務（jasa penyewaan mobil / alat / tempat）",
+        "ex": "Menjelang musim liburan panjang, permintaan terhadap jasa penyewaan mobil di berbagai kota wisata meningkat tajam.",
+        "tr": "大型連休を前に、各地の観光都市でレンタカー（自動車レンタルサービス）の需要が急増している。",
+        "note": "■ 語構成：\n・peN- + sewa（借りる・貸す：s が鼻音化して ny）+ -an。\n■ よく使うコロケーション：\n・jasa penyewaan mobil / sepeda / kamera（レンタカー／レンタサイクル／カメラレンタル）\n■ 関連語ファミリー：\n・sewa（賃料、レンタル）／ menyewa（借りる）／ menyewakan（貸し出す）／ penyewa（借り手、賃借人）"
+      },
+      {
+        "p": "n",
+        "w": "perasan",
+        "r": "peras",
+        "tier": 1,
+        "topicCat": "🍽️ 食・料理",
+        "m": "（柑橘類やココナッツ・生姜などの）絞り汁、果汁（air perasan jeruk nipis＝ライムの絞り汁）",
+        "ex": "Tambahkan sedikit air perasan jeruk nipis ke dalam kuah soto hangat agar rasanya menjadi lebih segar.",
+        "tr": "温かいソトのスープにライムの絞り汁を少し加えると、味がより爽やかになる。",
+        "note": "■ 語構成・レシピ最頻出語：\n・語幹 peras（絞る）+ -an。料理レシピで『air perasan jeruk nipis / lemon / santan（ライム・レモンの絞り汁／ココナッツミルクの絞り汁）』として毎日登場する！\n■ 関連語（比喩の混同注意）：\n・memeras（①果物や布を絞る ②人から金品を脅し取る・恐喝する）／ pemerasan（恐喝、搾取）"
+      },
+      {
+        "p": "n",
+        "w": "keandalan",
+        "r": "andal",
+        "tier": 1,
+        "topicCat": "💼 仕事・経済・買い物",
+        "m": "信頼性、頼もしさ、確実性（機械・システム・電力網・人材などの安定した実力＝reliabilitas）",
+        "ex": "Perusahaan listrik terus melakukan pemeliharaan jaringan secara berkala demi menjaga keandalan pasokan listrik bagi seluruh pelanggan.",
+        "tr": "電力会社はすべての顧客への電力供給の信頼性を維持するため、定期的に送電網の保守点検を続けている。",
+        "note": "■ 語構成・標準綴り：\n・ke- + andal（信頼できる・頼りになる：h なしが標準）+ -an。\n■ よく使うコロケーション：\n・keandalan sistem / pasokan / mesin（システム・供給・機械の信頼性）\n■ 関連語ファミリー：\n・andal（頼りになる）／ mengandalkan（頼りにする）／ andalan（主力、エース、頼みの綱）"
+      },
+      {
+        "p": "n",
+        "w": "keluwesan",
+        "r": "luwes",
+        "tier": 1,
+        "topicCat": "🏠 日常・生活・移動",
+        "m": "柔軟さ、しなやかさ、臨機応変な社交性・適応力（⇔ kekakuan＝堅苦しさ・硬直性）",
+        "ex": "Keluwesan beliau dalam berkomunikasi dengan berbagai kalangan membuat proses negosiasi berjalan jauh lebih lancar.",
+        "tr": "様々な立場の人々とコミュニケーションをとる彼の柔軟さ（しなやかさ）のおかげで、交渉プロセスははるかに順調に進んだ。",
+        "note": "■ 語構成：\n・ke- + luwes（しなやかな、柔軟な、社交的でスマートな）+ -an。\n■ よく使うコロケーション：\n・keluwesan sikap / gerak / berpikir（態度の柔軟さ／動きのしなやかさ／思考の柔らかさ）\n■ 関連語＆対義語：\n・luwes（柔軟な、洗練されて自然な）／ 対義語：kekakuan（硬直性、ぎこちなさ）／ kecanggungan（気まずさ）"
+      },
+      {
+        "p": "n",
+        "w": "kematangan",
+        "r": "matang",
+        "tier": 1,
+        "topicCat": "🏥 健康・身体・感情",
+        "m": "①（精神・判断力・準備・計画などの）成熟、熟達、万全さ（kematangan emosi / berpikir） ②（果実・料理の）熟度、火の通り具合",
+        "ex": "Kematangan emosi seorang pemimpin sangat diuji ketika ia harus mengambil keputusan penting di bawah tekanan berat.",
+        "tr": "指導者の精神的な成熟度は、強いプレッシャーの下で重要な決断を下さなければならないときに大いに試される。",
+        "note": "■ 語構成・用法：\n・ke- + matang（熟した・成熟した・十分に練られた）+ -an。料理の「焼き加減（tingkat kematangan daging）」から、大人の「精神的成熟（kematangan emosional）」まで幅広く使う。\n■ 関連語：\n・matang（熟した、練られた）／ matang-matang（念入りに、じっくりと）／ 対義語：mentah（生の、未熟な）"
+      },
+      {
+        "p": "n",
+        "w": "kerapuhan",
+        "r": "rapuh",
+        "tier": 1,
+        "topicCat": "⚖️ 政治・法律・社会",
+        "m": "①（建物・骨・素材などの）脆さ、壊れやすさ ②（経済・制度・人間関係・心の）脆弱性、もろさ",
+        "ex": "Krisis finansial global sempat menyingkap kerapuhan struktur ekonomi negara-negara yang terlalu bergantung pada utang luar negeri.",
+        "tr": "世界金融危機は、対外債務に過度に依存していた国々の経済構造の脆さ（脆弱性）を一時露呈させた。",
+        "note": "■ 語構成：\n・ke- + rapuh（脆い、壊れやすい、弱々しい）+ -an。\n■ よく使うコロケーション：\n・kerapuhan struktur / sistem / mental（構造・制度・メンタルの脆さ）\n■ 関連語＆類義語：\n・rapuh（脆い）／ 類義語：kerentanan（脆弱性、影響の受けやすさ）"
+      },
+      {
+        "p": "n",
+        "w": "kerumitan",
+        "r": "rumit",
+        "tier": 1,
+        "topicCat": "🎓 教育・学術・IT",
+        "m": "複雑さ、入り組んでいること、難解さ（＝kompleksitas）",
+        "ex": "Banyak investor asing mengeluhkan kerumitan prosedur perizinan usaha yang masih membutuhkan banyak dokumen terpisah.",
+        "tr": "多くの外国人投資家は、依然として多数の別個の書類を必要とする事業許認可手続きの複雑さを訴えている。",
+        "note": "■ 語構成：\n・ke- + rumit（複雑な、入り組んだ）+ -an。\n■ よく使うコロケーション：\n・kerumitan birokrasi / prosedur / masalah（官僚手続き・手順・問題の複雑さ）\n■ 関連語ファミリー：\n・rumit（複雑な）／ memperumit（さらに複雑にする）"
+      },
+      {
+        "p": "n",
+        "w": "ketegasan",
+        "r": "tegas",
+        "tier": 1,
+        "topicCat": "⚖️ 政治・法律・社会",
+        "m": "①毅然とした態度、断固たる姿勢、厳格さ ②（言葉・方針・輪郭などの）明確さ、はっきりしていること",
+        "ex": "Masyarakat menantikan ketegasan aparat penegak hukum dalam menindak para pelaku perusakan lingkungan tanpa pandang bulu.",
+        "tr": "市民は、環境破壊の実行犯を分け隔てなく取り締まる法執行当局の毅然とした態度（断固たる姿勢）を待ち望んでいる。",
+        "note": "■ 語構成：\n・ke- + tegas（断固とした、明確な）+ -an。\n■ よく使うコロケーション：\n・ketegasan sikap / pemimpin / hukum（態度の毅然さ／指導者の決断力／法執行の厳格さ）\n■ 関連語ファミリー：\n・tegas（毅然とした、明確な）／ menegaskan（明言する、強調する）／ penegasan（明言、再確認）"
+      },
+      {
+        "p": "a",
+        "w": "terintegrasi",
+        "r": "integrasi",
+        "tier": 1,
+        "topicCat": "🎓 教育・学術・IT",
+        "m": "統合された、一元化された、一体化した（sistem transportasi / layanan terintegrasi）",
+        "ex": "Pemerintah daerah mengembangkan sistem transportasi umum terintegrasi yang menghubungkan kereta komuter, bus rapid transit, dan MRT.",
+        "tr": "地方政府は、通勤電車・BRT（バス高速輸送）・地下鉄（MRT）を結ぶ統合公共交通システムを開発している。",
+        "note": "■ 語構成・現代ニュース最頻出語：\n・ter- + integrasi（統合）。交通網（Jabodetabek の JakLingko など）・電子行政・医療データの一元化を表す超定番語！\n■ 関連語ファミリー：\n・integrasi（統合）／ mengintegrasikan（他動詞：統合する、組み込む）"
+      },
+      {
+        "p": "a",
+        "w": "terisolasi",
+        "r": "isolasi",
+        "tier": 1,
+        "topicCat": "⚖️ 政治・法律・社会",
+        "m": "（災害による道路寸断・離島・外交・病気などで）孤立した、隔離された（＝terisolir は非標準口語）",
+        "ex": "Tanah longsor yang menutup jalan utama menyebabkan tiga desa di kawasan pegunungan sempat terisolasi selama dua hari.",
+        "tr": "幹線道路を塞いだ土砂崩れにより、山岳地域の3つの村が一時2日間孤立した。",
+        "note": "■ 標準綴り注意：\n・口語・旧表記の terisolir ではなく、KBBI標準語形は『terisolasi』！\n■ よく使うコロケーション：\n・wilayah / desa terisolasi（孤立した地域・村）／ terisolasi dari dunia luar（外界から孤立する）\n■ 関連語：isolasi（孤立、隔離：isolasi mandiri＝自宅療養）／ mengisolasi（隔離・孤立させる）"
+      },
+      {
+        "p": "a",
+        "w": "terverifikasi",
+        "r": "verifikasi",
+        "tier": 1,
+        "topicCat": "🎓 教育・学術・IT",
+        "m": "検証済みの、本人確認・公式認証済みの（akun terverifikasi＝公式認証アカウント、data terverifikasi＝検証済みデータ）",
+        "ex": "Pastikan Anda hanya menyebarkan informasi yang sumbernya jelas dan telah terverifikasi kebenarannya agar tidak ikut menyebar hoaks.",
+        "tr": "デマ拡散に加担しないよう、出所が明確で事実確認（検証）が済んでいる情報だけを共有するようにしてください。",
+        "note": "■ IT・SNS・報道定番語：\n・ter- + verifikasi（検証・確認）。SNSの認証バッジ（centang biru）付きアカウントや、事実確認済みデータに頻出。\n■ 関連語：verifikasi（検証、認証）／ memverifikasi（検証する、本人確認する）"
+      },
+      {
+        "p": "a",
+        "w": "terpana",
+        "r": "pana",
+        "tier": 1,
+        "topicCat": "🏥 健康・身体・感情",
+        "m": "（あまりの美しさ・凄さ・驚きに）呆然と見惚れる、息をのんで釘付けになる、心を奪われる（＝terpesona / tercengang）",
+        "ex": "Para wisatawan langsung terpana menyaksikan panorama matahari terbit yang menyinari kabut tipis di kaldera Gunung Bromo.",
+        "tr": "観光客たちは、ブロモ山のカルデラに漂う薄い霧を照らす日の出の絶景を目の当たりにし、思わず息をのんで見惚れた。",
+        "note": "■ ニュアンス・類義語：\n・文学・旅行記・スポーツ実況で、息をのむほどの美しさや驚嘆で動きが止まる様子を表す洗練された表現。\n■ 類義語：\n・terpesona（魅了される、うっとりする）／ tertegun（ハッと立ち止まる・絶句する）／ terpukau（圧倒されて魅了される）"
+      },
+      {
+        "p": "v",
+        "w": "tertimbun",
+        "r": "timbun",
+        "tier": 1,
+        "topicCat": "⚖️ 政治・法律・社会",
+        "m": "①（土砂崩れ・瓦礫・雪崩などの下に）埋もれる、生き埋めになる ②（ごみ・書類・物資が）山のように積み上がって埋もれる",
+        "ex": "Tim penyelamat gabungan bekerja sepanjang malam menggunakan alat berat untuk mencari korban yang diduga tertimbun material longsor.",
+        "tr": "合同救助隊は、土砂崩れの土砂に埋もれたとみられる被災者を捜索するため重機を使って夜通し作業した。",
+        "note": "■ 語構成・防災ニュース超頻出：\n・ter- + timbun（積み上げる・埋める）。インドネシアの雨季ニュースで『tertimbun tanah longsor（土砂崩れに生き埋めになる）』、『tertimbun reruntuhan（瓦礫の下に埋もれる）』が頻出！\n■ 関連語ファミリー：\n・menimbun（埋める／生活必需品を不正に買い占めて退蔵する）／ penimbunan（埋め立て／買い占め隠匿）"
+      },
+
+      // ==================== 辞書専用（23語・dictOnly: true, tier: 3） ====================
+      {
+        "p": "n",
+        "w": "peliputan",
+        "r": "liput",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "⚖️ 政治・法律・社会",
+        "m": "（報道機関・記者による）取材活動、報道、現場カバー（peliputan berita / langsung）",
+        "ex": "Panitia menyediakan ruang media khusus untuk mendukung kelancaran peliputan para jurnalis dalam dan luar negeri.",
+        "tr": "委員会は、国内外のジャーナリストによる円滑な取材活動を支援するため専用のプレスルームを用意している。",
+        "note": "■ liputan との違い：\n・peliputan（pe- -an）：取材を行う「プロセス・業務」\n・liputan（-an）：取材してできあがった「記事・報道番組（結果）」\n■ 関連語：meliput（取材する）／ meliputi（〜を含む・網羅する）／ peliput（取材者）"
+      },
+      {
+        "p": "n",
+        "w": "penganugerahan",
+        "r": "anugerah",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "⚖️ 政治・法律・社会",
+        "m": "（栄誉ある賞・勲章・名誉称号などの）授与、表彰式（penganugerahan gelar / penghargaan）",
+        "ex": "Upacara penganugerahan gelar pahlawan nasional dilaksanakan di Istana Negara setiap tanggal sepuluh November.",
+        "tr": "国家英雄称号の授与式は、毎年11月10日に大統領宮殿で執り行われる。",
+        "note": "■ 語構成：\n・peN- + anugerah（恩恵・栄誉ある賞）+ -an。授賞式（malam penganugerahan＝アワード授賞式の夜）として公式報道で頻出。\n■ 関連語：anugerah（恵み、賞）／ menganugerahkan（授与する）／ menganugerahi（人に授与する）"
+      },
+      {
+        "p": "n",
+        "w": "penyerbukan",
+        "r": "serbuk",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "🌿 自然・天気・動植物",
+        "m": "（植物の）受粉（polinasi。penyerbukan silang＝他家受粉、penyerbukan sendiri＝自家受粉）",
+        "ex": "Keberadaan lebah dan kupu-kupu sangat berperan penting dalam membantu proses penyerbukan berbagai tanaman buah di kebun.",
+        "tr": "ハチやチョウの存在は、果樹園の様々な果樹の受粉プロセスを助ける上で非常に重要な役割を果たしている。",
+        "note": "■ 語構成：\n・peN- + serbuk（粉末・花粉 serbuk sari：s が鼻音化して ny）+ -an。理科・農業・環境保護記事の定番語。"
+      },
+      {
+        "p": "n",
+        "w": "pengeboran",
+        "r": "bor",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "💼 仕事・経済・買い物",
+        "m": "（石油・ガス・地熱・井戸・トンネルなどの）掘削、ボーリング作業",
+        "ex": "Kegiatan pengeboran sumur minyak lepas pantai harus mematuhi standar keselamatan kerja dan perlindungan lingkungan yang sangat ketat.",
+        "tr": "沖合油井の掘削作業は、極めて厳格な労働安全および環境保護の基準を遵守しなければならない。",
+        "note": "■ 語構成（1音節語幹ルール）：\n・1音節語幹 bor（ドリル）のため接頭辞が penge- となり『pengeboran』（動詞は mengebor）。\n■ コロケーション：pengeboran minyak / gas / sumur / panas bumi（石油・ガス・井戸・地熱の掘削）。"
+      },
+      {
+        "p": "n",
+        "w": "pencetakan",
+        "r": "cetak",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "💼 仕事・経済・買い物",
+        "m": "（紙幣・投票用紙・書籍・カード・新水田などの）印刷作業、鋳造、新規造成（pencetakan uang / surat suara / sawah baru）",
+        "ex": "KPU mengawasi ketat proses pencetakan dan distribusi surat suara di beberapa perusahaan percetakan agar tidak terjadi kebocoran.",
+        "tr": "総選挙委員会は情報漏洩や不正が起きないよう、複数の印刷会社での投票用紙の印刷・配送プロセスを厳重に監視している。",
+        "note": "■ pencetakan vs percetakan vs cetakan の3大区別：\n・pencetakan（peN-an）：印刷・造成する「作業・行為」\n・percetakan（per-an）：「印刷所・印刷会社・印刷業」\n・cetakan（-an）：印刷された「版・印刷物・型」"
+      },
+      {
+        "p": "n",
+        "w": "pemidanaan",
+        "r": "pidana",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "⚖️ 政治・法律・社会",
+        "m": "刑事処罰、刑罰を科すこと、犯罪化（法務・司法ニュースの専門語）",
+        "ex": "Para pakar hukum menekankan bahwa tujuan pemidanaan modern tidak hanya menghukum, tetapi juga merehabilitasi pelaku kejahatan.",
+        "tr": "法学の専門家たちは、現代の刑事処罰の目的は単に罰することだけでなく犯罪者の更生にもあると強調している。",
+        "note": "■ 関連語ファミリー：\n・pidana（刑事の、刑罰：hukum pidana＝刑法、tindak pidana＝犯罪行為）／ terpidana（有罪確定者・受刑者）／ narapidana（受刑者）"
+      },
+      {
+        "p": "n",
+        "w": "perkalian",
+        "r": "kali",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "🎓 教育・学術・IT",
+        "m": "掛け算、乗法（四則演算の1つ：tabel perkalian＝九九表・掛け算表）",
+        "ex": "Siswa kelas tiga sekolah dasar mulai menghafal tabel perkalian dasar dari satu hingga sepuluh setiap pagi sebelum pelajaran dimulai.",
+        "tr": "小学3年生たちは、毎朝授業が始まる前に1から10までの基本的な掛け算表（九九）を暗記し始めている。",
+        "note": "■ 四則演算4点セット完全版：\n・penjumlahan（足し算 ＋）／ pengurangan（引き算 −）／ perkalian（掛け算 ×：動詞 mengalikan）／ pembagian（割り算 ÷）"
+      },
+      {
+        "p": "n",
+        "w": "tontonan",
+        "r": "tonton",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "🏠 日常・生活・移動",
+        "m": "見世物、視聴する番組・映画・エンターテインメント（定番の対句：tontonan dan tuntunan＝娯楽と手本・教訓）",
+        "ex": "Orang tua perlu mendampingi anak-anak dalam memilih tontonan yang mendidik dan sesuai dengan usia mereka di internet.",
+        "tr": "親は子どもたちがインターネット上で年齢に合った教育的で良い視聴コンテンツ（番組・動画）を選べるよう付き添う必要がある。",
+        "note": "■ インドネシア語の美しい韻を踏んだ名フレーズ：\n・『bukan sekadar tontonan, melainkan juga tuntunan（単なる見世物・娯楽ではなく、人生の手本・教訓でもある）』\n■ 関連語：menonton（観る）／ penonton（観客）／ mempertontonkan（披露する・見せびらかす）"
+      },
+      {
+        "p": "n",
+        "w": "belanjaan",
+        "r": "belanja",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "💼 仕事・経済・買い物",
+        "m": "買い物で買った品物、買い物荷物（kantong belanjaan＝買い物袋・エコバッグ）",
+        "ex": "Ibu pulang dari pasar pagi sambil membawa dua kantong belanjaan berisi sayuran segar, tahu, dan tempe.",
+        "tr": "母は新鮮な野菜や豆腐・テンペが入った2つの買い物袋を抱えて朝市から帰ってきた。",
+        "note": "■ 関連語ファミリー：\n・belanja / berbelanja（買い物する）／ perbelanjaan（ショッピング・商業：pusat perbelanjaan＝ショッピングセンター）"
+      },
+      {
+        "p": "n",
+        "w": "keluaran",
+        "r": "keluar",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "💼 仕事・経済・買い物",
+        "m": "①（製品・車・スマホなどの）発売モデル、〜製（keluaran terbaru＝最新モデル） ②（学校・大学の）卒業生、出身者 ③（システム・研究の）出力、アウトプット（＝luaran）",
+        "ex": "Ponsel pintar keluaran terbaru tahun ini dilengkapi kamera beresolusi tinggi serta baterai yang jauh lebih hemat daya.",
+        "tr": "今年発売の最新モデルのスマートフォンには、高解像度カメラとこれまでよりはるかに省電力なバッテリーが搭載されている。",
+        "note": "■ よく使う表現：\n・mobil / ponsel keluaran terbaru（最新モデルの車・スマホ）／ keluaran tahun 2025（2025年発売・年式）／ keluaran universitas ternama（名門大学出身）"
+      },
+      {
+        "p": "n",
+        "w": "kurungan",
+        "r": "kurung",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "⚖️ 政治・法律・社会",
+        "m": "①（軽犯罪などに対する）禁錮刑、拘留刑（hukuman kurungan ⇔ hukuman penjara＝懲役刑） ②鳥かご、檻、囲い",
+        "ex": "Pelanggar aturan ketertiban umum tersebut dijatuhi sanksi denda atau pidana kurungan maksimal tiga bulan.",
+        "tr": "その公序良俗違反者には、罰金または最長3か月の禁錮（拘留）刑が言い渡された。",
+        "note": "■ 関連語ファミリー：\n・kurung（括弧：tanda kurung、檻）／ mengurung（閉じ込める）／ terkurung（閉じ込められる）"
+      },
+      {
+        "p": "n",
+        "w": "pahatan",
+        "r": "pahat",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "🏠 日常・生活・移動",
+        "m": "彫刻、彫像、ノミで彫られたレリーフ作品（seni pahatan batu / kayu）",
+        "ex": "Dinding batu candi kuno tersebut dihiasi pahatan relief yang menceritakan kehidupan masyarakat Jawa pada abad kesembilan.",
+        "tr": "その古代寺院の石壁は、9世紀のジャワ社会の暮らしを物語るレリーフ彫刻で飾られている。",
+        "note": "■ 関連語：\n・pahat（ノミ・彫刻刀）／ memahat（彫る、彫刻する）／ pemahat（彫刻家）／ 類義語：ukiran（木彫り・彫り物）"
+      },
+      {
+        "p": "n",
+        "w": "keabadian",
+        "r": "abadi",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "🎓 教育・学術・IT",
+        "m": "永遠、永遠性、不滅、不朽であること",
+        "ex": "Dalam berbagai karya sastra klasik, cinta sejati sering digambarkan sebagai simbol keabadian yang melampaui batas waktu.",
+        "tr": "様々な古典文学作品の中で、真実の愛は時の境界を超える永遠性の象徴として描かれることが多い。",
+        "note": "■ 関連語ファミリー：\n・abadi（永遠の、不滅の）／ mengabadikan（永遠に残す、写真や映像に収める）"
+      },
+      {
+        "p": "n",
+        "w": "kejauhan",
+        "r": "jauh",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "🏠 日常・生活・移動",
+        "m": "①遠方、遠く離れた場所（定番句：dari kejauhan＝遠くから、遠目に） ②距離、遠さ ③（口語：ke- -an の「〜すぎる」用法で）遠すぎる",
+        "ex": "Dari kejauhan, puncak Gunung Semeru tampak menjulang tinggi di balik gumpalan awan putih pagi hari.",
+        "tr": "遠くから見ると、スメル山の山頂が朝の白い雲の塊の向こうに高くそびえ立っているのが見える。",
+        "note": "■ 2つの定番用法：\n・書き言葉：dari kejauhan（遠くから、はるか彼方から）\n・日常口語：Rumahnya kejauhan nih!（あそこ家から遠すぎるよ！）"
+      },
+      {
+        "p": "n",
+        "w": "ketinggian",
+        "r": "tinggi",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "🌿 自然・天気・動植物",
+        "m": "①標高、高度、水位などの高さ（pada ketinggian ~ meter＝標高・高度〜メートルで） ②（口語）高すぎる",
+        "ex": "Pesawat komersial tersebut terbang stabil pada ketinggian sepuluh ribu meter di atas permukaan laut.",
+        "tr": "その民間旅客機は海抜高度1万メートルで安定して飛行している。",
+        "note": "■ よく使うコロケーション：\n・ketinggian air / banjir（水位・浸水深）／ pada ketinggian ~ mdpl（標高〜メートル地点で：mdpl＝meter di atas permukaan laut）／ fobia ketinggian（高所恐怖症）"
+      },
+      {
+        "p": "n",
+        "w": "kelebaran",
+        "r": "lebar",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "🏠 日常・生活・移動",
+        "m": "①幅、横幅の広さ ②（口語：服・道などが）幅が広すぎる、ブカブカすぎる",
+        "ex": "Celana panjang yang baru saya beli secara daring itu ternyata agak kelebaran di bagian pinggang sehingga perlu dipermak.",
+        "tr": "オンラインで買ったばかりのその長ズボンは、ウエスト部分が少し幅が広すぎたためお直しが必要だ。",
+        "note": "■ 関連語ファミリー：\n・lebar（幅が広い）／ melebar（広がる）／ melebarkan / memperlebar（拡幅する）／ pelebaran（拡幅工事）"
+      },
+      {
+        "p": "a",
+        "w": "terakreditasi",
+        "r": "akreditasi",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "🎓 教育・学術・IT",
+        "m": "（大学・学部・病院・検査機関などが公的機関により）認定・公認された、格付け評価を受けた（terakreditasi Unggul / A）",
+        "ex": "Calon mahasiswa disarankan memilih program studi yang telah terakreditasi resmi oleh badan akreditasi nasional.",
+        "tr": "受験生は、国家認定機関（BAN-PT）によって公式に認定された専攻プログラムを選ぶことが推奨されている。",
+        "note": "■ インドネシア大学・病院事情：\n・インドネシアの大学選びや公務員応募要件で必ずチェックされるのが『akreditasi（認定ランク：Unggul / Baik Sekali / Baik、旧 A / B / C）』。病院にも適用される。"
+      },
+      {
+        "p": "a",
+        "w": "tersertifikasi",
+        "r": "sertifikasi",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "💼 仕事・経済・買い物",
+        "m": "（製品・ハラール・教員・専門家などが）認証済みの、資格認定を受けた（tersertifikasi halal / SNI）",
+        "ex": "Semua bahan pangan olahan yang dipasarkan oleh koperasi tersebut sudah tersertifikasi halal dan memenuhi standar keamanan pangan.",
+        "tr": "その協同組合が販売するすべての加工食品はすでにハラール認証済みであり、食品安全基準を満たしている。",
+        "note": "■ よく使うコロケーション：\n・tersertifikasi halal（ハラール認証済みの）／ guru tersertifikasi（教員資格認定済みの教師）／ sertifikasi profesi（専門職資格認証）"
+      },
+      {
+        "p": "a",
+        "w": "terpublikasi",
+        "r": "publikasi",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "🎓 教育・学術・IT",
+        "m": "（論文・調査結果・情報・作品などが）公表された、公開された、出版・掲載された（＝terpublikasikan）",
+        "ex": "Hasil penelitian mengenai keanekaragaman hayati laut Indonesia itu telah terpublikasi di jurnal ilmiah internasional bereputasi.",
+        "tr": "インドネシアの海洋生物多様性に関するその研究成果は、権威ある国際学術誌に掲載（公表）されている。",
+        "note": "■ 関連語：\n・publikasi（出版、公表、論文発表）／ memublikasikan / mempublikasikan（公表・出版する）"
+      },
+      {
+        "p": "v",
+        "w": "tertegun",
+        "r": "tegun",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "🏥 健康・身体・感情",
+        "m": "（驚き・衝撃・戸惑い・感動などで）ハッと立ち止まる、一瞬動きが止まる、絶句する",
+        "ex": "Ia tertegun sejenak di depan pintu saat mendengar kabar mengejutkan bahwa sahabat lamanya akan pindah ke luar negeri.",
+        "tr": "長年の親友が海外へ引っ越すという驚きの知らせを聞いた瞬間、彼はドアの前で一瞬ハッと立ち尽くした。",
+        "note": "■ 小説・エッセイの定番描写：\n・tertegun sejenak（一瞬ハッと立ち止まる・言葉を失う）。類義語：terdiam（黙り込む）、terpana（呆然と見惚れる）、tercengang（驚愕する）。"
+      },
+      {
+        "p": "v",
+        "w": "terkurung",
+        "r": "kurung",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "🏠 日常・生活・移動",
+        "m": "（部屋・建物・炎・渋滞・悪天候・状況の中に）閉じ込められる、出られなくなる",
+        "ex": "Petugas pemadam kebakaran segera memecahkan jendela lantai dua untuk menyelamatkan penghuni yang sempat terkurung asap tebal.",
+        "tr": "消防隊員は、濃い煙の中に一時閉じ込められた住人を救出するため、直ちに2階の窓ガラスを割った。",
+        "note": "■ 関連語ファミリー：\n・kurung（檻、括弧）／ mengurung（閉じ込める）／ kurungan（禁錮刑、鳥かご）"
+      },
+      {
+        "p": "v",
+        "w": "tergores",
+        "r": "gores",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "🏠 日常・生活・移動",
+        "m": "①（表面・皮膚・車体・画面などに）引っかき傷がつく、擦り傷ができる ②（比喩：心が）傷つく（hati yang tergores）",
+        "ex": "Layar ponselnya sedikit tergores karena tersimpan di dalam saku yang sama dengan kunci sepeda motor.",
+        "tr": "バイクの鍵と同じポケットに入れていたため、彼のスマホ画面に少し引っかき傷がついてしまった。",
+        "note": "■ 関連語ファミリー：\n・menggores（引っかく、線を引く）／ goresan（引っかき傷、筆致・タッチ：goresan kuas＝筆遣い）"
+      },
+      {
+        "p": "v",
+        "w": "terpotong",
+        "r": "potong",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "🏠 日常・生活・移動",
+        "m": "①（うっかり・物理的に）切れる、切断される ②（給与・残高・料金が自動で）差し引かれる、天引きされる ③（話・放送・動画が途中で）途切れる、カットされる",
+        "ex": "Saldo uang elektronik di kartu transportasi akan terpotong secara otomatis begitu penumpang menempelkan kartu di gerbang keluar.",
+        "tr": "交通系カードの電子マネー残高は、乗客が改札出口でカードをタッチした瞬間に自動で差し引かれる。",
+        "note": "■ 日常＆ビジネスで超頻出の3用法：\n・①物理的に切れる、②残高・給料が差し引かれる（gaji terpotong pajak / saldo terpotong）、③通信不良で音声・動画が途切れる（suaranya terpotong-potong）！"
+      }
+    ];
+
+    const idxListByWord = new Map();
+    for (let i = 0; i < d.vocab.length; i++) {
+      const it = d.vocab[i];
+      if (!it || !it.w) continue;
+      const key = String(it.w).trim().toLowerCase();
+      if (!idxListByWord.has(key)) idxListByWord.set(key, []);
+      idxListByWord.get(key).push(i);
+    }
+
+    const newlyDictOnlyKeys = new Set();
+
+    for (let i = 0; i < NEW_ITEMS_A1.length; i++) {
+      const item = NEW_ITEMS_A1[i];
+      const key = String(item.w).trim().toLowerCase();
+
+      if (item.dictOnly) {
+        item.dictOnly = true;
+        item.tier = 3;
+        dictOnlySet.add(key);
+        newlyDictOnlyKeys.add(key);
+      } else {
+        delete item.dictOnly;
+        item.tier = 1;
+        dictOnlySet.delete(key);
+      }
+      if (item.topicCat) {
+        catMap.set(key, item.topicCat);
+      }
+
+      if (idxListByWord.has(key)) {
+        const positions = idxListByWord.get(key);
+        for (let p = 0; p < positions.length; p++) {
+          const pos = positions[p];
+          Object.assign(d.vocab[pos], item);
+          if (item.tier === 1) {
+            delete d.vocab[pos].dictOnly;
+          }
+        }
+        const latestObj = d.vocab[positions[positions.length - 1]];
+        vMap.set(key, latestObj);
+        persistentAdded.set(key, latestObj);
+      } else {
+        d.vocab.push(item);
+        idxListByWord.set(key, [d.vocab.length - 1]);
+        vMap.set(key, item);
+        persistentAdded.set(key, item);
+      }
+    }
+
+    window.__wiDataRevision = (window.__wiDataRevision || 0) + 1;
+
+    ["wi_wrongs_v2", "wi_stars_v2", "wi_master_stars_v5"].forEach(function(storageKey) {
+      try {
+        const raw = localStorage.getItem(storageKey);
+        if (!raw) return;
+        const list = JSON.parse(raw);
+        if (!Array.isArray(list)) return;
+        const cleaned = list.filter(function(it) {
+          if (!it || typeof it !== "object") return false;
+          const qid = String(it.id || "");
+          const m = qid.match(/^(?:voc|voc_ja2id|ctx::voc|abbr_ja|abbr_full)::(.+)$/i);
+          const w = (m ? m[1] : (it.w || it.ttsWord || "")).trim().toLowerCase();
+          return !newlyDictOnlyKeys.has(w);
+        });
+        if (cleaned.length !== list.length) {
+          localStorage.setItem(storageKey, JSON.stringify(cleaned));
+        }
+      } catch (err) {}
+    });
+  } catch (e) {
+    console.error("WhatsIndo A1 pack error:", e);
+  }
+})();
+/* =====================================================================
+   WhatsIndo Aランク人物・犯罪者・道具名詞(peN-) 第3弾（後編・26語）追加パック
+   - 内容：人物・職業・司法9語 ＋ 犯罪者・性向11語 ＋ 添加物・装置6語
+           （前編39語と合わせてAランク全65語を完全網羅！）
+   - 出題対象（12語・tier: 1）：penegak hukum, penyunting, buronan,
+       penipu, perampok, penculik, pembunuh, perokok, pewarna,
+       peledak, penangkal, penghalang
+   - 辞書専用（14語・dictOnly: true, tier: 3）：pelari, perenang,
+       penerbang, penguji, penilai, moderator, jaksa penuntut umum,
+       pemeras, penjudi, pemabuk, pemalas, pembohong, pemutih, pelembut
+   - 記号ゼロ・文字バグゼロ・try-catch完全保護
+   ===================================================================== */
+(function() {
+  try {
+    const d = window.WHATSINDO_EXTERNAL_DATA;
+    if (!d || !Array.isArray(d.vocab)) return;
+
+    const dictOnlySet     = window.__wiDictOnlySet || (window.__wiDictOnlySet = new Set());
+    const persistentAdded = window.__wiPersistentAddedVocab || (window.__wiPersistentAddedVocab = new Map());
+    const vMap            = window.__wiMasterVocabMap || (window.__wiMasterVocabMap = new Map());
+    const catMap          = window.__WI_V5_VCAT || (window.__WI_V5_VCAT = new Map());
+
+    const NEW_ITEMS_A2 = [
+      // ==================== 出題対象（12語・tier: 1） ====================
+      {
+        "p": "n",
+        "w": "penegak hukum",
+        "r": "tegak",
+        "tier": 1,
+        "topicCat": "⚖️ 政治・法律・社会",
+        "m": "法執行官、法執行機関（警察・検察・裁判官・KPKなど法律を執行する当局・担当者：aparat penegak hukum＝APH）",
+        "ex": "Kejujuran dan integritas merupakan syarat mutlak bagi setiap aparat penegak hukum agar kepercayaan masyarakat tetap terjaga.",
+        "tr": "誠実さと高潔さは、市民の信頼を保ち続けるためにすべての法執行官にとって絶対条件である。",
+        "note": "■ 語構成・ニュース超頻出語：\n・peN- + tegak（真っ直ぐ立つ・法を執行する：t が鼻音化して n）＋ hukum（法）。\n・報道では『aparat penegak hukum（略称 APH）』としてほぼ毎日登場する！\n■ 関連語ファミリー：\n・menegakkan hukum（法を執行する・正義を立てる）／ penegakan hukum（法執行）／ tegak（真っ直ぐな）"
+      },
+      {
+        "p": "n",
+        "w": "penyunting",
+        "r": "sunting",
+        "tier": 1,
+        "topicCat": "🎓 教育・学術・IT",
+        "m": "編集者、校正者、エディター（新聞・書籍・論文・動画などの原稿を整えて仕上げる人＝editor）",
+        "ex": "Sebelum naskah buku itu dikirim ke percetakan, penyunting memeriksa kembali ketepatan ejaan dan kelancaran alur kalimatnya.",
+        "tr": "その本の原稿が印刷所へ送られる前に、編集者は綴りの正確さと文章の流れの滑らかさを再確認した。",
+        "note": "■ 語構成：\n・peN- + sunting（編集・校正する：s が鼻音化して ny）。英語 editor に対応する公式インドネシア語。\n■ よく使うコロケーション：\n・penyunting bahasa / naskah（言語校正者／原稿編集者）／ penyunting video（動画編集者）\n■ 関連語ファミリー：\n・menyunting（編集・校正する）／ penyuntingan（編集作業、校正）"
+      },
+      {
+        "p": "n",
+        "w": "buronan",
+        "r": "buron",
+        "tier": 1,
+        "topicCat": "⚖️ 政治・法律・社会",
+        "m": "指名手配犯、逃亡犯、お尋ね者（警察や検察に追われて逃走中の容疑者・受刑者＝DPO：Daftar Pencarian Orang）",
+        "ex": "Setelah dua tahun melarikan diri ke luar negeri, buronan kasus penggelapan dana itu akhirnya berhasil dipulangkan dan ditangkap.",
+        "tr": "2年間海外へ逃亡した後、その資金横領事件の指名手配犯はついに送還され逮捕された。",
+        "note": "■ 治安ニュースの超定番セット：\n・buronan polisi / interpol（警察・インターポールの指名手配犯）\n・masuk daftar pencarian orang / DPO（指名手配リストに入る）\n■ 関連語：\n・buron（逃亡中の、指名手配中の：masih buron＝依然として逃走中）／ memburu（追う、追跡する）"
+      },
+      {
+        "p": "n",
+        "w": "penipu",
+        "r": "tipu",
+        "tier": 1,
+        "topicCat": "⚖️ 政治・法律・社会",
+        "m": "詐欺師、ペテン師（penipu daring / online＝ネット詐欺師）",
+        "ex": "Kita harus selalu waspada karena penipu daring kini sering menyamar sebagai petugas bank atau kurir pengiriman paket.",
+        "tr": "ネット詐欺師は現在しばしば銀行員や宅配便の配達員になりすますため、私たちは常に警戒しなければならない。",
+        "note": "■ 語構成：\n・peN- + tipu（騙す：t が鼻音化して n）。\n■ 関連語ファミリー：\n・menipu（騙す、詐欺を働く）／ tertipu（騙される）／ penipuan（詐欺：penipuan daring＝オンライン詐欺）／ tipu daya（策略、騙しの手口）"
+      },
+      {
+        "p": "n",
+        "w": "perampok",
+        "r": "rampok",
+        "tier": 1,
+        "topicCat": "⚖️ 政治・法律・社会",
+        "m": "強盗犯、強奪犯（暴力や脅迫を伴って金品を奪う犯人。こっそり盗む「窃盗犯 pencuri」より凶悪）",
+        "ex": "Kawanan perampok bersenjata itu berhasil dilumpuhkan aparat keamanan kurang dari dua puluh empat jam setelah beraksi.",
+        "tr": "その武装強盗団は、犯行から24時間以内に治安当局によって取り押さえられた（無力化された）。",
+        "note": "■ 犯罪者名詞の正確な区別（治安ニュース必須）：\n・perampok（強盗犯：暴力・凶器で奪う）／ pencuri（窃盗犯・泥棒）／ pencopet（スリ）／ pembegal（路上強盗犯・バイク強奪犯）\n■ 関連語ファミリー：\n・rampok / merampok（強盗する）／ perampokan（強盗事件）"
+      },
+      {
+        "p": "n",
+        "w": "penculik",
+        "r": "culik",
+        "tier": 1,
+        "topicCat": "⚖️ 政治・法律・社会",
+        "m": "誘拐犯、拉致実行犯",
+        "ex": "Tim penyelidik melacak rekaman kamera pengawas di sekitar sekolah untuk mengidentifikasi kendaraan yang digunakan penculik tersebut.",
+        "tr": "捜査チームはその誘拐犯が使用した車両を特定するため、学校周辺の防犯カメラ映像を追跡した。",
+        "note": "■ 語構成：\n・peN- + culik（誘拐する・さらう）。\n■ 関連語ファミリー：\n・menculik（誘拐する、拉致する）／ penculikan（誘拐事件、拉致）／ uang tebusan（身代金）"
+      },
+      {
+        "p": "n",
+        "w": "pembunuh",
+        "r": "bunuh",
+        "tier": 1,
+        "topicCat": "⚖️ 政治・法律・社会",
+        "m": "①殺人犯、殺し屋（pembunuh berantai＝連続殺人犯、pembunuh bayaran＝雇われ殺し屋） ②（比喩）命を奪うもの（pembunuh senyap＝サイレントキラー）",
+        "ex": "Penyakit tekanan darah tinggi sering dijuluki sebagai pembunuh senyap karena kerap berkembang tanpa gejala yang jelas.",
+        "tr": "高血圧症は明確な症状がないまま進行することが多いため、しばしばサイレントキラー（静かなる殺し屋）と呼ばれる。",
+        "note": "■ 語構成・比喩用法：\n・peN- + bunuh（殺す）。事件報道だけでなく、医療記事の『pembunuh senyap（サイレントキラー＝silent killer）』や『pembunuh kuman（殺菌剤）』としても頻出。\n■ 関連語ファミリー：\n・membunuh（殺す）／ pembunuhan（殺人：pembunuhan berencana＝計画殺人）／ bunuh diri（自殺）"
+      },
+      {
+        "p": "n",
+        "w": "perokok",
+        "r": "rokok",
+        "tier": 1,
+        "topicCat": "🏥 健康・身体・感情",
+        "m": "喫煙者（perokok aktif＝能動喫煙者 ⇔ perokok pasif＝受動喫煙者、perokok berat＝ヘビースモーカー）",
+        "ex": "Paparan asap tembakau di ruang tertutup tidak hanya membahayakan perokok aktif, tetapi juga mengancam kesehatan perokok pasif di sekitarnya.",
+        "tr": "密閉空間でのタバコの煙への曝露は、能動喫煙者を危険にさらすだけでなく周囲の受動喫煙者の健康も脅かす。",
+        "note": "■ 語構成・超頻出ペア：\n・pe- + rokok（タバコ）。\n・perokok aktif（自ら吸う喫煙者）⇔ perokok pasif（副流煙を吸わされる受動喫煙者）\n・perokok berat（ヘビースモーカー）\n■ 関連語：rokok（タバコ）／ merokok（喫煙する）"
+      },
+      {
+        "p": "n",
+        "w": "pewarna",
+        "r": "warna",
+        "tier": 1,
+        "topicCat": "🍽️ 食・料理",
+        "m": "着色料、染料、顔料（pewarna makanan＝食用着色料、pewarna alami＝天然着色料、pewarna sintetis / buatan＝合成着色料）",
+        "ex": "Jajanan pasar tradisional itu menggunakan daun pandan dan kunyit sebagai bahan pewarna alami sehingga aman dikonsumsi anak-anak.",
+        "tr": "その伝統的な市場菓子はパンダンリーフとウコンを天然着色料として使用しているため、子どもが食べても安全だ。",
+        "note": "■ 食品添加物・表示の定番セット：\n・pewarna（着色料）／ pengawet（保存料）／ pemanis（甘味料）／ penyedap（うま味調味料）／ pengenyal（弾力剤）\n■ 関連語：warna（色）／ mewarnai（色をつける、彩る）／ berwarna（色がついている）"
+      },
+      {
+        "p": "n",
+        "w": "peledak",
+        "r": "ledak",
+        "tier": 1,
+        "topicCat": "⚖️ 政治・法律・社会",
+        "m": "爆発物、爆薬、起爆装置（bahan peledak＝爆薬・火薬、tim penjinak bahan peledak＝爆発物処理班）",
+        "ex": "Aparat kepolisian melarang keras penggunaan bahan peledak untuk menangkap ikan karena dapat menghancurkan ekosistem terumbu karang.",
+        "tr": "警察当局は、サンゴ礁の生態系を破壊しかねないため漁業に爆発物（ダイナマイト漁）を使用することを厳しく禁じている。",
+        "note": "■ 語構成・報道定番句：\n・pe- + ledak（爆発する）。治安報道や海洋環境ニュース（bom ikan＝爆弾漁）で『bahan peledak』として頻出。\n■ 関連語ファミリー：\n・meledak（爆発する／人気や価格が急上昇する）／ ledakan（爆発：ledakan penduduk＝人口爆発）"
+      },
+      {
+        "p": "n",
+        "w": "penangkal",
+        "r": "tangkal",
+        "tier": 1,
+        "topicCat": "🌿 自然・天気・動植物",
+        "m": "（雷・病気・害・悪影響などを）防ぐもの、予防装置、撃退策（penangkal petir＝避雷針、penangkal radikal bebas＝抗酸化物質）",
+        "ex": "Setiap gedung bertingkat tinggi wajib dilengkapi sistem penangkal petir guna mencegah kerusakan peralatan listrik saat terjadi badai.",
+        "tr": "すべての高層ビルには、嵐の際の電気設備の損傷を防ぐため避雷針システムの設置が義務づけられている。",
+        "note": "■ 語構成・3大定番コロケーション：\n・peN- + tangkal（防ぐ・撃退する：t が鼻音化して n）。\n・penangkal petir（避雷針）／ penangkal radikal bebas（活性酸素を防ぐもの＝抗酸化作用）／ penangkal hoaks（デマ対策・ファクトチェック）\n■ 関連語：menangkal（撃退する、未然に防ぐ：menangkal serangan / virus / hoaks）"
+      },
+      {
+        "p": "n",
+        "w": "penghalang",
+        "r": "halang",
+        "tier": 1,
+        "topicCat": "🏠 日常・生活・移動",
+        "m": "①（道路・視界などの）障害物、バリケード、遮断物 ②（成功・目標達成を阻む）障壁、妨げ（＝hambatan / rintangan）",
+        "ex": "Keterbatasan jarak bukanlah penghalang bagi kedua universitas untuk terus menjalin riset bersama secara daring.",
+        "tr": "距離の制約は、両大学がオンラインで共同研究を続けていく上での障壁（妨げ）にはならない。",
+        "note": "■ 語構成：\n・peN- + halang（阻む・遮る）。物理的な障害物（penghalang jalan＝道路封鎖バリケード）から抽象的なハードル（penghalang kemajuan＝進歩の妨げ）まで広く使う。\n■ 関連語ファミリー：\n・menghalangi（妨げる、遮る）／ halangan（差し支え、支障：jika tidak ada halangan＝差し支えなければ）"
+      },
+
+      // ==================== 辞書専用（14語・dictOnly: true, tier: 3） ====================
+      {
+        "p": "n",
+        "w": "pelari",
+        "r": "lari",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "🏠 日常・生活・移動",
+        "m": "ランナー、陸上走者（pelari cepat / sprinter＝短距離走者、pelari maraton＝マラソン選手）",
+        "ex": "Ribuan pelari dari dalam dan luar negeri memadati ruas jalan utama sejak pagi hari untuk mengikuti lomba lari maraton tahunan.",
+        "tr": "国内外から集まった数千人のランナーが、毎年恒例のマラソン大会に参加するため朝から主要幹線道路を埋め尽くした。",
+        "note": "■ 関連語ファミリー：\n・lari / berlari（走る）／ melarikan diri（逃亡する）／ pelarian（逃亡、亡命先）"
+      },
+      {
+        "p": "n",
+        "w": "perenang",
+        "r": "renang",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "🏠 日常・生活・移動",
+        "m": "水泳選手、スイマー、泳ぐ人",
+        "ex": "Perenang muda nasional itu berhasil memecahkan rekor nomor gaya bebas seratus meter pada pekan olahraga tingkat nasional.",
+        "tr": "その若きナショナル水泳選手は、国民体育大会の100メートル自由形種目で記録更新に成功した。",
+        "note": "■ 関連語ファミリー：\n・renang / berenang（泳ぐ）／ kolam renang（プール）／ gaya bebas（自由形）／ gaya dada（平泳ぎ）"
+      },
+      {
+        "p": "n",
+        "w": "penerbang",
+        "r": "terbang",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "🏠 日常・生活・移動",
+        "m": "パイロット、飛行士、操縦士（＝pilot。特に空軍・公式報道・航空学校名で頻出）",
+        "ex": "Para calon penerbang harus menempuh ratusan jam latihan terbang sebelum memperoleh lisensi resmi menerbangkan pesawat komersial.",
+        "tr": "パイロット候補生たちは、民間機を操縦する公式ライセンスを取得する前に何百時間もの飛行訓練をこなさなければならない。",
+        "note": "■ 関連語ファミリー：\n・terbang（飛ぶ）／ menerbangkan（飛行機やドローンを飛ばす）／ penerbangan（航空、フライト：maskapai penerbangan＝航空会社）"
+      },
+      {
+        "p": "n",
+        "w": "penguji",
+        "r": "uji",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "🎓 教育・学術・IT",
+        "m": "試験官、審査員、検定員（dosen penguji＝卒論・修論の審査教員、tim penguji＝審査団）",
+        "ex": "Dalam sidang skripsi, mahasiswa harus mampu mempertahankan argumen penelitiannya di hadapan tiga dosen penguji.",
+        "tr": "卒論口頭試問では、学生は3名の審査教員の前で自らの研究主張を論理的に擁護できなければならない。",
+        "note": "■ 大学生活必須語：\n・dosen pembimbing（指導教員）⇔ dosen penguji（審査教員：卒論試問 sidang skripsi で質問してくる先生！）\n■ 関連語：menguji（試験する、テストする）／ ujian（試験）／ pengujian（検証、テスト）／ uji coba（試験運用、トライアル）"
+      },
+      {
+        "p": "n",
+        "w": "penilai",
+        "r": "nilai",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "💼 仕事・経済・買い物",
+        "m": "評価者、査定官、鑑定士、審査員（tim penilai＝評価委員会、penilai properti＝不動産鑑定士）",
+        "ex": "Tim penilai independen melakukan kunjungan lapangan untuk menentukan desa wisata terbaik tingkat provinsi tahun ini.",
+        "tr": "独立評価チームは、今年の州最優秀観光村を決定するため現地視察を行った。",
+        "note": "■ 関連語ファミリー：\n・nilai（価値、点数、評価）／ menilai（評価する、〜と見なす）／ penilaian（評価、査定、採点）"
+      },
+      {
+        "p": "n",
+        "w": "moderator",
+        "r": "moderator",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "🎓 教育・学術・IT",
+        "m": "（討論会・セミナー・パネルディスカッションの）司会進行役、モデレーター",
+        "ex": "Moderator menjaga agar jalannya diskusi panel tetap kondusif dan setiap pembicara memperoleh alokasi waktu yang adil.",
+        "tr": "モデレーター（司会進行役）は、パネルディスカッションが円滑に進み各登壇者が公平な持ち時間を得られるよう取り仕切った。",
+        "note": "■ 使い分け：\n・MC / pembawa acara（式典・パーティー・番組全般の司会者）\n・moderator（討論会・シンポジウム・ゼミで議論を仕切りまとめる進行役）"
+      },
+      {
+        "p": "n",
+        "w": "jaksa penuntut umum",
+        "r": "jaksa",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "⚖️ 政治・法律・社会",
+        "m": "検察官、公訴官（法廷で被告人を起訴・論告求刑する検察官。報道略称は JPU）",
+        "ex": "Dalam sidang pembacaan tuntutan di pengadilan negeri, jaksa penuntut umum menuntut terdakwa dengan pidana penjara empat tahun.",
+        "tr": "地方裁判所での論告求刑公判で、検察官は被告に対し懲役4年を求刑した。",
+        "note": "■ 裁判報道で毎日出る4役：\n・hakim（裁判官）／ jaksa penuntut umum [JPU]（検察官）／ pengacara / kuasa hukum（弁護士）／ terdakwa（被告人）\n■ 関連語：jaksa（検事）／ Jaksa Agung（検事総長）／ kejaksaan（検察庁）／ penuntut umum（検察官）"
+      },
+      {
+        "p": "n",
+        "w": "pemeras",
+        "r": "peras",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "⚖️ 政治・法律・社会",
+        "m": "①恐喝犯、ゆすり屋（人から脅して金品を巻き上げる犯人） ②絞り器（alat pemeras jeruk＝柑橘ジューサー・絞り器）",
+        "ex": "Polisi menangkap komplotan pemeras yang mengancam para pedagang kecil di sekitar pasar dengan dalih uang keamanan.",
+        "tr": "警察は、みかじめ料（警備費）を口実に市場周辺の零細商人を脅していた恐喝グループを逮捕した。",
+        "note": "■ 語構成：\n・peN- + peras（絞る／脅し取る：p が鼻音化して m）。人物なら「恐喝犯」、調理道具なら「絞り器（pemeras jeruk）」の2義。\n■ 関連語：memeras（絞る／恐喝する）／ pemerasan（恐喝、搾取）／ perasan（絞り汁）"
+      },
+      {
+        "p": "n",
+        "w": "penjudi",
+        "r": "judi",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "⚖️ 政治・法律・社会",
+        "m": "ギャンブラー、賭博常習者（インドネシアでは法律で賭博が禁止されているため、社会問題・犯罪ニュースで頻出）",
+        "ex": "Kecanduan taruhan daring sering kali menyeret penjudi ke dalam jeratan utang pinjaman ilegal yang merusak keharmonisan keluarga.",
+        "tr": "オンライン賭博依存症は、しばしばギャンブラーを家庭の調和を壊す違法ローン借金の罠へと引きずり込む。",
+        "note": "■ 関連語ファミリー：\n・judi（賭博、ギャンブル：judi online / judol＝オンライン賭博）／ berjudi（賭博をする）／ perjudian（賭博行為）"
+      },
+      {
+        "p": "n",
+        "w": "pemabuk",
+        "r": "mabuk",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "🏥 健康・身体・感情",
+        "m": "酔っ払い、大酒飲み、アルコール依存気味の人",
+        "ex": "Pengemudi yang mengendarai mobil dalam keadaan seperti pemabuk sangat membahayakan keselamatan pengguna jalan lainnya.",
+        "tr": "酔っ払いのような状態で車を運転するドライバーは、他の道路利用者の安全を極めて危険にさらす。",
+        "note": "■ 語構成（peN- の性向・習慣用法）：\n・pe- + mabuk（酔う）。\n■ 関連語：mabuk（酒に酔う／乗り物酔いする：mabuk darat＝車酔い、mabuk laut＝船酔い）"
+      },
+      {
+        "p": "n",
+        "w": "pemalas",
+        "r": "malas",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "🏥 健康・身体・感情",
+        "m": "怠け者、ものぐさな人（形容詞的にも「怠け癖のある」）",
+        "ex": "Tidak ada perusahaan yang mau mempertahankan karyawan pemalas yang selalu menunda-nunda pekerjaan hingga melewati tenggat waktu.",
+        "tr": "締め切りを過ぎるまでいつも仕事を先延ばしにする怠け者の社員を雇い続けたい会社など存在しない。",
+        "note": "■ 性格・性向を表す peN- ファミリー：\n・pemalas（怠け者）／ pelupa（忘れっぽい人）／ pemalu（恥ずかしがり屋）／ pemarah（怒りっぽい人）／ pembohong（嘘つき）"
+      },
+      {
+        "p": "n",
+        "w": "pembohong",
+        "r": "bohong",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "🏥 健康・身体・感情",
+        "m": "嘘つき、虚言癖のある人（＝pendusta）",
+        "ex": "Sekali seseorang dikenal sebagai pembohong di lingkungan kerja, sangat sulit baginya untuk memulihkan kembali kepercayaan rekan-rekannya.",
+        "tr": "職場で一度嘘つきとして知られてしまうと、同僚たちの信頼を再び回復するのは非常に難しい。",
+        "note": "■ 関連語ファミリー：\n・bohong（嘘、嘘の）／ berbohong（嘘をつく）／ membohongi（人を騙す・嘘をつく）／ kebohongan（嘘、虚偽）"
+      },
+      {
+        "p": "n",
+        "w": "pemutih",
+        "r": "putih",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "🏠 日常・生活・移動",
+        "m": "①（洗濯用の）漂白剤（pemutih pakaian） ②（化粧品の）美白剤、ホワイトニング剤（krim pemutih kulit）",
+        "ex": "Gunakan cairan pemutih pakaian secukupnya pada baju putih saja agar warna pakaian lain tidak ikut luntur.",
+        "tr": "他の衣類が色落ちしないよう、衣類用漂白剤は白い服だけに適量を使用してください。",
+        "note": "■ 語構成：\n・peN- + putih（白い：p が鼻音化して m）。日用品・コスメ・食品ニュース（pemutih beras＝米の違法漂白剤）などで頻出。\n■ 関連語：putih（白）／ memutihkan（白くする・漂白する）／ pemutihan（サンゴの白化／延滞税免除などの「白紙化・恩赦措置」）"
+      },
+      {
+        "p": "n",
+        "w": "pelembut",
+        "r": "lembut",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "🏠 日常・生活・移動",
+        "m": "柔軟剤、軟化剤（pelembut pakaian＝衣類用柔軟剤、pelembut kue＝ケーキ用生地改良剤・ソフトナー）",
+        "ex": "Menambahkan sedikit cairan pelembut saat bilasan terakhir membuat handuk terasa lebih halus dan harum setelah kering.",
+        "tr": "最後のすすぎの際に柔軟剤を少し加えると、乾いた後にタオルがより柔らかく良い香りになる。",
+        "note": "■ 関連語ファミリー：\n・lembut（柔らかい、優しい）／ kelembutan（柔らかさ、優しさ）／ pelembut pakaian（衣類用柔軟剤）／ pelembap（保湿剤・モイスチャライザー）"
+      }
+    ];
+
+    const idxListByWord = new Map();
+    for (let i = 0; i < d.vocab.length; i++) {
+      const it = d.vocab[i];
+      if (!it || !it.w) continue;
+      const key = String(it.w).trim().toLowerCase();
+      if (!idxListByWord.has(key)) idxListByWord.set(key, []);
+      idxListByWord.get(key).push(i);
+    }
+
+    const newlyDictOnlyKeys = new Set();
+
+    for (let i = 0; i < NEW_ITEMS_A2.length; i++) {
+      const item = NEW_ITEMS_A2[i];
+      const key = String(item.w).trim().toLowerCase();
+
+      if (item.dictOnly) {
+        item.dictOnly = true;
+        item.tier = 3;
+        dictOnlySet.add(key);
+        newlyDictOnlyKeys.add(key);
+      } else {
+        delete item.dictOnly;
+        item.tier = 1;
+        dictOnlySet.delete(key);
+      }
+      if (item.topicCat) {
+        catMap.set(key, item.topicCat);
+      }
+
+      if (idxListByWord.has(key)) {
+        const positions = idxListByWord.get(key);
+        for (let p = 0; p < positions.length; p++) {
+          const pos = positions[p];
+          Object.assign(d.vocab[pos], item);
+          if (item.tier === 1) {
+            delete d.vocab[pos].dictOnly;
+          }
+        }
+        const latestObj = d.vocab[positions[positions.length - 1]];
+        vMap.set(key, latestObj);
+        persistentAdded.set(key, latestObj);
+      } else {
+        d.vocab.push(item);
+        idxListByWord.set(key, [d.vocab.length - 1]);
+        vMap.set(key, item);
+        persistentAdded.set(key, item);
+      }
+    }
+
+    window.__wiDataRevision = (window.__wiDataRevision || 0) + 1;
+
+    ["wi_wrongs_v2", "wi_stars_v2", "wi_master_stars_v5"].forEach(function(storageKey) {
+      try {
+        const raw = localStorage.getItem(storageKey);
+        if (!raw) return;
+        const list = JSON.parse(raw);
+        if (!Array.isArray(list)) return;
+        const cleaned = list.filter(function(it) {
+          if (!it || typeof it !== "object") return false;
+          const qid = String(it.id || "");
+          const m = qid.match(/^(?:voc|voc_ja2id|ctx::voc|abbr_ja|abbr_full)::(.+)$/i);
+          const w = (m ? m[1] : (it.w || it.ttsWord || "")).trim().toLowerCase();
+          return !newlyDictOnlyKeys.has(w);
+        });
+        if (cleaned.length !== list.length) {
+          localStorage.setItem(storageKey, JSON.stringify(cleaned));
+        }
+      } catch (err) {}
+    });
+  } catch (e) {
+    console.error("WhatsIndo A2 pack error:", e);
+  }
+})();
+/* =====================================================================
+   WhatsIndo Cランク口語・実用表現・属性ber- 第4弾（前編・35語）追加パック
+   - 内容：日常口語・実用形容詞＆副詞16語 ＋ 属性ber-形容詞的動詞19語
+   - 出題対象（14語・tier: 1）：jajan, pamer（💬 スラング・口語）, blong,
+       sungguh, sungguh-sungguh, tak terkendali, tak terduga, tak terelakkan,
+       berprestasi, berbakat, beracun, berlubang, berkilau, bersubsidi
+   - 辞書専用（21語・dictOnly: true, tier: 3）：sein,
+       bohongan（💬 スラング・口語）, apa-apa, tak tertandingi, kantoran,
+       rumahan, musiman, mingguan, berpendidikan, berpenghasilan, bertingkat,
+       bergaya, berwarna-warni, berbentuk, berbahan, berlumpur, berjamur,
+       berbusa, bercahaya, bersinar, berbunga
+   - 記号ゼロ・文字バグゼロ・try-catch完全保護
+   ===================================================================== */
+(function() {
+  try {
+    const d = window.WHATSINDO_EXTERNAL_DATA;
+    if (!d || !Array.isArray(d.vocab)) return;
+
+    const dictOnlySet     = window.__wiDictOnlySet || (window.__wiDictOnlySet = new Set());
+    const persistentAdded = window.__wiPersistentAddedVocab || (window.__wiPersistentAddedVocab = new Map());
+    const vMap            = window.__wiMasterVocabMap || (window.__wiMasterVocabMap = new Map());
+    const catMap          = window.__WI_V5_VCAT || (window.__WI_V5_VCAT = new Map());
+
+    const NEW_ITEMS_C1 = [
+      // ==================== 出題対象（14語・tier: 1） ====================
+      {
+        "p": "v",
+        "w": "jajan",
+        "r": "jajan",
+        "tier": 1,
+        "topicCat": "🍽️ 食・料理",
+        "m": "（屋台や売店でおやつ・軽食を）買い食いする、間食を買う（uang jajan＝お小遣い、jajan sembarangan＝不衛生なものを買い食いする）",
+        "ex": "Anak-anak diimbau membawa bekal sehat dari rumah agar tidak terlalu sering jajan sembarangan di pinggir jalan.",
+        "tr": "子どもたちは道端でむやみに買い食いしすぎないよう、家から健康的なお弁当を持ってくるよう勧められている。",
+        "note": "■ インドネシア生活の超定番語：\n・屋台フードやカフェでおやつ・飲み物を気軽に買うことを広く『jajan』と言う（大人が「ちょっとカフェでコーヒー買ってくる／ネットショッピングする」にも冗談交じりで使う）。\n■ よく使うコロケーション：\n・uang jajan（お小遣い）／ jajan sembarangan（衛生面の怪しい買い食いをする）\n■ 関連語：\n・jajanan（おやつ、屋台軽食：jajanan pasar＝伝統市場のお菓子）"
+      },
+      {
+        "p": "v",
+        "w": "pamer",
+        "r": "pamer",
+        "tier": 1,
+        "topicCat": "💬 スラング・口語",
+        "isSlang": true,
+        "m": "自慢する、見せびらかす、ひけらかす（pamer harta / kekayaan＝富や高級品を見せびらかす＝flexing）",
+        "ex": "Gaya hidup suka pamer barang mewah di media sosial kerap memicu kecemburuan sosial sekaligus menarik perhatian penipu.",
+        "tr": "SNSで高級品を見せびらかす（自慢する）ライフスタイルは、しばしば社会的な嫉妬を引き起こすと同時に詐欺師の目を引きつける。",
+        "note": "■ 現代インドネシア社会＆SNS超頻出語：\n・公職者やインフルエンサーがブランド品や高級車を見せびらかすニュースで『pamer harta / flexing』が毎日見出しになる。\n■ 関連語ファミリー：\n・memamerkan（他動詞：展示する、見せびらかす）／ pameran（展示会、博覧会：pameran buku / seni）"
+      },
+      {
+        "p": "a",
+        "w": "blong",
+        "r": "blong",
+        "tier": 1,
+        "topicCat": "🏠 日常・生活・移動",
+        "m": "（車のブレーキが）利かなくなる、故障してスカスカになる（定番語：rem blong＝ブレーキ故障）",
+        "ex": "Truk bermuatan berat itu mengalami rem blong saat melintasi jalur turunan tajam sehingga menabrak pembatas jalan.",
+        "tr": "その重い荷物を積んだトラックは急な下り坂を通過中にブレーキが利かなくなり、ガードレールに衝突した。",
+        "note": "■ 交通ニュースの鉄板表現：\n・ほぼ100%『rem blong（ブレーキ故障・ブレーキが抜ける）』のセットで登場する！山道や高速道路の事故報道で必須。\n■ 関連語：rem（ブレーキ：rem tangan＝サイドブレーキ）／ mengerem（ブレーキをかける）"
+      },
+      {
+        "p": "other",
+        "w": "sungguh",
+        "r": "sungguh",
+        "tier": 1,
+        "topicCat": "🏠 日常・生活・移動",
+        "m": "本当に、実に、誠に、心から（＝benar-benar / amat）",
+        "ex": "Pemandangan matahari terbit dari puncak gunung itu sungguh memukau hingga membuat rasa lelah selama pendakian sirna seketika.",
+        "tr": "その山頂から見る日の出の景色は実に圧巻で、登山中の疲れを一瞬で吹き飛ばしてくれた。",
+        "note": "■ ニュアンス：\n・日常の sangat / banget より情感や誠実さがこもった響き（Sungguh luar biasa!＝本当に素晴らしい！／ Sungguh disayangkan＝実に遺憾だ）。\n■ 関連語ファミリー：\n・sungguh-sungguh（真剣に、本気で）／ bersungguh-sungguh（本気で取り組む）／ sesungguhnya（実のところ、本来は）／ sungguhpun（〜にもかかわらず）"
+      },
+      {
+        "p": "other",
+        "w": "sungguh-sungguh",
+        "r": "sungguh",
+        "tier": 1,
+        "topicCat": "🏠 日常・生活・移動",
+        "m": "真剣に、本気で、一生懸命に、心から（＝dengan serius / benar-benar）",
+        "ex": "Siapa pun yang belajar secara sungguh-sungguh dan konsisten setiap hari pasti akan merasakan peningkatan kemampuan yang nyata.",
+        "tr": "毎日真剣にかつ継続的に勉強する人なら誰でも、確かな実力向上を実感するはずだ。",
+        "note": "■ よく使うコロケーション：\n・belajar / bekerja dengan sungguh-sungguh（真剣に学ぶ・働く）\n・meminta maaf dengan sungguh-sungguh（心から謝罪する）\n■ 関連語：sungguh（本当に、実に）／ bersungguh-sungguh（本気で努力する）"
+      },
+      {
+        "p": "a",
+        "w": "tak terkendali",
+        "r": "kendali",
+        "tier": 1,
+        "topicCat": "⚖️ 政治・法律・社会",
+        "m": "制御不能な、歯止めが利かない、抑えきれない（inflasi / kebakaran / emosi yang tak terkendali）",
+        "ex": "Angin kencang membuat kobaran api di lahan gambut itu sempat menyebar dengan cepat hingga hampir tak terkendali.",
+        "tr": "強風のため、その泥炭地の炎は急速に燃え広がり一時ほとんど制御不能になりかけた。",
+        "note": "■ ニュース＆論説の定番表現：\n・tak（＝tidak）＋ terkendali（制御された）。インフレ・山火事・人口増加・感情の暴走など幅広い文脈で使う。\n■ 関連語ファミリー：\n・kendali（制御、コントロール）／ mengendalikan（制御・統制する）／ terkendali（制御下にある）／ pengendalian（統制、抑制）"
+      },
+      {
+        "p": "a",
+        "w": "tak terduga",
+        "r": "duga",
+        "tier": 1,
+        "topicCat": "🏠 日常・生活・移動",
+        "m": "予想外の、予期せぬ、思いがけない（biaya tak terduga＝予想外の出費、kejadian tak terduga＝突発的な出来事）",
+        "ex": "Setiap keluarga dianjurkan menyiapkan dana darurat untuk mengantisipasi berbagai pengeluaran tak terduga seperti biaya pengobatan.",
+        "tr": "どの家庭も、医療費のような様々な予想外の出費に備えて緊急資金を用意しておくことが勧められている。",
+        "note": "■ よく使うコロケーション：\n・biaya / pengeluaran tak terduga（予期せぬ出費）／ peristiwa tak terduga（突発事態）／ hal-hal tak terduga（不測の事態）\n■ 関連語ファミリー：\n・menduga（推測する）／ dugaan（推測、容疑）／ terduga（予想された／容疑者）"
+      },
+      {
+        "p": "a",
+        "w": "tak terelakkan",
+        "r": "elak",
+        "tier": 1,
+        "topicCat": "⚖️ 政治・法律・社会",
+        "m": "避けられない、不可避の、免れない（＝tak terhindarkan / tak pelak lagi）",
+        "ex": "Perubahan cara kerja akibat kemajuan kecerdasan buatan merupakan kenyataan yang tak terelakkan di era digital saat ini.",
+        "tr": "人工知能の進歩に伴う働き方の変化は、現代のデジタル時代において避けられない（不可避の）現実である。",
+        "note": "■ 語構成・論説文の格調高い定番語：\n・tak ＋ ter- + elak（身をかわす・逃れる）+ -kan。\n■ 関連語＆類義語：\n・mengelak（身をかわす、言い逃れる）／ mengelakkan（回避する）／ 類義語：tak terhindarkan（避けられない）"
+      },
+      {
+        "p": "a",
+        "w": "berprestasi",
+        "r": "prestasi",
+        "tier": 1,
+        "topicCat": "🎓 教育・学術・IT",
+        "m": "成績優秀な、輝かしい実績・功績のある（siswa / atlet / karyawan berprestasi）",
+        "ex": "Pemerintah memberikan beasiswa penuh kepada para siswa berprestasi dari keluarga kurang mampu agar dapat melanjutkan kuliah.",
+        "tr": "政府は、経済的に恵まれない家庭の成績優秀な生徒たちが大学へ進学できるよう全額奨学金を提供している。",
+        "note": "■ 語構成：\n・ber- + prestasi（業績・成績・功績）。教育・スポーツ・採用ニュースで超頻出の属性形容詞的動詞。\n■ 関連語：prestasi（業績、功績：meraih prestasi gemilang＝輝かしい成果を収める）"
+      },
+      {
+        "p": "a",
+        "w": "berbakat",
+        "r": "bakat",
+        "tier": 1,
+        "topicCat": "🎓 教育・学術・IT",
+        "m": "才能のある、素質に恵まれた、有望な（pemain muda berbakat＝才能ある若手選手）",
+        "ex": "Turnamen usia dini tersebut bertujuan menjaring atlet muda berbakat dari berbagai daerah untuk masuk pemusatan latihan nasional.",
+        "tr": "そのジュニア大会は、ナショナル合宿へ入る才能ある若手選手を各地から発掘することを目的としている。",
+        "note": "■ 語構成：\n・ber- + bakat（生まれ持った才能・素質）。\n■ 関連語：bakat（才能、素質：bakat dan minat＝才能と関心）"
+      },
+      {
+        "p": "a",
+        "w": "beracun",
+        "r": "racun",
+        "tier": 1,
+        "topicCat": "🌿 自然・天気・動植物",
+        "m": "有毒な、毒を含んだ、毒性の（gas beracun＝有毒ガス、jamur beracun＝毒キノコ、limbah beracun＝有害廃棄物）",
+        "ex": "Pendaki dilarang mendekati bibir kawah gunung berapi karena embusan gas beracun dapat membahayakan pernapasan.",
+        "tr": "有毒ガスの噴出が呼吸器に危険を及ぼす恐れがあるため、登山者は火山の火口縁に近づくことを禁じられている。",
+        "note": "■ 綴り注意：\n・ber- + racun（毒）で r が1つになって『beracun』。\n■ よく使うコロケーション：\n・gas beracun（有毒ガス）／ tanaman / jamur beracun（毒草・毒キノコ）／ limbah B3＝bahan berbahaya dan beracun（有害・有毒廃棄物）\n■ 関連語：racun（毒）／ meracuni（毒を盛る、悪影響で蝕む）／ keracunan（食中毒・中毒を起こす）"
+      },
+      {
+        "p": "a",
+        "w": "berlubang",
+        "r": "lubang",
+        "tier": 1,
+        "topicCat": "🏠 日常・生活・移動",
+        "m": "穴が開いている、くぼみだらけの（jalan berlubang＝穴だらけの道路、gigi berlubang＝虫歯）",
+        "ex": "Dinas Pekerjaan Umum segera menambal sejumlah ruas jalan berlubang pascahujan deras demi mencegah kecelakaan pengendara sepeda motor.",
+        "tr": "公共事業局はバイク運転手の事故を防ぐため、豪雨後の穴が開いた複数の道路区間を直ちに補修した。",
+        "note": "■ 生活＆ニュースの2大定番：\n・jalan berlubang（雨季のインドネシアで毎年ニュースになる穴ぼこ道路）\n・gigi berlubang（虫歯＝文字通り「穴の開いた歯」）\n■ 関連語：lubang（穴）／ melubangi（穴を開ける）"
+      },
+      {
+        "p": "v",
+        "w": "berkilau",
+        "r": "kilau",
+        "tier": 1,
+        "topicCat": "🌿 自然・天気・動植物",
+        "m": "きらめく、ピカピカと輝く、光沢を放つ（＝berkilauan / gemerlap）",
+        "ex": "Butiran embun pagi tampak berkilau seperti permata di atas helai daun rumput saat terkena sinar matahari.",
+        "tr": "朝露の粒が太陽の光を受けて、草の葉の上で宝石のようにきらめいて見える。",
+        "note": "■ 語構成：\n・ber- + kilau（光沢・きらめき）。宝石・水面・朝露・艶やかな髪（rambut sehat berkilau）などの描写に頻出。\n■ 関連語：kilau / kilauan（きらめき、光沢）／ berkilauan（きらきらと輝き続ける）／ mengilap（ピカピカ光る）"
+      },
+      {
+        "p": "a",
+        "w": "bersubsidi",
+        "r": "subsidi",
+        "tier": 1,
+        "topicCat": "💼 仕事・経済・買い物",
+        "m": "補助金対象の、政府補助が付いた（BBM bersubsidi＝補助金付き燃料、pupuk bersubsidi＝補助金肥料、rumah bersubsidi＝低所得者向け補助住宅）",
+        "ex": "Pemerintah memperketat sistem pendataan agar penyaluran bahan bakar bersubsidi benar-benar tepat sasaran bagi warga yang berhak.",
+        "tr": "政府は、補助金付き燃料の供給が真に受給資格のある市民へ的確に届くようデータ管理体制を強化している。",
+        "note": "■ インドネシア経済ニュース最頻出語：\n・BBM bersubsidi（ガソリン Pertalite や軽油 Solar など）／ gas elpiji 3 kg bersubsidi（緑色の3kgガスボンベ）／ pupuk bersubsidi（農家向け補助肥料）\n■ 関連語：subsidi（補助金）／ mensubsidi（補助金を出す）"
+      },
+
+      // ==================== 辞書専用（21語・dictOnly: true, tier: 3） ====================
+      {
+        "p": "n",
+        "w": "sein",
+        "r": "sein",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "🏠 日常・生活・移動",
+        "m": "（車・バイクの）ウインカー、方向指示器（lampu sein：左折・右折の合図灯）",
+        "ex": "Pengendara wajib menyalakan lampu sein beberapa detik sebelum berbelok atau berpindah lajur agar pengguna jalan lain dapat bersiap.",
+        "tr": "運転者は他の道路利用者が備えられるよう、曲がる前や車線変更する数秒前に必ずウインカーを点灯しなければならない。",
+        "note": "■ 豆知識（オランダ語由来）：\n・オランダ語 sein（信号）由来。インドネシアの交通ジョークで「左ウインカーを出して右に曲がる（sein kiri belok kanan）」は超有名ネタ！"
+      },
+      {
+        "p": "a",
+        "w": "bohongan",
+        "r": "bohong",
+        "tier": 3,
+        "dictOnly": true,
+        "isSlang": true,
+        "topicCat": "💬 スラング・口語",
+        "m": "嘘っぱちの、偽の、本物じゃない、ごっこ遊びの（＝palsu / rekayasa / pura-pura）",
+        "ex": "Warganet cepat menyadari bahwa video penemuan harta karun tersebut hanyalah konten bohongan yang sengaja dibuat demi mengejar tayangan.",
+        "tr": "ネットユーザーたちは、その財宝発見動画が再生数を稼ぐためにわざと作られた嘘っぱちのコンテンツにすぎないとすぐ見抜いた。",
+        "note": "■ 口語ニュアンス：\n・berita bohongan（フェイクニュース）／ pacaran bohongan（偽装交際・恋人のふり）／ pistol bohongan（おもちゃのピストル）。\n■ 関連語：bohong（嘘）／ berbohong（嘘をつく）／ pembohong（嘘つき）"
+      },
+      {
+        "p": "other",
+        "w": "apa-apa",
+        "r": "apa",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "🏠 日常・生活・移動",
+        "m": "（主に否定文・疑問文で）何か、何でも、何事か（tidak apa-apa＝大丈夫・気にしないで、tidak tahu apa-apa＝何も知らない）",
+        "ex": "Tidak apa-apa jika hari ini kamu belum sempat datang, kita masih bisa membahas rencananya bersama pekan depan.",
+        "tr": "今日もし来る時間がなくても大丈夫だよ、来週また一緒に計画を話し合えるからね。",
+        "note": "■ 超頻出パターン：\n・Tidak apa-apa（大丈夫です、気にしないでください ➔ 口語：nggak apa-apa / gapapa）\n・Ada apa-apa?（何かあったの？）／ Tidak punya apa-apa（何も持っていない）"
+      },
+      {
+        "p": "a",
+        "w": "tak tertandingi",
+        "r": "tanding",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "🏠 日常・生活・移動",
+        "m": "無敵の、比類なき、誰にも対抗できない、圧倒的な（＝tiada tara / tanpa tandingan）",
+        "ex": "Kecepatan dan ketepatan pukulan atlet tersebut membuatnya hampir tak tertandingi sepanjang musim kompetisi tahun ini.",
+        "tr": "その選手のショットの速さと正確さは、今年の競技シーズンを通じて彼をほぼ無敵の存在にした。",
+        "note": "■ 関連語ファミリー：\n・bertanding（試合する）／ menandingi（対抗する、匹敵する）／ pertandingan（試合）／ tandingan（好敵手、匹敵する相手）"
+      },
+      {
+        "p": "a",
+        "w": "kantoran",
+        "r": "kantor",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "💼 仕事・経済・買い物",
+        "m": "オフィス勤務の、会社員向けの（pekerja kantoran＝オフィスワーカー・サラリーマン、baju kantoran＝ビジネスウェア）",
+        "ex": "Warung makan di kawasan bisnis itu selalu dipenuhi pekerja kantoran yang mencari makan siang praktis pada jam istirahat.",
+        "tr": "そのビジネス街の食堂は、昼休みになると手軽なランチを求めるオフィスワーカーたちでいつも満員になる。",
+        "note": "■ 対比：\n・pekerja kantoran（オフィス勤務の会社員）⇔ pekerja lapangan（現場勤務員）／ usaha rumahan（自宅開業・家内制ビジネス）"
+      },
+      {
+        "p": "a",
+        "w": "rumahan",
+        "r": "rumah",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "💼 仕事・経済・買い物",
+        "m": "家庭的な、ホームメイドの、自宅営業・家内制の（masakan rumahan＝家庭料理、industri / usaha rumahan＝家内工業・自宅ビジネス）",
+        "ex": "Meski sederhana, cita rasa masakan rumahan di warung kecil itu selalu membuat para mahasiswa perantau rindu kampung halaman.",
+        "tr": "質素ではあるが、その小さな食堂の家庭料理の味はいつも下宿学生たちに故郷を思い出させる。",
+        "note": "■ よく使うコロケーション：\n・masakan rumahan（おふくろの味・家庭料理）／ usaha rumahan（自宅スモールビジネス）／ anak rumahan（インドア派・家にいるのが好きな人）"
+      },
+      {
+        "p": "a",
+        "w": "musiman",
+        "r": "musim",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "🌿 自然・天気・動植物",
+        "m": "季節限定の、季節性の、旬の（buah musiman＝旬の果物、pekerja musiman＝季節労働者、banjir musiman＝季節性の洪水）",
+        "ex": "Durian dan mangga termasuk jenis buah musiman yang melimpah di pasar tradisional pada bulan-bulan tertentu setiap tahunnya.",
+        "tr": "ドリアンやマンゴーは、毎年決まった月に伝統市場に大量に出回る季節性の果物に含まれる。",
+        "note": "■ よく使うコロケーション：\n・buah musiman（旬の果物）／ pedagang musiman（ラマダン期など季節限定の商人）／ penyakit musiman（季節性の病気）"
+      },
+      {
+        "p": "a",
+        "w": "mingguan",
+        "r": "minggu",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "🏠 日常・生活・移動",
+        "m": "週間の、毎週の、週1回の（rapat mingguan＝週例会議、majalah mingguan＝週刊誌、laporan mingguan＝週報）",
+        "ex": "Seluruh kepala bagian mengikuti rapat mingguan setiap hari Senin pagi untuk mengevaluasi target kerja pekan sebelumnya.",
+        "tr": "すべての部長は前週の業務目標を振り返るため、毎週月曜の朝に週例会議へ出席している。",
+        "note": "■ 頻度形容詞4点セット：\n・harian（毎日の・日刊）／ mingguan（毎週の・週刊）／ bulanan（毎月の・月刊）／ tahunan（毎年の・年次）"
+      },
+      {
+        "p": "a",
+        "w": "berpendidikan",
+        "r": "didik",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "🎓 教育・学術・IT",
+        "m": "教育を受けた、教養のある、学歴がある（berpendidikan tinggi＝高学歴の）",
+        "ex": "Ketersediaan tenaga kerja berpendidikan tinggi dan terampil menjadi salah satu daya tarik utama bagi masuknya investasi teknologi.",
+        "tr": "高学歴で熟練した労働力の存在は、テクノロジー投資を呼び込むための大きな魅力の一つとなっている。",
+        "note": "■ 関連語ファミリー：\n・mendidik（教育する）／ pendidikan（教育）／ pendidik（教育者）／ terdidik（教育を受けた）"
+      },
+      {
+        "p": "a",
+        "w": "berpenghasilan",
+        "r": "hasil",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "💼 仕事・経済・買い物",
+        "m": "収入がある、〜所得層の（masyarakat berpenghasilan rendah [MBR]＝低所得者層、berpenghasilan tetap＝固定収入がある）",
+        "ex": "Program perumahan bersubsidi tersebut diprioritaskan bagi masyarakat berpenghasilan rendah yang belum memiliki rumah pertama.",
+        "tr": "その補助付き住宅プログラムは、まだ初めての持ち家を持たない低所得者層を優先対象としている。",
+        "note": "■ 行政・経済ニュース必須語：\n・MBR（Masyarakat Berpenghasilan Rendah＝低所得者層）／ berpenghasilan menengah（中所得の）／ berpenghasilan tetap（安定・固定収入のある）"
+      },
+      {
+        "p": "a",
+        "w": "bertingkat",
+        "r": "tingkat",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "🏠 日常・生活・移動",
+        "m": "①多層の、高層の、2階建て以上の（gedung bertingkat＝高層ビル、bus bertingkat＝2階建てバス） ②段階的な（seleksi bertingkat）",
+        "ex": "Kawasan pusat bisnis di ibu kota kini dipenuhi deretan gedung bertingkat yang dirancang dengan konsep bangunan hemat energi.",
+        "tr": "首都のビジネス中心街は現在、省エネ建築コンセプトで設計された高層ビル群が立ち並んでいる。",
+        "note": "■ よく使うコロケーション：\n・gedung bertingkat（高層ビル）／ bus tingkat / bertingkat（2階建てバス）／ tempat tidur bertingkat（2段ベッド）"
+      },
+      {
+        "p": "a",
+        "w": "bergaya",
+        "r": "gaya",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "🏠 日常・生活・移動",
+        "m": "①〜様式・〜風の（bergaya klasik / minimalis / Jepang） ②おしゃれをする、気取って振る舞う、ポーズをとる",
+        "ex": "Di sudut jalan lama itu berdiri sebuah kafe mungil bergaya minimalis dengan perabotan kayu yang hangat dan nyaman.",
+        "tr": "その旧市街の角には、温かく居心地の良い木製家具を備えたミニマル様式の小さなカフェが建っている。",
+        "note": "■ 関連語：\n・gaya（スタイル、様式、力：gaya hidup＝ライフスタイル、gaya gravitasi＝重力）／ bergaya di depan kamera（カメラの前でポーズをとる）"
+      },
+      {
+        "p": "a",
+        "w": "berwarna-warni",
+        "r": "warna",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "🌿 自然・天気・動植物",
+        "m": "色とりどりの、カラフルな、多彩な（＝warna-warni）",
+        "ex": "Kampung wisata tersebut terkenal dengan deretan rumah penduduk yang dicat berwarna-warni cerah di sepanjang tepi sungai.",
+        "tr": "その観光集落は、川岸に沿って鮮やかな色とりどりに塗られた住民の家並みで有名だ。",
+        "note": "■ 関連語：warna（色）／ berwarna（〜色をしている）／ warna-warni（色とりどり）"
+      },
+      {
+        "p": "a",
+        "w": "berbentuk",
+        "r": "bentuk",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "🏠 日常・生活・移動",
+        "m": "〜の形をしている、〜の形態をとっている（berbentuk bulat / persegi / dokumen digital）",
+        "ex": "Atap rumah adat di daerah tersebut berbentuk melengkung menyerupai tanduk kerbau yang melambangkan keagungan budaya lokal.",
+        "tr": "その地域の伝統家屋の屋根は、地域文化の威厳を象徴する水牛の角に似た湾曲した形をしている。",
+        "note": "■ よく使うパターン：\n・berbentuk + 形状（bulat＝丸い、lonjong＝楕円、persegi＝四角、segitiga＝三角）／ berbentuk + 形態（uang tunai＝現金の形で）"
+      },
+      {
+        "p": "a",
+        "w": "berbahan",
+        "r": "bahan",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "🏠 日常・生活・移動",
+        "m": "〜を素材・原料とする、〜製の（berbahan katun＝綿素材の、berbahan dasar alami＝天然原料ベースの）",
+        "ex": "Di daerah beriklim tropis, pakaian berbahan katun tipis jauh lebih nyaman dikenakan karena mudah menyerap keringat.",
+        "tr": "熱帯気候の地域では、汗を吸いやすいため薄手の綿素材の服のほうがはるかに着心地が良い。",
+        "note": "■ よく使うコロケーション：\n・berbahan baku / dasar ~（〜を主原料とする）／ berbahan bakar listrik / bensin（電気・ガソリンを燃料とする）"
+      },
+      {
+        "p": "a",
+        "w": "berlumpur",
+        "r": "lumpur",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "🌿 自然・天気・動植物",
+        "m": "泥だらけの、ぬかるんだ、泥を含んだ（jalan berlumpur＝ぬかるんだ道、air sungai yang berlumpur＝泥濁りの川の水）",
+        "ex": "Hujan yang mengguyur sejak semalam membuat jalur tanah menuju ladang menjadi licin dan berlumpur.",
+        "tr": "昨夜から降り続いた雨のせいで、畑へ向かう未舗装の道は滑りやすくぬかるんでいた。",
+        "note": "■ 関連語：lumpur（泥、ヘドロ：banjir lumpur＝泥流洪水、masker lumpur＝泥パック）"
+      },
+      {
+        "p": "a",
+        "w": "berjamur",
+        "r": "jamur",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "🍽️ 食・料理",
+        "m": "カビが生えた、カビだらけになった（roti berjamur＝カビの生えたパン、dinding lembap dan berjamur）",
+        "ex": "Roti tawar yang disimpan terlalu lama di tempat lembap akan cepat berjamur dan tidak layak lagi untuk dikonsumsi.",
+        "tr": "湿気の多い場所に長く置きすぎた食パンはすぐにカビが生え、もう食べられなくなる。",
+        "note": "■ jamur の2つの派生動詞の対比（面白い！）：\n・berjamur（状態）：パンや壁に「カビが生える」\n・menjamur（比喩）：カフェや店舗が「雨後の筍（キノコ）のように急増する・乱立する」！"
+      },
+      {
+        "p": "v",
+        "w": "berbusa",
+        "r": "busa",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "🏠 日常・生活・移動",
+        "m": "泡立つ、泡が出る（石鹸・ビール・波・口から泡を吹く mulut berbusa 等）",
+        "ex": "Kocok putih telur menggunakan mikser dengan kecepatan tinggi hingga mengembang dan berbusa lembut sebelum dicampur tepung.",
+        "tr": "小麦粉と混ぜる前に、卵白が膨らんで柔らかな泡になるまで高速ミキサーで泡立ててください。",
+        "note": "■ 関連語：\n・busa（①泡 ②スポンジ・ウレタンフォーム：kasur busa＝フォームマットレス）／ 慣用句：mulut berbusa（口から泡を飛ばすほど必死に・何度も喋り倒す）"
+      },
+      {
+        "p": "v",
+        "w": "bercahaya",
+        "r": "cahaya",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "🌿 自然・天気・動植物",
+        "m": "①光り輝く、光を放つ ②（顔や瞳が喜び・健康で）生き生きと輝いている（wajah yang bercahaya）",
+        "ex": "Wajahnya tampak begitu bercahaya penuh kebahagiaan saat menerima kabar bahwa ia lulus ujian dengan nilai terbaik.",
+        "tr": "最高成績で試験に合格したという知らせを受けたとき、彼の顔は喜びに満ちてとても生き生きと輝いて見えた。",
+        "note": "■ 関連語：cahaya（光、輝き：kecepatan cahaya＝光速）／ pencahayaan（照明、ライティング）／ 類義語：bersinar（輝く）"
+      },
+      {
+        "p": "v",
+        "w": "bersinar",
+        "r": "sinar",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "🌿 自然・天気・動植物",
+        "m": "①（太陽・星・光が）輝く、燦然と照る ②（選手・俳優・才能が舞台で）ひときわ輝く、大活躍する",
+        "ex": "Matahari pagi bersinar cerah menyinari lapangan sehingga upacara pembukaan pekan olahraga berlangsung sangat meriah.",
+        "tr": "朝の太陽がグラウンドを明るく照り輝き、スポーツ大会の開会式はとても華やかに行われた。",
+        "note": "■ 関連語ファミリー：\n・sinar（光線：sinar matahari＝太陽光、sinar ultraviolet＝紫外線、sinar-X＝X線）／ menyinari（照らす）／ penyinaran（照射、放射線治療）"
+      },
+      {
+        "p": "v",
+        "w": "berbunga",
+        "r": "bunga",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "💼 仕事・経済・買い物",
+        "m": "①（植物に）花が咲く ②（金融：ローンや預金に）利息・金利がつく（kredit berbunga rendah＝低金利融資） ③（畳語 berbunga-bunga＝心がウキウキと花咲くように嬉しい）",
+        "ex": "Bank pemerintah menyalurkan kredit usaha rakyat berbunga rendah guna membantu pelaku usaha mikro memperluas produksi.",
+        "tr": "国営銀行は零細事業者が生産を拡大するのを支援するため、低金利の国民事業融資（KUR）を供給している。",
+        "note": "■ 経済＆日常の3つの顔：\n・①花が咲く（pohon mangga mulai berbunga）、②金利がつく（pinjaman berbunga rendah / tinggi）、③hati berbunga-bunga（恋や喜びで心がウキウキ舞い上がる）！"
+      }
+    ];
+
+    const idxListByWord = new Map();
+    for (let i = 0; i < d.vocab.length; i++) {
+      const it = d.vocab[i];
+      if (!it || !it.w) continue;
+      const key = String(it.w).trim().toLowerCase();
+      if (!idxListByWord.has(key)) idxListByWord.set(key, []);
+      idxListByWord.get(key).push(i);
+    }
+
+    const newlyDictOnlyKeys = new Set();
+
+    for (let i = 0; i < NEW_ITEMS_C1.length; i++) {
+      const item = NEW_ITEMS_C1[i];
+      const key = String(item.w).trim().toLowerCase();
+
+      if (item.dictOnly) {
+        item.dictOnly = true;
+        item.tier = 3;
+        dictOnlySet.add(key);
+        newlyDictOnlyKeys.add(key);
+      } else {
+        delete item.dictOnly;
+        item.tier = 1;
+        dictOnlySet.delete(key);
+      }
+      if (item.topicCat) {
+        catMap.set(key, item.topicCat);
+      }
+
+      if (idxListByWord.has(key)) {
+        const positions = idxListByWord.get(key);
+        for (let p = 0; p < positions.length; p++) {
+          const pos = positions[p];
+          Object.assign(d.vocab[pos], item);
+          if (item.tier === 1) {
+            delete d.vocab[pos].dictOnly;
+          }
+        }
+        const latestObj = d.vocab[positions[positions.length - 1]];
+        vMap.set(key, latestObj);
+        persistentAdded.set(key, latestObj);
+      } else {
+        d.vocab.push(item);
+        idxListByWord.set(key, [d.vocab.length - 1]);
+        vMap.set(key, item);
+        persistentAdded.set(key, item);
+      }
+    }
+
+    window.__wiDataRevision = (window.__wiDataRevision || 0) + 1;
+
+    ["wi_wrongs_v2", "wi_stars_v2", "wi_master_stars_v5"].forEach(function(storageKey) {
+      try {
+        const raw = localStorage.getItem(storageKey);
+        if (!raw) return;
+        const list = JSON.parse(raw);
+        if (!Array.isArray(list)) return;
+        const cleaned = list.filter(function(it) {
+          if (!it || typeof it !== "object") return false;
+          const qid = String(it.id || "");
+          const m = qid.match(/^(?:voc|voc_ja2id|ctx::voc|abbr_ja|abbr_full)::(.+)$/i);
+          const w = (m ? m[1] : (it.w || it.ttsWord || "")).trim().toLowerCase();
+          return !newlyDictOnlyKeys.has(w);
+        });
+        if (cleaned.length !== list.length) {
+          localStorage.setItem(storageKey, JSON.stringify(cleaned));
+        }
+      } catch (err) {}
+    });
+  } catch (e) {
+    console.error("WhatsIndo C1 pack error:", e);
+  }
+})();
+/* =====================================================================
+   WhatsIndo Cランク時間・数量・比較・antar-系 第4弾（後編・27語）追加パック
+   - 内容：時間・期間・数量概数・se-比較・antar-系の27語
+           （これにてS/A/B/C全4弾・計251語の総仕上げコンプリート！）
+   - 出題対象（8語・tier: 1）：sebesar, bertahun-tahun, berbulan-bulan,
+       miliaran, belasan, senasib, antarnegara, antargenerasi
+   - 辞書専用（19語・dictOnly: true, tier: 3）：berhari-hari, berjam-jam,
+       seminggu, sebulan, semalam, setinggi, seluas, seberat, secepat,
+       sedalam, triliunan, sekeluarga, sekelas, sekantor, seumuran,
+       antarwarga, antarkota, antardesa, antarwilayah
+   - 記号ゼロ・文字バグゼロ・try-catch完全保護
+   ===================================================================== */
+(function() {
+  try {
+    const d = window.WHATSINDO_EXTERNAL_DATA;
+    if (!d || !Array.isArray(d.vocab)) return;
+
+    const dictOnlySet     = window.__wiDictOnlySet || (window.__wiDictOnlySet = new Set());
+    const persistentAdded = window.__wiPersistentAddedVocab || (window.__wiPersistentAddedVocab = new Map());
+    const vMap            = window.__wiMasterVocabMap || (window.__wiMasterVocabMap = new Map());
+    const catMap          = window.__WI_V5_VCAT || (window.__WI_V5_VCAT = new Map());
+
+    const NEW_ITEMS_C2 = [
+      // ==================== 出題対象（8語・tier: 1） ====================
+      {
+        "p": "other",
+        "w": "sebesar",
+        "r": "besar",
+        "tier": 1,
+        "topicCat": "💼 仕事・経済・買い物",
+        "m": "①（金額・割合・規模が）〜ほどの、〜にのぼる（sebesar dua puluh persen＝20%の、sebesar lima juta rupiah＝500万ルピア相当の） ②〜と同じ大きさの",
+        "ex": "Pemerintah mengalokasikan dana bantuan sebesar dua triliun rupiah untuk mempercepat pemulihan infrastruktur pascabencana.",
+        "tr": "政府は災害後のインフラ復興を加速させるため、2兆ルピアにのぼる（相当の）支援資金を割り当てた。",
+        "note": "■ 経済・統計ニュースの超頻出前置き語：\n・se- + besar（大きい）。金額・割引率・成長率・罰金額の直前に置いて『sebesar + 数値』の形で毎日登場する！\n■ よく使うコロケーション：\n・potongan harga sebesar 20%（20%の割引）／ denda sebesar satu juta rupiah（100万ルピアの罰金）\n■ 関連語（se- + 形容詞シリーズ）：\n・setinggi（〜の高さの）／ seluas（〜の広さの）／ seberat（〜の重さの）／ sedalam（〜の深さの）"
+      },
+      {
+        "p": "other",
+        "w": "bertahun-tahun",
+        "r": "tahun",
+        "tier": 1,
+        "topicCat": "🏠 日常・生活・移動",
+        "m": "何年もの間、長年にわたって、数年越しに（＝selama beberapa tahun）",
+        "ex": "Para peneliti membutuhkan waktu bertahun-tahun untuk mengumpulkan data lapangan sebelum menerbitkan kamus bahasa daerah tersebut.",
+        "tr": "研究者たちはその地方語辞典を刊行する前に、現場データを収集するため何年もの歳月を要した。",
+        "note": "■ ber- + 時間単位の畳語（長期間の強調4点セット）：\n・bertahun-tahun（何年も）／ berbulan-bulan（何ヶ月も）／ berhari-hari（何日も）／ berjam-jam（何時間も）\n■ 関連語：\n・tahun（年）／ setahun（1年間）／ tahunan（毎年の、年次の）／ menahun（慢性的な、長年の）"
+      },
+      {
+        "p": "other",
+        "w": "berbulan-bulan",
+        "r": "bulan",
+        "tier": 1,
+        "topicCat": "🏠 日常・生活・移動",
+        "m": "何ヶ月もの間、数ヶ月にわたって",
+        "ex": "Akibat kemarau panjang yang berlangsung berbulan-bulan, debit air di sejumlah waduk utama menyusut drastis.",
+        "tr": "何ヶ月にもわたって続いた長い乾季の結果、複数の主要貯水池の水量が激減した。",
+        "note": "■ 関連語ファミリー：\n・bulan（月）／ sebulan（1ヶ月）／ bulanan（毎月の、月例の）／ bertahun-tahun（何年も）／ berhari-hari（何日も）"
+      },
+      {
+        "p": "n",
+        "w": "miliaran",
+        "r": "miliar",
+        "tier": 1,
+        "topicCat": "💼 仕事・経済・買い物",
+        "m": "何十億もの、数十億の（miliaran rupiah＝数十億ルピア規模の）",
+        "ex": "Kerugian negara akibat kasus penyelewengan dana proyek infrastruktur tersebut diperkirakan mencapai miliaran rupiah.",
+        "tr": "そのインフラ事業資金の横領事件による国の損失は、数十億ルピアにのぼると推定されている。",
+        "note": "■ 概数名詞（単位＋ -an）の階段まとめ：\n・belasan（十数〜：11〜19）／ puluhan（何十もの）／ ratusan（何百もの）／ ribuan（何千もの）／ jutaan（何百万もの）／ miliaran（何十億もの）／ triliunan（何兆もの）\n■ 関連語：miliar（10億）／ miliarder（億万長者・ビリオネア）"
+      },
+      {
+        "p": "n",
+        "w": "belasan",
+        "r": "belas",
+        "tier": 1,
+        "topicCat": "🏠 日常・生活・移動",
+        "m": "十数〜、10代前半〜後半の数量（11〜19くらいの概数：belasan orang＝十数人、belasan tahun＝十数年）",
+        "ex": "Banjir bandang yang menerjang desa di lereng gunung itu menghanyutkan belasan rumah warga dan merusak dua jembatan.",
+        "tr": "山の麓の村を襲った鉄砲水は、十数棟の住民家屋を押し流し2つの橋を損壊させた。",
+        "note": "■ 語構成：\n・11〜19を作る語 belas（sebelas, dua belas...）+ -an。ニュースで「十数人・十数棟・十数年間（belasan tahun）」を伝える必須概数語！\n■ 関連語：puluhan（何十もの）／ ratusan（何百もの）／ ribuan（何千もの）"
+      },
+      {
+        "p": "a",
+        "w": "senasib",
+        "r": "nasib",
+        "tier": 1,
+        "topicCat": "🏥 健康・身体・感情",
+        "m": "同じ境遇の、運命を共にする（定番句：senasib sepenanggungan＝苦楽・運命を共にする同胞意識）",
+        "ex": "Rasa senasib sepenanggungan menjadi perekat kuat yang menyatukan berbagai suku bangsa di Nusantara dalam perjuangan kemerdekaan.",
+        "tr": "運命と苦難を共にする連帯意識は、独立闘争においてヌサンタラの様々な民族を一つに結びつける強い絆となった。",
+        "note": "■ インドネシア歴史・社会論説の超有名フレーズ：\n・se-（同じ）＋ nasib（運命）。特に『senasib sepenanggungan（同じ運命・同じ苦難を背負う仲間意識）』は建国史や社会科の教科書に必ず登場する！\n■ 関連語：nasib（運命、境遇）／ bernasib（〜な運命にある）"
+      },
+      {
+        "p": "a",
+        "w": "antarnegara",
+        "r": "negara",
+        "tier": 1,
+        "topicCat": "⚖️ 政治・法律・社会",
+        "m": "国家間の、国際的な（kerja sama antarnegara＝国家間協力、perdagangan antarnegara＝国際貿易）",
+        "ex": "Kerja sama antarnegara sangat diperlukan untuk menanggulangi kejahatan siber dan perdagangan manusia lintas batas.",
+        "tr": "国境を越えるサイバー犯罪や人身売買に対処するためには、国家間の協力が不可欠だ。",
+        "note": "■ 綴りルール（EYD標準正書法）：\n・接頭辞 antar-（〜間の）は後ろの語とスペースやハイフンを入れず1語で書く（antarnegara, antarkota, antarwarga）。ただし固有名詞の前だけはハイフンを入れる（antar-ASEAN）。\n■ 関連語：negara（国家）／ kenegaraan（国家の、国事の）／ negarawan（政治家・ステーツマン）"
+      },
+      {
+        "p": "a",
+        "w": "antargenerasi",
+        "r": "generasi",
+        "tier": 1,
+        "topicCat": "⚖️ 政治・法律・社会",
+        "m": "世代間の、世代を超えた（kesenjangan antargenerasi＝世代間ギャップ、dialog antargenerasi＝世代間対話）",
+        "ex": "Komunikasi yang terbuka di tempat kerja membantu menjembatani perbedaan cara pandang antargenerasi antara pegawai senior dan generasi muda.",
+        "tr": "職場でのオープンなコミュニケーションは、ベテラン社員と若い世代の間の世代間の考え方の違いを橋渡しするのに役立つ。",
+        "note": "■ 現代社会ニュースの頻出語：\n・kesenjangan / jurang antargenerasi（世代間ギャップ）／ kolaborasi antargenerasi（世代間協働）／ transfer ilmu antargenerasi（世代間の知識継承）。"
+      },
+
+      // ==================== 辞書専用（19語・dictOnly: true, tier: 3） ====================
+      {
+        "p": "other",
+        "w": "berhari-hari",
+        "r": "hari",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "🏠 日常・生活・移動",
+        "m": "何日もの間、連日にわたって、幾日も",
+        "ex": "Hujan lebat yang turun berhari-hari tanpa henti membuat beberapa sungai besar di kawasan hilir mulai meluap.",
+        "tr": "何日も止むことなく降り続いた豪雨のため、下流域の複数の大きな川が氾濫し始めた。",
+        "note": "■ 関連語ファミリー：\n・hari（日）／ sehari（1日）／ harian（毎日の、日刊の）／ berjam-jam（何時間も）／ berbulan-bulan（何ヶ月も）"
+      },
+      {
+        "p": "other",
+        "w": "berjam-jam",
+        "r": "jam",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "🏠 日常・生活・移動",
+        "m": "何時間もの間、長時間にわたって",
+        "ex": "Para penggemar rela mengantre berjam-jam di bawah terik matahari demi mendapatkan tiket pertandingan final secara langsung.",
+        "tr": "ファンたちは決勝戦のチケットを直接手に入れるため、炎天下で何時間も喜んで列に並んだ。",
+        "note": "■ 関連語ファミリー：\n・jam（時間、時計）／ sejam（1時間）／ jam sibuk（ラッシュアワー）／ jam karet（ゴムの時間＝時間にルーズなこと）"
+      },
+      {
+        "p": "n",
+        "w": "seminggu",
+        "r": "minggu",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "🏠 日常・生活・移動",
+        "m": "1週間（＝satu minggu / sepekan。seminggu sekali＝週に1回、seminggu yang lalu＝1週間前）",
+        "ex": "Untuk menjaga kebugaran tubuh, kita dianjurkan berolahraga secara teratur minimal tiga kali dalam seminggu.",
+        "tr": "身体の健康を保つため、私たちは1週間に最低3回は定期的に運動することが勧められている。",
+        "note": "■ 使い分け：\n・日常では seminggu、報道や書き言葉では sepekan（1週間）も非常に好まれる。"
+      },
+      {
+        "p": "n",
+        "w": "sebulan",
+        "r": "bulan",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "🏠 日常・生活・移動",
+        "m": "1ヶ月、ひと月（＝satu bulan。sebulan penuh＝丸1ヶ月間）",
+        "ex": "Pameran lukisan tradisional tersebut dibuka untuk umum selama sebulan penuh di gedung galeri nasional.",
+        "tr": "その伝統絵画展は国立ギャラリーで丸1ヶ月間一般公開されている。",
+        "note": "■ 関連語：bulan（月）／ bulanan（毎月の）／ berbulan-bulan（何ヶ月も）／ setahun（1年間）"
+      },
+      {
+        "p": "n",
+        "w": "semalam",
+        "r": "malam",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "🏠 日常・生活・移動",
+        "m": "①昨夜、ゆうべ（＝tadi malam） ②一晩、ひと晩（menginap semalam＝1泊する、semalam suntuk＝一晩中）",
+        "ex": "Ratusan kios pedagang di pasar tradisional itu hangus terbakar dalam peristiwa kebakaran besar semalam.",
+        "tr": "その伝統市場の数百の店舗が、昨夜の大規模火災で全焼した。",
+        "note": "■ 2つの意味に注意：\n・文脈で「昨夜（＝tadi malam、口語 semalem）」か「1晩（1泊：menginap semalam）」かを判断する。なお「一晩中」は semalaman / semalam suntuk。"
+      },
+      {
+        "p": "other",
+        "w": "setinggi",
+        "r": "tinggi",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "🏠 日常・生活・移動",
+        "m": "①〜の高さの（banjir setinggi satu meter＝深さ1メートルの洪水、gelombang setinggi empat meter＝高さ4メートルの波） ②〜と同じ高さの",
+        "ex": "Banjir setinggi hampir satu meter merendam ratusan rumah warga di kawasan dataran rendah sejak dini hari.",
+        "tr": "約1メートルの高さ（深さ）の洪水が、未明から低地エリアの数百軒の住民家屋を水没させた。",
+        "note": "■ 気象・災害ニュース超頻出：\n・banjir setinggi ~ cm/meter（〜センチ／メートルの浸水）、gelombang setinggi ~ meter（〜メートルの高波）、setinggi-tingginya（最大限に高く）。"
+      },
+      {
+        "p": "other",
+        "w": "seluas",
+        "r": "luas",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "🌿 自然・天気・動植物",
+        "m": "①〜の広さ・面積の（lahan seluas sepuluh hektare＝面積10ヘクタールの土地） ②〜と同じくらい広い",
+        "ex": "Pemerintah daerah menyiapkan lahan seluas lima puluh hektare untuk pembangunan kawasan hutan kota dan ruang terbuka hijau.",
+        "tr": "地方政府は、都市林および緑地空間の整備のために50ヘクタールの広さの用地を確保した。",
+        "note": "■ よく使うコロケーション：\n・lahan / hutan / wilayah seluas ~ hektare / kilometer persegi（面積〜ヘクタール／平方キロメートルの土地・森林・地域）、seluas-luasnya（できる限り広く）。"
+      },
+      {
+        "p": "other",
+        "w": "seberat",
+        "r": "berat",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "💼 仕事・経済・買い物",
+        "m": "①〜の重さの（paket seberat lima kilogram＝重さ5キロの荷物） ②〜と同じくらい重い・厳しい（hukuman seberat-beratnya＝最大限に重い処罰）",
+        "ex": "Petugas bea cukai berhasil menggagalkan penyelundupan barang terlarang seberat dua puluh kilogram di terminal kargo bandara.",
+        "tr": "税関職員は空港の貨物ターミナルで、重さ20キログラムにのぼる禁制品の密輸を阻止することに成功した。",
+        "note": "■ よく使う表現：\n・seberat ~ kilogram / ton（重さ〜キロ／トンの）／ seberat-beratnya（最大限に重く：sanksi seberat-beratnya＝厳罰）。"
+      },
+      {
+        "p": "other",
+        "w": "secepat",
+        "r": "cepat",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "🏠 日常・生活・移動",
+        "m": "〜と同じ速さで、〜ほど速い（定番句：secepat mungkin / secepatnya＝できる限り早く、大至急）",
+        "ex": "Kereta cepat tersebut mampu melaju secepat tiga ratus lima puluh kilometer per jam sehingga memangkas waktu tempuh antarwilayah.",
+        "tr": "その高速鉄道は時速350キロの速さで走行できるため、地域間の所要時間を大幅に短縮している。",
+        "note": "■ 実用表現：\n・secepat mungkin / secepatnya / secepat-cepatnya（可及的速やかに、できるだけ早く＝ASAP）／ secepat kilat（電光石火の速さで）。"
+      },
+      {
+        "p": "other",
+        "w": "sedalam",
+        "r": "dalam",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "🌿 自然・天気・動植物",
+        "m": "①〜の深さの（sumur / danau / pusat gempa sedalam ~ meter/kilometer） ②〜ほど深い（sedalam-dalamnya＝心の底から深く）",
+        "ex": "BMKG melaporkan bahwa pusat gempa bumi tersebut berada di laut sedalam sepuluh kilometer di sebelah selatan pulau.",
+        "tr": "気象庁は、その地震の震源が島の南方の深さ10キロメートルの海底にあると発表した。",
+        "note": "■ 地震＆感謝・謝罪の2大定番：\n・地震報道：kedalaman / sedalam ~ km（震源の深さ〜キロ）\n・丁寧表現：terima kasih / permohonan maaf sedalam-dalamnya（心の底からの感謝・深いお詫び）。"
+      },
+      {
+        "p": "n",
+        "w": "triliunan",
+        "r": "triliun",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "💼 仕事・経済・買い物",
+        "m": "何兆もの、数兆の（triliunan rupiah＝数兆ルピア規模の）",
+        "ex": "Proyek pembangunan jaringan kereta api dan pelabuhan baru itu membutuhkan nilai investasi hingga triliunan rupiah.",
+        "tr": "その新しい鉄道網と港湾の建設プロジェクトは、数兆ルピアにのぼる投資額を必要としている。",
+        "note": "■ インドネシア経済の桁感：\n・1ドル≒約15,000〜16,000ルピア（1円≒約100ルピア）のため、インドネシアの国家予算（APBN）や大型インフラ投資・大型汚職事件では『triliunan rupiah（数兆ルピア＝数百億円〜数千億円規模）』が日常的に飛び交う！"
+      },
+      {
+        "p": "n",
+        "w": "sekeluarga",
+        "r": "keluarga",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "🏠 日常・生活・移動",
+        "m": "家族全員で、一家そろって（kami sekeluarga＝私たち家族一同）",
+        "ex": "Kami sekeluarga mengucapkan selamat hari raya Idulfitri, mohon maaf lahir dan batin.",
+        "tr": "私たち家族一同、レバランのお祝いを申し上げます。心身ともにこれまでの過ちをお許しください。",
+        "note": "■ インドネシア挨拶の定番：\n・kami sekeluarga（私ども家族一同）／ berlibur sekeluarga（家族全員で旅行する）。"
+      },
+      {
+        "p": "n",
+        "w": "sekelas",
+        "r": "kelas",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "🎓 教育・学術・IT",
+        "m": "①同じクラスの、同級生の（teman sekelas＝クラスメイト） ②〜と同等クラス・同格の（pemain sekelas juara dunia＝世界王者クラスの選手）",
+        "ex": "Meskipun sudah lulus lima tahun lalu, saya masih sering berkumpul dan bertukar kabar dengan teman-teman sekelas semasa kuliah.",
+        "tr": "卒業してもう5年経つが、私は今でも大学時代のクラスメイトたちとよく集まって近況を報告し合っている。",
+        "note": "■ 2つの意味：\n・①teman sekelas（クラスメイト）、②perusahaan sekelas ~（〜級の大企業・〜と同格の）。"
+      },
+      {
+        "p": "n",
+        "w": "sekantor",
+        "r": "kantor",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "💼 仕事・経済・買い物",
+        "m": "同じ職場の、同じ会社に勤める（rekan / teman sekantor＝職場の同僚）",
+        "ex": "Pada akhir pekan, beberapa rekan sekantor mengajak saya bermain bulu tangkis bersama di gedung olahraga dekat stasiun.",
+        "tr": "週末に、同じ職場の同僚何人かが駅の近くの体育館で一緒にバドミントンをしようと誘ってくれた。",
+        "note": "■ se-（同じ〜）の人間関係セット：\n・sekeluarga（家族全員）／ sekelas（同クラス）／ sekantor（同職場）／ sekampung（同郷）／ seumuran（同い年）／ senasib（同じ境遇）。"
+      },
+      {
+        "p": "a",
+        "w": "seumuran",
+        "r": "umur",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "🏠 日常・生活・移動",
+        "m": "同い年の、同年代の、同じ年頃の（＝sebaya / seumur）",
+        "ex": "Karena usia mereka seumuran dan memiliki hobi yang sama, keduanya langsung cepat akrab sejak pertemuan pertama.",
+        "tr": "2人は同い年で同じ趣味を持っているため、初対面のときからすぐに打ち解けた。",
+        "note": "■ 類義語：\n・seumuran（日常会話で最頻出：同い年・同年代）／ sebaya（やや改まった語：teman sebaya＝同世代の仲間）／ seumur hidup（一生涯）。"
+      },
+      {
+        "p": "a",
+        "w": "antarwarga",
+        "r": "warga",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "⚖️ 政治・法律・社会",
+        "m": "住民間の、市民同士の（kerukunan antarwarga＝住民間の和、konflik antarwarga＝住民間の衝突）",
+        "ex": "Kegiatan kerja bakti setiap bulan di lingkungan perumahan sangat efektif mempererat silaturahmi dan kerukunan antarwarga.",
+        "tr": "住宅街での毎月の奉仕清掃活動は、住民同士の絆と和を深めるのに非常に効果的だ。",
+        "note": "■ antar- 接頭辞シリーズ：\n・antarwarga（住民間）／ antarkota（都市間）／ antardesa（村間）／ antarwilayah（地域間）／ antarnegara（国家間）／ antargenerasi（世代間）。すべてスペースなしの1語で綴る！"
+      },
+      {
+        "p": "a",
+        "w": "antarkota",
+        "r": "kota",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "🏠 日常・生活・移動",
+        "m": "都市間の（bus antarkota＝長距離・都市間バス、kereta api antarkota＝都市間急行列車）",
+        "ex": "Menjelang libur akhir tahun, terminal bus antarkota mulai dipadati calon penumpang yang hendak pulang ke daerah asal.",
+        "tr": "年末年始の休暇を前に、都市間バスターミナルは故郷へ帰省しようとする乗客たちで混雑し始めている。",
+        "note": "■ 交通略語メモ：\n・インドネシアの長距離バスはよく『AKAP（Antarkota Antarprovinsi＝州をまたぐ都市間バス）』、『AKDP（Antarkota Dalam Provinsi＝州内の都市間バス）』と略される！"
+      },
+      {
+        "p": "a",
+        "w": "antardesa",
+        "r": "desa",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "🏠 日常・生活・移動",
+        "m": "村間の、集落同士を結ぶ（jalan penghubung antardesa＝村同士を結ぶ連絡道路）",
+        "ex": "Pembangunan jembatan penghubung antardesa sangat membantu para petani mengangkut hasil panen ke pasar kecamatan lebih cepat.",
+        "tr": "村同士を結ぶ連絡橋の建設は、農家たちが収穫物を郡の市場へより速く運ぶのを大いに助けている。",
+        "note": "■ 関連語：desa（村）／ pedesaan / perdesaan（農村部）／ dana desa（村落交付金）。"
+      },
+      {
+        "p": "a",
+        "w": "antarwilayah",
+        "r": "wilayah",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "⚖️ 政治・法律・社会",
+        "m": "地域間の（kesenjangan antarwilayah＝地域間格差、konektivitas antarwilayah＝地域間の連結性）",
+        "ex": "Pembangunan pelabuhan dan jalan tol di luar Pulau Jawa bertujuan meningkatkan konektivitas serta memperkecil kesenjangan antarwilayah.",
+        "tr": "ジャワ島外での港湾と高速道路の建設は、地域間の連結性を高めるとともに地域間格差を縮小することを目的としている。",
+        "note": "■ 経済・地理論説の定番語：\n・kesenjangan antarwilayah（地域間格差）／ pemerataan pembangunan antarwilayah（地域間の均等開発）。"
+      }
+    ];
+
+    const idxListByWord = new Map();
+    for (let i = 0; i < d.vocab.length; i++) {
+      const it = d.vocab[i];
+      if (!it || !it.w) continue;
+      const key = String(it.w).trim().toLowerCase();
+      if (!idxListByWord.has(key)) idxListByWord.set(key, []);
+      idxListByWord.get(key).push(i);
+    }
+
+    const newlyDictOnlyKeys = new Set();
+
+    for (let i = 0; i < NEW_ITEMS_C2.length; i++) {
+      const item = NEW_ITEMS_C2[i];
+      const key = String(item.w).trim().toLowerCase();
+
+      if (item.dictOnly) {
+        item.dictOnly = true;
+        item.tier = 3;
+        dictOnlySet.add(key);
+        newlyDictOnlyKeys.add(key);
+      } else {
+        delete item.dictOnly;
+        item.tier = 1;
+        dictOnlySet.delete(key);
+      }
+      if (item.topicCat) {
+        catMap.set(key, item.topicCat);
+      }
+
+      if (idxListByWord.has(key)) {
+        const positions = idxListByWord.get(key);
+        for (let p = 0; p < positions.length; p++) {
+          const pos = positions[p];
+          Object.assign(d.vocab[pos], item);
+          if (item.tier === 1) {
+            delete d.vocab[pos].dictOnly;
+          }
+        }
+        const latestObj = d.vocab[positions[positions.length - 1]];
+        vMap.set(key, latestObj);
+        persistentAdded.set(key, latestObj);
+      } else {
+        d.vocab.push(item);
+        idxListByWord.set(key, [d.vocab.length - 1]);
+        vMap.set(key, item);
+        persistentAdded.set(key, item);
+      }
+    }
+
+    window.__wiDataRevision = (window.__wiDataRevision || 0) + 1;
+
+    ["wi_wrongs_v2", "wi_stars_v2", "wi_master_stars_v5"].forEach(function(storageKey) {
+      try {
+        const raw = localStorage.getItem(storageKey);
+        if (!raw) return;
+        const list = JSON.parse(raw);
+        if (!Array.isArray(list)) return;
+        const cleaned = list.filter(function(it) {
+          if (!it || typeof it !== "object") return false;
+          const qid = String(it.id || "");
+          const m = qid.match(/^(?:voc|voc_ja2id|ctx::voc|abbr_ja|abbr_full)::(.+)$/i);
+          const w = (m ? m[1] : (it.w || it.ttsWord || "")).trim().toLowerCase();
+          return !newlyDictOnlyKeys.has(w);
+        });
+        if (cleaned.length !== list.length) {
+          localStorage.setItem(storageKey, JSON.stringify(cleaned));
+        }
+      } catch (err) {}
+    });
+  } catch (e) {
+    console.error("WhatsIndo C2 pack error:", e);
+  }
+})();
+/* =====================================================================
+   WhatsIndo 上級動詞(meN- / memper-) 第5弾（全44語）追加パック
+   - 内容：Kompas社説・B〜A級読解の上級動詞44語（うち超頻出7語のみ出題、
+           残り37語はクイズ負荷を増やさない辞書専用 dictOnly: true）
+   - 出題対象（7語・tier: 1）：menyasar, menyalahi, menyiratkan,
+       memperdebatkan, mempermainkan, mempermalukan, menegosiasikan
+   - 辞書専用（37語・dictOnly: true, tier: 3）：menggandrungi,
+       menginjak-injak, menjamah, menjelma, menukas, menukik, meramu,
+       merangsek, meregang, merembes, meresapi, meretakkan, merisaukan,
+       meruyak, memperbudak, mempersengketakan, memperkarakan,
+       memperjualbelikan, memperolok, memperkukuh, meratifikasi,
+       merepresentasikan, mengomersialkan, melegitimasi, memodifikasi,
+       memonopoli, menetralisasi, mengoptimalisasi, meregulasi,
+       merekonsiliasi, merekonstruksi, merelokasi, merestrukturisasi,
+       menyinkronkan, menstandarkan, menyubstitusi, memvisualisasikan
+   - KBBI標準鼻音化表記採用（mengomersialkan / menyinkronkan / menyubstitusi / memperkukuh）
+   - 記号ゼロ・文字バグゼロ・try-catch完全保護
+   ===================================================================== */
+(function() {
+  try {
+    const d = window.WHATSINDO_EXTERNAL_DATA;
+    if (!d || !Array.isArray(d.vocab)) return;
+
+    const dictOnlySet     = window.__wiDictOnlySet || (window.__wiDictOnlySet = new Set());
+    const persistentAdded = window.__wiPersistentAddedVocab || (window.__wiPersistentAddedVocab = new Map());
+    const vMap            = window.__wiMasterVocabMap || (window.__wiMasterVocabMap = new Map());
+    const catMap          = window.__WI_V5_VCAT || (window.__WI_V5_VCAT = new Map());
+
+    const NEW_ITEMS_ADV_V44 = [
+      // ==================== 出題対象（7語・tier: 1） ====================
+      {
+        "p": "v",
+        "w": "menyasar",
+        "r": "sasar",
+        "tier": 1,
+        "topicCat": "💼 仕事・経済・買い物",
+        "m": "①（市場・消費者層・政策・攻撃・犯罪などが〜を）ターゲットにする、狙う（＝membidik / menargetkan） ②（本来の意味：自動詞）道に迷う（＝tersasar）",
+        "ex": "Program pelatihan keterampilan digital ini khusus menyasar para lulusan baru dan pelaku usaha mikro di daerah.",
+        "tr": "このデジタルスキル研修プログラムは、特に地方の新卒者や零細事業者をターゲットにしている。",
+        "note": "■ 報道・ビジネス超頻出動詞：\n・meN- + sasar（的・目標：s が鼻音化して ny）。現代のニュースでは「補助金や新商品が特定の層をターゲットにする」という意味でほぼ毎日使われる。\n■ よく使うコロケーション：\n・menyasar segmen anak muda / kelas menengah（若者層・中間層をターゲットにする）\n・menyasar korban penipuan（詐欺の標的を狙う）\n■ 関連語ファミリー：\n・sasaran（標的、ターゲット：tepat sasaran＝的確に対象へ届く）／ nyasar / tersasar（道に迷う）"
+      },
+      {
+        "p": "v",
+        "w": "menyalahi",
+        "r": "salah",
+        "tier": 1,
+        "topicCat": "⚖️ 政治・法律・社会",
+        "m": "（規則・手順・契約・倫理・慣例などに）反する、違反する、背く（menyalahi aturan / prosedur＝melanggar aturan）",
+        "ex": "Penggunaan dana bantuan sosial di luar ketentuan yang ditetapkan jelas menyalahi prosedur dan dapat dikenai sanksi hukum.",
+        "tr": "定められた規定を外れて社会扶助資金を使用することは明らかに手続きに反しており、法的制裁の対象となり得る。",
+        "note": "■ menyalahkan vs menyalahi の決定的違い：\n・menyalahkan（-kan）：人や状況の「せいにする・非難する」（例：menyalahkan orang lain）\n・menyalahi（-i）：規則・手順・約束・道徳に「反する・背く」（例：menyalahi aturan / janji / kodrat）\n■ 関連語ファミリー：\n・salah（誤った）／ kesalahan（過ち）／ menyalahkan（責める）／ menyalahgunakan（悪用・乱用する）"
+      },
+      {
+        "p": "v",
+        "w": "menyiratkan",
+        "r": "sirat",
+        "tier": 1,
+        "topicCat": "🎓 教育・学術・IT",
+        "m": "（言葉・文章・表情・データなどが直接述べずに〜を）暗に示す、ほのめかす、示唆する（＝mengisyaratkan / mengandung makna tersirat）",
+        "ex": "Nada bicara yang hati-hati dalam pernyataan resmi tersebut menyiratkan adanya perbedaan pandangan di dalam koalisi.",
+        "tr": "その公式声明における慎重な口調は、連立内部に見解の相違があることを暗に示している。",
+        "note": "■ 読解・論説文の超重要ペア：\n・tersirat（暗黙の・行間に込められた ⇔ tersurat＝明文化された・はっきり書かれた）\n・menyiratkan（暗に示す・ほのめかす）\n■ 関連語＆類義語：\n・tersirat（暗に示された）／ 類義語：mengisyaratkan（示唆する、合図する）"
+      },
+      {
+        "p": "v",
+        "w": "memperdebatkan",
+        "r": "debat",
+        "tier": 1,
+        "topicCat": "⚖️ 政治・法律・社会",
+        "m": "（ある議題・方針・条文などをめぐって）激しく論争する、議論の的にする（他動詞）",
+        "ex": "Para anggota parlemen masih terus memperdebatkan pasal mengenai besaran tarif pajak baru dalam rapat komisi.",
+        "tr": "国会議員たちは委員会会議で、新税率の規模に関する条文をめぐって依然として激しく論争し続けている。",
+        "note": "■ debat ファミリーの構文整理：\n・berdebat（自動詞：討論する、言い争う）\n・memperdebatkan + 議題（他動詞：特定のテーマを論争する）\n・perdebatan（名詞：論争、激論）"
+      },
+      {
+        "p": "v",
+        "w": "mempermainkan",
+        "r": "main",
+        "tier": 1,
+        "topicCat": "🏥 健康・身体・感情",
+        "m": "（人の気持ち・法律・価格・信頼などを）弄ぶ、からかう、いい加減に扱う、おもちゃにする",
+        "ex": "Jangan pernah mempermainkan perasaan orang lain yang telah menaruh kepercayaan penuh kepadamu.",
+        "tr": "君に全幅の信頼を寄せてくれた相手の気持ちを決して弄んではいけない。",
+        "note": "■ memainkan vs mempermainkan の決定的な違い：\n・memainkan：（楽器・役・ゲームを）演奏する・演じる・プレーする（ポジティブ／中立）\n・mempermainkan：（人の心・法律・価格を）弄ぶ・馬鹿にする・不正に操作する（ネガティブ！）\n■ よく使うコロケーション：\n・mempermainkan perasaan / hati（気持ちを弄ぶ）／ mempermainkan hukum / harga（法を愚弄する／価格を吊り上げて弄ぶ）"
+      },
+      {
+        "p": "v",
+        "w": "mempermalukan",
+        "r": "malu",
+        "tier": 1,
+        "topicCat": "🏥 健康・身体・感情",
+        "m": "（他人や家族・自分自身に公の場で）恥をかかせる、面目をつぶす、赤っ恥をかかせる",
+        "ex": "Menegur bawahan dengan suara keras di depan banyak tamu hanya akan mempermalukan dirinya dan merusak suasana kerja.",
+        "tr": "大勢の来客の前で部下を大声で叱責することは、本人に恥をかかせて職場の雰囲気を壊すだけだ。",
+        "note": "■ memalukan vs mempermalukan の決定的違い：\n・memalukan（形容詞的）：恥ずべき、みっともない（tindakan yang memalukan＝恥ずべき行為）\n・mempermalukan + 人（他動詞）：特定の相手に「恥をかかせる・面目を潰す」（スポーツ報道で「敵地でホームチームに完勝して恥をかかせる」にもよく使う！）\n■ 関連語：malu（恥ずかしい）／ pemalu（恥ずかしがり屋）"
+      },
+      {
+        "p": "v",
+        "w": "menegosiasikan",
+        "r": "negosiasi",
+        "tier": 1,
+        "topicCat": "💼 仕事・経済・買い物",
+        "m": "（価格・契約条件・関税・給与・和平案などを）交渉する、協議してまとめる",
+        "ex": "Delegasi perdagangan kedua negara bertemu di Jakarta untuk menegosiasikan penurunan tarif bea masuk produk pertanian.",
+        "tr": "両国の貿易代表団は、農産物の輸入関税引き下げを交渉するためジャカルタで会談した。",
+        "note": "■ 自動詞と他動詞の区別：\n・bernegosiasi（自動詞）：交渉を行う（bernegosiasi dengan ~）\n・menegosiasikan + 対象（他動詞）：特定の条件・契約・価格を交渉する\n■ 関連語ファミリー：\n・negosiasi（交渉）／ negosiator（交渉人）"
+      },
+
+      // ==================== 辞書専用（37語・dictOnly: true, tier: 3） ====================
+      {
+        "p": "v",
+        "w": "menggandrungi",
+        "r": "gandrung",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "🏠 日常・生活・移動",
+        "m": "（音楽・趣味・スポーツ・流行などを）熱狂的に愛する、夢中になる、大ファンである（受動態 digandrungi＝大人気を博している）",
+        "ex": "Banyak anak muda perkotaan kini menggandrungi olahraga lari pagi dan bersepeda sebagai bagian dari gaya hidup sehat.",
+        "tr": "都市部の多くの若者が現在、健康的なライフスタイルの一部として朝のランニングやサイクリングに夢中になっている。",
+        "note": "■ ニュース＆文化記事の定番受動表現：\n・能動 menggandrungi（夢中になる）以上に、受動態『digandrungi oleh anak muda / masyarakat（若者や市民に熱狂的に愛されている・大ブームだ）』が圧倒的によく使われる！"
+      },
+      {
+        "p": "v",
+        "w": "menginjak-injak",
+        "r": "injak",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "⚖️ 政治・法律・社会",
+        "m": "①（草花や地面などを）何度も踏みつける ②（比喩：人権・誇り・法・尊厳などを）踏みにじる、蹂躙する",
+        "ex": "Tindakan diskriminatif tersebut dinilai telah menginjak-injak martabat manusia dan nilai-nilai keadilan yang dijunjung bersama.",
+        "tr": "その差別的行為は、人間の尊厳と皆で重んじる正義の価値観を踏みにじったものと評価されている。",
+        "note": "■ よく使うコロケーション：\n・menginjak-injak harga diri / martabat / hak asasi manusia（プライド・尊厳・基本的人権を踏みにじる）\n■ 関連語：menginjak（踏む／年齢が〜歳に達する：menginjak usia 20 tahun）"
+      },
+      {
+        "p": "v",
+        "w": "menjamah",
+        "r": "jamah",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "🏠 日常・生活・移動",
+        "m": "①（手で）そっと触れる、手をつける ②（比喩：開発・援助・調査などが未開の地や領域に）及ぶ、足を踏み入れる（belum terjamah＝手つかずの）",
+        "ex": "Ia belum sempat menjamah makanan di atas meja sedikit pun karena sejak pagi terus sibuk menerima panggilan darurat.",
+        "tr": "朝からずっと緊急電話の対応に追われていたため、彼はテーブルの上の食事に一口も手をつけられずにいた。",
+        "note": "■ 超頻出の受動派生語：\n・『belum terjamah / tak terjamah（人の手が入っていない・手つかずの：pantai yang masih alami dan belum terjamah）』が観光・環境記事の超定番表現！"
+      },
+      {
+        "p": "v",
+        "w": "menjelma",
+        "r": "jelma",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "💼 仕事・経済・買い物",
+        "m": "（小さな存在や別の姿から〜へと見事に）変貌する、生まれ変わる、化ける、具現化する（menjelma menjadi ~）",
+        "ex": "Dari sebuah perusahaan rintisan kecil di garasi rumah, bisnis tersebut kini menjelma menjadi salah satu raksasa teknologi Asia.",
+        "tr": "自宅ガレージの小さなスタートアップから、その事業は今やアジアを代表する巨大テクノロジー企業の一つへと変貌を遂げた。",
+        "note": "■ 報道・スポーツ・伝記の格調高い定番動詞：\n・『menjelma menjadi ~（〜へと劇的に変貌する・化ける）』の形で大躍進を描くときによく使われる。名詞形は penjelmaan（化身、具現化）。"
+      },
+      {
+        "p": "v",
+        "w": "menukas",
+        "r": "tukas",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "🎓 教育・学術・IT",
+        "m": "①（相手の話を遮って）素早く口を挟む、反論する、言い返す（小説・記事の会話描写定番） ②（古義）根拠なく非難・中傷する",
+        "ex": "Belum sempat narasumber menyelesaikan kalimatnya, sang pengacara langsung menukas dengan menyodorkan bukti tertulis baru.",
+        "tr": "取材対象者が言い終わらないうちに、弁護士は新しい書面証拠を突き出してすかさず言葉を遮って反論した。",
+        "note": "■ 語構成：\n・meN- + tukas（t が鼻音化して n）。Tempo や Kompas のルポ記事・小説で、発言を遮って素早く返す描写（\"Tidak benar,\" tukasnya.）に頻出する上級動詞。"
+      },
+      {
+        "p": "v",
+        "w": "menukik",
+        "r": "tukik",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "💼 仕事・経済・買い物",
+        "m": "①（飛行機・鳥・スマッシュ球などが下向きに）急降下する、鋭く落ち込む ②（株価・売上・支持率・為替などが）急落する、急角度で落ち込む（＝anjlok）",
+        "ex": "Indeks harga saham gabungan sempat menukik tajam pada sesi pertama sebelum akhirnya berhasil berbalik menguat menjelang penutupan.",
+        "tr": "総合株価指数は前場で一時急落したものの、大引け間際にようやく反発上昇に転じることができた。",
+        "note": "■ 語構成・経済＆スポーツ報道定番：\n・meN- + tukik（t が鼻音化して n）。バドミントンの鋭い角度のスマッシュ（smes menukik）と、株価・業績の急降下（menukik tajam）の両方で使われるキレのある動詞！"
+      },
+      {
+        "p": "v",
+        "w": "meramu",
+        "r": "ramu",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "🍽️ 食・料理",
+        "m": "①（スパイス・生薬ジャムウ・食材を）調合する、混ぜ合わせる ②（比喩：戦略・音楽・番組・政策などを様々な要素から）巧みに組み立てる、練り上げる",
+        "ex": "Pelatih baru itu dinilai sangat piawai dalam meramu strategi permainan yang memadukan pemain senior dan bakat muda.",
+        "tr": "その新監督は、ベテラン選手と若手タレントを融合させた試合戦術を巧みに組み立てるのが非常に上手いと評価されている。",
+        "note": "■ 関連語：\n・ramuan（調合薬、伝統生薬ジャムウの処方、秘伝の配合：ramuan tradisional / ramuan rahasia）。"
+      },
+      {
+        "p": "v",
+        "w": "merangsek",
+        "r": "rangsek",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "🏠 日常・生活・移動",
+        "m": "①（群衆や敵陣・守備ラインへ）グイグイ押し入る、突進する ②（ランキング・市場シェア・順位を）猛烈な勢いで駆け上がる、食い込む",
+        "ex": "Berkat performa impresif sepanjang musim, klub promosi itu berhasil merangsek naik ke papan atas klasemen liga.",
+        "tr": "シーズンを通じた印象的なパフォーマンスのおかげで、その昇格クラブはリーグ順位表の上位へと一気に駆け上がることに成功した。",
+        "note": "■ 報道・スポーツ定番語：\n・デモ隊がバリケードへ押し寄せる描写（massa merangsek masuk）と、選手・企業・ブランドがランキング上位へ急浮上する描写（merangsek ke posisi lima besar）の両方で頻出。"
+      },
+      {
+        "p": "v",
+        "w": "meregang",
+        "r": "regang",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "⚖️ 政治・法律・社会",
+        "m": "①ピンと張り詰める、引き伸ばされる ②（慣用句：meregang nyawa＝苦しみながら息を引き取る、命を落とす）",
+        "ex": "Dua pengendara sepeda motor dilaporkan meregang nyawa di lokasi kejadian akibat tabrakan beruntun di jalur bebas hambatan.",
+        "tr": "高速道路での玉突き事故により、バイク運転手2名が現場で命を落としたと報じられた。",
+        "note": "■ 事件・事故報道の超定番句：\n・『meregang nyawa（息を引き取る、命を落とす＝meninggal dunia / tewas）』。\n■ 関連語：peregangan（ストレッチ、準備運動：melakukan peregangan otot）／ meregangkan（伸ばす、緊張させる）"
+      },
+      {
+        "p": "v",
+        "w": "merembes",
+        "r": "rembes",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "🌿 自然・天気・動植物",
+        "m": "①（水・油・雨漏り・地下水などが隙間からじわじわ）染み出す、浸透する、漏れる ②（比喩：影響や資金が）じわじわ波及する・漏れ出る",
+        "ex": "Air hujan mulai merembes melalui retakan kecil di dinding kamar sehingga cat tembok tampak mengelupas dan lembap.",
+        "tr": "部屋の壁の小さなひび割れから雨水がじわじわ染み出し始めたため、壁のペンキが剥がれて湿っぽくなっている。",
+        "note": "■ 関連語：\n・rembesan（染み出し、漏水、浸透液：rembesan air / minyak）。物理的な雨漏り・堤防漏水（tanggul merembes）のニュースで頻出。"
+      },
+      {
+        "p": "v",
+        "w": "meresapi",
+        "r": "resap",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "🏥 健康・身体・感情",
+        "m": "①（言葉の意味・教え・音楽・雰囲気などを心の奥まで）じっくり味わう、深く噛みしめる、体得する ②（液体が物質の奥へ）染み込む",
+        "ex": "Ia duduk tenang di sudut ruangan sambil meresapi setiap bait puisi yang dibacakan dengan penuh penghayatan.",
+        "tr": "彼は部屋の片隅に静かに座り、深い感情を込めて朗読される詩の一節一節をじっくり心に噛みしめていた。",
+        "note": "■ meresap vs meresapi の区別：\n・meresap（自動詞）：水や教えが自然と染み込む\n・meresapi（他動詞）：人が意図して「意味や情緒をじっくり味わい噛みしめる（meresapi makna / suasana）」\n■ 関連語：resapan（保水・浸透：daerah resapan air＝保水地域）"
+      },
+      {
+        "p": "v",
+        "w": "meretakkan",
+        "r": "retak",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "⚖️ 政治・法律・社会",
+        "m": "①（ガラス・壁・皿などに）ひびを入れる ②（比喩：友情・夫婦関係・同盟・社会の団結に）亀裂を入れる、ひび割れさせる",
+        "ex": "Penyebaran informasi bohong menjelang pemilihan umum dikhawatirkan dapat meretakkan persaudaraan dan kerukunan antarwarga.",
+        "tr": "総選挙を控えた虚偽情報の拡散は、住民同士の絆と和に亀裂を入れるのではないかと懸念されている。",
+        "note": "■ 関連語ファミリー：\n・retak（ひび割れた、仲に亀裂が入った：hubungan yang retak）／ keretakan（亀裂、不和：keretakan rumah tangga）"
+      },
+      {
+        "p": "v",
+        "w": "merisaukan",
+        "r": "risau",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "🏥 健康・身体・感情",
+        "m": "①（問題や状況を）心配する、気にかける ②（人の心を）不安にさせる、悩ませる（＝mengkhawatirkan / meresahkan）",
+        "ex": "Fluktuasi harga pangan pokok yang terlalu cepat sangat merisaukan para pedagang kecil maupun ibu rumah tangga.",
+        "tr": "あまりにも急激な主要食料価格の変動は、零細商人や主婦たちを大いに不安にさせている。",
+        "note": "■ 関連語：\n・risau（不安な、落ち着かない、気がかりな）／ kerisauan（不安、気がかり、憂慮）"
+      },
+      {
+        "p": "v",
+        "w": "meruyak",
+        "r": "ruyak",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "⚖️ 政治・法律・社会",
+        "m": "（噂・問題・トレンド・香り・感染症などがじわじわと広範囲へ）広がる、浸透する、蔓延する（＝merebak / meluas）",
+        "ex": "Tren penggunaan kendaraan listrik di kota-kota besar kini mulai meruyak hingga ke berbagai daerah penyangga sekitarnya.",
+        "tr": "大都市での電気自動車利用のトレンドは現在、周辺の様々なベッドタウン（緩衝地域）へと広がり始めている。",
+        "note": "■ ニュアンス：\n・Kompas の社説や文芸コラムで好まれる洗練された動詞（merebak とほぼ同義だが、じわっと滲むように広がっていく響き）。"
+      },
+      {
+        "p": "v",
+        "w": "memperbudak",
+        "r": "budak",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "⚖️ 政治・法律・社会",
+        "m": "①（人を）奴隷にする、奴隷のように酷使する ②（比喩：金銭欲・スマホ・依存症などが人を）支配する、虜にする",
+        "ex": "Teknologi seharusnya membantu mempermudah kehidupan manusia, bukan malah memperbudak kita hingga kehilangan waktu bersama keluarga.",
+        "tr": "テクノロジーは本来人間の暮らしを便利にするためのものであり、家族と過ごす時間を奪うほど私たちを奴隷化（支配）するものであってはならない。",
+        "note": "■ 関連語ファミリー：\n・budak（奴隷）／ perbudakan（奴隷制度、奴隷扱い：perbudakan modern＝現代の奴隷制）／ diperbudak oleh uang（金の奴隷になる）"
+      },
+      {
+        "p": "v",
+        "w": "mempersengketakan",
+        "r": "sengketa",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "⚖️ 政治・法律・社会",
+        "m": "（土地・領土・選挙結果・遺産などをめぐって）係争する、法廷や協議の場で争う",
+        "ex": "Kedua perusahaan itu masih mempersengketakan kepemilikan hak atas merek dagang yang memiliki nama hampir serupa.",
+        "tr": "両社はほぼ似た名称を持つ商標権の所有をめぐって依然として係争している。",
+        "note": "■ 関連語ファミリー：\n・sengketa（紛争、係争：sengketa lahan / pemilu＝土地紛争／選挙結果異議申し立て）／ bersengketa（自動詞：紛争状態にある）"
+      },
+      {
+        "p": "v",
+        "w": "memperkarakan",
+        "r": "perkara",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "⚖️ 政治・法律・社会",
+        "m": "（事件・トラブル・発言などを）法的問題として取り上げる、訴訟・裁判沙汰に持ち込む",
+        "ex": "Pihak konsumen memutuskan untuk memperkarakan kasus wanprestasi tersebut ke pengadilan setelah upaya somasi tidak ditanggapi.",
+        "tr": "内容証明（警告書）での対応に返答がなかったため、消費者側はその債務不履行事件を裁判へ持ち込む（提訴する）ことを決めた。",
+        "note": "■ 語構成（memper- + perkara の短縮）：\n・perkara の先頭 per- が memper- と重なり1つになって『memperkarakan』（memperperkarakan にはならない！）。\n■ 関連語：perkara（事件、訴訟案件）／ cari perkara（わざとトラブルを起こす）"
+      },
+      {
+        "p": "v",
+        "w": "memperjualbelikan",
+        "r": "jual beli",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "💼 仕事・経済・買い物",
+        "m": "（商品・不動産・株式・あるいは違法にデータや希少動物を）売買する、取引する",
+        "ex": "Undang-undang perlindungan satwa melarang keras siapa pun memperjualbelikan hewan langka yang dilindungi negara.",
+        "tr": "動物保護法は、誰であれ国によって保護されている希少動物を売買することを厳しく禁じている。",
+        "note": "■ 複合語派生ルール（検定頻出）：\n・複合語 jual beli（売買）に接頭辞・接尾辞 memper- -kan が付くと1語に結合して『memperjualbelikan』となる（mempertanggungjawabkan と同じルール！）。"
+      },
+      {
+        "p": "v",
+        "w": "memperolok",
+        "r": "olok",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "🏥 健康・身体・感情",
+        "m": "（人の失敗・外見・話し方などを）嘲笑する、からかう、馬鹿にする（＝memperolok-olok / mengejek）",
+        "ex": "Sebagai rekan belajar yang baik, kita tidak boleh memperolok teman yang masih terbata-bata saat berlatih berbicara bahasa asing.",
+        "tr": "良き学び仲間として、外国語会話の練習中にまだたどたどしい友人を嘲笑して（からかって）はならない。",
+        "note": "■ 関連語：\n・memperolok-olok（散々にからかう）／ olok-olok / olok-olokan（嘲笑、笑い草：menjadi bahan olok-olokan）"
+      },
+      {
+        "p": "v",
+        "w": "memperkukuh",
+        "r": "kukuh",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "⚖️ 政治・法律・社会",
+        "m": "（基盤・団結・立場・構造などを）より強固にする、盤石にする（KBBI標準綴り。慣用形は memperkokoh）",
+        "ex": "Kerja sama riset dan pertukaran mahasiswa ini diharapkan dapat memperkukuh persahabatan jangka panjang antara kedua bangsa.",
+        "tr": "この共同研究と学生交換が、両国民の長期的な友好関係をより強固なものにすることが期待されている。",
+        "note": "■ 綴りポイント：\n・KBBI標準見出しは u を使う『kukuh ➔ memperkukuh』（一般記事では kokoh / memperkokoh も広く併用される）。\n■ 関連語ファミリー：kukuh（頑丈な、揺るぎない）／ mengukuhkan（強固にする・正式に承認確定する）／ pengukuhan（就任確定式、教授就任式）／ bersikukuh（頑として譲らない）"
+      },
+      {
+        "p": "v",
+        "w": "meratifikasi",
+        "r": "ratifikasi",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "⚖️ 政治・法律・社会",
+        "m": "（国際条約・協定を国会や国家元首が正式に）批准する",
+        "ex": "Parlemen akhirnya sepakat meratifikasi perjanjian perdagangan bebas regional tersebut setelah melalui pembahasan panjang.",
+        "tr": "国会は長い審議を経た後、ついにその地域自由貿易協定を批准することで合意した。",
+        "note": "■ 外交・国際法定番語：\n・ratifikasi（名詞：批准）／ diratifikasi（受動：批准される）。"
+      },
+      {
+        "p": "v",
+        "w": "merepresentasikan",
+        "r": "representasi",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "🎓 教育・学術・IT",
+        "m": "（特定の集団・文化・価値観・データなどを）代表する、象徴する、体現する、表象する（＝mewakili）",
+        "ex": "Motif kain tenun tradisional di setiap daerah sering kali merepresentasikan filosofi hidup dan sejarah masyarakat setempat.",
+        "tr": "各地域の伝統織物の文様は、しばしば地域社会の人生哲学と歴史を象徴（体現）している。",
+        "note": "■ 学術・社会論説の定番語：\n・representasi（代表、表象）／ representatif（代表的な、ふさわしい・立派な：ruang pertemuan yang representatif）。"
+      },
+      {
+        "p": "v",
+        "w": "mengomersialkan",
+        "r": "komersial",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "💼 仕事・経済・買い物",
+        "m": "（研究成果・技術・文化・イベントなどを）商業化する、営利目的で販売・運用する（非標準慣用表記：mengkomersialkan）",
+        "ex": "Universitas bekerja sama dengan mitra industri untuk mengomersialkan hasil inovasi alat medis buatan mahasiswa dan dosen.",
+        "tr": "大学は、学生と教員が開発した医療機器イノベーションの成果を商業化するため産業パートナーと協力している。",
+        "note": "■ KBBI鼻音化ルール：\n・語幹 komersial は頭文字 k＋母音 o のため、meN- が付くと k が脱落して『mengomersialkan』が標準形（ニュースでは k を残した mengkomersialkan も散見される）。\n■ 関連語：komersial（商業の、営利の）／ komersialisasi（商業化）"
+      },
+      {
+        "p": "v",
+        "w": "melegitimasi",
+        "r": "legitimasi",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "⚖️ 政治・法律・社会",
+        "m": "（権力・政策・行動・主張などを）正当化する、正統性を与える（＝mengesahkan）",
+        "ex": "Hasil pemilihan yang jujur dan transparan sangat penting untuk melegitimasi pemerintahan baru di mata rakyat.",
+        "tr": "公正で透明性の高い選挙結果は、国民の目から見て新政権に正統性を与えるために極めて重要だ。",
+        "note": "■ 関連語：\n・legitimasi（正統性、正当性：kehilangan legitimasi＝正統性を失う）／ delegitimasi（正統性の毀損・否定）。"
+      },
+      {
+        "p": "v",
+        "w": "memodifikasi",
+        "r": "modifikasi",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "🎓 教育・学術・IT",
+        "m": "（車両・機械・レシピ・設計・プログラムなどを目的に合わせて）改造する、修正・改良する、アレンジする",
+        "ex": "Para teknisi memodifikasi mesin pengering gabah tersebut agar dapat bekerja menggunakan tenaga surya yang lebih hemat biaya.",
+        "tr": "技術者たちは、コストを抑えられる太陽光発電で動くようにその籾乾燥機を改造（改良）した。",
+        "note": "■ 関連語：\n・modifikasi（改造、修正、アレンジ：modifikasi cuaca＝人工降雨などの気象改変、modifikasi motor＝バイクカスタム）。"
+      },
+      {
+        "p": "v",
+        "w": "memonopoli",
+        "r": "monopoli",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "💼 仕事・経済・買い物",
+        "m": "（市場・流通・話題・発言権などを）独占する、独り占めする",
+        "ex": "Komisi pengawas persaingan usaha bertugas memastikan tidak ada satu pun perusahaan yang memonopoli pasokan bahan pangan pokok.",
+        "tr": "公正取引委員会（KPPU）は、いかなる一社も主要食料の供給を独占しないよう監視する任務を負っている。",
+        "note": "■ 関連語：\n・monopoli（独占：praktik monopoli＝独占行為）／ oligopoli（寡占）。"
+      },
+      {
+        "p": "v",
+        "w": "menetralisasi",
+        "r": "netral",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "🎓 教育・学術・IT",
+        "m": "（酸・毒・汚染物質・脅威・デマ・対立などを）中和する、無力化する、無害化する（＝menetralkan）",
+        "ex": "Tim lingkungan hidup menggunakan bahan khusus untuk menetralisasi tumpahan limbah kimia agar tidak mencemari aliran sungai.",
+        "tr": "環境チームは、化学廃液の流出が河川の流れを汚染しないよう専用資材を使って中和処理を行った。",
+        "note": "■ 関連語ファミリー：\n・netral（中立の、中性の）／ menetralkan（中和する、中立化する）／ netralisasi（中和、無力化）／ netralitas / kenetralan（中立性）"
+      },
+      {
+        "p": "v",
+        "w": "mengoptimalisasi",
+        "r": "optimal",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "💼 仕事・経済・買い物",
+        "m": "（資源・資産・時間・システム・能力などを）最適化する、最大限に活かす（＝mengoptimalkan）",
+        "ex": "Pemerintah daerah terus mengoptimalisasi pemanfaatan aset bangunan milik daerah yang selama ini kurang produktif.",
+        "tr": "地方政府は、これまで十分に活用されていなかった自治体所有建物の有効利用を最適化し続けている。",
+        "note": "■ 関連語ファミリー：\n・optimal（最適な、最大限の）／ optimalisasi（最適化）／ mengoptimalkan（最適化する：より簡潔で頻出）"
+      },
+      {
+        "p": "v",
+        "w": "meregulasi",
+        "r": "regulasi",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "⚖️ 政治・法律・社会",
+        "m": "（産業・金融・IT・取引などを法律や規則で）規制する、規律する（＝mengatur）",
+        "ex": "Otoritas keuangan perlu segera meregulasi layanan pinjaman daring guna melindungi masyarakat dari bunga yang tidak wajar.",
+        "tr": "金融当局は、法外な金利から市民を守るためオンライン融資サービスを直ちに規制する必要がある。",
+        "note": "■ 関連語＆対義語：\n・regulasi（規制、規則）／ regulator（規制当局）／ deregulasi（規制緩和）"
+      },
+      {
+        "p": "v",
+        "w": "merekonsiliasi",
+        "r": "rekonsiliasi",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "⚖️ 政治・法律・社会",
+        "m": "①（対立していた勢力・人々を）和解させる、関係修復する ②（会計・データ上の帳簿を）照合・突合する",
+        "ex": "Tokoh masyarakat dari kedua pihak berupaya keras merekonsiliasi warga yang sempat terpecah akibat perbedaan pilihan politik.",
+        "tr": "双方の地域有力者は、政治的選択の違いによって一時分断された住民たちを和解させようと懸命に努めている。",
+        "note": "■ 政治＆会計の2義：\n・政治の「国民的和解（rekonsiliasi nasional）」と、経理・会計の「残高照合・リコンサイル（rekonsiliasi bank / data）」の両方で使われる。"
+      },
+      {
+        "p": "v",
+        "w": "merekonstruksi",
+        "r": "rekonstruksi",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "⚖️ 政治・法律・社会",
+        "m": "①（災害後の街や歴史的建築・理論を）再建する、再構築する ②（警察が事件の経過を現場で）実況見分・再現検証する",
+        "ex": "Penyidik kepolisian membawa para tersangka ke lokasi kejadian untuk merekonstruksi kronologi peristiwa secara menyeluruh.",
+        "tr": "警察の捜査官は、事件の時系列を網羅的に再現検証（実況見分）するため容疑者たちを現場へ連行した。",
+        "note": "■ 治安ニュース特有の超頻出用法：\n・インドネシアの事件報道では、容疑者を現場に連れて行って犯行を再現させる実況見分を『rekonstruksi / merekonstruksi kasus』と呼ぶ！"
+      },
+      {
+        "p": "v",
+        "w": "merelokasi",
+        "r": "relokasi",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "⚖️ 政治・法律・社会",
+        "m": "（災害危険地域の住民・露天商・工場・市場などを安全な別の場所へ）移転させる、立ち退き移設する",
+        "ex": "Pemerintah kota berencana merelokasi para pedagang kaki lima ke gedung pasar baru yang lebih bersih dan tertata.",
+        "tr": "市政府は露天商たちを、より清潔で整然とした新しい市場ビルへ移転させる計画だ。",
+        "note": "■ 都市計画＆防災ニュースの定番語：\n・relokasi warga / pengungsi / PKL（住民・被災者・露天商の移転）／ direlokasi（移転させられる）。"
+      },
+      {
+        "p": "v",
+        "w": "merestrukturisasi",
+        "r": "restrukturisasi",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "💼 仕事・経済・買い物",
+        "m": "（企業の経営体制・債務・ローン・組織構造を）再編する、リストラクチャリングする、返済条件を見直す",
+        "ex": "Manajemen maskapai penerbangan itu berhasil merestrukturisasi utang perusahaan sehingga operasional penerbangan kembali stabil.",
+        "tr": "その航空会社の経営陣は会社の債務再編（リスケジュール）に成功し、運航業務が再び安定した。",
+        "note": "■ 経済ニュース定番コロケーション：\n・restrukturisasi utang / kredit（債務再編・ローン条件変更）／ restrukturisasi organisasi（組織再編）。"
+      },
+      {
+        "p": "v",
+        "w": "menyinkronkan",
+        "r": "sinkron",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "🎓 教育・学術・IT",
+        "m": "（データ・システム・政策・スケジュール・動きなどを）同期させる、整合させる、噛み合わせる（非標準慣用表記：mensinkronkan）",
+        "ex": "Kementerian dalam negeri menyinkronkan data kependudukan nasional agar penyaluran bantuan sosial tidak lagi tumpang tindih.",
+        "tr": "内務省は社会扶助の配布が重複しないよう、全国の人口データを同期・整合させている。",
+        "note": "■ KBBI鼻音化ルール：\n・語幹 sinkron は s＋母音 i のため、meN- が付くと s が鼻音化して『menyinkronkan』が標準形（実務では mensinkronkan もよく使われる）。\n■ 関連語：sinkron（同期した、噛み合った）／ sinkronisasi（同期、整合化）"
+      },
+      {
+        "p": "v",
+        "w": "menstandarkan",
+        "r": "standar",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "💼 仕事・経済・買い物",
+        "m": "（製品の品質・規格・サービス・表記などを）標準化する、基準を統一する（＝menstandardisasi / membakukan）",
+        "ex": "Asosiasi pengrajin bekerja sama dengan pemerintah untuk menstandarkan mutu kemasan produk agar mudah menembus pasar ekspor.",
+        "tr": "職人協会は、製品が輸出市場を突破しやすくなるようパッケージ品質を標準化するため政府と協力している。",
+        "note": "■ KBBI綴りルール（二重子音 st）：\n・語幹 standar は頭が二重子音 st のため s は脱落せず『menstandarkan』となる（menerapkan 等と違い、二重子音は脱落しない！）。\n■ 関連語：standar（基準、標準：SNI＝Standar Nasional Indonesia）／ standardisasi（標準化）"
+      },
+      {
+        "p": "v",
+        "w": "menyubstitusi",
+        "r": "substitusi",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "💼 仕事・経済・買い物",
+        "m": "（輸入品・原材料・選手・変数などを別のもので）代替する、置き換える（非標準慣用表記：mensubstitusi）",
+        "ex": "Pelaku industri pangan lokal mulai menyubstitusi sebagian tepung terigu impor dengan tepung singkong dan sorgum produksi dalam negeri.",
+        "tr": "国内の食品事業者は、輸入小麦粉の一部を国産のキャッサバ粉やソルガム粉で代替し始めている。",
+        "note": "■ KBBI鼻音化ルール：\n・語幹 substitusi は s＋母音 u のため、meN- が付くと s が鼻音化して『menyubstitusi』が標準形（ニュースでは mensubstitusi もよく見かける）。\n■ 関連語：substitusi（代替、置換：substitusi impor＝輸入代替）"
+      },
+      {
+        "p": "v",
+        "w": "memvisualisasikan",
+        "r": "visual",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "🎓 教育・学術・IT",
+        "m": "（統計データ・アイデア・設計図・物語などを図表や映像で）視覚化する、可視化する、イメージとして描き出す",
+        "ex": "Infografik yang dirancang dengan rapi membantu pembaca memvisualisasikan data anggaran negara yang rumit dalam sekejap.",
+        "tr": "整然とデザインされたインフォグラフィックは、読者が複雑な国家予算データをひと目で視覚化する（イメージする）助けになる。",
+        "note": "■ 関連語ファミリー：\n・visual（視覚の、ビジュアル）／ visualisasi（視覚化、可視化：visualisasi data＝データ可視化）／ audiovisual（視聴覚の）"
+      }
+    ];
+
+    const idxListByWord = new Map();
+    for (let i = 0; i < d.vocab.length; i++) {
+      const it = d.vocab[i];
+      if (!it || !it.w) continue;
+      const key = String(it.w).trim().toLowerCase();
+      if (!idxListByWord.has(key)) idxListByWord.set(key, []);
+      idxListByWord.get(key).push(i);
+    }
+
+    const newlyDictOnlyKeys = new Set();
+
+    for (let i = 0; i < NEW_ITEMS_ADV_V44.length; i++) {
+      const item = NEW_ITEMS_ADV_V44[i];
+      const key = String(item.w).trim().toLowerCase();
+
+      if (item.dictOnly) {
+        item.dictOnly = true;
+        item.tier = 3;
+        dictOnlySet.add(key);
+        newlyDictOnlyKeys.add(key);
+      } else {
+        delete item.dictOnly;
+        item.tier = 1;
+        dictOnlySet.delete(key);
+      }
+      if (item.topicCat) {
+        catMap.set(key, item.topicCat);
+      }
+
+      if (idxListByWord.has(key)) {
+        const positions = idxListByWord.get(key);
+        for (let p = 0; p < positions.length; p++) {
+          const pos = positions[p];
+          Object.assign(d.vocab[pos], item);
+          if (item.tier === 1) {
+            delete d.vocab[pos].dictOnly;
+          }
+        }
+        const latestObj = d.vocab[positions[positions.length - 1]];
+        vMap.set(key, latestObj);
+        persistentAdded.set(key, latestObj);
+      } else {
+        d.vocab.push(item);
+        idxListByWord.set(key, [d.vocab.length - 1]);
+        vMap.set(key, item);
+        persistentAdded.set(key, item);
+      }
+    }
+
+    window.__wiDataRevision = (window.__wiDataRevision || 0) + 1;
+
+    ["wi_wrongs_v2", "wi_stars_v2", "wi_master_stars_v5"].forEach(function(storageKey) {
+      try {
+        const raw = localStorage.getItem(storageKey);
+        if (!raw) return;
+        const list = JSON.parse(raw);
+        if (!Array.isArray(list)) return;
+        const cleaned = list.filter(function(it) {
+          if (!it || typeof it !== "object") return false;
+          const qid = String(it.id || "");
+          const m = qid.match(/^(?:voc|voc_ja2id|ctx::voc|abbr_ja|abbr_full)::(.+)$/i);
+          const w = (m ? m[1] : (it.w || it.ttsWord || "")).trim().toLowerCase();
+          return !newlyDictOnlyKeys.has(w);
+        });
+        if (cleaned.length !== list.length) {
+          localStorage.setItem(storageKey, JSON.stringify(cleaned));
+        }
+      } catch (err) {}
+    });
+  } catch (e) {
+    console.error("WhatsIndo ADV_V44 pack error:", e);
+  }
+})();
+/* =====================================================================
+   WhatsIndo 報道・複合語の上級 peN-an / per-an 名詞 第6弾（全48語・修正版）
+   - 内容：Kompas報道・法務・経済・環境の上級派生名詞48語
+           （うち超頻出7語のみ出題、残り41語は辞書専用 dictOnly: true）
+   - 出題対象（7語・tier: 1）：penderitaan, pendaratan, penyiaran,
+       pengambilalihan, pemilahan, pengentasan, provokasi
+   - 辞書専用（41語・dictOnly: true, tier: 3）：pendayagunaan,
+       penindaklanjutan, pengalihmediaan, penyerobotan, penyusutan,
+       penyempurnaan, pencopotan, pemboikotan, penggelembungan,
+       penunjukan, pendataan, pengubahan, perekaman, peniadaan,
+       pengucilan, pengucuran, penggelontoran, penyadapan, penyingkiran,
+       penyerangan, penyiksaan, penyelarasan, pembocoran, penguraian,
+       penjaringan, persekongkolan, perputaran, permusyawaratan,
+       persekutuan, percaturan, perakitan, perampasan, perhentian,
+       pergolakan, pertumpahan, pembantaian, pemfitnahan, penistaan,
+       penghasutan, sabotase, spionase
+   - 記号ゼロ・文字バグゼロ・try-catch完全保護
+   ===================================================================== */
+(function() {
+  try {
+    const d = window.WHATSINDO_EXTERNAL_DATA;
+    if (!d || !Array.isArray(d.vocab)) return;
+
+    const dictOnlySet     = window.__wiDictOnlySet || (window.__wiDictOnlySet = new Set());
+    const persistentAdded = window.__wiPersistentAddedVocab || (window.__wiPersistentAddedVocab = new Map());
+    const vMap            = window.__wiMasterVocabMap || (window.__wiMasterVocabMap = new Map());
+    const catMap          = window.__WI_V5_VCAT || (window.__WI_V5_VCAT = new Map());
+
+    const NEW_ITEMS_ADV_N48 = [
+      // ==================== 出題対象（7語・tier: 1） ====================
+      {
+        "p": "n",
+        "w": "penderitaan",
+        "r": "derita",
+        "tier": 1,
+        "topicCat": "🏥 健康・身体・感情",
+        "m": "苦しみ、苦痛、困窮、災難（penderitaan rakyat / korban bencana）",
+        "ex": "Bantuan kemanusiaan yang disalurkan secara cepat sangat membantu meringankan penderitaan warga terdampak banjir bandang.",
+        "tr": "迅速に届けられた人道支援は、鉄砲水の被害を受けた住民たちの苦しみを和らげるのに大きく貢献した。",
+        "note": "■ 語構成・派生ファミリー：\n・peN- + derita（苦しむ：d の前で pen-）+ -an。人道支援・災害・社会問題の記事で頻出。\n■ 関連語：menderita（苦しむ、病気を患う）／ penderita（①苦しむ人、患者：penderita diabetes＝糖尿病患者 ②文法：受動・被動者）"
+      },
+      {
+        "p": "n",
+        "w": "pendaratan",
+        "r": "darat",
+        "tier": 1,
+        "topicCat": "🏠 日常・生活・移動",
+        "m": "①（航空機・宇宙船の）着陸、不時着（pendaratan darurat＝緊急着陸） ②（船・部隊・上陸作戦の）上陸",
+        "ex": "Pesawat tersebut terpaksa melakukan pendaratan darurat di bandara terdekat akibat gangguan teknis pada sistem navigasi.",
+        "tr": "その航空機は航法システムの技術的トラブルのため、最寄りの空港へ緊急着陸することを余儀なくされた。",
+        "note": "■ 語構成・コロケーション：\n・peN- + darat（陸・地面）+ -an。航空・海運・宇宙ニュースの定番語。\n■ よく使うコロケーション：pendaratan darurat（緊急着陸）／ pendaratan mulus（スムーズな着陸）／ pendaratan pasukan（部隊の上陸）。\n■ 関連語：darat（陸、陸上）／ mendarat（着陸・上陸する）／ mendaratkan（他動詞：着陸・上陸させる）"
+      },
+      {
+        "p": "n",
+        "w": "penyiaran",
+        "r": "siar",
+        "tier": 1,
+        "topicCat": "🎓 教育・学術・IT",
+        "m": "放送、放映、配信、放送業務（lembaga penyiaran＝放送局・放送事業者、hak penyiaran＝放映権・放送権）",
+        "ex": "Kemajuan teknologi digital mengubah cara masyarakat mengakses layanan penyiaran televisi dan radio di berbagai daerah.",
+        "tr": "デジタル技術の進歩は、各地の人々がテレビやラジオの放送サービスへアクセスする方法を変えつつある。",
+        "note": "■ siar ファミリーの使い分け：\n・penyiaran（peN-an）：放送事業・制度・プロセス全般\n・siaran（-an）：個々の番組・ニュース・配信（siaran langsung＝生放送、siaran pers＝プレスリリース）\n・menyiarkan（動詞：放送・配信・広く知らせる）／ penyiar（アナウンサー、DJ、配信者）"
+      },
+      {
+        "p": "n",
+        "w": "pengambilalihan",
+        "r": "ambil",
+        "tier": 1,
+        "topicCat": "💼 仕事・経済・買い物",
+        "m": "（企業・株式・経営権・業務・権限などの）買収、引き継ぎ、接収（＝akuisisi）",
+        "ex": "Proses pengambilalihan saham mayoritas perusahaan rintisan itu telah memperoleh persetujuan dari otoritas pengawas persaingan usaha.",
+        "tr": "そのスタートアップ企業の過半数株式の買収プロセスは、公正取引監督当局の承認を得た。",
+        "note": "■ 複合語からの1語化派生（検定・経済頻出）：\n・mengambil alih（買収する・引き継ぐ）に peN- -an が付くと1語につながり『pengambilalihan』となる。\n■ よく使うコロケーション：pengambilalihan perusahaan / saham / kendali（企業・株式・経営権の買収・掌握）。"
+      },
+      {
+        "p": "n",
+        "w": "pemilahan",
+        "r": "pilah",
+        "tier": 1,
+        "topicCat": "🌿 自然・天気・動植物",
+        "m": "（ごみ・郵便物・データ・候補者などの）分別、仕分け、選別（pemilahan sampah organik dan anorganik）",
+        "ex": "Pemilahan sampah sejak dari rumah tangga sangat menentukan keberhasilan program pengelolaan limbah yang berkelanjutan.",
+        "tr": "家庭の段階からのごみ分別は、持続可能な廃棄物管理プログラムの成否を大きく左右する。",
+        "note": "■ 語構成・環境ニュース超頻出：\n・peN- + pilah（選り分ける：p が鼻音化して m）+ -an。家庭ごみの分別（pemilahan sampah）やデータ仕分けを表す定番名詞。\n■ 関連語：memilah（分別する、選り分ける）／ memilah dan memilih（慎重に選り分ける）"
+      },
+      {
+        "p": "n",
+        "w": "pengentasan",
+        "r": "entas",
+        "tier": 1,
+        "topicCat": "⚖️ 政治・法律・社会",
+        "m": "（貧困・後進性・文盲・不遇な状態などからの）救済、解消、引き上げ（pengentasan kemiskinan＝貧困削減・撲滅）",
+        "ex": "Pemerintah menjadikan program pengentasan kemiskinan ekstrem sebagai salah satu prioritas utama pembangunan nasional.",
+        "tr": "政府は、極度の貧困解消（削減）プログラムを国家開発の最重要優先課題の一つに位置づけている。",
+        "note": "■ 行政・社会政策の超頻出語：\n・peN- + entas（泥や水から引き上げる・救い出す）+ -an。特に『pengentasan kemiskinan（貧困削減・貧困対策）』の形で政策ニュースや国際機関レポートに頻出。\n■ 関連語：mengentaskan（貧困や遅れから引き上げる・解消する）"
+      },
+      {
+        "p": "n",
+        "w": "provokasi",
+        "r": "provokasi",
+        "tier": 1,
+        "topicCat": "⚖️ 政治・法律・社会",
+        "m": "挑発、煽動、焚きつけ（menghindari provokasi＝挑発に乗らない・避ける）",
+        "ex": "Tokoh masyarakat mengimbau warga agar tetap tenang dan tidak mudah terpancing oleh provokasi di media sosial.",
+        "tr": "地域有力者は住民に対し、冷静さを保ちSNS上の挑発に安易に乗らないよう呼びかけている。",
+        "note": "■ 治安・SNSニュースの定番語：\n・よく使うコロケーション：terpancing provokasi（挑発に釣られる・乗る）、menahan diri dari provokasi（挑発をこらえる）。\n■ 関連語：memprovokasi（挑発・煽動する）／ provokatif（挑発的な、扇動的な）"
+      },
+
+      // ==================== 辞書専用（41語・dictOnly: true, tier: 3） ====================
+      {
+        "p": "n",
+        "w": "pendayagunaan",
+        "r": "daya guna",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "💼 仕事・経済・買い物",
+        "m": "（天然資源・人材・予算・設備などの）有効活用、効率的利用（＝pemanfaatan secara optimal）",
+        "ex": "Kebijakan tersebut menekankan pentingnya pendayagunaan sumber daya lokal secara berkelanjutan bagi kesejahteraan masyarakat.",
+        "tr": "その政策は、市民の福祉のために地域資源を持続可能かつ有効活用することの重要性を強調している。",
+        "note": "■ 複合語派生ルール：\n・複合語 daya guna（効率・有用性）に peN- -an が付くと1語に結合して『pendayagunaan』となる（動詞は mendayagunakan）。"
+      },
+      {
+        "p": "n",
+        "w": "penindaklanjutan",
+        "r": "tindak lanjut",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "💼 仕事・経済・買い物",
+        "m": "（苦情・監査結果・合意事項・報告などに対する）フォローアップ、事後対応、追及措置",
+        "ex": "Masyarakat mengawasi penindaklanjutan rekomendasi hasil audit tersebut agar tidak berhenti sebatas laporan di atas kertas.",
+        "tr": "市民は、その監査結果の勧告に対するフォローアップが紙の上の報告書だけで終わらないよう監視している。",
+        "note": "■ 複合語派生ルール：\n・複合語 tindak lanjut（フォローアップ・事後措置）に peN- -an が付くと1語に結合して『penindaklanjutan』となる（動詞は menindaklanjuti）。"
+      },
+      {
+        "p": "n",
+        "w": "pengalihmediaan",
+        "r": "alih media",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "🎓 教育・学術・IT",
+        "m": "（紙の資料・古文書・フィルムなどを）デジタル化・電子媒体へ変換すること（＝digitalisasi arsip / media）",
+        "ex": "Perpustakaan daerah melakukan pengalihmediaan naskah kuno menjadi format digital agar warisan sejarah tetap terjaga dan mudah diakses.",
+        "tr": "地域図書館は、歴史遺産が守られアクセスしやすくなるよう古文書のデジタル化（電子媒体への変換）を行っている。",
+        "note": "■ 図書館・アーカイブ用語：\n・alih media（媒体変換・デジタル化）に peN- -an が付いた専門名詞。"
+      },
+      {
+        "p": "n",
+        "w": "penyerobotan",
+        "r": "serobot",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "⚖️ 政治・法律・社会",
+        "m": "①（土地・家屋・権利などを力ずくや不正に）不法占拠する・奪い取る行為 ②（順番や車線を）強引に割り込む行為",
+        "ex": "Kepolisian menyelidiki dugaan tindak pidana penyerobotan lahan milik warga yang dilakukan oleh pihak tidak bertanggung jawab.",
+        "tr": "警察は、無責任な関係者によって行われた住民所有地の不法占拠（奪取）犯罪の疑いを捜査している。",
+        "note": "■ 関連語ファミリー：\n・serobot / menyerobot（不法占拠する・割り込む）／ menyerobot antrean（列に割り込む）"
+      },
+      {
+        "p": "n",
+        "w": "penyusutan",
+        "r": "susut",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "💼 仕事・経済・買い物",
+        "m": "（在庫・重量・水分・森林面積・資産価値などの）目減り、縮小、収縮、減少",
+        "ex": "Penyusutan luas hutan alam di beberapa wilayah menjadi perhatian serius karena berdampak pada keseimbangan ekosistem.",
+        "tr": "一部地域における天然林面積の縮小（減少）は、生態系のバランスに影響を及ぼすため深刻な懸念となっている。",
+        "note": "■ 関連語：\n・susut（減る、縮む、目減りする）／ menyusut（減少する、縮小する）／ penyusutan nilai（価値の目減り・減価償却）"
+      },
+      {
+        "p": "n",
+        "w": "penyempurnaan",
+        "r": "sempurna",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "💼 仕事・経済・買い物",
+        "m": "（制度・草案・製品・スキルなどの）完成度を高めること、ブラッシュアップ、仕上げ",
+        "ex": "Tim penyusun terus melakukan penyempurnaan rancangan aturan tersebut berdasarkan masukan dari berbagai pemangku kepentingan.",
+        "tr": "作成チームは、様々なステークホルダーからの意見を踏まえ、その規則案のブラッシュアップ（改善・完成）を続けている。",
+        "note": "■ 関連語ファミリー：\n・sempurna（完璧な、完全な）／ menyempurnakan（完成させる、より良く仕上げる）／ kesempurnaan（完全性、完璧さ）"
+      },
+      {
+        "p": "n",
+        "w": "pencopotan",
+        "r": "copot",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "⚖️ 政治・法律・社会",
+        "m": "①（大臣・幹部・役員などの役職からの）更迭、解任、罷免 ②（部品・ボタン・看板などの）取り外し、脱落",
+        "ex": "Kabar mengenai pencopotan pejabat tersebut mencuat setelah muncul berbagai sorotan publik terkait kinerja di instansinya.",
+        "tr": "その高官の解任（更迭）に関するニュースは、同機関の業務実績をめぐる様々な世間の批判が浮上した後に表面化した。",
+        "note": "■ 政治＆日常の2義：\n・政治人事では『pencopotan jabatan / menteri（役職の解任・大臣の更迭）』として頻出！\n■ 関連語：copot（外れる、取れる）／ mencopot（解任する、取り外す）"
+      },
+      {
+        "p": "n",
+        "w": "pemboikotan",
+        "r": "boikot",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "⚖️ 政治・法律・社会",
+        "m": "ボイコット、不買・不参加・取引拒否運動（aksi pemboikotan produk / rapat）",
+        "ex": "Seruan pemboikotan produk tertentu kadang muncul di media sosial sebagai bentuk protes konsumen terhadap kebijakan perusahaan.",
+        "tr": "特定製品のボイコット呼びかけは、企業の姿勢に対する消費者側の抗議の形としてSNS上で浮上することがある。",
+        "note": "■ 関連語：\n・boikot（ボイコット）／ memboikot（動詞：ボイコットする）"
+      },
+      {
+        "p": "n",
+        "w": "penggelembungan",
+        "r": "gelembung",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "⚖️ 政治・法律・社会",
+        "m": "①（選挙の得票数・予算・価格・資産などの）水増し、不正な膨張 ②（風船・タイヤなどの）膨らみ",
+        "ex": "Bawaslu melakukan penelusuran mendalam untuk memastikan tidak ada praktik penggelembungan suara pada rekapitulasi hasil pemilu.",
+        "tr": "選挙監視庁（Bawaslu）は、選挙結果の集計において票の水増し行為がないか徹底的な調査を行った。",
+        "note": "■ 選挙・予算ニュースの超頻出語：\n・『penggelembungan suara（得票数の水増し）』、『penggelembungan anggaran（予算の水増し＝mark-up）』。\n■ 関連語：gelembung（泡、気泡、バブル）／ menggelembung（膨らむ、膨張する）"
+      },
+      {
+        "p": "n",
+        "w": "penunjukan",
+        "r": "tunjuk",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "💼 仕事・経済・買い物",
+        "m": "（役職・代表・担当者・業者などの）指名、任命、選定（penunjukan langsung＝随意契約・直接指名）",
+        "ex": "Penunjukan kota tersebut sebagai tuan rumah kejuaraan internasional mendorong peningkatan fasilitas olahraga dan akomodasi.",
+        "tr": "その都市が国際大会の開催地に指名されたことで、スポーツ施設や宿泊施設の整備が後押しされた。",
+        "note": "■ 関連語ファミリー：\n・menunjuk（指差す、指名する）／ menunjukkan（示す、明らかにする）／ petunjuk（手がかり、説明書、指示）"
+      },
+      {
+        "p": "n",
+        "w": "pendataan",
+        "r": "data",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "⚖️ 政治・法律・社会",
+        "m": "（住民・被災者・農地・対象者などの）データ収集、名簿作成、実態調査（pendataan warga / korban）",
+        "ex": "Petugas kelurahan melakukan pendataan ulang terhadap warga penerima bantuan sosial agar data tetap akurat dan mutakhir.",
+        "tr": "町役場の職員は、データを正確かつ最新に保つため社会扶助受給対象住民の再調査（データ更新）を行った。",
+        "note": "■ 行政・災害ニュースの定番語：\n・mendata（データ登録・調査する）／ pendataan（データ収集・調査・登録作業）。"
+      },
+      {
+        "p": "n",
+        "w": "pengubahan",
+        "r": "ubah",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "⚖️ 政治・法律・社会",
+        "m": "（法律・条文・スケジュール・データなどの）意図的な変更、改変、書き換え",
+        "ex": "Setiap pengubahan jadwal kegiatan resmi harus diumumkan secara jelas kepada seluruh peserta jauh-jauh hari.",
+        "tr": "公式行事のスケジュールの変更はすべて、かなり前もって全参加者へ明確に告知されなければならない。",
+        "note": "■ perubahan vs pengubahan の違い：\n・perubahan（per- -an）：自然や社会で起きる「変化・変容（perubahan iklim / sosial）」\n・pengubahan（peN- -an）：誰かが意図して行う「変更・改変・書き換え」"
+      },
+      {
+        "p": "n",
+        "w": "perekaman",
+        "r": "rekam",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "🎓 教育・学術・IT",
+        "m": "①（音声・映像・監視カメラなどの）録音・録画作業 ②（指紋・虹彩・住民情報などの）データ記録・登録作業",
+        "ex": "Layanan perekaman data biometrik untuk paspor kini tersedia di berbagai mal pelayanan publik di kota-kota besar.",
+        "tr": "パスポート用の生体データ記録（登録）サービスは、現在大都市の様々な公共サービスモールで利用可能だ。",
+        "note": "■ 関連語ファミリー：\n・rekam／ merekam（記録・録音・録画する）／ rekaman（録音・録画されたデータ）／ perekam（レコーダー、記録者）"
+      },
+      {
+        "p": "n",
+        "w": "peniadaan",
+        "r": "tiada",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "⚖️ 政治・法律・社会",
+        "m": "（制度・規定・試験・休日・手数料などの）廃止、撤廃、取りやめ（＝penghapusan）",
+        "ex": "Kebijakan peniadaan biaya administrasi tertentu bertujuan meringankan beban masyarakat saat mengurus dokumen kependudukan.",
+        "tr": "特定の事務手数料を廃止する政策は、住民登録書類の手続きをする際の市民の負担を軽減することを目的としている。",
+        "note": "■ 関連語ファミリー：\n・tiada（ない）／ meniadakan（廃止する、なくす）／ ketiadaan（不在、欠如）"
+      },
+      {
+        "p": "n",
+        "w": "pengucilan",
+        "r": "kucil",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "⚖️ 政治・法律・社会",
+        "m": "（集団や社会・議論からの）排除、孤立化、仲間外れにすること（＝marginalisasi / pengasingan）",
+        "ex": "Sikap saling merangkul sangat diperlukan untuk mencegah terjadinya pengucilan sosial terhadap kelompok rentan di masyarakat.",
+        "tr": "社会における脆弱な集団に対する社会的排除（孤立化）を防ぐためには、互いに受け入れ包摂する姿勢が不可欠だ。",
+        "note": "■ 関連語：\n・mengucilkan（排除する、孤立させる）／ terucil / terpencil（人里離れた、孤立した）"
+      },
+      {
+        "p": "n",
+        "w": "pengucuran",
+        "r": "kucur",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "💼 仕事・経済・買い物",
+        "m": "（補助金・融資・予算・投資資金などの）放出、拠出、投入（＝penyaluran dana）",
+        "ex": "Pengucuran kredit usaha dengan bunga terjangkau diharapkan dapat mempercepat pemulihan sektor usaha mikro dan kecil.",
+        "tr": "手頃な金利の事業融資の放出（実行）は、零細・中小企業セクターの回復を加速させると期待されている。",
+        "note": "■ 経済・金融ニュース定番：\n・mengucurkan dana / kredit（資金・融資を放出する）／ kucuran dana（資金の流入・放出）。"
+      },
+      {
+        "p": "n",
+        "w": "penggelontoran",
+        "r": "gelontor",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "💼 仕事・経済・買い物",
+        "m": "（政府や企業・投資家による巨額の資金・補助金・物資などの）大規模投入、一斉放出",
+        "ex": "Penggelontoran stimulus ekonomi secara terukur diperlukan untuk menjaga daya beli masyarakat di tengah tekanan global.",
+        "tr": "世界的な逆風（圧力）の中で市民の購買力を維持するためには、計画的な経済刺激策の大規模投入が必要だ。",
+        "note": "■ 経済ニュースのキレのある表現：\n・gelontor / menggelontorkan dana（巨額資金をドバッと流し込む・投入する）の名詞形。"
+      },
+      {
+        "p": "n",
+        "w": "penyadapan",
+        "r": "sadap",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "⚖️ 政治・法律・社会",
+        "m": "①（電話・通信・ネットワークなどの）盗聴、傍受 ②（ゴムの木・松ヤニ・ヤシ花序などの）樹液採取（menyadap getah karet / nira）",
+        "ex": "Setiap tindakan penyadapan dalam proses penegakan hukum harus tunduk pada aturan perundang-undangan dan pengawasan ketat.",
+        "tr": "法執行プロセスにおけるいかなる盗聴行為も、法令の規定と厳格な監視に従わなければならない。",
+        "note": "■ 司法＆農業の2義：\n・司法・セキュリティでは「通信の盗聴・傍受（menyadap percakapan）」、農業・林業では「ゴム樹液やヤシ樹液（nira）の採取（menyadap karet）」を表す！"
+      },
+      {
+        "p": "n",
+        "w": "penyingkiran",
+        "r": "singkir",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "⚖️ 政治・法律・社会",
+        "m": "①（ライバル・反対勢力・障害物などの）排除、追放、撤去 ②（チームや選手陣からの）外し、戦力外扱い",
+        "ex": "Kekalahan mengejutkan pada babak penyisihan itu menandai penyingkiran tim unggulan tersebut lebih awal dari turnamen.",
+        "tr": "予選ラウンドでのまさかの敗戦は、そのシードチームの大会からの早期敗退（排除）を告げるものとなった。",
+        "note": "■ 関連語ファミリー：\n・menyingkir（脇へどく、退く）／ menyingkirkan（排除する、退ける）／ tersingkir（敗退する、弾き出される）"
+      },
+      {
+        "p": "n",
+        "w": "penyerangan",
+        "r": "serang",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "⚖️ 政治・法律・社会",
+        "m": "攻撃、襲撃、侵攻（＝serangan。特に攻撃を行う行為・作戦プロセスに焦点）",
+        "ex": "Aparat keamanan meningkatkan patroli di wilayah perbatasan guna mencegah terjadinya penyerangan terhadap fasilitas publik.",
+        "tr": "治安当局は、公共施設に対する襲撃の発生を防ぐため国境地域のパトロールを強化している。",
+        "note": "■ 関連語ファミリー：\n・serang / menyerang（攻撃・襲撃する）／ serangan（攻撃、発作：serangan jantung＝心臓発作）／ penyerang（攻撃手、フォワード、襲撃者）"
+      },
+      {
+        "p": "n",
+        "w": "penyiksaan",
+        "r": "siksa",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "⚖️ 政治・法律・社会",
+        "m": "拷問、虐待、苛酷な苦痛を与えること（pelanggaran hak asasi berupa penyiksaan）",
+        "ex": "Hukum internasional dan nasional melarang segala bentuk penyiksaan terhadap tahanan maupun warga sipil.",
+        "tr": "国際法および国内法は、被拘禁者や一般市民に対するあらゆる形態の拷問（虐待）を禁じている。",
+        "note": "■ 関連語：\n・menyiksa（拷問・虐待する、苦しめる）／ siksaan（拷問、苦しみ）／ tersiksa（苦しめられる）"
+      },
+      {
+        "p": "n",
+        "w": "penyelarasan",
+        "r": "selaras",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "💼 仕事・経済・買い物",
+        "m": "（政策・計画・教育課程・基準などの）整合化、すり合わせ、調和（＝sinkronisasi / harmonisasi）",
+        "ex": "Penyelarasan kurikulum sekolah dengan kebutuhan dunia industri membantu lulusan lebih siap memasuki pasar kerja.",
+        "tr": "学校カリキュラムと産業界のニーズとのすり合わせ（整合化）は、卒業生が労働市場へより準備万端で臨む助けになる。",
+        "note": "■ 関連語：\n・selaras（調和した、一致した：selaras dengan ~）／ menyelaraskan（調和・整合させる）"
+      },
+      {
+        "p": "n",
+        "w": "pembocoran",
+        "r": "bocor",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "⚖️ 政治・法律・社会",
+        "m": "①（機密情報・試験問題・データなどの）漏洩、流出 ②（水道管やタンクなどの）漏水・漏れ",
+        "ex": "Perusahaan memperkuat sistem keamanan internal untuk mencegah pembocoran data pribadi pelanggan maupun rahasia dagang.",
+        "tr": "企業は、顧客の個人情報や営業秘密の漏洩を防ぐため内部セキュリティ体制を強化している。",
+        "note": "■ kebocoran vs pembocoran：\n・kebocoran：情報や水・ガスが漏れてしまった「事態・被害」\n・pembocoran：誰かが意図的に（または管理不備で）情報を「漏洩させる行為」\n■ 関連語：bocor（漏れる）／ membocorkan（漏洩させる）"
+      },
+      {
+        "p": "n",
+        "w": "penguraian",
+        "r": "urai",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "🎓 教育・学術・IT",
+        "m": "①（文章・問題・データ・原因などの）詳細な解説、分解・分析（＝uraian） ②（化学・生態系の）分解",
+        "ex": "Penguraian sampah organik oleh mikroorganisme berlangsung lebih cepat pada kondisi suhu dan kelembapan yang sesuai.",
+        "tr": "微生物による有機ごみの分解は、適切な温度と湿度の条件下でより速く進行する。",
+        "note": "■ 関連語ファミリー：\n・mengurai / menguraikan（詳しく解説する、ほどく、渋滞を緩和する）／ uraian（解説、説明、内訳）／ terurai（ほどけた、解明された）"
+      },
+      {
+        "p": "n",
+        "w": "penjaringan",
+        "r": "jaring",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "💼 仕事・経済・買い物",
+        "m": "①（候補者・人材・意見・参加者などの）募集・選抜・発掘 ②（魚介類などの）網漁・捕獲",
+        "ex": "Panitia membuka tahap penjaringan calon peserta lomba debat tingkat nasional hingga akhir bulan ini.",
+        "tr": "委員会は今月末まで、全国レベルディベート大会の参加候補者の募集・選抜段階を実施している。",
+        "note": "■ 関連語ファミリー：\n・menjaring（集める、発掘する、網で捕る）／ jaringan（ネットワーク、通信網）／ jejaring（ネットワーク・ネットワーキング）"
+      },
+      {
+        "p": "n",
+        "w": "persekongkolan",
+        "r": "sekongkol",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "⚖️ 政治・法律・社会",
+        "m": "共謀、談合、グルになること、結託（＝kolusi / persepakatan jahat）",
+        "ex": "Penyidik menelusuri dugaan adanya persekongkolan dalam proses tender proyek pengadaan barang pemerintah tersebut.",
+        "tr": "捜査官は、その政府物品調達プロジェクトの入札プロセスにおける共謀（談合）の疑いを追っている。",
+        "note": "■ 司法・汚職報道の定番語：\n・bersekongkol（動詞：共謀する、グルになる：bersekongkol dengan ~）／ persekongkolan（名詞：共謀、談合）。"
+      },
+      {
+        "p": "n",
+        "w": "perputaran",
+        "r": "putar",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "💼 仕事・経済・買い物",
+        "m": "①（お金・資本・在庫などの）回転、循環（perputaran uang di daerah＝地域内の資金循環・流通量） ②（地球・歯車・車輪などの）自転、回転",
+        "ex": "Penyelenggaraan festival budaya berskala besar mampu meningkatkan perputaran uang di sektor kuliner, penginapan, dan transportasi lokal.",
+        "tr": "大規模な文化フェスティバルの開催は、地元の飲食・宿泊・交通セクターにおける資金の回転（流通）を高めることができる。",
+        "note": "■ 経済ニュースの超頻出コロケーション：\n・『perputaran uang（資金の回転・流通額）』がイベントや観光地経済の効果を語るときに頻出！\n■ 関連語：berputar（回る、回転する）／ memutar（回す、再生する）／ putaran（回・ラウンド・周回）"
+      },
+      {
+        "p": "n",
+        "w": "permusyawaratan",
+        "r": "musyawarah",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "⚖️ 政治・法律・社会",
+        "m": "協議、合議、熟議（パンチャシラ第4原則の『Kerakyatan yang dipimpin oleh hikmat kebijaksanaan dalam permusyawaratan/perwakilan』で有名）",
+        "ex": "Masyarakat Indonesia menjunjung tinggi semangat musyawarah dan permusyawaratan untuk mencapai mufakat dalam mengambil keputusan bersama.",
+        "tr": "インドネシアの人々は、共通の決定を下すにあたり合意（ムファカット）に達するため、協議と合議の精神を重んじている。",
+        "note": "■ パンチャシラ・憲法関連の超重要語：\n・musyawarah untuk mufakat（全員が納得するまで話し合って合意すること）／ Majelis Permusyawaratan Rakyat [MPR]（国民協議会）。"
+      },
+      {
+        "p": "n",
+        "w": "persekutuan",
+        "r": "sekutu",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "⚖️ 政治・法律・社会",
+        "m": "①同盟、連合、提携 ②（法律・会社法上の）組合、パートナーシップ（persekutuan perdata / komanditer [CV]）",
+        "ex": "Persekutuan strategis antarnegara di kawasan diperlukan untuk menjaga stabilitas keamanan dan kelancaran jalur perdagangan laut.",
+        "tr": "安全保障の安定と海上貿易航路の円滑さを保つためには、地域内の国々による戦略的同盟（提携）が必要だ。",
+        "note": "■ 関連語：\n・sekutu（同盟国、連合国、仲間）／ bersekutu（同盟を結ぶ、組む）。"
+      },
+      {
+        "p": "n",
+        "w": "percaturan",
+        "r": "catur",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "⚖️ 政治・法律・社会",
+        "m": "（政治・選挙・国際情勢・ビジネスなどにおける）駆け引き、勢力争い、パワーゲーム",
+        "ex": "Dinamika koalisi partai menjelang pendaftaran calon kepala daerah terus mengubah peta percaturan politik di tingkat provinsi.",
+        "tr": "首長候補の登録を控えた政党連立の動向は、州レベルにおける政治の駆け引きの構図を絶えず変えている。",
+        "note": "■ 語源・用法：\n・盤上ゲームのチェス・将棋にあたる『catur』から転じ、政治・外交・選挙の「駆け引き・盤面・勢力図（percaturan politik / global）」を表す報道・論説語！"
+      },
+      {
+        "p": "n",
+        "w": "perakitan",
+        "r": "rakit",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "💼 仕事・経済・買い物",
+        "m": "（自動車・電子機器・パソコンなどの部品の）組み立て、アセンブリ（pabrik perakitan＝組立工場）",
+        "ex": "Perusahaan otomotif tersebut mengoperasikan pabrik perakitan kendaraan listrik di kawasan industri untuk memenuhi permintaan pasar domestik.",
+        "tr": "その自動車メーカーは国内市場の需要に応えるため、工業団地内に電気自動車の組立工場を稼働させている。",
+        "note": "■ 製造業ニュースの定番：\n・merakit（組み立てる、いかだを組む）／ perakitan（組み立て作業）／ barang rakitan（組み立て品・自作PC等）。"
+      },
+      {
+        "p": "n",
+        "w": "perampasan",
+        "r": "rampas",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "⚖️ 政治・法律・社会",
+        "m": "①（権利・自由・土地・財産などの）強奪、剥奪、没収 ②（事件としての）強奪行為",
+        "ex": "Pemerintah memperkuat regulasi perampasan aset hasil tindak pidana korupsi guna memulihkan kerugian keuangan negara.",
+        "tr": "政府は国の財政損失を回復するため、汚職犯罪による収益資産の没収（剥奪）に関する法規制を強化している。",
+        "note": "■ 司法・経済ニュース定番：\n・perampasan aset（犯罪収益資産の没収）／ merampas hak / kebebasan（権利や自由を奪う）。"
+      },
+      {
+        "p": "n",
+        "w": "perhentian",
+        "r": "henti",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "🏠 日常・生活・移動",
+        "m": "①（バス・列車などの）停留所、停車駅、休憩ポイント ②停止、休止、区切り（tanpa perhentian＝ノンストップで）",
+        "ex": "Angkutan umum perkotaan wajib berhenti di titik perhentian resmi yang telah ditentukan agar tidak memicu kemacetan.",
+        "tr": "都市部の公共交通機関は、渋滞を引き起こさないよう定められた公式の停留所で停車する義務がある。",
+        "note": "■ henti ファミリーの3名詞に注意：\n・perhentian：バス停・停車駅、または「止まること・休憩」\n・penghentian：捜査や事業・放送などの「停止・打ち切り」\n・pemberhentian：職員の「解雇・退職（pemberhentian dengan hormat＝依願退職・円満退職）」"
+      },
+      {
+        "p": "n",
+        "w": "pergolakan",
+        "r": "golak",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "⚖️ 政治・法律・社会",
+        "m": "（社会・政治・経済・心の内面などの）動乱、激動、揺れ動き、葛藤（pergolakan sosial / batin）",
+        "ex": "Karya sastra tersebut menggambarkan pergolakan batin tokoh utamanya saat menghadapi dilema antara keluarga dan idealisme.",
+        "tr": "その文学作品は、家族と理想の間のジレンマに直面した主人公の内面の葛藤（揺れ動き）を描いている。",
+        "note": "■ 歴史・文学・社会論説の定番：\n・pergolakan politik / sosial（政治的・社会的動乱）／ pergolakan batin（心の葛藤）。"
+      },
+      {
+        "p": "n",
+        "w": "pertumpahan",
+        "r": "tumpah",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "⚖️ 政治・法律・社会",
+        "m": "①（紛争・暴動などによる）流血（pertumpahan darah） ②（液体・油・穀物などの）こぼれ、流出（＝tumpahan）",
+        "ex": "Seluruh pihak mengedepankan dialog damai demi mencegah terjadinya pertumpahan darah dan konflik berkepanjangan.",
+        "tr": "流血の事態と長引く紛争を防ぐため、すべての当事者が平和的な対話を最優先している。",
+        "note": "■ よく使うコロケーション：\n・mencegah pertumpahan darah（流血を防ぐ）／ tumpahan minyak（原油流出・オイルスピル）。"
+      },
+      {
+        "p": "n",
+        "w": "pembantaian",
+        "r": "bantai",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "⚖️ 政治・法律・社会",
+        "m": "（無抵抗の人々や動物・敵などの）虐殺、大量殺戮、惨殺（＝pembunuhan massal）",
+        "ex": "Perburuan liar secara besar-besaran mengancam populasi satwa dilindungi akibat pembantaian yang terjadi di habitat aslinya.",
+        "tr": "本来の生息地で起きている虐殺（大量殺戮）により、大規模な密猟が保護動物の個体数を脅かしている。",
+        "note": "■ 語構成・関連語：\n・peN- + bantai（屠殺する・惨殺する：b の前で pem-）+ -an。動詞は membantai（虐殺する・大勝して叩きのめす）。"
+      },
+      {
+        "p": "n",
+        "w": "pemfitnahan",
+        "r": "fitnah",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "⚖️ 政治・法律・社会",
+        "m": "（根拠のない悪意ある噂や嘘で他人の名誉を傷つける）中傷、誹謗中傷、捏造非難（＝fitnah）",
+        "ex": "Undang-undang informasi dan transaksi elektronik mengatur sanksi bagi pelaku penyebaran pemfitnahan di ruang digital.",
+        "tr": "電子情報取引法（UU ITE）は、デジタル空間で誹謗中傷を拡散した実行犯に対する制裁を定めている。",
+        "note": "■ 関連語：\n・fitnah（中傷、デマ中傷）／ memfitnah（他人を中傷する、濡れ衣を着せる）／ difitnah（中傷される）。"
+      },
+      {
+        "p": "n",
+        "w": "penistaan",
+        "r": "nista",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "⚖️ 政治・法律・社会",
+        "m": "（宗教・尊厳・名誉などを）侮辱・冒涜すること、卑しめる行為（penistaan agama / martabat）",
+        "ex": "Penerapan pasal hukum terkait penistaan perlu dilakukan secara hati-hati, adil, dan objektif demi menjaga keadilan.",
+        "tr": "正義を守るため、冒涜（侮辱）に関する法条項の適用は慎重かつ公正かつ客観的に行われる必要がある。",
+        "note": "■ 関連語：\n・nista（卑しい、屈辱的な）／ menistakan（侮辱する、冒涜する）。"
+      },
+      {
+        "p": "n",
+        "w": "penghasutan",
+        "r": "hasut",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "⚖️ 政治・法律・社会",
+        "m": "（暴動・対立・憎悪などをけしかけて引き起こす）扇動、焚きつけ（＝hasutan）",
+        "ex": "Aparat kepolisian menindak tegas akun-akun penyebar penghasutan yang berpotensi memicu konflik horizontal antarwarga.",
+        "tr": "警察当局は、住民間の横の対立（衝突）を引き起こす恐れのある扇動を広めるアカウントを厳しく取り締まっている。",
+        "note": "■ 関連語ファミリー：\n・menghasut（扇動する、けしかける）／ hasutan（扇動）／ penghasut（扇動者）。"
+      },
+      {
+        "p": "n",
+        "w": "sabotase",
+        "r": "sabotase",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "⚖️ 政治・法律・社会",
+        "m": "サボタージュ、妨害工作、破壊工作（施設・インフラ・選挙・生産などの意図的妨害）",
+        "ex": "Petugas keamanan memperketat penjagaan di fasilitas vital nasional guna mengantisipasi potensi sabotase maupun gangguan keamanan.",
+        "tr": "警備担当者は、サボタージュ（妨害工作）や治安妨害の可能性に備え、国家重要施設の警備を強化している。",
+        "note": "■ 関連語：\n・mensabotase（動詞：妨害・破壊工作を行う）／ fasilitas vital（国家重要インフラ施設）。"
+      },
+      {
+        "p": "n",
+        "w": "spionase",
+        "r": "spionase",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "⚖️ 政治・法律・社会",
+        "m": "スパイ行為、諜報活動（軍事・技術・機密情報の秘密裏の収集）",
+        "ex": "Perlindungan terhadap data riset strategis dan teknologi sensitif semakin diperkuat untuk mencegah ancaman spionase siber.",
+        "tr": "サイバー諜報活動（スパイ行為）の脅威を防ぐため、戦略的研究データや機微技術の保護がますます強化されている。",
+        "note": "■ 関連語：\n・mata-mata（スパイ、諜報員）／ spionase siber（サイバースパイ活動）。"
+      }
+    ];
+
+    const idxListByWord = new Map();
+    for (let i = 0; i < d.vocab.length; i++) {
+      const it = d.vocab[i];
+      if (!it || !it.w) continue;
+      const key = String(it.w).trim().toLowerCase();
+      if (!idxListByWord.has(key)) idxListByWord.set(key, []);
+      idxListByWord.get(key).push(i);
+    }
+
+    const newlyDictOnlyKeys = new Set();
+
+    for (let i = 0; i < NEW_ITEMS_ADV_N48.length; i++) {
+      const item = NEW_ITEMS_ADV_N48[i];
+      const key = String(item.w).trim().toLowerCase();
+
+      if (item.dictOnly) {
+        item.dictOnly = true;
+        item.tier = 3;
+        dictOnlySet.add(key);
+        newlyDictOnlyKeys.add(key);
+      } else {
+        delete item.dictOnly;
+        item.tier = 1;
+        dictOnlySet.delete(key);
+      }
+      if (item.topicCat) {
+        catMap.set(key, item.topicCat);
+      }
+
+      if (idxListByWord.has(key)) {
+        const positions = idxListByWord.get(key);
+        for (let p = 0; p < positions.length; p++) {
+          const pos = positions[p];
+          Object.assign(d.vocab[pos], item);
+          if (item.tier === 1) {
+            delete d.vocab[pos].dictOnly;
+          }
+        }
+        const latestObj = d.vocab[positions[positions.length - 1]];
+        vMap.set(key, latestObj);
+        persistentAdded.set(key, latestObj);
+      } else {
+        d.vocab.push(item);
+        idxListByWord.set(key, [d.vocab.length - 1]);
+        vMap.set(key, item);
+        persistentAdded.set(key, item);
+      }
+    }
+
+    window.__wiDataRevision = (window.__wiDataRevision || 0) + 1;
+
+    ["wi_wrongs_v2", "wi_stars_v2", "wi_master_stars_v5"].forEach(function(storageKey) {
+      try {
+        const raw = localStorage.getItem(storageKey);
+        if (!raw) return;
+        const list = JSON.parse(raw);
+        if (!Array.isArray(list)) return;
+        const cleaned = list.filter(function(it) {
+          if (!it || typeof it !== "object") return false;
+          const qid = String(it.id || "");
+          const m = qid.match(/^(?:voc|voc_ja2id|ctx::voc|abbr_ja|abbr_full)::(.+)$/i);
+          const w = (m ? m[1] : (it.w || it.ttsWord || "")).trim().toLowerCase();
+          return !newlyDictOnlyKeys.has(w);
+        });
+        if (cleaned.length !== list.length) {
+          localStorage.setItem(storageKey, JSON.stringify(cleaned));
+        }
+      } catch (err) {}
+    });
+  } catch (e) {
+    console.error("WhatsIndo ADV_N48 pack error:", e);
+  }
+})();
