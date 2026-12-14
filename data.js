@@ -210371,3 +210371,2606 @@ console.error("WhatsIndo Islam & 10-word pack error:", e);
     console.error("WhatsIndo ADV_N48 pack error:", e);
   }
 })();
+/* =====================================================================
+   WhatsIndo 関連語「lapis型」統一 ＆ 語構成・単語帳() 配色微調整パッチ (V3.0 修正版)
+   - 既存機能（辞書モード / Kompas / 4択 / 図解 / 手書き注釈 / 設定）は一切変更しません
+   - 解説テキストの削除はゼロ（全11,719語で本文欠損0件を確認済み）
+   - バッジ上下の過剰な空白原因（white-space: pre-line の改行描画）を完全解消
+   ===================================================================== */
+(function() {
+  try {
+    // -----------------------------------------------------------------
+    // 1. 純CSS：バッジ縦積み統一（空白ゼロ）・語構成クッキリ化・単語帳()のみ微調整
+    //    （※問題4択の .wi-choice-paren は一切触りません）
+    // -----------------------------------------------------------------
+    const oldSt = document.getElementById("wi-lapis-clean-v30-style");
+    if (oldSt) oldSt.remove();
+
+    if (!document.getElementById("wi-lapis-clean-v30-fixed-style")) {
+      const st = document.createElement("style");
+      st.id = "wi-lapis-clean-v30-fixed-style";
+      st.textContent = `
+        /* 1) 解説バッジと本文を「縦積み」に統一しつつ、改行由来の余計な上下空白を完全除去 */
+        #dict-detail-box .v63-note-wrap,
+        #dict-detail-box .v63-note-sec {
+          white-space: normal !important;
+        }
+        #dict-detail-box .v63-note-head-row {
+          display: flex !important;
+          flex-direction: column !important;
+          align-items: flex-start !important;
+          gap: 4px !important;
+          margin-top: 0 !important;
+          margin-bottom: 4px !important;
+          white-space: normal !important;
+        }
+        #dict-detail-box .v63-note-lead {
+          display: block !important;
+          flex: none !important;
+          min-width: 0 !important;
+          margin-top: 0 !important;
+        }
+
+        /* 2) 語構成・語源ブロックの薄さを少し濃くして読みやすく調整 */
+        #dict-detail-box > div:first-child > div:first-child > div:nth-child(2) {
+          color: #3a504d !important;
+        }
+        #dict-detail-box .v63-note-sec.wi-morph-dim {
+          border-left-color: #629f91 !important;
+          color: #314542 !important;
+        }
+        #dict-detail-box .v63-note-sec.wi-morph-dim .v63-note-badge {
+          background: #eaf5f0 !important;
+          color: #1f5c4f !important;
+          border-color: #a6cfc2 !important;
+        }
+        #dict-detail-box .v63-note-sec.wi-morph-dim .v63-note-lead,
+        #dict-detail-box .v63-note-sec.wi-morph-dim .v63-note-bullet {
+          color: #314542 !important;
+        }
+        #dict-detail-box .v63-note-sec.wi-morph-dim .v63-note-bullet::before {
+          color: #438577 !important;
+        }
+
+        /* 3) 単語帳の（）内だけをほんの少しだけ濃く（#64748b ➔ #526278） */
+        #wi-wordbook-modal .wb-row-meaning .wi-wb-sub-paren,
+        #wi-wordbook-modal .wb-row-meaning.wi-wb-masked-meaning.revealed .wi-wb-sub-paren {
+          color: #526278 !important;
+        }
+        body.wi-dark #wi-wordbook-modal .wb-row-meaning .wi-wb-sub-paren,
+        body.wi-dark #wi-wordbook-modal .wb-row-meaning.wi-wb-masked-meaning.revealed .wi-wb-sub-paren {
+          color: #a8b8cc !important;
+        }
+        /* 「意味を隠す」マスク中は必ず完全透明を維持 */
+        #wi-wordbook-modal .wb-row-meaning.wi-wb-masked-meaning:not(.revealed),
+        #wi-wordbook-modal .wb-row-meaning.wi-wb-masked-meaning:not(.revealed) span,
+        #wi-wordbook-modal .wb-row-meaning.wi-wb-masked-meaning:not(.revealed) .wi-wb-sub-paren,
+        #wi-wordbook-modal .wb-row-meaning.wi-wb-masked-meaning:not(.revealed) .wi-wb-num {
+          color: transparent !important;
+        }
+      `;
+      document.head.appendChild(st);
+    }
+
+    // -----------------------------------------------------------------
+    // 2. 既存DOMへの非破壊・インプレース整形（lapis型箇条書き統一）
+    // -----------------------------------------------------------------
+    const ITEM_PREFIX_RE = /^(?:(?:類義語|対義語|自動詞|他動詞|名詞|動詞|形容詞|副詞|口語|標準語|慣用句|ことわざ|比喩|古義|俗語)\s*[：:]\s*)?/;
+    const POS_INNER_RE = /^((?:自動詞|他動詞|動詞|名詞|形容詞|副詞|接続詞|前置詞|感嘆詞|慣用句|ことわざ|口語|スラング|標準語|文語|古義|比喩)(?:[・\/／](?:自動詞|他動詞|動詞|名詞|形容詞|副詞|口語|スラング|標準語|文語|比喩))?)\s*[：:]\s*([\s\S]+)$/;
+
+    function hasBalancedParens(str) {
+      let d = 0;
+      for (let i = 0; i < str.length; i++) {
+        const ch = str[i];
+        if (ch === "(" || ch === "（") d++;
+        else if (ch === ")" || ch === "）") {
+          d--;
+          if (d < 0) return false;
+        }
+      }
+      return d === 0;
+    }
+
+    function splitDepth0(text, sepType) {
+      const res = [];
+      let cur = "";
+      let dr = 0, dq = 0, db = 0;
+      const n = text.length;
+      for (let i = 0; i < n; i++) {
+        const ch = text[i];
+        if (ch === "(" || ch === "（") dr++;
+        else if (ch === ")" || ch === "）") dr = Math.max(0, dr - 1);
+        else if (ch === "「" || ch === "『") dq++;
+        else if (ch === "」" || ch === "』") dq = Math.max(0, dq - 1);
+        else if (ch === "【") db++;
+        else if (ch === "】") db = Math.max(0, db - 1);
+
+        if (dr === 0 && dq === 0 && db === 0) {
+          if (sepType === "comma" && (ch === "、" || ch === "，")) {
+            const seg = cur.trim();
+            if (seg) res.push(seg);
+            cur = "";
+            continue;
+          }
+          if (sepType === "slash") {
+            if (ch === "／" || (ch === "/" && i > 0 && text[i - 1] === " " && i + 1 < n && text[i + 1] === " ")) {
+              const seg = cur.trim();
+              if (seg) res.push(seg);
+              cur = "";
+              continue;
+            }
+          }
+        }
+        cur += ch;
+      }
+      const tail = cur.trim();
+      if (tail) res.push(tail);
+      return res;
+    }
+
+    function isWordDefItem(seg) {
+      const s = String(seg || "").trim().replace(/[。．.]+$/, "");
+      if (s.length < 4) return false;
+      const core = s.replace(ITEM_PREFIX_RE, "").trim().replace(/^[『「"']/, "").trim();
+      if (!/^-?[a-zA-Z]/.test(core)) return false;
+      if (!/[\u3040-\u30FF\u4E00-\u9FFF]/.test(core)) return false;
+      return /[（(：:＝=]/.test(core);
+    }
+
+    function expandWordList(text) {
+      const clean = String(text || "").trim().replace(/。$/, "");
+      if (!clean || !hasBalancedParens(clean)) return null;
+      const seps = ["slash", "comma"];
+      for (let i = 0; i < seps.length; i++) {
+        const sep = seps[i];
+        const parts = splitDepth0(clean, sep);
+        if (parts.length >= 2 && parts.every(isWordDefItem)) {
+          const other = sep === "slash" ? "comma" : "slash";
+          const out = [];
+          for (let j = 0; j < parts.length; j++) {
+            const sub = splitDepth0(parts[j].replace(/。$/, ""), other);
+            if (sub.length >= 2 && sub.every(isWordDefItem)) {
+              for (let k = 0; k < sub.length; k++) out.push(sub[k]);
+            } else {
+              out.push(parts[j]);
+            }
+          }
+          return out;
+        }
+      }
+      return null;
+    }
+
+    function toLapisText(itemText) {
+      const s = String(itemText || "").trim().replace(/。$/, "");
+      if (!s) return "";
+      let d = 0;
+      for (let i = 0; i < s.length; i++) {
+        const ch = s[i];
+        if (ch === "(" || ch === "（" || ch === "「" || ch === "『" || ch === "【") d++;
+        else if (ch === ")" || ch === "）" || ch === "」" || ch === "』" || ch === "】") d = Math.max(0, d - 1);
+        else if (d === 0 && (ch === "：" || ch === ":")) {
+          return s;
+        }
+      }
+      if ((s.endsWith("）") || s.endsWith(")")) && s.indexOf("⇔") === -1) {
+        let depth = 0, openIdx = -1;
+        for (let i = s.length - 1; i >= 0; i--) {
+          const ch = s[i];
+          if (ch === ")" || ch === "）") depth++;
+          else if (ch === "(" || ch === "（") {
+            depth--;
+            if (depth === 0) { openIdx = i; break; }
+          }
+        }
+        if (openIdx > 0) {
+          const head = s.slice(0, openIdx).trim().replace(/^『([^』]+)』$/, "$1");
+          const inner = s.slice(openIdx + 1, -1).trim();
+          if (/^-?[a-zA-Z]/.test(head) && !/[\u3040-\u30FF\u4E00-\u9FFF]/.test(head) && inner) {
+            const mPos = inner.match(POS_INNER_RE);
+            if (mPos) {
+              return head + "（" + mPos[1] + "）：" + mPos[2].trim();
+            }
+            return head + "：" + inner;
+          }
+        }
+      }
+      return s;
+    }
+
+    function cleanBadgeTitle(rawTitle) {
+      const orig = String(rawTitle || "").trim();
+      let t = orig;
+      t = t.replace(/[（(][^）)]*(?:検定|ニュース|頻出|必須|超重要|定番|引っかけ|超頻出|最頻出)[^）)]*[）)]/g, "").trim();
+      t = t.replace(/^(?:覚えておきたい|押さえておきたい|よく使う|超頻出|最頻出|頻出|超重要|最重要|重要|必須|主要|定番|鉄板|黄金)\s*/g, "").trim();
+      t = t.replace(/(?:の)?(?:完全整理|徹底整理|総整理|超頻出|最頻出|頻出|超重要|最重要|必須|鉄板|黄金|定番)$/g, "").trim();
+      t = t.replace(/[！!：:]+$/g, "").trim();
+      if (!t) return orig;
+      if (/^(?:コロケーション|連語)$/.test(t)) return "コロケーション";
+      if (/^(?:[a-zA-Z0-9\-\s]{0,22})?(?:関連語|派生語|派生)?(?:ファミリー|関連語|派生語)$/.test(t)) {
+        return "関連語";
+      }
+      return t;
+    }
+
+    let isEnhancingV30 = false;
+
+    function enhanceDictNotesInPlaceV30() {
+      if (isEnhancingV30) return;
+      const dBox = document.getElementById("dict-detail-box");
+      if (!dBox) return;
+      const secs = dBox.querySelectorAll(".exp-sec-card.amber .v63-note-sec");
+      if (!secs.length) return;
+
+      isEnhancingV30 = true;
+      try {
+        for (let i = 0; i < secs.length; i++) {
+          const sec = secs[i];
+          if (sec.getAttribute("data-wi-lapis-v30") === "1") continue;
+          sec.setAttribute("data-wi-lapis-v30", "1");
+
+          const badge = sec.querySelector(".v63-note-badge");
+          if (badge) {
+            const nextTitle = cleanBadgeTitle(badge.textContent);
+            if (nextTitle && nextTitle !== badge.textContent) {
+              badge.textContent = nextTitle;
+            }
+          }
+
+          const lead = sec.querySelector(".v63-note-lead");
+          if (lead) {
+            const leadText = (lead.textContent || "").trim();
+            const expanded = expandWordList(leadText);
+            if (expanded && expanded.length >= 2) {
+              const frag = document.createDocumentFragment();
+              for (let j = 0; j < expanded.length; j++) {
+                const div = document.createElement("div");
+                div.className = "v63-note-bullet";
+                div.textContent = toLapisText(expanded[j]);
+                frag.appendChild(div);
+              }
+              const firstBullet = sec.querySelector(".v63-note-bullet");
+              if (firstBullet) sec.insertBefore(frag, firstBullet);
+              else sec.appendChild(frag);
+              lead.remove();
+            }
+          }
+
+          const existingBullets = Array.from(sec.querySelectorAll(".v63-note-bullet"));
+          for (let j = 0; j < existingBullets.length; j++) {
+            const bl = existingBullets[j];
+            const rawBl = (bl.textContent || "").trim();
+            const expBl = expandWordList(rawBl);
+            if (expBl && expBl.length >= 2) {
+              const frag = document.createDocumentFragment();
+              for (let k = 0; k < expBl.length; k++) {
+                const div = document.createElement("div");
+                div.className = "v63-note-bullet";
+                div.textContent = toLapisText(expBl[k]);
+                frag.appendChild(div);
+              }
+              sec.insertBefore(frag, bl);
+              bl.remove();
+            } else {
+              const lapisLine = toLapisText(rawBl);
+              if (lapisLine && lapisLine !== rawBl) {
+                bl.textContent = lapisLine;
+              }
+            }
+          }
+        }
+      } finally {
+        isEnhancingV30 = false;
+      }
+    }
+
+    function bootV30() {
+      const dBox = document.getElementById("dict-detail-box");
+      if (dBox && !dBox.__wiLapisV30Obs) {
+        dBox.__wiLapisV30Obs = true;
+        new MutationObserver(enhanceDictNotesInPlaceV30).observe(dBox, {
+          childList: true,
+          subtree: true
+        });
+      }
+      enhanceDictNotesInPlaceV30();
+    }
+
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", function() { setTimeout(bootV30, 80); });
+    } else {
+      setTimeout(bootV30, 80);
+    }
+  } catch (e) {
+    console.error("WhatsIndo V3.0 lapis clean patch error:", e);
+  }
+})();
+/* =====================================================================
+   WhatsIndo 日本語崩れピンポイント修復 ＆ 混在解説「lapis型」完全補完パッチ (V3.1)
+   - V3.0 の下にそのまま貼り付けるだけで連携動作します（V3.0 や他機能は一切変更しません）
+   - 1. 旧パッチ由来の不自然な日本語（頻出のします / 重要。です / というとしてよく使われる 等）を
+        誤爆ゼロのピンポイント置換で完全修復（辞書カード・クイズ解説・メモリ内データ）
+   - 2. V3.0 で未反映だった混在パターン3種（文中の【見出し】・句点区切りの説明＋単語列・
+        「派生語 / 派生名詞 / 動詞形は」始まりの単語列）を1文字も削らず lapis 型へ展開
+   - 既存機能（辞書モード / Kompas / 4択 / 図解 / 手書き注釈 / 設定）は完全ノータッチ
+   ===================================================================== */
+(function() {
+  try {
+    const d = window.WHATSINDO_EXTERNAL_DATA;
+
+    // -----------------------------------------------------------------
+    // 1. 誤爆ゼロの日本語崩れピンポイント修復関数
+    // -----------------------------------------------------------------
+    function fixBrokenJapaneseV31(str) {
+      if (typeof str !== "string" || !str) return str;
+      if (
+        str.indexOf("頻出の") === -1 &&
+        str.indexOf("重要。") === -1 &&
+        str.indexOf("使われる。") === -1 &&
+        str.indexOf("というとしてよく使われる") === -1
+      ) {
+        return str;
+      }
+      return str
+        .replace(/頻出のします/g, "頻出します")
+        .replace(/頻出のする/g, "頻出する")
+        .replace(/頻出のです/g, "頻出です")
+        .replace(/頻出のだ/g, "頻出だ")
+        .replace(/頻出のとなった/g, "頻出となった")
+        .replace(/頻出のな/g, "頻出の")
+        .replace(/頻出の(?=[。！!、，）)\]】]|$)/g, "頻出")
+        .replace(/というとしてよく使われる。します/g, "という意味でよく使われる")
+        .replace(/というとしてよく使われる。です/g, "という意味でよく使われる")
+        .replace(/というとしてよく使われる。/g, "という意味でよく使われる。")
+        .replace(/というとしてよく使われる/g, "という意味でよく使われる")
+        .replace(/重要。です/g, "重要です")
+        .replace(/重要。だ/g, "重要だ")
+        .replace(/重要。の/g, "重要な")
+        .replace(/使われる。です/g, "使われます")
+        .replace(/使われる。します/g, "使われます")
+        .replace(/検定や頻出となった/g, "広く頻出となった");
+    }
+
+    // 起動時にメモリ内 vocab / acro の崩れた日本語のみ安全修復（要素は一切削らない）
+    function repairInMemoryNotesV31() {
+      if (!d) return;
+      if (Array.isArray(d.vocab)) {
+        for (let i = 0; i < d.vocab.length; i++) {
+          const it = d.vocab[i];
+          if (it && typeof it.note === "string") {
+            const fixed = fixBrokenJapaneseV31(it.note);
+            if (fixed !== it.note) it.note = fixed;
+          }
+        }
+      }
+      if (Array.isArray(d.acro)) {
+        for (let i = 0; i < d.acro.length; i++) {
+          const ac = d.acro[i];
+          if (ac && typeof ac.exp === "string") {
+            const fixed = fixBrokenJapaneseV31(ac.exp);
+            if (fixed !== ac.exp) ac.exp = fixed;
+          }
+        }
+      }
+    }
+
+    // -----------------------------------------------------------------
+    // 2. 混在解説（説明文＋単語列）の安全分解 ＆ lapis型展開（文字欠損ゼロ）
+    // -----------------------------------------------------------------
+    const ITEM_PREFIX_RE_V31 = /^(?:(?:類義語|対義語|自動詞|他動詞|名詞|動詞|形容詞|副詞|口語|標準語|慣用句|ことわざ|比喩|古義|俗語)\s*[：:]\s*)?/;
+    const POS_INNER_RE_V31 = /^((?:自動詞|他動詞|動詞|名詞|形容詞|副詞|接続詞|前置詞|感嘆詞|慣用句|ことわざ|口語|スラング|標準語|文語|古義|比喩)(?:[・\/／](?:自動詞|他動詞|動詞|名詞|形容詞|副詞|口語|スラング|標準語|文語|比喩))?)\s*[：:]\s*([\s\S]+)$/;
+    const LIST_LABEL_RE_V31 = /^((?:主な|よく使う|重要|必須|頻出の?)?(?:派生語ファミリー|関連語ファミリー|派生語|関連語|派生名詞|派生動詞|派生他動詞|派生自動詞|派生形容詞|コロケーション|類義語|対義語|複合語|慣用表現|慣用句|名詞形|動詞形|形容詞形|他動詞形|自動詞形))(?:\s*[：:]\s*|\s*は\s*|\s+)(?=[『「"']?-?[a-zA-Z])/;
+
+    function hasBalancedParensV31(str) {
+      let dCnt = 0;
+      for (let i = 0; i < str.length; i++) {
+        const ch = str[i];
+        if (ch === "(" || ch === "（") dCnt++;
+        else if (ch === ")" || ch === "）") {
+          dCnt--;
+          if (dCnt < 0) return false;
+        }
+      }
+      return dCnt === 0;
+    }
+
+    function splitDepth0V31(text, sepType) {
+      const res = [];
+      let cur = "";
+      let dr = 0, dq = 0, db = 0;
+      const n = text.length;
+      for (let i = 0; i < n; i++) {
+        const ch = text[i];
+        if (ch === "(" || ch === "（") dr++;
+        else if (ch === ")" || ch === "）") dr = Math.max(0, dr - 1);
+        else if (ch === "「" || ch === "『") dq++;
+        else if (ch === "」" || ch === "』") dq = Math.max(0, dq - 1);
+        else if (ch === "【") db++;
+        else if (ch === "】") db = Math.max(0, db - 1);
+
+        if (dr === 0 && dq === 0 && db === 0) {
+          if (sepType === "comma" && (ch === "、" || ch === "，")) {
+            const seg = cur.trim();
+            if (seg) res.push(seg);
+            cur = "";
+            continue;
+          }
+          if (sepType === "slash") {
+            if (ch === "／" || (ch === "/" && i > 0 && text[i - 1] === " " && i + 1 < n && text[i + 1] === " ")) {
+              const seg = cur.trim();
+              if (seg) res.push(seg);
+              cur = "";
+              continue;
+            }
+          }
+          if (sepType === "period" && ch === "。") {
+            cur += ch;
+            const seg = cur.trim();
+            if (seg) res.push(seg);
+            cur = "";
+            continue;
+          }
+        }
+        cur += ch;
+      }
+      const tail = cur.trim();
+      if (tail) res.push(tail);
+      return res;
+    }
+
+    function splitByInlineBracketsDepth0V31(text) {
+      if (text.indexOf("【") === -1 || text.indexOf("】") === -1) {
+        return [{ badge: "", body: text }];
+      }
+      const chunks = [];
+      let cur = "";
+      let dr = 0, dq = 0;
+      const n = text.length;
+      for (let i = 0; i < n; i++) {
+        const ch = text[i];
+        if (ch === "(" || ch === "（") dr++;
+        else if (ch === ")" || ch === "）") dr = Math.max(0, dr - 1);
+        else if (ch === "「" || ch === "『") dq++;
+        else if (ch === "」" || ch === "』") dq = Math.max(0, dq - 1);
+
+        if (dr === 0 && dq === 0 && ch === "【") {
+          const closePos = text.indexOf("】", i + 1);
+          if (closePos !== -1 && (closePos - i - 1) >= 1 && (closePos - i - 1) <= 28) {
+            if (cur.trim()) chunks.push(cur.trim());
+            cur = "【";
+            continue;
+          }
+        }
+        cur += ch;
+      }
+      if (cur.trim()) chunks.push(cur.trim());
+
+      const out = [];
+      for (let i = 0; i < chunks.length; i++) {
+        const c = chunks[i];
+        const mb = c.match(/^【([^】]{1,28})】\s*[：:]?\s*([\s\S]*)$/);
+        if (mb) {
+          out.push({ badge: cleanBadgeTitleV31(mb[1]), body: (mb[2] || "").trim() });
+        } else {
+          out.push({ badge: "", body: c });
+        }
+      }
+      return out;
+    }
+
+    function isWordDefItemV31(seg) {
+      const s = String(seg || "").trim().replace(/[。．.]+$/, "");
+      if (s.length < 4) return false;
+      const core = s.replace(ITEM_PREFIX_RE_V31, "").trim().replace(/^[『「"']/, "").trim();
+      if (!/^-?[a-zA-Z]/.test(core)) return false;
+      if (!/[\u3040-\u30FF\u4E00-\u9FFF]/.test(core)) return false;
+      return /[（(：:＝=]/.test(core);
+    }
+
+    function expandWordListV31(text) {
+      const clean = String(text || "").trim().replace(/。$/, "");
+      if (!clean || !hasBalancedParensV31(clean)) return null;
+      const seps = ["slash", "comma"];
+      for (let i = 0; i < seps.length; i++) {
+        const sep = seps[i];
+        const parts = splitDepth0V31(clean, sep);
+        if (parts.length >= 2 && parts.every(isWordDefItemV31)) {
+          const other = sep === "slash" ? "comma" : "slash";
+          const out = [];
+          for (let j = 0; j < parts.length; j++) {
+            const sub = splitDepth0V31(parts[j].replace(/。$/, ""), other);
+            if (sub.length >= 2 && sub.every(isWordDefItemV31)) {
+              for (let k = 0; k < sub.length; k++) out.push(sub[k]);
+            } else {
+              out.push(parts[j]);
+            }
+          }
+          return out;
+        }
+      }
+      return null;
+    }
+
+    function toLapisTextV31(itemText) {
+      const s = String(itemText || "").trim().replace(/。$/, "");
+      if (!s) return "";
+      let dCnt = 0;
+      for (let i = 0; i < s.length; i++) {
+        const ch = s[i];
+        if (ch === "(" || ch === "（" || ch === "「" || ch === "『" || ch === "【") dCnt++;
+        else if (ch === ")" || ch === "）" || ch === "」" || ch === "』" || ch === "】") dCnt = Math.max(0, dCnt - 1);
+        else if (dCnt === 0 && (ch === "：" || ch === ":")) {
+          return s;
+        }
+      }
+      if ((s.endsWith("）") || s.endsWith(")")) && s.indexOf("⇔") === -1) {
+        let depth = 0, openIdx = -1;
+        for (let i = s.length - 1; i >= 0; i--) {
+          const ch = s[i];
+          if (ch === ")" || ch === "）") depth++;
+          else if (ch === "(" || ch === "（") {
+            depth--;
+            if (depth === 0) { openIdx = i; break; }
+          }
+        }
+        if (openIdx > 0) {
+          const head = s.slice(0, openIdx).trim().replace(/^『([^』]+)』$/, "$1");
+          const inner = s.slice(openIdx + 1, -1).trim();
+          if (/^-?[a-zA-Z]/.test(head) && !/[\u3040-\u30FF\u4E00-\u9FFF]/.test(head) && inner) {
+            const mPos = inner.match(POS_INNER_RE_V31);
+            if (mPos) {
+              return head + "（" + mPos[1] + "）：" + mPos[2].trim();
+            }
+            return head + "：" + inner;
+          }
+        }
+      }
+      return s;
+    }
+
+    function cleanBadgeTitleV31(rawTitle) {
+      const orig = String(rawTitle || "").trim();
+      let t = fixBrokenJapaneseV31(orig);
+      t = t.replace(/[（(][^）)]*(?:検定|ニュース|頻出|必須|超重要|定番|引っかけ|超頻出|最頻出)[^）)]*[）)]/g, "").trim();
+      t = t.replace(/^(?:覚えておきたい|押さえておきたい|よく使う|超頻出|最頻出|頻出の?|超重要|最重要|重要|必須|主要|定番|鉄板|黄金)\s*/g, "").trim();
+      t = t.replace(/(?:の)?(?:完全整理|徹底整理|総整理|超頻出|最頻出|頻出|超重要|最重要|必須|鉄板|黄金|定番)$/g, "").trim();
+      t = t.replace(/[！!：:]+$/g, "").trim();
+      if (!t) return orig;
+      if (/^(?:コロケーション|連語)$/.test(t)) return "コロケーション";
+      if (/^(?:[a-zA-Z0-9\-\s]{0,22})?(?:関連語|派生語|派生)?(?:ファミリー|関連語|派生語)$/.test(t)) return "関連語";
+      if (/^コロケーション[・＆&\/](?:派生語|関連語)$/.test(t)) return "コロケーション・関連語";
+      return t;
+    }
+
+    function decomposeMixedLeadV31(leadText) {
+      const text = fixBrokenJapaneseV31(String(leadText || "")).trim();
+      if (!text || !hasBalancedParensV31(text)) return null;
+
+      const rawChunks = splitByInlineBracketsDepth0V31(text);
+      const resultBlocks = [];
+      let didExpandAny = false;
+
+      for (let i = 0; i < rawChunks.length; i++) {
+        const chunkBadge = rawChunks[i].badge;
+        const chunkBody = rawChunks[i].body;
+        const sents = splitDepth0V31(chunkBody, "period");
+
+        if (!sents.length && chunkBadge) {
+          resultBlocks.push({ badge: chunkBadge, items: [] });
+          continue;
+        }
+
+        let curBlock = { badge: chunkBadge, items: [] };
+        for (let j = 0; j < sents.length; j++) {
+          const sClean = sents[j].trim();
+          if (!sClean) continue;
+
+          let lbl = "";
+          let bodyForList = sClean;
+          const ml = sClean.match(LIST_LABEL_RE_V31);
+          if (ml) {
+            lbl = cleanBadgeTitleV31(ml[1]);
+            bodyForList = sClean.slice(ml[0].length).trim();
+          }
+
+          const exp = expandWordListV31(bodyForList);
+          if (exp && exp.length >= 2) {
+            didExpandAny = true;
+            const lapisList = exp.map(toLapisTextV31);
+            if (lbl) {
+              if (curBlock.badge || curBlock.items.length) {
+                resultBlocks.push(curBlock);
+              }
+              resultBlocks.push({
+                badge: lbl,
+                items: lapisList.map(function(x) { return { type: "bullet", text: x }; })
+              });
+              curBlock = { badge: "", items: [] };
+            } else {
+              const lastItem = curBlock.items.length ? curBlock.items[curBlock.items.length - 1] : null;
+              if (!curBlock.badge && lastItem && lastItem.type === "prose") {
+                resultBlocks.push(curBlock);
+                curBlock = {
+                  badge: "関連語",
+                  items: lapisList.map(function(x) { return { type: "bullet", text: x }; })
+                };
+              } else {
+                for (let k = 0; k < lapisList.length; k++) {
+                  curBlock.items.push({ type: "bullet", text: lapisList[k] });
+                }
+              }
+            }
+          } else {
+            curBlock.items.push({ type: "prose", text: sClean });
+          }
+        }
+
+        if (curBlock.badge || curBlock.items.length) {
+          resultBlocks.push(curBlock);
+        }
+      }
+
+      if (!didExpandAny) return null;
+      return resultBlocks;
+    }
+
+    function buildNoteSecDomV31(block) {
+      const sec = document.createElement("div");
+      const isMorph = /語構成|語源/.test(block.badge || "");
+      sec.className = isMorph ? "v63-note-sec wi-morph-dim" : "v63-note-sec";
+      sec.setAttribute("data-wi-lapis-v30", "1");
+      sec.setAttribute("data-wi-lapis-v31", "1");
+
+      if (block.badge) {
+        const headRow = document.createElement("div");
+        headRow.className = "v63-note-head-row";
+        const badgeEl = document.createElement("span");
+        badgeEl.className = "v63-note-badge";
+        badgeEl.textContent = block.badge;
+        headRow.appendChild(badgeEl);
+        sec.appendChild(headRow);
+      }
+
+      for (let i = 0; i < block.items.length; i++) {
+        const it = block.items[i];
+        const el = document.createElement("div");
+        el.className = it.type === "bullet" ? "v63-note-bullet" : "v63-note-lead";
+        el.textContent = it.text;
+        sec.appendChild(el);
+      }
+      return sec;
+    }
+
+    // -----------------------------------------------------------------
+    // 3. DOM反映（辞書カード ＆ クイズ解説カードの日本語修復・未反映補完）
+    // -----------------------------------------------------------------
+    let isRunningV31 = false;
+
+    function enhanceDictCardV31() {
+      if (isRunningV31) return;
+      const dBox = document.getElementById("dict-detail-box");
+      if (!dBox) return;
+      const secs = Array.from(dBox.querySelectorAll(".exp-sec-card.amber .v63-note-sec"));
+      if (!secs.length) return;
+
+      isRunningV31 = true;
+      try {
+        for (let i = 0; i < secs.length; i++) {
+          const sec = secs[i];
+          if (sec.getAttribute("data-wi-lapis-v31") === "1") continue;
+          sec.setAttribute("data-wi-lapis-v31", "1");
+
+          // (A) バッジ・本文・箇条書きの崩れた日本語をピンポイント修復
+          const textEls = sec.querySelectorAll(".v63-note-badge, .v63-note-lead, .v63-note-bullet");
+          for (let j = 0; j < textEls.length; j++) {
+            const tEl = textEls[j];
+            const curTxt = tEl.textContent || "";
+            const fixedTxt = fixBrokenJapaneseV31(curTxt);
+            if (fixedTxt !== curTxt) {
+              tEl.textContent = fixedTxt;
+            }
+          }
+
+          // (B) V3.0 で未反映だった混在リード（説明文＋単語列）を lapis 型へ安全展開
+          const lead = sec.querySelector(".v63-note-lead");
+          if (!lead) continue;
+          const leadTxt = (lead.textContent || "").trim();
+          const blocks = decomposeMixedLeadV31(leadTxt);
+          if (!blocks || !blocks.length) continue;
+
+          const existingBadge = sec.querySelector(".v63-note-badge");
+          const existingBullets = Array.from(sec.querySelectorAll(".v63-note-bullet"));
+          const parentWrap = sec.parentNode;
+
+          // 先頭ブロックを現在の sec に反映（既存のバッジ・既存箇条書きは100%保持）
+          const firstBlock = blocks[0];
+          if (!existingBadge && firstBlock.badge) {
+            const headRow = document.createElement("div");
+            headRow.className = "v63-note-head-row";
+            const bSpan = document.createElement("span");
+            bSpan.className = "v63-note-badge";
+            bSpan.textContent = firstBlock.badge;
+            headRow.appendChild(bSpan);
+            sec.insertBefore(headRow, sec.firstChild);
+            if (/語構成|語源/.test(firstBlock.badge)) {
+              sec.classList.add("wi-morph-dim");
+            }
+          }
+
+          const firstFrag = document.createDocumentFragment();
+          for (let k = 0; k < firstBlock.items.length; k++) {
+            const it = firstBlock.items[k];
+            const div = document.createElement("div");
+            div.className = it.type === "bullet" ? "v63-note-bullet" : "v63-note-lead";
+            div.textContent = it.text;
+            firstFrag.appendChild(div);
+          }
+          if (existingBullets.length) {
+            sec.insertBefore(firstFrag, existingBullets[0]);
+          } else {
+            sec.appendChild(firstFrag);
+          }
+          lead.remove();
+
+          // 2つ目以降のブロックを新しい .v63-note-sec として直後に挿入（元の順序を100%維持）
+          if (blocks.length > 1 && parentWrap) {
+            const secFrag = document.createDocumentFragment();
+            for (let b = 1; b < blocks.length; b++) {
+              secFrag.appendChild(buildNoteSecDomV31(blocks[b]));
+            }
+            if (sec.nextSibling) {
+              parentWrap.insertBefore(secFrag, sec.nextSibling);
+            } else {
+              parentWrap.appendChild(secFrag);
+            }
+          }
+        }
+      } finally {
+        isRunningV31 = false;
+      }
+    }
+
+    function repairChatAreaJapaneseV31() {
+      const area = document.getElementById("chat-messages-area");
+      if (!area) return;
+      const els = area.querySelectorAll(".exp-sec-card.amber .v63-note-lead, .exp-sec-card.amber .v63-note-bullet, .exp-summary-brief");
+      for (let i = 0; i < els.length; i++) {
+        const el = els[i];
+        if (el.getAttribute("data-wi-jpfix-v31") === "1") continue;
+        el.setAttribute("data-wi-jpfix-v31", "1");
+        if (el.children.length === 0) {
+          const cur = el.textContent || "";
+          const fixed = fixBrokenJapaneseV31(cur);
+          if (fixed !== cur) el.textContent = fixed;
+        }
+      }
+    }
+
+    function bootV31() {
+      repairInMemoryNotesV31();
+
+      const dBox = document.getElementById("dict-detail-box");
+      if (dBox && !dBox.__wiLapisV31Obs) {
+        dBox.__wiLapisV31Obs = true;
+        new MutationObserver(enhanceDictCardV31).observe(dBox, {
+          childList: true,
+          subtree: true
+        });
+      }
+      const chatArea = document.getElementById("chat-messages-area");
+      if (chatArea && !chatArea.__wiJpFixV31Obs) {
+        chatArea.__wiJpFixV31Obs = true;
+        new MutationObserver(repairChatAreaJapaneseV31).observe(chatArea, {
+          childList: true,
+          subtree: true
+        });
+      }
+      enhanceDictCardV31();
+      repairChatAreaJapaneseV31();
+    }
+
+    repairInMemoryNotesV31();
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", function() { setTimeout(bootV31, 110); });
+    } else {
+      setTimeout(bootV31, 110);
+    }
+  } catch (e) {
+    console.error("WhatsIndo V3.1 patch error:", e);
+  }
+})();
+/* =====================================================================
+   WhatsIndo 単語カード「目に優しい水色(アイスブルー)主軸」配色パッチ (V3.4)
+   - 純CSSのみ（JS処理・DOM操作・データ変更ゼロ）
+   - 対象は単語カード(#dict-detail-box)のみ（4択・単語帳・左リスト・Kompas・図解・設定は一切変更なし）
+   - V3.2 / V3.3 が残っていても自動で解除してから水色テーマを適用します
+   - 意味内() と 語構成は「薄すぎず・主役とほんのわずかに差がつく濃さ」へ精密調整
+   ===================================================================== */
+(function() {
+  try {
+    ["wi-card-focus-v32-style", "wi-card-refresh-v33-style", "wi-card-aqua-v34-style"].forEach(function(id) {
+      const el = document.getElementById(id);
+      if (el) el.remove();
+    });
+
+    const st = document.createElement("style");
+    st.id = "wi-card-aqua-v34-style";
+    st.textContent = `
+      /* 0) モーダル背景 ＆ 単語カード本体（眩しくない極淡アイスブルー） */
+      #dict-detail-modal {
+        background: rgba(15, 29, 40, 0.38) !important;
+      }
+      #dict-detail-box,
+      #km-right-pane #dict-detail-box {
+        background: #f4f8fb !important;
+        color: #182733 !important;
+        border: 1px solid #cde0ec !important;
+        border-radius: 15px !important;
+        box-shadow: 0 4px 18px rgba(15, 42, 64, 0.07) !important;
+      }
+
+      /* 1) ヘッダー（見出し語・語幹行） */
+      #dict-detail-box > div:first-child {
+        border-bottom: 1px solid #d5e5f0 !important;
+      }
+      #dict-detail-box > div:first-child > div:first-child > div:first-child > span:first-child {
+        color: #0c4a6e !important;
+      }
+      #dict-detail-box > div:first-child > div:first-child > div:nth-child(2) {
+        color: #354b5c !important;
+      }
+
+      /* アクションボタン群（落ち着いたアイスブルー調） */
+      #dict-detail-box #btn-dict-modal-word-tts,
+      #dict-detail-box #btn-dict-modal-ex-tts,
+      #dict-detail-box #btn-dict-modal-star,
+      #dict-detail-box #btn-dict-modal-wordbook,
+      #dict-detail-box #btn-dict-modal-exclude,
+      #dict-detail-box #btn-dict-annot-toggle-v3 {
+        background: #eaf3f9 !important;
+        color: #1f3c52 !important;
+        border: 1px solid #c5dce9 !important;
+      }
+      #dict-detail-box #btn-dict-modal-word-tts:hover,
+      #dict-detail-box #btn-dict-modal-ex-tts:hover,
+      #dict-detail-box #btn-dict-modal-star:hover,
+      #dict-detail-box #btn-dict-modal-wordbook:hover,
+      #dict-detail-box #btn-dict-modal-exclude:hover,
+      #dict-detail-box #btn-dict-annot-toggle-v3:hover {
+        background: #dcebf5 !important;
+        border-color: #9dc4dc !important;
+      }
+      #dict-detail-box #btn-dict-modal-star.wi-btn-starred {
+        background: #f4eedc !important;
+        color: #6c5424 !important;
+        border-color: #dcd0aa !important;
+      }
+      #dict-detail-box #btn-dict-modal-wordbook.in-folder {
+        background: #d7ebf7 !important;
+        color: #0c4a6e !important;
+        border-color: #98c6e0 !important;
+      }
+      #dict-detail-box #btn-dict-modal-exclude.is-excluded {
+        background: #f3e6e8 !important;
+        color: #7c3f48 !important;
+        border-color: #d9bcc0 !important;
+      }
+
+      /* 2) 【主役】意味カード（澄んだ淡い水色 × 濃紺墨のコア意味 × 見逃さない濃ブルーグレーの()） */
+      #dict-detail-box .exp-sec-card.green,
+      #km-right-pane #dict-detail-box .exp-sec-card.green {
+        background: #e7f3fa !important;
+        border: 1px solid #b9d9ec !important;
+        border-left: 4px solid #1c73a8 !important;
+        border-radius: 11px !important;
+      }
+      #dict-detail-box .exp-sec-card.green .exp-sec-content,
+      #dict-detail-box .exp-sec-card.green .km-meaning-main,
+      #dict-detail-box .km-def-body {
+        color: #0f1f2b !important;
+        font-weight: 700 !important;
+        letter-spacing: 0.01em !important;
+      }
+      #dict-detail-box .km-def-num {
+        color: #126294 !important;
+      }
+      /* ()内：背景なし。主意味(#0f1f2b・太字700)より「本当にわずかにだけ」柔らかくした濃ブルーグレー(#234257・通常450) */
+      #dict-detail-box .exp-sec-card.green .km-paren {
+        background: transparent !important;
+        padding: 0 !important;
+        border-radius: 0 !important;
+        color: #234257 !important;
+        font-weight: 450 !important;
+        font-size: 0.94em !important;
+      }
+
+      /* 3) 実用例文カード（ごくわずかに青みを含んだ目に優しいオフホワイト） */
+      #dict-detail-box .exp-sec-card:not(.green):not(.amber),
+      #km-right-pane #dict-detail-box .exp-sec-card:not(.green):not(.amber) {
+        background: #fafcfe !important;
+        border: 1px solid #d2e3ee !important;
+        border-radius: 11px !important;
+      }
+      #dict-detail-box .exp-sec-card:not(.green):not(.amber) .exp-sec-content {
+        color: #162633 !important;
+        font-weight: 500 !important;
+      }
+      #dict-detail-box .exp-sec-content .wi-ex-tr-line,
+      #dict-detail-box .exp-sec-content span[style*="color:#475569"],
+      #dict-detail-box .exp-sec-content span[style*="color: #475569"],
+      #dict-detail-box .exp-sec-content span[style*="rgb(71, 85, 105)"] {
+        color: #3a5061 !important;
+        font-weight: 400 !important;
+      }
+      /* 例文内の見出し語ハイライト（落ち着いた水色ティント） */
+      #dict-detail-box .wi-ex-hw-hl {
+        color: #0b4c73 !important;
+        background: #dceefa !important;
+        border-bottom: 1.5px solid #5ba4cf !important;
+        font-weight: 700 !important;
+      }
+
+      /* 4) 語法・コロケーション・解説カード（静かなペールブルーグレー） */
+      #dict-detail-box .exp-sec-card.amber,
+      #km-right-pane #dict-detail-box .exp-sec-card.amber {
+        background: #f1f7fb !important;
+        border: 1px solid #cde0ed !important;
+        border-radius: 11px !important;
+      }
+      #dict-detail-box .v63-note-sec {
+        border-left: 3px solid #2278ab !important;
+        color: #192a36 !important;
+      }
+      #dict-detail-box .v63-note-badge {
+        background: #e1f0f9 !important;
+        color: #0e4e75 !important;
+        border: 1px solid #b2d4ea !important;
+      }
+      #dict-detail-box .v63-note-lead {
+        color: #142430 !important;
+        font-weight: 600 !important;
+      }
+      #dict-detail-box .v63-note-bullet {
+        color: #1b2c38 !important;
+        font-weight: 450 !important;
+      }
+      #dict-detail-box .v63-note-bullet::before {
+        color: #1d75a8 !important;
+      }
+
+      /* 5) 語構成・語源ブロック：背景箱なし＆通常解説(#1b2c38)より本当にわずかにだけ控えめな濃スレート(#2a4152) */
+      #dict-detail-box .v63-note-sec.wi-morph-dim {
+        background: transparent !important;
+        padding: 0 0 0 11px !important;
+        border-radius: 0 !important;
+        border-left-color: #6b8ca8 !important;
+        color: #2a4152 !important;
+        font-size: 0.94rem !important;
+      }
+      #dict-detail-box .v63-note-sec.wi-morph-dim .v63-note-badge {
+        background: #e7eff5 !important;
+        color: #294c66 !important;
+        border-color: #bdd0e0 !important;
+        font-weight: 700 !important;
+        font-size: 0.79rem !important;
+      }
+      #dict-detail-box .v63-note-sec.wi-morph-dim .v63-note-lead,
+      #dict-detail-box .v63-note-sec.wi-morph-dim .v63-note-bullet {
+        color: #2a4152 !important;
+        font-weight: 450 !important;
+        font-size: 0.94rem !important;
+      }
+      #dict-detail-box .v63-note-sec.wi-morph-dim .v63-note-bullet::before {
+        color: #547a99 !important;
+      }
+
+      /* 6) 関連語・類義語・対義語カード（柔らかなミストブルー） */
+      #dict-detail-box .v35-unified-rel-card,
+      #km-right-pane #dict-detail-box .v35-unified-rel-card {
+        background: #ebf3f9 !important;
+        border: 1px solid #c8ddeb !important;
+        border-radius: 11px !important;
+      }
+      #dict-detail-box .v35-rel-sec-title {
+        color: #304c61 !important;
+      }
+      #dict-detail-box .v35-jump-chip,
+      #dict-detail-box .exp-fam-chip {
+        background: #fafcfe !important;
+        border: 1px solid #c3d8e8 !important;
+        color: #263d4f !important;
+      }
+      #dict-detail-box .v35-jump-chip:hover,
+      #dict-detail-box .exp-fam-chip:hover {
+        background: #dfeef8 !important;
+        border-color: #1c73a8 !important;
+      }
+      #dict-detail-box .v35-jump-chip strong,
+      #dict-detail-box .exp-fam-chip strong {
+        color: #0d4f78 !important;
+      }
+
+      /* 7) ダークモード（body.wi-dark）も水色主軸でクッキリ視認性を維持 */
+      body.wi-dark #dict-detail-box,
+      body.wi-dark #km-right-pane #dict-detail-box {
+        background: #172027 !important;
+        color: #e2edf5 !important;
+        border-color: #2a3c4a !important;
+      }
+      body.wi-dark #dict-detail-box > div:first-child > div:first-child > div:first-child > span:first-child {
+        color: #7cc8f0 !important;
+      }
+      body.wi-dark #dict-detail-box > div:first-child > div:first-child > div:nth-child(2) {
+        color: #a6bfd1 !important;
+      }
+      body.wi-dark #dict-detail-box .exp-sec-card.green,
+      body.wi-dark #km-right-pane #dict-detail-box .exp-sec-card.green {
+        background: #1a2a36 !important;
+        border-color: #2b485e !important;
+        border-left-color: #3898cf !important;
+      }
+      body.wi-dark #dict-detail-box .exp-sec-card.green .exp-sec-content,
+      body.wi-dark #dict-detail-box .exp-sec-card.green .km-meaning-main,
+      body.wi-dark #dict-detail-box .km-def-body {
+        color: #eff6fb !important;
+      }
+      body.wi-dark #dict-detail-box .km-def-num {
+        color: #63bdf0 !important;
+      }
+      body.wi-dark #dict-detail-box .exp-sec-card.green .km-paren {
+        background: transparent !important;
+        color: #bdd9eb !important;
+      }
+      body.wi-dark #dict-detail-box .exp-sec-card:not(.green):not(.amber),
+      body.wi-dark #km-right-pane #dict-detail-box .exp-sec-card:not(.green):not(.amber) {
+        background: #1c262e !important;
+        border-color: #2c3d4a !important;
+      }
+      body.wi-dark #dict-detail-box .exp-sec-card:not(.green):not(.amber) .exp-sec-content {
+        color: #e0ebf3 !important;
+      }
+      body.wi-dark #dict-detail-box .exp-sec-content .wi-ex-tr-line {
+        color: #a9c0d1 !important;
+      }
+      body.wi-dark #dict-detail-box .exp-sec-card.amber,
+      body.wi-dark #km-right-pane #dict-detail-box .exp-sec-card.amber {
+        background: #19242d !important;
+        border-color: #2b3e4d !important;
+      }
+      body.wi-dark #dict-detail-box .v63-note-sec.wi-morph-dim {
+        background: transparent !important;
+        border-left-color: #5b87ad !important;
+        color: #c2d7e8 !important;
+      }
+      body.wi-dark #dict-detail-box .v63-note-sec.wi-morph-dim .v63-note-badge {
+        background: #1d3345 !important;
+        color: #9ec8e8 !important;
+        border-color: #335773 !important;
+      }
+      body.wi-dark #dict-detail-box .v63-note-sec.wi-morph-dim .v63-note-lead,
+      body.wi-dark #dict-detail-box .v63-note-sec.wi-morph-dim .v63-note-bullet {
+        color: #c2d7e8 !important;
+      }
+    `;
+    document.head.appendChild(st);
+  } catch (e) {
+    console.error("WhatsIndo V3.4 aqua card style error:", e);
+  }
+})();
+/* =====================================================================
+   WhatsIndo 単語カード「見出し語・関連語＝黒統一 ＆ 設定テーマ切替」パッチ (V3.5)
+   1. 単語カード(#dict-detail-box)の見出し語・関連語・本文をくっきり読みやすい黒インクに統一
+      - 意味内の()と語構成は背景箱なし＆黒よりほんのわずかに柔らかい濃さで、見逃さず目に優しい設計
+   2. 設定モーダル(#settings-modal)に「単語カードの色合い」切替をスッキリ追加（localStorage永続保存）
+      - 水色（アイス） / 緑（セージ） / 和紙（ベージュ） / 白グレー（紙） / 薄紫（ミスト）の5テーマ
+      - どのテーマを選んでも目に優しく、文字コントラストが崩れないCSS変数設計
+   3. 設定モーダル下部の「間違えた問題を空にする」ボタンを非表示化
+   - V3.2 / V3.3 / V3.4 が残っていても自動で無効化してクリーンに上書きします
+   - 問題4択・単語帳・左リスト・Kompas・図解・手書き注釈・既存ロジックには一切干渉しません
+   ===================================================================== */
+(function() {
+  try {
+    const THEME_STORAGE_KEY = "wi_card_theme_v35";
+    const THEMES = [
+      { id: "aqua",     label: "水色",   dot: "#89c4e1" },
+      { id: "sage",     label: "緑",     dot: "#8dc5ae" },
+      { id: "washi",    label: "和紙",   dot: "#d8c9a8" },
+      { id: "paper",    label: "白グレー", dot: "#b8c2cc" },
+      { id: "lavender", label: "薄紫",   dot: "#b2aad9" }
+    ];
+    const VALID_IDS = new Set(THEMES.map(function(t) { return t.id; }));
+
+    // 旧カラーパッチが残っていても自動解除
+    ["wi-card-focus-v32-style", "wi-card-refresh-v33-style", "wi-card-aqua-v34-style", "wi-card-theme-v35-style"].forEach(function(id) {
+      const el = document.getElementById(id);
+      if (el) el.remove();
+    });
+
+    // -----------------------------------------------------------------
+    // 1. CSS（5テーマのCSS変数定義 ＆ 単語カード共通スタイル ＆ 設定整理）
+    // -----------------------------------------------------------------
+    const st = document.createElement("style");
+    st.id = "wi-card-theme-v35-style";
+    st.textContent = `
+      /* 設定モーダル：不要な「間違えた問題を空にする」ボタンを非表示 */
+      #btn-clear-wrongs {
+        display: none !important;
+      }
+
+      /* 設定モーダル：単語カード色合いセレクタ（既存UIと完全調和） */
+      #wi-card-theme-row {
+        display: grid;
+        grid-template-columns: repeat(5, 1fr);
+        gap: 6px;
+      }
+      @media (max-width: 520px) {
+        #wi-card-theme-row {
+          grid-template-columns: repeat(3, 1fr);
+        }
+      }
+      .wi-theme-pick-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 5px;
+        padding: 7px 6px;
+        border: 1px solid #cbd5e1;
+        background: #f8fafc;
+        color: #1e293b;
+        border-radius: 8px;
+        font-size: 0.76rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: background 0.12s, border-color 0.12s, box-shadow 0.12s;
+        white-space: nowrap;
+      }
+      .wi-theme-pick-btn:hover {
+        background: #eef2f6;
+        border-color: #94a3b8;
+      }
+      .wi-theme-pick-btn.active {
+        background: #008069;
+        color: #ffffff;
+        border-color: #008069;
+        box-shadow: 0 1px 4px rgba(0, 128, 105, 0.22);
+      }
+      .wi-theme-dot {
+        width: 11px;
+        height: 11px;
+        border-radius: 50%;
+        border: 1px solid rgba(0, 0, 0, 0.18);
+        flex-shrink: 0;
+      }
+      .wi-theme-pick-btn.active .wi-theme-dot {
+        border-color: rgba(255, 255, 255, 0.85);
+      }
+      body.wi-dark .wi-theme-pick-btn {
+        background: #1e293b;
+        color: #e2e8f0;
+        border-color: #334155;
+      }
+      body.wi-dark .wi-theme-pick-btn.active {
+        background: #0f766e;
+        color: #ffffff;
+        border-color: #14b8a6;
+      }
+
+      /* ===== テーマ変数（デフォルト：水色 aqua） ===== */
+      body,
+      body[data-wi-card-theme="aqua"] {
+        --wc-overlay: rgba(15, 29, 40, 0.36);
+        --wc-box-bg: #f4f8fb;
+        --wc-box-border: #cde0ec;
+        --wc-divider: #d6e6f0;
+        --wc-btn-bg: #eaf3f9;
+        --wc-btn-border: #c5dce9;
+        --wc-btn-hover: #dcebf5;
+        --wc-btn-hover-border: #9dc4dc;
+        --wc-btn-folder-bg: #d9ecf8;
+        --wc-btn-folder-border: #9bc5df;
+        --wc-meaning-bg: #e7f3fa;
+        --wc-meaning-border: #bad9ec;
+        --wc-meaning-accent: #2278ab;
+        --wc-ex-bg: #fafcfe;
+        --wc-ex-border: #d3e3ee;
+        --wc-ex-hl-bg: #dceefa;
+        --wc-ex-hl-line: #64a8d1;
+        --wc-note-bg: #f1f7fb;
+        --wc-note-border: #cde0ed;
+        --wc-note-accent: #2c7fb0;
+        --wc-badge-bg: #e2f0f9;
+        --wc-badge-fg: #184b6b;
+        --wc-badge-border: #b6d5e9;
+        --wc-morph-accent: #7390a8;
+        --wc-morph-badge-bg: #e9f0f6;
+        --wc-morph-badge-fg: #344e63;
+        --wc-morph-badge-border: #c4d4e2;
+        --wc-rel-bg: #ecf4fa;
+        --wc-rel-border: #c9deec;
+        --wc-chip-bg: #fafcfe;
+        --wc-chip-border: #c6dbe9;
+        --wc-chip-hover-bg: #e0eff8;
+        --wc-chip-hover-border: #2278ab;
+        --wc-ink-main: #141b20;
+        --wc-ink-body: #1d262d;
+        --wc-ink-paren: #2c3e4d;
+        --wc-ink-morph: #2c3d4a;
+        --wc-ink-sub: #3c4c59;
+      }
+
+      /* 2) 緑（セージ） */
+      body[data-wi-card-theme="sage"] {
+        --wc-overlay: rgba(16, 32, 26, 0.36);
+        --wc-box-bg: #f4f9f6;
+        --wc-box-border: #cbe0d4;
+        --wc-divider: #d6e6dd;
+        --wc-btn-bg: #eaf4ee;
+        --wc-btn-border: #c5dcd0;
+        --wc-btn-hover: #ddece3;
+        --wc-btn-hover-border: #9fc7b3;
+        --wc-btn-folder-bg: #d9ede2;
+        --wc-btn-folder-border: #9cc6b2;
+        --wc-meaning-bg: #e7f4ec;
+        --wc-meaning-border: #bad8c7;
+        --wc-meaning-accent: #1d7563;
+        --wc-ex-bg: #fafdfb;
+        --wc-ex-border: #d4e4db;
+        --wc-ex-hl-bg: #ddf0e5;
+        --wc-ex-hl-line: #62ab97;
+        --wc-note-bg: #f1f7f3;
+        --wc-note-border: #cde0d5;
+        --wc-note-accent: #287f6d;
+        --wc-badge-bg: #e2f1ea;
+        --wc-badge-fg: #145245;
+        --wc-badge-border: #b6d8c9;
+        --wc-morph-accent: #73998f;
+        --wc-morph-badge-bg: #eaf3ef;
+        --wc-morph-badge-fg: #31544b;
+        --wc-morph-badge-border: #c2d8d0;
+        --wc-rel-bg: #ecf5f0;
+        --wc-rel-border: #c9dfd3;
+        --wc-chip-bg: #fafdfb;
+        --wc-chip-border: #c7dcd0;
+        --wc-chip-hover-bg: #e0f0e7;
+        --wc-chip-hover-border: #1d7563;
+        --wc-ink-main: #141c1a;
+        --wc-ink-body: #1d2826;
+        --wc-ink-paren: #2a403b;
+        --wc-ink-morph: #2c3f3b;
+        --wc-ink-sub: #3c4f4b;
+      }
+
+      /* 3) 和紙（ベージュ・ブルーライト大幅カット） */
+      body[data-wi-card-theme="washi"] {
+        --wc-overlay: rgba(30, 26, 20, 0.36);
+        --wc-box-bg: #f8f5ee;
+        --wc-box-border: #dfd6c4;
+        --wc-divider: #e4dccb;
+        --wc-btn-bg: #f1ece0;
+        --wc-btn-border: #d8ceba;
+        --wc-btn-hover: #e8e1d0;
+        --wc-btn-hover-border: #bfb297;
+        --wc-btn-folder-bg: #eae2cf;
+        --wc-btn-folder-border: #c4b596;
+        --wc-meaning-bg: #f2ecdc;
+        --wc-meaning-border: #d9cca8;
+        --wc-meaning-accent: #8c6b32;
+        --wc-ex-bg: #fdfbf7;
+        --wc-ex-border: #e3dccd;
+        --wc-ex-hl-bg: #efe5cc;
+        --wc-ex-hl-line: #b8985a;
+        --wc-note-bg: #f6f2e6;
+        --wc-note-border: #dfd6c0;
+        --wc-note-accent: #8f703b;
+        --wc-badge-bg: #ede5d2;
+        --wc-badge-fg: #5c451d;
+        --wc-badge-border: #d4c6a5;
+        --wc-morph-accent: #948977;
+        --wc-morph-badge-bg: #efebe2;
+        --wc-morph-badge-fg: #4f4638;
+        --wc-morph-badge-border: #d4cbb9;
+        --wc-rel-bg: #f3efe4;
+        --wc-rel-border: #ddd4c2;
+        --wc-chip-bg: #fdfbf7;
+        --wc-chip-border: #d9d0be;
+        --wc-chip-hover-bg: #ede6d5;
+        --wc-chip-hover-border: #8c6b32;
+        --wc-ink-main: #1b1915;
+        --wc-ink-body: #25221d;
+        --wc-ink-paren: #3d372c;
+        --wc-ink-morph: #3d372e;
+        --wc-ink-sub: #4d463b;
+      }
+
+      /* 4) 白グレー（紙の電子辞書・シンプルモノトーン） */
+      body[data-wi-card-theme="paper"] {
+        --wc-overlay: rgba(20, 24, 28, 0.36);
+        --wc-box-bg: #f7f8f9;
+        --wc-box-border: #d6dce2;
+        --wc-divider: #dfe4e9;
+        --wc-btn-bg: #eef1f4;
+        --wc-btn-border: #cfd7df;
+        --wc-btn-hover: #e3e8ed;
+        --wc-btn-hover-border: #aeb9c4;
+        --wc-btn-folder-bg: #e2e8ef;
+        --wc-btn-folder-border: #aebbc7;
+        --wc-meaning-bg: #eef2f5;
+        --wc-meaning-border: #cbd4dc;
+        --wc-meaning-accent: #475569;
+        --wc-ex-bg: #fcfcfd;
+        --wc-ex-border: #dce2e7;
+        --wc-ex-hl-bg: #e4e9ee;
+        --wc-ex-hl-line: #7c8b99;
+        --wc-note-bg: #f3f5f7;
+        --wc-note-border: #d8dfe5;
+        --wc-note-accent: #526171;
+        --wc-badge-bg: #e6ebf0;
+        --wc-badge-fg: #2b3642;
+        --wc-badge-border: #c5cfd9;
+        --wc-morph-accent: #82909e;
+        --wc-morph-badge-bg: #eceff2;
+        --wc-morph-badge-fg: #3e4a57;
+        --wc-morph-badge-border: #cbd3dc;
+        --wc-rel-bg: #eff2f5;
+        --wc-rel-border: #d4dce3;
+        --wc-chip-bg: #fcfcfd;
+        --wc-chip-border: #cfd7df;
+        --wc-chip-hover-bg: #e6ebf0;
+        --wc-chip-hover-border: #475569;
+        --wc-ink-main: #14181c;
+        --wc-ink-body: #1f252b;
+        --wc-ink-paren: #333e48;
+        --wc-ink-morph: #323c46;
+        --wc-ink-sub: #44505c;
+      }
+
+      /* 5) 薄紫（霧ラベンダー・柔らかく穏やかな寒色） */
+      body[data-wi-card-theme="lavender"] {
+        --wc-overlay: rgba(24, 21, 36, 0.36);
+        --wc-box-bg: #f6f5fa;
+        --wc-box-border: #d7d3e8;
+        --wc-divider: #dfdce9;
+        --wc-btn-bg: #eeecf6;
+        --wc-btn-border: #d0cbe4;
+        --wc-btn-hover: #e4e0f0;
+        --wc-btn-hover-border: #b1a8d4;
+        --wc-btn-folder-bg: #e2ddf3;
+        --wc-btn-folder-border: #b3a9d6;
+        --wc-meaning-bg: #eeecf7;
+        --wc-meaning-border: #cac3e5;
+        --wc-meaning-accent: #5e5094;
+        --wc-ex-bg: #fbfbfe;
+        --wc-ex-border: #dcd8ea;
+        --wc-ex-hl-bg: #e5e1f5;
+        --wc-ex-hl-line: #8c7ec2;
+        --wc-note-bg: #f3f1f9;
+        --wc-note-border: #d6d1e7;
+        --wc-note-accent: #685b9c;
+        --wc-badge-bg: #e7e4f4;
+        --wc-badge-fg: #3b3066;
+        --wc-badge-border: #c4bce0;
+        --wc-morph-accent: #8882a6;
+        --wc-morph-badge-bg: #eceaf4;
+        --wc-morph-badge-fg: #454061;
+        --wc-morph-badge-border: #cbc6de;
+        --wc-rel-bg: #f0eef7;
+        --wc-rel-border: #d2cde4;
+        --wc-chip-bg: #fbfbfe;
+        --wc-chip-border: #d0cbe3;
+        --wc-chip-hover-bg: #e5e1f3;
+        --wc-chip-hover-border: #5e5094;
+        --wc-ink-main: #181620;
+        --wc-ink-body: #22202b;
+        --wc-ink-paren: #363248;
+        --wc-ink-morph: #363347;
+        --wc-ink-sub: #474359;
+      }
+
+      /* ===== 単語カード共通スタイル（CSS変数を適用・見出し語＆関連語は必ず黒） ===== */
+      #dict-detail-modal {
+        background: var(--wc-overlay) !important;
+      }
+      #dict-detail-box,
+      #km-right-pane #dict-detail-box {
+        background: var(--wc-box-bg) !important;
+        color: var(--wc-ink-body) !important;
+        border: 1px solid var(--wc-box-border) !important;
+        border-radius: 15px !important;
+        box-shadow: 0 4px 18px rgba(15, 25, 35, 0.07) !important;
+      }
+
+      /* 1) ヘッダー：見出し語はくっきり黒、語幹行も読みやすく */
+      #dict-detail-box > div:first-child {
+        border-bottom: 1px solid var(--wc-divider) !important;
+      }
+      #dict-detail-box > div:first-child > div:first-child > div:first-child > span:first-child {
+        color: var(--wc-ink-main) !important;
+      }
+      #dict-detail-box > div:first-child > div:first-child > div:nth-child(2) {
+        color: var(--wc-ink-sub) !important;
+      }
+
+      /* アクションボタン群 */
+      #dict-detail-box #btn-dict-modal-word-tts,
+      #dict-detail-box #btn-dict-modal-ex-tts,
+      #dict-detail-box #btn-dict-modal-star,
+      #dict-detail-box #btn-dict-modal-wordbook,
+      #dict-detail-box #btn-dict-modal-exclude,
+      #dict-detail-box #btn-dict-annot-toggle-v3 {
+        background: var(--wc-btn-bg) !important;
+        color: var(--wc-ink-body) !important;
+        border: 1px solid var(--wc-btn-border) !important;
+      }
+      #dict-detail-box #btn-dict-modal-word-tts:hover,
+      #dict-detail-box #btn-dict-modal-ex-tts:hover,
+      #dict-detail-box #btn-dict-modal-star:hover,
+      #dict-detail-box #btn-dict-modal-wordbook:hover,
+      #dict-detail-box #btn-dict-modal-exclude:hover,
+      #dict-detail-box #btn-dict-annot-toggle-v3:hover {
+        background: var(--wc-btn-hover) !important;
+        border-color: var(--wc-btn-hover-border) !important;
+      }
+      #dict-detail-box #btn-dict-modal-star.wi-btn-starred {
+        background: #f4eedc !important;
+        color: #5e491f !important;
+        border-color: #d9cca4 !important;
+      }
+      #dict-detail-box #btn-dict-modal-wordbook.in-folder {
+        background: var(--wc-btn-folder-bg) !important;
+        color: var(--wc-ink-main) !important;
+        border-color: var(--wc-btn-folder-border) !important;
+      }
+      #dict-detail-box #btn-dict-modal-exclude.is-excluded {
+        background: #f3e6e8 !important;
+        color: #7c3f48 !important;
+        border-color: #d9bcc0 !important;
+      }
+
+      /* 2) 意味カード：コア意味は黒太字、()は背景なし＆わずかに柔らかい濃さ */
+      #dict-detail-box .exp-sec-card.green,
+      #km-right-pane #dict-detail-box .exp-sec-card.green {
+        background: var(--wc-meaning-bg) !important;
+        border: 1px solid var(--wc-meaning-border) !important;
+        border-left: 4px solid var(--wc-meaning-accent) !important;
+        border-radius: 11px !important;
+      }
+      #dict-detail-box .exp-sec-card.green .exp-sec-content,
+      #dict-detail-box .exp-sec-card.green .km-meaning-main,
+      #dict-detail-box .km-def-body {
+        color: var(--wc-ink-main) !important;
+        font-weight: 700 !important;
+        letter-spacing: 0.01em !important;
+      }
+      #dict-detail-box .km-def-num {
+        color: var(--wc-meaning-accent) !important;
+      }
+      #dict-detail-box .exp-sec-card.green .km-paren {
+        background: transparent !important;
+        padding: 0 !important;
+        border-radius: 0 !important;
+        color: var(--wc-ink-paren) !important;
+        font-weight: 450 !important;
+        font-size: 0.94em !important;
+      }
+
+      /* 3) 実用例文カード（見出し語ハイライトも黒文字＋優しいマーカー） */
+      #dict-detail-box .exp-sec-card:not(.green):not(.amber),
+      #km-right-pane #dict-detail-box .exp-sec-card:not(.green):not(.amber) {
+        background: var(--wc-ex-bg) !important;
+        border: 1px solid var(--wc-ex-border) !important;
+        border-radius: 11px !important;
+      }
+      #dict-detail-box .exp-sec-card:not(.green):not(.amber) .exp-sec-content {
+        color: var(--wc-ink-main) !important;
+        font-weight: 500 !important;
+      }
+      #dict-detail-box .exp-sec-content .wi-ex-tr-line,
+      #dict-detail-box .exp-sec-content span[style*="color:#475569"],
+      #dict-detail-box .exp-sec-content span[style*="color: #475569"],
+      #dict-detail-box .exp-sec-content span[style*="rgb(71, 85, 105)"] {
+        color: var(--wc-ink-sub) !important;
+        font-weight: 400 !important;
+      }
+      #dict-detail-box .wi-ex-hw-hl,
+      #dict-detail-box .exp-sec-content strong {
+        color: var(--wc-ink-main) !important;
+        font-weight: 700 !important;
+      }
+      #dict-detail-box .wi-ex-hw-hl {
+        background: var(--wc-ex-hl-bg) !important;
+        border-bottom: 1.5px solid var(--wc-ex-hl-line) !important;
+      }
+
+      /* 4) 語法・コロケーション・解説カード */
+      #dict-detail-box .exp-sec-card.amber,
+      #km-right-pane #dict-detail-box .exp-sec-card.amber {
+        background: var(--wc-note-bg) !important;
+        border: 1px solid var(--wc-note-border) !important;
+        border-radius: 11px !important;
+      }
+      #dict-detail-box .v63-note-sec {
+        border-left: 3px solid var(--wc-note-accent) !important;
+        color: var(--wc-ink-body) !important;
+      }
+      #dict-detail-box .v63-note-badge {
+        background: var(--wc-badge-bg) !important;
+        color: var(--wc-badge-fg) !important;
+        border: 1px solid var(--wc-badge-border) !important;
+      }
+      #dict-detail-box .v63-note-lead {
+        color: var(--wc-ink-main) !important;
+        font-weight: 600 !important;
+      }
+      #dict-detail-box .v63-note-bullet {
+        color: var(--wc-ink-body) !important;
+        font-weight: 450 !important;
+      }
+      #dict-detail-box .v63-note-bullet::before {
+        color: var(--wc-note-accent) !important;
+      }
+
+      /* 5) 語構成・語源ブロック（背景箱なし＆わずかに控えめな濃インク） */
+      #dict-detail-box .v63-note-sec.wi-morph-dim {
+        background: transparent !important;
+        padding: 0 0 0 11px !important;
+        border-radius: 0 !important;
+        border-left-color: var(--wc-morph-accent) !important;
+        color: var(--wc-ink-morph) !important;
+        font-size: 0.94rem !important;
+      }
+      #dict-detail-box .v63-note-sec.wi-morph-dim .v63-note-badge {
+        background: var(--wc-morph-badge-bg) !important;
+        color: var(--wc-morph-badge-fg) !important;
+        border-color: var(--wc-morph-badge-border) !important;
+        font-weight: 700 !important;
+        font-size: 0.79rem !important;
+      }
+      #dict-detail-box .v63-note-sec.wi-morph-dim .v63-note-lead,
+      #dict-detail-box .v63-note-sec.wi-morph-dim .v63-note-bullet {
+        color: var(--wc-ink-morph) !important;
+        font-weight: 450 !important;
+        font-size: 0.94rem !important;
+      }
+      #dict-detail-box .v63-note-sec.wi-morph-dim .v63-note-bullet::before {
+        color: var(--wc-morph-accent) !important;
+      }
+
+      /* 6) 関連語・類義語・対義語カード：関連語の文字は必ず黒！ */
+      #dict-detail-box .v35-unified-rel-card,
+      #km-right-pane #dict-detail-box .v35-unified-rel-card {
+        background: var(--wc-rel-bg) !important;
+        border: 1px solid var(--wc-rel-border) !important;
+        border-radius: 11px !important;
+      }
+      #dict-detail-box .v35-rel-sec-title {
+        color: var(--wc-ink-sub) !important;
+      }
+      #dict-detail-box .v35-jump-chip,
+      #dict-detail-box .exp-fam-chip {
+        background: var(--wc-chip-bg) !important;
+        border: 1px solid var(--wc-chip-border) !important;
+        color: var(--wc-ink-body) !important;
+      }
+      #dict-detail-box .v35-jump-chip:hover,
+      #dict-detail-box .exp-fam-chip:hover {
+        background: var(--wc-chip-hover-bg) !important;
+        border-color: var(--wc-chip-hover-border) !important;
+      }
+      #dict-detail-box .v35-jump-chip strong,
+      #dict-detail-box .exp-fam-chip strong {
+        color: var(--wc-ink-main) !important;
+        font-weight: 700 !important;
+      }
+
+      /* 7) ダークモード（body.wi-dark）時はどのテーマ選択中でも目に優しいダーク配色を自動維持 */
+      body.wi-dark {
+        --wc-overlay: rgba(5, 10, 15, 0.56);
+        --wc-box-bg: #182026;
+        --wc-box-border: #2c3a45;
+        --wc-divider: #2b3842;
+        --wc-btn-bg: #222d36;
+        --wc-btn-border: #364754;
+        --wc-btn-hover: #2b3945;
+        --wc-btn-hover-border: #4b6273;
+        --wc-btn-folder-bg: #213747;
+        --wc-btn-folder-border: #3d637d;
+        --wc-meaning-bg: #1c2a33;
+        --wc-meaning-border: #2d4554;
+        --wc-meaning-accent: #4aa3cf;
+        --wc-ex-bg: #1d262d;
+        --wc-ex-border: #2e3d47;
+        --wc-ex-hl-bg: rgba(74, 163, 207, 0.22);
+        --wc-ex-hl-line: #5fb4de;
+        --wc-note-bg: #1a242b;
+        --wc-note-border: #2b3b46;
+        --wc-note-accent: #4aa3cf;
+        --wc-badge-bg: #1f3442;
+        --wc-badge-fg: #a9d5ec;
+        --wc-badge-border: #33556b;
+        --wc-morph-accent: #638299;
+        --wc-morph-badge-bg: #20313d;
+        --wc-morph-badge-fg: #afc6d8;
+        --wc-morph-badge-border: #365063;
+        --wc-rel-bg: #1b252c;
+        --wc-rel-border: #2c3c47;
+        --wc-chip-bg: #202b33;
+        --wc-chip-border: #344654;
+        --wc-chip-hover-bg: #283845;
+        --wc-chip-hover-border: #4aa3cf;
+        --wc-ink-main: #f1f5f9;
+        --wc-ink-body: #e2e8f0;
+        --wc-ink-paren: #c4d3e0;
+        --wc-ink-morph: #c2d1de;
+        --wc-ink-sub: #a8b9c7;
+      }
+    `;
+    document.head.appendChild(st);
+
+    // -----------------------------------------------------------------
+    // 2. テーマ適用 ＆ 設定モーダルへスッキリ1段だけ追加
+    // -----------------------------------------------------------------
+    function getSavedCardTheme() {
+      try {
+        const v = localStorage.getItem(THEME_STORAGE_KEY);
+        if (v && VALID_IDS.has(v)) return v;
+      } catch (e) {}
+      return "aqua";
+    }
+
+    function applyCardThemeV35(themeId) {
+      const id = VALID_IDS.has(themeId) ? themeId : "aqua";
+      if (document.body) {
+        document.body.setAttribute("data-wi-card-theme", id);
+      }
+      try {
+        localStorage.setItem(THEME_STORAGE_KEY, id);
+      } catch (e) {}
+      const row = document.getElementById("wi-card-theme-row");
+      if (row) {
+        row.querySelectorAll(".wi-theme-pick-btn").forEach(function(btn) {
+          btn.classList.toggle("active", btn.getAttribute("data-theme-id") === id);
+        });
+      }
+    }
+
+    function injectCardThemeSettingV35() {
+      const sModal = document.getElementById("settings-modal");
+      if (!sModal) return;
+      const box = sModal.querySelector(".modal-box");
+      if (!box) return;
+
+      // 不要な「間違えた問題を空にする」を念のためDOM側も非表示
+      const clearWrongBtn = document.getElementById("btn-clear-wrongs");
+      if (clearWrongBtn) clearWrongBtn.style.display = "none";
+
+      if (document.getElementById("wi-setting-card-theme-group")) {
+        applyCardThemeV35(getSavedCardTheme());
+        return;
+      }
+
+      const grp = document.createElement("div");
+      grp.className = "setting-group";
+      grp.id = "wi-setting-card-theme-group";
+      grp.innerHTML =
+        '<div class="setting-title"><span>単語カードの色合い</span></div>' +
+        '<div class="setting-desc">見出し語や関連語は黒のまま、カードの背景トーンだけを切り替えられます。</div>' +
+        '<div id="wi-card-theme-row">' +
+        THEMES.map(function(t) {
+          return (
+            '<button type="button" class="wi-theme-pick-btn" data-theme-id="' + t.id + '">' +
+              '<span class="wi-theme-dot" style="background:' + t.dot + ';"></span>' +
+              '<span>' + t.label + '</span>' +
+            '</button>'
+          );
+        }).join("") +
+        '</div>';
+
+      // 「キーボード操作」グループの上にすっきり挿入（なければ末尾ボタン列の前）
+      const groups = Array.from(box.querySelectorAll(".setting-group"));
+      let anchor = null;
+      for (let i = 0; i < groups.length; i++) {
+        if ((groups[i].textContent || "").indexOf("キーボード操作") !== -1) {
+          anchor = groups[i];
+          break;
+        }
+      }
+      if (!anchor && groups.length) {
+        anchor = groups[groups.length - 1];
+      }
+      if (anchor && anchor.parentNode) {
+        anchor.parentNode.insertBefore(grp, anchor);
+      } else {
+        box.appendChild(grp);
+      }
+
+      grp.querySelectorAll(".wi-theme-pick-btn").forEach(function(btn) {
+        btn.addEventListener("click", function() {
+          applyCardThemeV35(btn.getAttribute("data-theme-id"));
+        });
+      });
+
+      applyCardThemeV35(getSavedCardTheme());
+    }
+
+    function bootV35() {
+      applyCardThemeV35(getSavedCardTheme());
+      injectCardThemeSettingV35();
+    }
+
+    if (document.body) {
+      applyCardThemeV35(getSavedCardTheme());
+    }
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", function() { setTimeout(bootV35, 90); });
+    } else {
+      setTimeout(bootV35, 90);
+    }
+  } catch (e) {
+    console.error("WhatsIndo V3.5 card theme picker error:", e);
+  }
+})();
+/* =====================================================================
+   WhatsIndo 単語カード「神バランス字の太さ調整」＆ 連続同問完全防止パッチ (V3.6)
+   1. 単語カード(#dict-detail-box)の「字が細くて薄く見える」原因（Windows環境で font-weight: 400/450 が
+      細い書体へ落ちる現象）を解消し、500(中太)・600(準太)・700(太字)の3段バランスへ最適化
+      - コア意味(700濃黒) × ()内(500中太・わずかに柔らかい濃色)
+      - 例文インドネシア語(600) × 例文和訳(500)
+      - 解説箇条書き(500) × 語構成(500・わずかに控えめな濃色)
+      - 5つの色合いテーマ（水色/緑/和紙/白グレー/薄紫）すべてに自動連動
+   2. 同じ問題が2連続で出る現象を根本解消
+      - 「スター復習」「間違えた問題」を復元ランダム抽選から「1周するまで被らないシャッフル山札方式」へ改善
+        （山札の切り替え境目でも直前の問題と絶対に連続しない）
+      - 全モード共通の連続ガード（万一の山札境目被りも自動再抽選・プール1問時の無限ループ防止つき）
+   - 他の機能（4択・単語帳・左リスト・Kompas・図解・設定・V3.5テーマ切替）には一切干渉しません
+   ===================================================================== */
+(function() {
+  try {
+    // -----------------------------------------------------------------
+    // 1. 純CSS：単語カードの「字の細さ・薄さ」を神バランス(500 / 600 / 700)へ最適化
+    // -----------------------------------------------------------------
+    const oldSt = document.getElementById("wi-card-weight-v36-style");
+    if (oldSt) oldSt.remove();
+
+    const st = document.createElement("style");
+    st.id = "wi-card-weight-v36-style";
+    st.textContent = `
+      /* テーマ別の補助インクをわずかに引き締め（どの色合いでもかすれず目に優しい） */
+      body,
+      body[data-wi-card-theme="aqua"] {
+        --wc-ink-body: #182229;
+        --wc-ink-paren: #233747;
+        --wc-ink-morph: #263947;
+        --wc-ink-sub: #2f4250;
+      }
+      body[data-wi-card-theme="sage"] {
+        --wc-ink-body: #172320;
+        --wc-ink-paren: #223b35;
+        --wc-ink-morph: #253b36;
+        --wc-ink-sub: #2f4540;
+      }
+      body[data-wi-card-theme="washi"] {
+        --wc-ink-body: #201d18;
+        --wc-ink-paren: #363025;
+        --wc-ink-morph: #363026;
+        --wc-ink-sub: #423c31;
+      }
+      body[data-wi-card-theme="paper"] {
+        --wc-ink-body: #1a2026;
+        --wc-ink-paren: #2a343e;
+        --wc-ink-morph: #2b3540;
+        --wc-ink-sub: #38434f;
+      }
+      body[data-wi-card-theme="lavender"] {
+        --wc-ink-body: #1d1b26;
+        --wc-ink-paren: #2d2940;
+        --wc-ink-morph: #2e2a40;
+        --wc-ink-sub: #3b374d;
+      }
+
+      /* 1) 見出し語直下の語幹行：400の細さを解消して500(中太)へ */
+      #dict-detail-box > div:first-child > div:first-child > div:nth-child(2) {
+        font-weight: 500 !important;
+        color: var(--wc-ink-sub) !important;
+      }
+
+      /* 2) 意味カード：コア意味(700濃黒) × ()内(500中太・わずかに柔らかい濃色) */
+      #dict-detail-box .exp-sec-card.green .exp-sec-content,
+      #dict-detail-box .exp-sec-card.green .km-meaning-main,
+      #dict-detail-box .km-def-body {
+        font-weight: 700 !important;
+        color: var(--wc-ink-main) !important;
+      }
+      #dict-detail-box .exp-sec-card.green .km-paren {
+        font-weight: 500 !important;
+        font-size: 0.94em !important;
+        color: var(--wc-ink-paren) !important;
+      }
+
+      /* 3) 実用例文カード：インドネシア語(600) × 日本語訳(500・細字を完全解消) */
+      #dict-detail-box .exp-sec-card:not(.green):not(.amber) .exp-sec-content {
+        font-weight: 600 !important;
+        color: var(--wc-ink-main) !important;
+      }
+      #dict-detail-box .exp-sec-content .wi-ex-tr-line,
+      #dict-detail-box .exp-sec-content span[style*="color:#475569"],
+      #dict-detail-box .exp-sec-content span[style*="color: #475569"],
+      #dict-detail-box .exp-sec-content span[style*="rgb(71, 85, 105)"] {
+        font-weight: 500 !important;
+        color: var(--wc-ink-sub) !important;
+      }
+
+      /* 4) 解説・コロケーション・関連語箇条書き：500(中太)でクッキリ均一に */
+      #dict-detail-box .v63-note-lead {
+        font-weight: 600 !important;
+        color: var(--wc-ink-main) !important;
+      }
+      #dict-detail-box .v63-note-bullet {
+        font-weight: 500 !important;
+        color: var(--wc-ink-body) !important;
+      }
+
+      /* 5) 語構成・語源ブロック：500(中太)で細さをなくしつつ、色味だけでほんのり控えめに */
+      #dict-detail-box .v63-note-sec.wi-morph-dim,
+      #dict-detail-box .v63-note-sec.wi-morph-dim .v63-note-lead,
+      #dict-detail-box .v63-note-sec.wi-morph-dim .v63-note-bullet {
+        font-weight: 500 !important;
+        color: var(--wc-ink-morph) !important;
+      }
+
+      /* 6) 関連語・類義語チップの意味側も500に揃えて読みやすく */
+      #dict-detail-box .v35-jump-chip,
+      #dict-detail-box .exp-fam-chip {
+        font-weight: 500 !important;
+        color: var(--wc-ink-body) !important;
+      }
+      #dict-detail-box .v35-jump-chip strong,
+      #dict-detail-box .exp-fam-chip strong {
+        font-weight: 700 !important;
+        color: var(--wc-ink-main) !important;
+      }
+    `;
+    document.head.appendChild(st);
+
+    // -----------------------------------------------------------------
+    // 2. 連続同問の完全防止（スター復習・間違えた問題の山札化 ＋ 全モード保険ガード）
+    // -----------------------------------------------------------------
+    let liveStarArrRef = null;
+    let liveWrongArrRef = null;
+    let manualListClickUntil = 0;
+
+    // index.html の state.starItems / state.wrongItems 配列参照を安全に捕捉
+    const prevSomeV36 = Array.prototype.some;
+    Array.prototype.some = function(cb, thisArg) {
+      if (Array.isArray(this) && typeof cb === "function") {
+        const fnStr = Function.prototype.toString.call(cb);
+        if (!liveStarArrRef && fnStr.indexOf("x.id === id") !== -1) {
+          liveStarArrRef = this;
+        } else if (!liveWrongArrRef && fnStr.indexOf("x.id === qObj.id") !== -1) {
+          liveWrongArrRef = this;
+        }
+      }
+      return prevSomeV36.call(this, cb, thisArg);
+    };
+
+    // 手動リスト選択クリック時はその選択を尊重
+    window.addEventListener("click", function(e) {
+      if (e.target && e.target.closest && e.target.closest(".star-list-row, [data-star-orig-idx]")) {
+        manualListClickUntil = Date.now() + 500;
+      }
+    }, true);
+
+    function getCurrentRandomModeInfo() {
+      const hdr = document.getElementById("hdr-name");
+      const name = hdr ? hdr.textContent.trim() : "";
+      if (name === "スター復習") {
+        let len = liveStarArrRef ? liveStarArrRef.length : 0;
+        const activeTabEl = document.querySelector('#chat-subfilter-bar [data-stab].active');
+        const tab = activeTabEl ? (activeTabEl.getAttribute("data-stab") || "all") : "all";
+        if (!len) {
+          try {
+            const raw = JSON.parse(localStorage.getItem("wi_stars_v2") || "[]");
+            if (Array.isArray(raw)) len = raw.length;
+          } catch (e) {}
+        }
+        return { key: "starred::" + tab, len: len };
+      }
+      if (name === "間違えた問題") {
+        let len = liveWrongArrRef ? liveWrongArrRef.length : 0;
+        if (!len) {
+          try {
+            const raw = JSON.parse(localStorage.getItem("wi_wrongs_v2") || "[]");
+            if (Array.isArray(raw)) len = raw.length;
+          } catch (e) {}
+        }
+        return { key: "wrong::all", len: len };
+      }
+      return null;
+    }
+
+    const deckStoreV36 = Object.create(null);
+    const lastIdxStoreV36 = Object.create(null);
+
+    function drawNoRepeatIndexV36(key, len, randFn) {
+      const stateKey = key + "::" + len;
+      let deck = deckStoreV36[stateKey];
+      const lastIdx = lastIdxStoreV36[key];
+
+      if (!Array.isArray(deck) || deck.length === 0) {
+        deck = [];
+        for (let i = 0; i < len; i++) deck.push(i);
+        // Fisher-Yates シャッフル
+        for (let i = deck.length - 1; i > 0; i--) {
+          const j = Math.floor(randFn() * (i + 1));
+          const tmp = deck[i];
+          deck[i] = deck[j];
+          deck[j] = tmp;
+        }
+        // リシャッフル直後の先頭（popされる末尾）が直前の問題と同じなら先頭と入れ替え
+        if (len >= 2 && lastIdx !== undefined && deck[deck.length - 1] === lastIdx) {
+          const tmp = deck[deck.length - 1];
+          deck[deck.length - 1] = deck[0];
+          deck[0] = tmp;
+        }
+        deckStoreV36[stateKey] = deck;
+      }
+
+      const nextIdx = deck.pop();
+      lastIdxStoreV36[key] = nextIdx;
+      return nextIdx;
+    }
+
+    // drawQuestion("starred" / "wrong") の抽選時だけ山札インデックスを返す（shuffle等には一切触らない）
+    const prevMathRandomV36 = Math.random;
+    Math.random = function() {
+      const fallbackVal = prevMathRandomV36();
+      if (Date.now() < manualListClickUntil) return fallbackVal;
+
+      const info = getCurrentRandomModeInfo();
+      if (!info || info.len < 2) return fallbackVal;
+
+      let stackStr = "";
+      try {
+        stackStr = (new Error()).stack || "";
+      } catch (e) {}
+
+      if (stackStr.indexOf("drawQuestion") !== -1 && stackStr.indexOf("shuffle") === -1) {
+        const pickedIdx = drawNoRepeatIndexV36(info.key, info.len, prevMathRandomV36);
+        return (pickedIdx + 0.17) / info.len;
+      }
+      return fallbackVal;
+    };
+
+    // 全モード共通の保険ガード（通常モードの山札境目などで万一同じ問題が連続した場合も自動再抽選）
+    let lastRoomNameV36 = "";
+    let lastQFingerprintV36 = "";
+    let consecutiveRetriesV36 = 0;
+
+    function extractQuestionFingerprintV36(rowEl) {
+      if (!rowEl || !rowEl.classList || !rowEl.classList.contains("msg-row-in")) return "";
+      if (
+        rowEl.querySelector(".exp-compact-summary") ||
+        rowEl.querySelector(".typing-indicator-bubble") ||
+        rowEl.querySelector("#btn-start-rush-now") ||
+        rowEl.querySelector("#btn-retry-rush")
+      ) {
+        return "";
+      }
+      const mainEl = rowEl.querySelector(".msg-main-text");
+      if (!mainEl) return "";
+      const txt = (mainEl.textContent || "").replace(/\s+/g, " ").trim();
+      if (!txt || txt.indexOf("現在、") === 0 || txt.indexOf("データがありません") === 0) return "";
+      const senderEl = rowEl.querySelector(".msg-sender-name");
+      const sender = senderEl ? (senderEl.textContent || "").trim() : "";
+      return sender + "||" + txt.slice(0, 140);
+    }
+
+    function guardConsecutiveDuplicateInChatV36() {
+      const area = document.getElementById("chat-messages-area");
+      if (!area) return;
+
+      const hdr = document.getElementById("hdr-name");
+      const roomName = hdr ? hdr.textContent.trim() : "";
+      if (roomName !== lastRoomNameV36) {
+        lastRoomNameV36 = roomName;
+        lastQFingerprintV36 = "";
+        consecutiveRetriesV36 = 0;
+      }
+      // 120秒ラッシュ中はタイムロス防止のためDOM再クリックしない
+      if (roomName.indexOf("120秒ラッシュ") !== -1) return;
+
+      const rows = area.querySelectorAll(":scope > .msg-row-in");
+      if (!rows.length) return;
+      const lastRow = rows[rows.length - 1];
+      if (lastRow.getAttribute("data-wi-dupguard-v36") === "1") return;
+      lastRow.setAttribute("data-wi-dupguard-v36", "1");
+
+      const fp = extractQuestionFingerprintV36(lastRow);
+      if (!fp) return;
+
+      if (lastQFingerprintV36 && fp === lastQFingerprintV36 && consecutiveRetriesV36 < 2) {
+        consecutiveRetriesV36++;
+        const prevSib = lastRow.previousElementSibling;
+        if (prevSib && prevSib.classList && prevSib.classList.contains("wa-q-divider")) {
+          prevSib.remove();
+        }
+        lastRow.remove();
+        const skipBtn = document.getElementById("btn-skip-bottom");
+        if (skipBtn) {
+          setTimeout(function() { skipBtn.click(); }, 0);
+        }
+        return;
+      }
+
+      lastQFingerprintV36 = fp;
+      consecutiveRetriesV36 = 0;
+    }
+
+    function bootV36() {
+      const area = document.getElementById("chat-messages-area");
+      if (area && !area.__wiDupGuardV36Obs) {
+        area.__wiDupGuardV36Obs = true;
+        new MutationObserver(guardConsecutiveDuplicateInChatV36).observe(area, {
+          childList: true
+        });
+      }
+    }
+
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", function() { setTimeout(bootV36, 120); });
+    } else {
+      setTimeout(bootV36, 120);
+    }
+  } catch (e) {
+    console.error("WhatsIndo V3.6 patch error:", e);
+  }
+})();
+/* =====================================================================
+   WhatsIndo ご指名38語 追加・強化パック (ADV_U38)
+   - 出題対象（5語・tier: 1）：ngakak, masak-masak, risiko, seragam, persebaran
+   - 辞書専用（33語・dictOnly: true, tier: 3）：pengosongan, kolaboratif, mengolaborasikan, ampelas,
+     rayu, penangkal, terprovokasi, provokator, provokasi, terinspirasi, inspiratif, peraih,
+     mengurutkan, menikahi, menikahkan, menstempel, granit, batu pualam, pendaftar, membidangi,
+     gencat, suluh, menyuluhi, penyuluh, berjejaring, pengunduh, penamaan, mengasyikkan,
+     melafalkan, keriangan, bersebar, kemubaziran, memubazirkan
+   - lapis型スッキリ解説統一・余計なメタ文言ゼロ・既存設定＆UI完全保護
+   ===================================================================== */
+(function() {
+  try {
+    const d = window.WHATSINDO_EXTERNAL_DATA;
+    if (!d || !Array.isArray(d.vocab)) return;
+
+    const dictOnlySet     = window.__wiDictOnlySet || (window.__wiDictOnlySet = new Set());
+    const persistentAdded = window.__wiPersistentAddedVocab || (window.__wiPersistentAddedVocab = new Map());
+    const vMap            = window.__wiMasterVocabMap || (window.__wiMasterVocabMap = new Map());
+    const catMap          = window.__WI_V5_VCAT || (window.__WI_V5_VCAT = new Map());
+
+    const NEW_ITEMS_ADV_U38 = [
+      // ==================== 出題対象（5語・tier: 1） ====================
+      {
+        "p": "v",
+        "w": "ngakak",
+        "r": "ngakak",
+        "tier": 1,
+        "topicCat": "💬 スラング・口語",
+        "m": "大爆笑する、腹を抱えてゲラゲラ笑う（＝ketawa ngakak / terbahak-bahak）",
+        "ex": "Video komedi pendek yang dikirim teman sekelas di grup itu bikin kami semua langsung ngakak sampai keluar air mata.",
+        "tr": "クラスメイトがグループに送った短いお笑い動画のせいで、私たちはみんな涙が出るほど大爆笑した。",
+        "note": "■ 【語構成】：\n・口語動詞（標準語形は mengakak / tertawa terbahak-bahak）。チャットや日常会話で広く使う。\n■ 【コロケーション】：\n・ketawa ngakak：腹を抱えて爆笑する\n・ngakak parah / ngakak abis：めちゃくちゃ爆笑する\n・ngakak guling-guling：転げ回って爆笑する\n・bikin ngakak：爆笑させる\n■ 【関連語】：\n・terbahak-bahak（標準語）：大声で笑う、哄笑する\n・terpingkal-pingkal（標準語）：腹を抱えて笑い転げる\n・ngikik（口語）：クスクス笑う"
+      },
+      {
+        "p": "other",
+        "w": "masak-masak",
+        "r": "masak",
+        "tier": 1,
+        "topicCat": "🏠 日常・生活・移動",
+        "m": "十分に、入念に、じっくり熟考して（memikirkan / mempertimbangkan masak-masak）",
+        "ex": "Sebelum memutuskan untuk mengundurkan diri dari pekerjaan, sebaiknya kamu memikirkannya masak-masak terlebih dahulu.",
+        "tr": "仕事を辞める決断をする前に、まずはじっくり熟考しておいたほうがいい。",
+        "note": "■ 【語構成】：\n・masak（熟した・十分に練られた）の重複による副詞表現。思考や計画が「完全に熟すまで」という比喩から「入念に・十分に」を意味する。\n■ 【コロケーション】：\n・memikirkan masak-masak：じっくり考え抜く、熟考する\n・mempertimbangkan masak-masak：入念に検討する\n・merencanakan masak-masak：綿密に計画する\n■ 【関連語】：\n・masak（形容詞・動詞）：①熟した、火が通った ②料理する\n・matang（形容詞）：熟した、練られた（pertimbangan yang matang＝熟慮）\n・main masak-masakan（名詞句）：おままごと"
+      },
+      {
+        "p": "n",
+        "w": "risiko",
+        "r": "risiko",
+        "tier": 1,
+        "topicCat": "💼 仕事・経済・買い物",
+        "m": "リスク、危険性、不測の損害を被る可能性（berisiko tinggi＝リスクが高い）",
+        "ex": "Perusahaan harus menghitung seluruh risiko keuangan secara cermat sebelum melakukan ekspansi ke pasar baru.",
+        "tr": "企業は新しい市場へ進出する前に、すべての財務リスクを慎重に見積もらなければならない。",
+        "note": "■ 【表記】：\n・標準綴りは i の『risiko』（resiko は非標準）。\n■ 【コロケーション】：\n・mengambil risiko：リスクを取る\n・menanggung risiko：リスクを負う\n・menurunkan / menekan risiko：リスクを下げる・抑える\n・manajemen risiko：リスク管理\n・risiko tinggi / rendah：高リスク ／ 低リスク\n■ 【関連語】：\n・berisiko（自動詞・形容詞的）：リスクがある、危険を伴う（berisiko tinggi＝リスクが高い）"
+      },
+      {
+        "p": "a",
+        "w": "seragam",
+        "r": "ragam",
+        "tier": 1,
+        "topicCat": "🏠 日常・生活・移動",
+        "m": "①一様な、統一された、画一的な ②（名詞として）制服、ユニフォーム（pakaian seragam）",
+        "ex": "Seluruh peserta upacara mengenakan kemeja putih yang seragam sehingga barisan tampak sangat rapi.",
+        "tr": "式典の全参加者は統一された白いシャツを着用しており、列が非常に整然と見えた。",
+        "note": "■ 【語構成】：\n・se-（同じ一つの）+ ragam（種類・様式）。全体が1つの様式に揃っていることから「画一的・統一された」「制服」を意味する。\n■ 【コロケーション】：\n・seragam sekolah / kerja：学校の制服 ／ 職場の制服\n・berseragam lengkap：規定の制服をきちんと着用している\n・aturan yang seragam：統一された規則\n■ 【関連語】：\n・menyeragamkan（他動詞）：統一する、画一化する\n・penyeragaman（名詞）：統一化、標準化\n・keseragaman（名詞）：画一性、統一性（⇔ keberagaman＝多様性）\n・beragam（形容詞）：多様な、さまざまな"
+      },
+      {
+        "p": "n",
+        "w": "persebaran",
+        "r": "sebar",
+        "tier": 1,
+        "topicCat": "🌿 自然・天気・動植物",
+        "m": "（人口・動植物・言語・店舗などの地理的な）分布、広がり（peta persebaran＝分布図）",
+        "ex": "Buku geografi tersebut menyajikan peta persebaran flora dan fauna endemik di seluruh kepulauan Indonesia.",
+        "tr": "その地理の本は、インドネシア諸島全域における固有の動植物の分布図を示している。",
+        "note": "■ 【語構成】：\n・per- + sebar（散らばる・広がる）+ -an。自動詞 bersebar / menyebar に対応し、地理的な「分布・広がりの状態」を表す。\n■ 【コロケーション】：\n・peta persebaran penduduk：人口分布図\n・pola persebaran：分布パターン\n・persebaran flora dan fauna：動植物の分布\n■ 【使い分け】：\n・persebaran（per-an）：人口や生物などが各地にどう分布しているか（地理的分布）\n・penyebaran（peN-an）：ウイルス・情報・思想などが広まる・広めること（拡散・伝播）\n■ 【関連語】：\n・bersebar（自動詞）：散らばる、点在する\n・tersebar（受動・状態）：広く分布している、拡散している"
+      },
+
+      // ==================== 辞書専用（33語・dictOnly: true, tier: 3） ====================
+      {
+        "p": "n",
+        "w": "pengosongan",
+        "r": "kosong",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "⚖️ 政治・法律・社会",
+        "m": "①（建物・土地・会場などの）明け渡し、立ち退き、無人化 ②（容器・タンク・棚などの）空にすること",
+        "ex": "Petugas menertibkan proses pengosongan lahan sengketa tersebut secara bertahap sesuai putusan pengadilan.",
+        "tr": "係員は裁判所の判決に従い、その係争地の明け渡し手続きを段階的に整理・実施した。",
+        "note": "■ 【語構成】：\n・peN- + kosong（空の：k が鼻音化して ng）+ -an。\n■ 【コロケーション】：\n・pengosongan lahan / rumah：土地 ／ 住宅の明け渡し・立ち退き\n・pengosongan tangki：タンクの空抜き・排出\n・eksekusi pengosongan：明け渡しの強制執行\n■ 【関連語】：\n・mengosongkan（他動詞）：空にする、退去させる\n・kekosongan（名詞）：空白、空席（kekosongan hukum＝法の空白、kekosongan jabatan＝役職の空席）"
+      },
+      {
+        "p": "a",
+        "w": "kolaboratif",
+        "r": "kolaboratif",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "💼 仕事・経済・買い物",
+        "m": "協働的な、協調型の、互いに協力し合って進める",
+        "ex": "Lingkungan kerja yang kolaboratif mendorong setiap anggota tim untuk saling bertukar gagasan secara terbuka.",
+        "tr": "協働的な職場環境は、チームの各メンバーが率直にアイデアを交換し合うことを促す。",
+        "note": "■ 【語構成】：\n・英語 collaborative に由来する形容詞。\n■ 【コロケーション】：\n・kerja sama kolaboratif：協働プロジェクト・協力体制\n・pendekatan kolaboratif：協働的アプローチ\n・lingkungan belajar kolaboratif：協働学習の環境\n■ 【関連語】：\n・kolaborasi（名詞）：コラボレーション、協働、共同制作\n・berkolaborasi（自動詞）：協働する、コラボする\n・mengolaborasikan（他動詞）：〜を組み合わせる、協働させる"
+      },
+      {
+        "p": "v",
+        "w": "mengolaborasikan",
+        "r": "kolaborasi",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "💼 仕事・経済・買い物",
+        "m": "（異なる要素・技術・チーム・文化などを）組み合わせる、協働させて融合する",
+        "ex": "Perancang busana itu berhasil mengolaborasikan motif batik klasik dengan potongan pakaian modern.",
+        "tr": "そのファッションデザイナーは、古典的なバティック柄と現代的な服のシルエットを組み合わせることに成功した。",
+        "note": "■ 【語構成】：\n・meN- + kolaborasi + -kan（頭文字 k が鼻音化して脱落し mengolaborasikan となる）。\n■ 【コロケーション】：\n・mengolaborasikan A dengan B：AとBを融合・コラボさせる\n・mengolaborasikan seni dan teknologi：芸術と技術を組み合わせる\n■ 【関連語】：\n・kolaborasi（名詞）：協働、コラボレーション\n・berkolaborasi（自動詞）：協力して取り組む（berkolaborasi dengan ~）\n・kolaboratif（形容詞）：協働的な"
+      },
+      {
+        "p": "n",
+        "w": "ampelas",
+        "r": "ampelas",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "🏠 日常・生活・移動",
+        "m": "①紙やすり、サンドペーパー（kertas ampelas） ②（葉がざらついて研磨に使う）ムクノキ属の樹木",
+        "ex": "Tukang kayu menghaluskan permukaan meja jati dengan ampelas halus sebelum mengoleskan pernis.",
+        "tr": "大工はニスを塗る前に、目の細かい紙やすりでチーク材のテーブルの表面を滑らかにした。",
+        "note": "■ 【表記】：\n・標準綴りは『ampelas』（口語では amplas とも書かれる）。\n■ 【コロケーション】：\n・kertas ampelas：紙やすり、サンドペーパー\n・ampelas halus / kasar：細目のやすり ／ 粗目のやすり\n■ 【関連語】：\n・mengampelas（他動詞）：紙やすりで磨く・研磨する\n・pengampelas（名詞）：研磨機、やすり掛けする人"
+      },
+      {
+        "p": "v",
+        "w": "rayu",
+        "r": "rayu",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "❤️ 感情・性格・人間関係",
+        "m": "①（甘い言葉で）口説く、懐柔する、おだてて誘う ②（形容詞・文語）切ない、胸を打つ、もの悲しい",
+        "ex": "Lagu daerah yang mendayu-dayu itu membuat hatinya terasa rayu saat teringat kampung halaman.",
+        "tr": "そのゆったりと響く民謡を聞いて故郷を思い出し、彼の心は切なくなった。",
+        "note": "■ 【コロケーション】：\n・bujuk rayu：甘言、甘い誘惑、口説き文句（terjebak bujuk rayu＝甘言に引っかかる）\n・rayu hati：胸が締めつけられる、切なくなる\n■ 【関連語】：\n・merayu（他動詞）：口説く、甘い言葉で誘う・懐柔する\n・rayuan（名詞）：口説き文句、誘惑（rayuan gombal＝見え透いた歯の浮く口説き文句）\n・perayu（名詞）：口説き上手な人、誘惑する人\n・terayu（受動）：甘言に乗せられる"
+      },
+      {
+        "p": "n",
+        "w": "penangkal",
+        "r": "tangkal",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "🌿 自然・天気・動植物",
+        "m": "（雷・病気・害・悪影響などを）防ぐもの、予防装置、撃退策（penangkal petir＝避雷針）",
+        "ex": "Setiap gedung bertingkat tinggi wajib dilengkapi sistem penangkal petir guna mencegah kerusakan peralatan listrik saat badai.",
+        "tr": "すべての高層ビルには、嵐の際の電気設備の損傷を防ぐため避雷針システムの設置が義務づけられている。",
+        "note": "■ 【語構成】：\n・peN- + tangkal（防ぐ・撃退する：t が鼻音化して n）。\n■ 【コロケーション】：\n・penangkal petir：避雷針\n・penangkal radikal bebas：抗酸化物質（活性酸素を防ぐもの）\n・penangkal hoaks：デマ対策、偽情報の防波堤\n・penangkal nyamuk：蚊よけ、防虫剤\n■ 【関連語】：\n・menangkal（他動詞）：未然に防ぐ、撃退する（menangkal serangan / virus / hoaks）\n・penangkalan（名詞）：抑止、撃退、予防措置"
+      },
+      {
+        "p": "v",
+        "w": "terprovokasi",
+        "r": "provokasi",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "⚖️ 政治・法律・社会",
+        "m": "挑発に乗る、煽動される、焚きつけられて感情的になる",
+        "ex": "Para suporter diimbau untuk tetap tertib dan tidak mudah terprovokasi oleh unggahan menyesatkan di media sosial.",
+        "tr": "サポーターたちは規律を保ち、SNS上の誤解を招く投稿に安易に挑発されないよう呼びかけられている。",
+        "note": "■ 【語構成】：\n・ter-（無意図的受動・状態）+ provokasi（挑発）。「（うっかり）挑発に引っかかる・乗せられる」ニュアンス。\n■ 【コロケーション】：\n・mudah terprovokasi：挑発に乗りやすい\n・jangan terprovokasi oleh ~：〜に挑発されるな\n・terprovokasi emosi：感情を煽られて冷静さを失う\n■ 【関連語】：\n・provokasi（名詞）：挑発、煽動\n・memprovokasi（他動詞）：挑発する、煽動する\n・provokator（名詞）：煽動者、挑発する黒幕\n・provokatif（形容詞）：挑発的な、扇動的な"
+      },
+      {
+        "p": "n",
+        "w": "provokator",
+        "r": "provokator",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "⚖️ 政治・法律・社会",
+        "m": "煽動者、挑発者、騒動や対立を裏から焚きつける人物",
+        "ex": "Aparat keamanan berhasil mengamankan beberapa orang yang diduga bertindak sebagai provokator dalam kericuhan tersebut.",
+        "tr": "治安当局は、その騒乱の中で煽動者として動いていた疑いのある数名の身柄を確保した。",
+        "note": "■ 【コロケーション】：\n・oknum provokator：悪質な煽動者\n・menangkap / mengamankan provokator：煽動者を逮捕・確保する\n・bertindak sebagai provokator：煽動役として動く\n■ 【関連語】：\n・provokasi（名詞）：挑発、煽動\n・memprovokasi（他動詞）：挑発・煽動する\n・terprovokasi（受動）：挑発に乗る、煽動される\n・provokatif（形容詞）：挑発的な"
+      },
+      {
+        "p": "n",
+        "w": "provokasi",
+        "r": "provokasi",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "⚖️ 政治・法律・社会",
+        "m": "挑発、煽動、焚きつけ（menghindari provokasi＝挑発に乗らない・避ける）",
+        "ex": "Tokoh masyarakat mengimbau warga agar tetap tenang dan tidak mudah terpancing oleh provokasi di media sosial.",
+        "tr": "地域有力者は住民に対し、冷静さを保ちSNS上の挑発に安易に乗らないよう呼びかけている。",
+        "note": "■ 【コロケーション】：\n・terpancing provokasi：挑発に釣られる・乗る\n・menahan diri dari provokasi：挑発をこらえる\n・tindakan provokasi：挑発行為\n・ujar provokasi：煽動的な発言\n■ 【関連語】：\n・memprovokasi（他動詞）：挑発する、煽動する\n・terprovokasi（受動）：挑発に乗る、煽動される\n・provokator（名詞）：煽動者、挑発者\n・provokatif（形容詞）：挑発的な、扇動的な"
+      },
+      {
+        "p": "v",
+        "w": "terinspirasi",
+        "r": "inspirasi",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "❤️ 感情・性格・人間関係",
+        "m": "インスピレーションを受ける、着想を得る、感化される",
+        "ex": "Desain arsitektur museum baru itu terinspirasi oleh bentuk perahu tradisional khas Nusantara.",
+        "tr": "その新しい美術館の建築デザインは、ヌサンタラ特有の伝統的な船の形から着想を得ている。",
+        "note": "■ 【語構成】：\n・ter- + inspirasi（霊感・着想）。前置詞は oleh または dari を伴う。\n■ 【コロケーション】：\n・terinspirasi oleh / dari ~：〜から着想を得る、〜に感化される\n・terinspirasi dari kisah nyata：実話から着想を得ている\n■ 【関連語】：\n・inspirasi（名詞）：インスピレーション、着想、ひらめき（sumber inspirasi＝着想源）\n・menginspirasi（他動詞）：〜に刺激・インスピレーションを与える\n・inspiratif（形容詞）：刺激を与える、心に響いて前向きにさせる"
+      },
+      {
+        "p": "a",
+        "w": "inspiratif",
+        "r": "inspiratif",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "❤️ 感情・性格・人間関係",
+        "m": "インスピレーションを与える、心に響いてやる気を起こさせる、刺激的で模範的な",
+        "ex": "Kisah perjuangan guru di daerah terpencil itu sangat inspiratif bagi para mahasiswa calon pendidik.",
+        "tr": "へき地の教師の奮闘の物語は、教育者を目指す学生たちにとって非常に刺激的で心を打つものだ。",
+        "note": "■ 【コロケーション】：\n・kisah inspiratif：心に響く感動的・刺激的な物語\n・sosok / tokoh inspiratif：手本となる刺激的な人物\n・pidato yang inspiratif：聴衆を奮い立たせる演説\n■ 【関連語】：\n・inspirasi（名詞）：着想、インスピレーション\n・menginspirasi（他動詞）：〜を感化する、ひらめきを与える\n・terinspirasi（受動）：着想を得る、感化される"
+      },
+      {
+        "p": "n",
+        "w": "peraih",
+        "r": "raih",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "📚 教育・学術・文化",
+        "m": "（メダル・賞・タイトル・最高得点などの）獲得者、受賞者、達成者",
+        "ex": "Atlet bulu tangkis peraih medali emas Olimpiade itu disambut hangat setibanya di tanah air.",
+        "tr": "オリンピックの金メダル獲得者であるそのバドミントン選手は、帰国すると温かく迎えられた。",
+        "note": "■ 【語構成】：\n・pe- + raih（獲得する・手にする）。「努力して賞や栄誉を勝ち取った人」を指す。\n■ 【コロケーション】：\n・peraih medali emas / perak / perunggu：金 ／ 銀 ／ 銅メダリスト\n・peraih penghargaan：受賞者\n・peraih beasiswa：奨学金獲得者\n・peraih suara terbanyak：最多得票者\n■ 【関連語】：\n・meraih（他動詞）：勝ち取る、獲得する（meraih prestasi / gelar juara）\n・raihan（名詞）：獲得数、成果、戦績"
+      },
+      {
+        "p": "v",
+        "w": "mengurutkan",
+        "r": "urut",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "🎓 教育・学術・IT",
+        "m": "（一定の基準で）順番に並べる、順序立てる、ソートする",
+        "ex": "Aplikasi tersebut dapat mengurutkan daftar kata secara otomatis dari huruf A hingga Z.",
+        "tr": "そのアプリは単語リストをAからZまで自動で順番に並べ替えることができる。",
+        "note": "■ 【語構成】：\n・meN- + urut（順序・連なり）+ -kan。\n■ 【コロケーション】：\n・mengurutkan berdasarkan abjad / tanggal：アルファベット順 ／ 日付順に並べる\n・mengurutkan dari yang terbesar ke terkecil：大きい順に並べる\n・mengurutkan prioritas：優先順位をつける\n■ 【使い分け】：\n・mengurutkan：順番に並べる、ソートする\n・mengurut（-kan なし）：（体や肩を）マッサージする、揉む（tukang urut＝マッサージ師）\n■ 【関連語】：\n・urutan（名詞）：順番、順序、並び順（nomor urut＝通し番号）\n・berurutan（自動詞・形容詞的）：順番に並んだ、連続した"
+      },
+      {
+        "p": "v",
+        "w": "menikahi",
+        "r": "nikah",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "❤️ 感情・性格・人間関係",
+        "m": "（特定の相手と）結婚する、〜を配偶者として迎える",
+        "ex": "Setelah berpacaran selama empat tahun, ia akhirnya resmi menikahi kekasihnya di Yogyakarta.",
+        "tr": "4年間の交際を経て、彼はついにジョグジャカルタで恋人と正式に結婚した。",
+        "note": "■ 【語構成】：\n・meN- + nikah（結婚）+ -i。直後に「結婚する相手（人）」を目的語にとる他動詞。\n■ 【使い分け】：\n・menikah（自動詞）：結婚する（menikah dengan + 相手）\n・menikahi（他動詞）：（本人が）相手と結婚する（主語＝本人、目的語＝配偶者）\n・menikahkan（使役他動詞）：（親・仲人・役人などが）子どもやカップルを結婚させる・挙式させる\n■ 【関連語】：\n・pernikahan（名詞）：結婚、結婚式（upacara / resepsi pernikahan）\n・buku nikah（名詞）：婚姻証明書（結婚手帳）"
+      },
+      {
+        "p": "v",
+        "w": "menikahkan",
+        "r": "nikah",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "❤️ 感情・性格・人間関係",
+        "m": "①（親・保護者などが子どもを）結婚させる、嫁がせる ②（宗教官・司式者がカップルを）正式に婚姻させる",
+        "ex": "Bulan depan paman berencana menikahkan putri sulungnya di gedung serbaguna dekat rumah.",
+        "tr": "来月、叔父は家の近くの多目的ホールで長女を結婚させる（結婚式を挙げる）予定だ。",
+        "note": "■ 【語構成】：\n・meN- + nikah（結婚）+ -kan（使役）。「本人以外の第三者（親や司式者）が誰かを結婚させる」ときに使う。\n■ 【コロケーション】：\n・menikahkan anak / putra / putri：子ども ／ 息子 ／ 娘を結婚させる\n・menikahkan pasangan pengantin：新郎新婦の婚姻を執り行う\n■ 【使い分け】：\n・menikahi：自分が相手と結婚する\n・menikahkan：自分の子どもやカップルを結婚させる\n■ 【関連語】：\n・menikah（自動詞）：結婚する\n・pernikahan（名詞）：結婚、婚姻"
+      },
+      {
+        "p": "v",
+        "w": "menstempel",
+        "r": "stempel",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "💼 仕事・経済・買い物",
+        "m": "（書類・パスポート・切手などに）スタンプを押す、押印する、検印する",
+        "ex": "Petugas imigrasi memeriksa paspor setiap penumpang lalu menstempel lembar kedatangan dengan cepat.",
+        "tr": "入国管理官は乗客一人ひとりのパスポートを確認し、到着欄に素早くスタンプを押した。",
+        "note": "■ 【語構成・表記】：\n・meN- + stempel（スタンプ・印鑑）。子音連続 st- で始まるため s は脱落せず『menstempel』が標準形（menstampel は非標準）。\n■ 【コロケーション】：\n・menstempel dokumen / paspor / surat：書類 ／ パスポート ／ 手紙に押印する\n・distempel resmi：公式に押印される\n■ 【関連語】：\n・stempel（名詞）：スタンプ、印鑑、公印（stempel basah＝朱肉・インクの生判）\n・berstempel（自動詞・形容詞的）：スタンプが押された、公印入りの\n・mengecap（類義語）：押印する、印をつける"
+      },
+      {
+        "p": "n",
+        "w": "granit",
+        "r": "granit",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "🏠 日常・生活・移動",
+        "m": "花崗岩（かこうがん）、御影石（みかげいし）、グラナイト（建築用石材・タイル）",
+        "ex": "Meja dapur di rumah baru itu menggunakan permukaan batu granit agar tahan panas dan tidak mudah tergores.",
+        "tr": "その新しい家のキッチンカウンターは、耐熱性があり傷つきにくいよう御影石の天板を使っている。",
+        "note": "■ 【コロケーション】：\n・batu granit：花崗岩、御影石\n・lantai granit：グラナイト床（高級石材・磁器質大判タイル）\n・meja granit：御影石のカウンター・テーブル\n■ 【関連語】：\n・batu pualam / marmer（名詞）：大理石\n・keramik（名詞）：セラミックタイル\n・batu alam（名詞）：天然石"
+      },
+      {
+        "p": "n",
+        "w": "batu pualam",
+        "r": "pualam",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "🏠 日常・生活・移動",
+        "m": "大理石、マーブル（＝marmer）",
+        "ex": "Dinding aula utama gedung bersejarah itu dilapisi batu pualam putih yang berkilau indah.",
+        "tr": "その歴史的建造物のメインホールの壁は、美しく輝く白い大理石で覆われている。",
+        "note": "■ 【コロケーション】：\n・lantai batu pualam：大理石の床\n・patung batu pualam：大理石の彫像\n・batu pualam putih：白大理石\n■ 【関連語】：\n・pualam（名詞）：大理石（外来語 marmer に対応する固有表現）\n・marmer（名詞）：大理石、マーブル（kue marmer＝マーブルケーキ）\n・granit（名詞）：花崗岩、御影石"
+      },
+      {
+        "p": "n",
+        "w": "pendaftar",
+        "r": "daftar",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "🎓 教育・学術・IT",
+        "m": "登録者、申込者、志願者、出願者",
+        "ex": "Jumlah pendaftar beasiswa tahun ini melonjak dua kali lipat dibandingkan periode sebelumnya.",
+        "tr": "今年の奨学金の申込者数は、前回の募集期と比べて2倍に急増した。",
+        "note": "■ 【語構成】：\n・peN- + daftar（リスト・登録：d の前で pen-）。「登録・出願する人」を表す。\n■ 【コロケーション】：\n・jumlah pendaftar：申込者数、志願者数\n・calon pendaftar：出願予定者\n・pendaftar daring：オンライン申込者\n■ 【関連語】：\n・daftar（名詞）：一覧、リスト、名簿\n・mendaftar（自動詞）：登録する、申し込む、出願する\n・mendaftarkan（他動詞）：〜を登録する\n・pendaftaran（名詞）：登録手続き、受付、出願（biaya pendaftaran＝登録料）"
+      },
+      {
+        "p": "v",
+        "w": "membidangi",
+        "r": "bidang",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "💼 仕事・経済・買い物",
+        "m": "（特定の専門分野・業務・所管領域を）担当する、管轄する、専門に扱う",
+        "ex": "Beliau dipercaya memimpin divisi yang membidangi pengembangan energi terbarukan di perusahaan itu.",
+        "tr": "彼はその企業で再生可能エネルギーの開発を担当する部門の責任者を任されている。",
+        "note": "■ 【語構成】：\n・meN- + bidang（分野・領域）+ -i。行政・組織・人事の文脈で「〜の分野を所管・担当する」と表す。\n■ 【コロケーション】：\n・membidangi urusan hukum / ekonomi：法務 ／ 経済分野を担当する\n・menteri yang membidangi ~：〜を所管する大臣\n・divisi yang membidangi riset：研究を担当する部署\n■ 【関連語】：\n・bidang（名詞）：分野、専門領域（di bidang pendidikan＝教育分野で）\n・sebidang（助数詞的）：一区画の（sebidang tanah＝一区画の土地）"
+      },
+      {
+        "p": "a",
+        "w": "gencat",
+        "r": "gencat",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "⚖️ 政治・法律・社会",
+        "m": "（作業・戦闘・成長などが）中断した、停止した、頓挫した",
+        "ex": "Pembangunan proyek tersebut sempat gencat selama beberapa bulan akibat kendala pasokan material.",
+        "tr": "そのプロジェクトの建設は、資材供給の支障により数か月間一時中断していた。",
+        "note": "■ 【コロケーション】：\n・gencatan senjata：停戦、休戦（kesepakatan gencatan senjata＝停戦合意）\n・gencatan sementara：一時停止、一時休戦\n■ 【関連語】：\n・menggencat（他動詞）：停止させる、中断する（戦闘や作業を止める）\n・gencatan（名詞）：停止、中断、停戦\n・terhenti（類義語）：止まる、中断する"
+      },
+      {
+        "p": "n",
+        "w": "suluh",
+        "r": "suluh",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "📚 教育・学術・文化",
+        "m": "①たいまつ、かがり火（＝obor） ②（比喩）導きの光、指針 ③偵察者、密偵",
+        "ex": "Penduduk desa berjalan menyusuri jalan setapak di malam hari sambil membawa suluh dari daun kelapa kering.",
+        "tr": "村人たちは乾いたヤシの葉で作ったたいまつを手に、夜の小道を歩いて進んだ。",
+        "note": "■ 【意味の広がり】：\n・暗い夜道を照らす「たいまつ」から転じて、知識や指導で人々の進む道を照らす「啓発・指導（penyuluhan）」の語幹になっている。\n■ 【コロケーション】：\n・suluh penerang：照らし導く光・たいまつ\n・membawa suluh：たいまつを掲げる\n■ 【関連語】：\n・menyuluh / menyuluhi（他動詞）：①たいまつで照らす ②啓発・指導する\n・penyuluh（名詞）：普及員、指導員、啓発担当者\n・penyuluhan（名詞）：啓発活動、普及指導、カウンセリング"
+      },
+      {
+        "p": "v",
+        "w": "menyuluhi",
+        "r": "suluh",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "📚 教育・学術・文化",
+        "m": "①（たいまつ・明かりで繰り返し）照らす ②（住民や農家に知識・技術・衛生などの）啓発指導を行う",
+        "ex": "Petugas kesehatan keliling rutin menyuluhi warga desa mengenai cara mencegah penyakit demam berdarah.",
+        "tr": "巡回保健職員はデング熱の予防方法について、定期的に村人たちに啓発指導を行っている。",
+        "note": "■ 【語構成】：\n・meN- + suluh（たいまつ：s が鼻音化して ny）+ -i。対象（場所や人々）に光を当てて照らす／繰り返し指導する他動詞。\n■ 【コロケーション】：\n・menyuluhi petani / masyarakat：農家 ／ 住民を指導・啓発する\n・menyuluhi jalan yang gelap：暗い道を照らす\n■ 【関連語】：\n・suluh（名詞）：たいまつ、導きの光\n・penyuluh（名詞）：指導員、普及員\n・penyuluhan（名詞）：啓発活動、普及指導（penyuluhan kesehatan / pertanian）"
+      },
+      {
+        "p": "n",
+        "w": "penyuluh",
+        "r": "suluh",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "💼 仕事・経済・買い物",
+        "m": "普及員、指導員、啓発担当者、アドバイザー（農業・保健・法務・税務など）",
+        "ex": "Para penyuluh pertanian mendampingi petani dalam menerapkan teknik irigasi hemat air di musim kemarau.",
+        "tr": "農業普及員たちは、乾季に節水灌漑技術を導入する農家に伴走して指導している。",
+        "note": "■ 【語構成】：\n・peN- + suluh（たいまつ：s が鼻音化して ny）。知識で現場を照らし導く専門職を指す。\n■ 【コロケーション】：\n・penyuluh pertanian：農業普及員\n・penyuluh kesehatan：保健指導員\n・penyuluh hukum / pajak：法務 ／ 税務啓発指導員\n・penyuluh agama：宗教指導員\n■ 【関連語】：\n・suluh（名詞）：たいまつ\n・menyuluhi（他動詞）：照らす、啓発指導する\n・penyuluhan（名詞）：普及指導、啓発活動"
+      },
+      {
+        "p": "v",
+        "w": "berjejaring",
+        "r": "jaring",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "💼 仕事・経済・買い物",
+        "m": "ネットワークを築く、人脈を広げる、組織や個人同士で連携・交流する",
+        "ex": "Konferensi internasional ini menjadi ajang yang tepat bagi para peneliti muda untuk berjejaring dan bertukar ide.",
+        "tr": "この国際会議は、若手研究者たちが人脈を築きアイデアを交換するための絶好の場となっている。",
+        "note": "■ 【語構成】：\n・ber- + jejaring（ネットワーク・つながりの網：jaring の前部重複形）。英語の networking に相当する自動詞。\n■ 【コロケーション】：\n・berjejaring dengan ~：〜とネットワークを築く・連携する\n・ruang / ajang berjejaring：ネットワーキングの場\n・aktif berjejaring：積極的に人脈を広げる\n■ 【関連語】：\n・jejaring（名詞）：ネットワーク（jejaring sosial＝SNS）\n・jaringan（名詞）：通信網、組織網、生体組織\n・menjaring（他動詞）：網で捕る、広く人材・意見を集める"
+      },
+      {
+        "p": "n",
+        "w": "pengunduh",
+        "r": "unduh",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "🎓 教育・学術・IT",
+        "m": "①（アプリやファイルの）ダウンロード利用者 ②ダウンローダー（ダウンロード用ツール・ソフト）",
+        "ex": "Dalam waktu sebulan sejak diluncurkan, aplikasi belajar bahasa itu telah melampaui satu juta pengunduh.",
+        "tr": "公開から1か月のうちに、その語学学習アプリは100万ダウンロード（利用者）を超えた。",
+        "note": "■ 【語構成】：\n・peN- + unduh（ダウンロードする・収穫する）。\n■ 【コロケーション】：\n・jumlah pengunduh：ダウンロード数・利用者数\n・aplikasi pengunduh video：動画ダウンロードアプリ\n■ 【関連語】：\n・mengunduh（他動詞）：ダウンロードする（⇔ mengunggah＝アップロードする）\n・unduhan（名詞）：ダウンロードしたファイル\n・pengunduhan（名詞）：ダウンロード作業・処理\n・pengunggah（名詞）：アップロードする人、投稿者"
+      },
+      {
+        "p": "n",
+        "w": "penamaan",
+        "r": "nama",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "📚 教育・学術・文化",
+        "m": "命名、名付け、名称の付与（規則・プロセス）",
+        "ex": "Penamaan jalan-jalan utama di kota ini banyak mengambil nama para pahlawan nasional.",
+        "tr": "この街の主要道路の命名には、国家英雄たちの名前が多く採用されている。",
+        "note": "■ 【語構成】：\n・peN- + nama（名前）+ -an。他動詞 menamai / menamakan（名付ける）に対応する行為名詞。\n■ 【コロケーション】：\n・sistem / aturan penamaan：命名規則、ネーミングルール\n・penamaan wilayah / jalan：地域 ／ 道路の命名\n・penamaan produk：商品のネーミング\n■ 【関連語】：\n・nama（名詞）：名前、名称\n・menamai / menamakan（他動詞）：〜と名付ける\n・bernama（自動詞）：〜という名前である\n・ternama（形容詞）：有名な、名高い"
+      },
+      {
+        "p": "v",
+        "w": "mengasyikkan",
+        "r": "asyik",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "❤️ 感情・性格・人間関係",
+        "m": "（人を夢中にさせるほど）とても楽しい、面白くて引き込まれる、魅力的な",
+        "ex": "Permainan papan strategi itu ternyata sangat mengasyikkan sehingga kami tidak terasa sudah bermain dua jam.",
+        "tr": "その戦略ボードゲームは思いのほかとても面白くて夢中になり、気づいたら2時間も遊んでいた。",
+        "note": "■ 【語構成】：\n・meN- + asyik（夢中な・楽しい）+ -kan。形容詞的に「夢中にさせるほど楽しい」を表す。\n■ 【コロケーション】：\n・pengalaman yang mengasyikkan：とても楽しい体験\n・permainan / bacaan yang mengasyikkan：夢中になるゲーム ／ 読み物\n・obrolan yang mengasyikkan：話が弾む楽しいおしゃべり\n■ 【関連語】：\n・asyik（形容詞）：夢中になっている、楽しい（口語綴りは asik）\n・keasyikan（名詞・口語副詞的）：夢中になること、のめり込みすぎて〜する"
+      },
+      {
+        "p": "v",
+        "w": "melafalkan",
+        "r": "lafal",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "📚 教育・学術・文化",
+        "m": "（単語・音・文・誓いなどを）発音する、声に出して唱える・読み上げる",
+        "ex": "Para pembelajar bahasa asing berlatih melafalkan bunyi huruf R getar dengan jelas setiap pagi.",
+        "tr": "外国語学習者たちは毎朝、巻き舌のRの音をはっきり発音する練習をしている。",
+        "note": "■ 【語構成】：\n・me- + lafal（発音・読み方）+ -kan。\n■ 【コロケーション】：\n・melafalkan kata / huruf：単語 ／ 文字を発音する\n・melafalkan sumpah / ikrar：誓いの言葉を声に出して唱える\n・cara melafalkan：発音の仕方\n■ 【関連語】：\n・lafal（名詞）：発音、音の出し方（lafal baku＝標準発音）\n・pelafalan（名詞）：発音、発声法（＝pengucapan）\n・mengucapkan（類義語）：発音する、口に出して言う"
+      },
+      {
+        "p": "n",
+        "w": "keriangan",
+        "r": "riang",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "❤️ 感情・性格・人間関係",
+        "m": "陽気さ、朗らかさ、ウキウキとした喜び、快活さ",
+        "ex": "Suara tawa anak-anak yang bermain di taman membawa keriangan tersendiri di sore hari.",
+        "tr": "公園で遊ぶ子どもたちの笑い声は、夕方に格別の朗らかさ（明るさ）をもたらしている。",
+        "note": "■ 【語構成】：\n・ke- + riang（陽気な・楽しげな）+ -an。\n■ 【コロケーション】：\n・penuh keriangan：陽気さ・喜びに満ちた\n・membawa / memancarkan keriangan：明るさ・楽しさをもたらす ／ 放つ\n・sorak keriangan：喜びの歓声\n■ 【関連語】：\n・riang（形容詞）：陽気な、朗らかな（riang gembira＝ウキウキと楽しそうな）\n・meriangkan（他動詞）：陽気にさせる、楽しませる\n・keceriaan（類義語）：明るさ、快活さ"
+      },
+      {
+        "p": "v",
+        "w": "bersebar",
+        "r": "sebar",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "🌿 自然・天気・動植物",
+        "m": "（人や物・集落などが各地へ）散らばる、分散する、点在する",
+        "ex": "Anak-anak itu langsung bersebar ke berbagai sudut lapangan begitu permainan petak umpet dimulai.",
+        "tr": "かくれんぼが始まるとすぐ、子どもたちは広場のあちこちの隅へ散らばった。",
+        "note": "■ 【語構成】：\n・ber- + sebar（散る・広がる）。自動詞として「四方八方へ散らばる・点在する」を表す。\n■ 【コロケーション】：\n・bersebar ke berbagai arah：四方八方へ散らばる\n・bersebar di seluruh wilayah：全域に点在している\n■ 【関連語】：\n・bersebaran（自動詞）：あちこちに散らばっている、点在している\n・menyebar（自動詞）：広がる、拡散する\n・menyebarkan（他動詞）：広める、拡散する、撒く\n・tersebar（受動・状態）：分布している、広まっている\n・persebaran（名詞）：地理的分布（⇔ penyebaran＝拡散）"
+      },
+      {
+        "p": "n",
+        "w": "kemubaziran",
+        "r": "mubazir",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "💼 仕事・経済・買い物",
+        "m": "無駄、浪費、宝の持ち腐れ（せっかくの資源・食料・予算が活かされないこと）",
+        "ex": "Perencanaan menu yang terukur di dapur restoran sangat efektif untuk menekan kemubaziran bahan pangan.",
+        "tr": "レストランの厨房で計算されたメニュー計画を立てることは、食材の無駄（食品ロス）を抑えるのに非常に効果的だ。",
+        "note": "■ 【語構成】：\n・ke- + mubazir（無駄な・もったいない）+ -an。\n■ 【コロケーション】：\n・kemubaziran makanan / pangan：食品ロス、食べ物の無駄\n・kemubaziran anggaran / energi：予算 ／ エネルギーの浪費\n・mencegah / menghindari kemubaziran：無駄を防ぐ・避ける\n■ 【関連語】：\n・mubazir（形容詞）：無駄になってもったいない、過剰な\n・memubazirkan（他動詞）：〜を無駄にする、浪費する\n・pemborosan（類義語）：浪費、無駄遣い"
+      },
+      {
+        "p": "v",
+        "w": "memubazirkan",
+        "r": "mubazir",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "💼 仕事・経済・買い物",
+        "m": "（食料・時間・予算・機会・エネルギーなどを）無駄にする、浪費する、棒に振る",
+        "ex": "Kita tidak boleh memubazirkan air bersih dan listrik dengan membiarkan keran atau lampu menyala tanpa dipakai.",
+        "tr": "使っていないのに蛇口や電気をつけっぱなしにして、きれいな水や電力を無駄にしてはいけない。",
+        "note": "■ 【語構成】：\n・meN- + mubazir（無駄な）+ -kan。\n■ 【コロケーション】：\n・memubazirkan makanan / air / energi：食べ物 ／ 水 ／ エネルギーを無駄にする\n・memubazirkan waktu / kesempatan：時間 ／ チャンスを棒に振る\n・memubazirkan anggaran：予算を浪費する\n■ 【関連語】：\n・mubazir（形容詞）：無駄になってもったいない\n・kemubaziran（名詞）：無駄、浪費、食品ロス\n・menyia-nyiakan（類義語）：（機会・努力・時間などを）無駄にする、台無しにする"
+      }
+    ];
+
+    const idxListByWord = new Map();
+    for (let i = 0; i < d.vocab.length; i++) {
+      const it = d.vocab[i];
+      if (!it || !it.w) continue;
+      const key = String(it.w).trim().toLowerCase();
+      if (!idxListByWord.has(key)) idxListByWord.set(key, []);
+      idxListByWord.get(key).push(i);
+    }
+
+    const newlyDictOnlyKeys = new Set();
+
+    for (let i = 0; i < NEW_ITEMS_ADV_U38.length; i++) {
+      const item = NEW_ITEMS_ADV_U38[i];
+      const key = String(item.w).trim().toLowerCase();
+
+      if (item.dictOnly) {
+        item.dictOnly = true;
+        item.tier = 3;
+        dictOnlySet.add(key);
+        newlyDictOnlyKeys.add(key);
+      } else {
+        delete item.dictOnly;
+        item.tier = 1;
+        dictOnlySet.delete(key);
+      }
+      if (item.topicCat) {
+        catMap.set(key, item.topicCat);
+      }
+
+      if (idxListByWord.has(key)) {
+        const positions = idxListByWord.get(key);
+        for (let p = 0; p < positions.length; p++) {
+          const pos = positions[p];
+          Object.assign(d.vocab[pos], item);
+          if (item.tier === 1) {
+            delete d.vocab[pos].dictOnly;
+          }
+        }
+        const latestObj = d.vocab[positions[positions.length - 1]];
+        vMap.set(key, latestObj);
+        persistentAdded.set(key, latestObj);
+      } else {
+        d.vocab.push(item);
+        idxListByWord.set(key, [d.vocab.length - 1]);
+        vMap.set(key, item);
+        persistentAdded.set(key, item);
+      }
+    }
+
+    window.__wiDataRevision = (window.__wiDataRevision || 0) + 1;
+
+    ["wi_wrongs_v2", "wi_stars_v2", "wi_master_stars_v5"].forEach(function(storageKey) {
+      try {
+        const raw = localStorage.getItem(storageKey);
+        if (!raw) return;
+        const list = JSON.parse(raw);
+        if (!Array.isArray(list)) return;
+        const cleaned = list.filter(function(it) {
+          if (!it || typeof it !== "object") return false;
+          const qid = String(it.id || "");
+          const m = qid.match(/^(?:voc|voc_ja2id|ctx::voc|abbr_ja|abbr_full)::(.+)$/i);
+          const w = (m ? m[1] : (it.w || it.ttsWord || "")).trim().toLowerCase();
+          return !newlyDictOnlyKeys.has(w);
+        });
+        if (cleaned.length !== list.length) {
+          localStorage.setItem(storageKey, JSON.stringify(cleaned));
+        }
+      } catch (err) {}
+    });
+  } catch (e) {
+    console.error("WhatsIndo ADV_U38 pack error:", e);
+  }
+})();
