@@ -53741,7 +53741,7 @@ window.WHATSINDO_EXTERNAL_DATA = {
       m: "写真",
       ex: "Dilarang mengambil foto di dalam ruang pameran museum yang menyimpan naskah kuno.",
       tr: "古文書を保管する博物館の展示室内で写真を撮ることは禁じられている。",
-      note: "pasfoto（証明写真）、swafoto（自撮り・セルフィー）、memfoto / memotret（写真を撮る）、fotografer（写真家・カメラマン）。"
+      note: "pasfoto（証明写真）、swafoto（自撮り・セルフィー）、memfoto ・ memotret（写真を撮る）、fotografer（写真家・カメラマン）。"
     },
     {
       p: "n", w: "gambar", r: "gambar",
@@ -214280,5 +214280,709 @@ console.error("WhatsIndo Islam & 10-word pack error:", e);
     }
   } catch (e) {
     console.error("WhatsIndo V3.8 patch error:", e);
+  }
+})();
+/* =====================================================================
+   WhatsIndo 「単語カード開閉の爆速軽量化 ＆ 解説バッジ/日本語崩れ完全修復」パッチ (V3.9)
+   1. 単語カード開閉時の重さを根本解消（既存要素・機能・図解・単語データは1ミリも削らない）
+      - V3.8の毎フレームぼかし再計算（transition: filter 0.14s）を撤廃し、1フレーム即時切替へ変更
+      - ぼかし対象コンテナ(.wa-main-chat / .wa-chat-list)を contain: layout style paint で描画分離
+      - 過去8件以前の見えないチャット履歴のみ content-visibility: auto でぼかし・再描画コストを削減
+      - 単語カード本体(#dict-detail-box)のスクロール面を最適化（ペン書き込み座標に影響するtransformは未使用）
+      - カードを閉じる瞬間（✕・背景クリック・Esc・Kキー）に1フレーム遅れず即座にぼかし解除
+   2. 解説バッジ＆解説文の「の比喩」「のコロケーション」「！...」「頻出の：」等を完全修復
+      - 元の解説内容は1文字も削らず、孤立助詞や途切れ表現だけを自然な日本語へ補正
+      - 「のりの種類」「なぜ〜」等の正常な日本語は完全保護
+   ===================================================================== */
+(function() {
+  try {
+    // -----------------------------------------------------------------
+    // 1. 単語カード開閉・スクロール爆速化CSS（既存スタイル非破壊・要素削除ゼロ）
+    // -----------------------------------------------------------------
+    const oldSt = document.getElementById("wi-v39-perf-style");
+    if (oldSt) oldSt.remove();
+
+    const st = document.createElement("style");
+    st.id = "wi-v39-perf-style";
+    st.textContent = `
+      /* ① 毎フレーム全画面ぼかし再計算（transition: filter）を撤廃して1フレーム即時切替へ */
+      .wa-main-chat,
+      .wa-sidebar > .sidebar-top,
+      .wa-sidebar > .wa-filter-pills,
+      .wa-sidebar > .wa-chat-list {
+        transition: none !important;
+      }
+
+      /* ② ぼかし対象ペインの描画・レイアウト範囲を分離（検索ドロップダウンのある .search-box-wrap には絶対に付けない） */
+      .wa-main-chat,
+      .wa-sidebar > .wa-chat-list {
+        contain: layout style paint;
+      }
+      .wa-sidebar > .sidebar-top,
+      .wa-sidebar > .wa-filter-pills {
+        contain: layout style;
+      }
+
+      /* ③ 画面外に流れた過去チャット履歴(最新7バブル以外)の描画・ぼかし計算をスキップ（履歴は消さない） */
+      #chat-messages-area > .msg-row-in:nth-last-child(n+8),
+      #chat-messages-area > .msg-row-out:nth-last-child(n+8) {
+        content-visibility: auto;
+        contain-intrinsic-size: auto 120px;
+      }
+
+      /* ④ 単語カード本体のスクロールを滑らかに分離（ペンツール座標に影響する transform は一切使わない） */
+      #dict-detail-modal {
+        contain: layout style;
+      }
+      #dict-detail-box {
+        contain: layout style;
+        will-change: scroll-position;
+      }
+    `;
+    document.head.appendChild(st);
+
+    // -----------------------------------------------------------------
+    // 2. 単語カードを閉じた瞬間のぼかし即解除（V53のrAF 1フレーム遅延を解消）
+    // -----------------------------------------------------------------
+    function clearBlurIfCardClosedNowV39() {
+      if (!document.body || !document.body.classList.contains("wi-card-bg-blur-active")) return;
+      const dModal = document.getElementById("dict-detail-modal");
+      const inKamus = document.body.classList.contains("wi-kamus-active");
+      const isOpen = Boolean(dModal && dModal.parentNode === document.body && dModal.classList.contains("open"));
+      if (inKamus || !isOpen) {
+        document.body.classList.remove("wi-card-bg-blur-active");
+      }
+    }
+
+    if (!window.__wiV39FastCloseBound) {
+      window.__wiV39FastCloseBound = true;
+      document.addEventListener("click", function(e) {
+        if (!document.body || !document.body.classList.contains("wi-card-bg-blur-active")) return;
+        const t = e.target;
+        if (!t) return;
+        if (t.id === "dict-detail-modal" || (t.closest && t.closest("#btn-close-dict-modal"))) {
+          clearBlurIfCardClosedNowV39();
+          setTimeout(clearBlurIfCardClosedNowV39, 0);
+        }
+      }, false);
+
+      window.addEventListener("keydown", function(e) {
+        if (!document.body || !document.body.classList.contains("wi-card-bg-blur-active")) return;
+        const k = (e.key || "").toLowerCase();
+        if (k === "escape" || k === "k") {
+          setTimeout(clearBlurIfCardClosedNowV39, 0);
+        }
+      }, false);
+    }
+
+    // -----------------------------------------------------------------
+    // 3. 解説バッジ＆解説文の「の比喩」「のコロケーション」「頻出の：」等を完全修復
+    //    （元の情報・語彙・意味は1文字も削らず、壊れた助詞・途切れのみ補正）
+    // -----------------------------------------------------------------
+    function isProtectedWordV39(str) {
+      return str.indexOf("のり") === 0 || str.indexOf("なぜ") === 0;
+    }
+
+    function repairBadgeTitleV39(raw) {
+      let t = String(raw || "").trim();
+      if (!t) return "語法・ポイント";
+      if (isProtectedWordV39(t)) return t;
+
+      // 先頭の孤立記号・孤立助詞（！berobat... / の比喩 / のコロケーション / な区別 等）
+      t = t.replace(/^[！!：:・＆&、，\s]+/, "");
+      if (!isProtectedWordV39(t)) {
+        t = t.replace(/^(?:の|な)\s*/, "");
+      }
+
+      // 旧置換由来の不自然な「・頻出の」「＆頻出の」「の頻出の」
+      t = t.replace(/の\s*頻出の(?=\S)/g, "の");
+      t = t.replace(/([・＆&])\s*頻出の語$/, "の重要表現");
+      t = t.replace(/([・＆&])\s*頻出の(?=\S)/g, "$1");
+      t = t.replace(/[・＆&]\s*頻出の$/, "");
+
+      // 末尾の途切れ「〜頻出の」
+      t = t.replace(/(が|すべて)頻出の$/, "$1頻出");
+      t = t.replace(/頻出の$/, "の頻出表現");
+
+      // 再トリム（途切れ処理後に先頭・末尾へ記号が残った場合）
+      if (!isProtectedWordV39(t)) {
+        t = t.replace(/^[！!：:・＆&、，\s]+/, "");
+        t = t.replace(/^(?:の|な)\s*/, "");
+      }
+      t = t.replace(/[！!：:・＆&、，\s]+$/, "");
+
+      if (!t || t === "語" || t === "の" || t === "な" || t === "頻出" || t === "の頻出表現") {
+        return "語法・ポイント";
+      }
+      return t;
+    }
+
+    function repairNoteBodyV39(raw) {
+      const s0 = String(raw || "");
+      if (s0.indexOf("頻出の") === -1 && s0.indexOf("【") === -1) return s0;
+      let s = s0;
+      if (s.indexOf("頻出の") !== -1) {
+        s = s
+          .replace(/頻出の(?=[：:）)\]】」』、，。！!\n]|$)/g, "頻出")
+          .replace(/頻出のな/g, "頻出の")
+          .replace(/頻出のする/g, "頻出する")
+          .replace(/頻出のします/g, "頻出します")
+          .replace(/頻出のです/g, "頻出です")
+          .replace(/頻出のだ/g, "頻出だ")
+          .replace(/頻出のとなった/g, "頻出となった")
+          .replace(/頻出のになった/g, "頻出になった")
+          .replace(/頻出のである/g, "頻出である")
+          .replace(/頻出の([でにとをはがも])/g, "頻出$1");
+      }
+      if (s.indexOf("【") !== -1) {
+        s = s.replace(/【([^】]+)】/g, function(full, inner) {
+          const fixed = repairBadgeTitleV39(inner);
+          return "【" + fixed + "】";
+        });
+      }
+      return s;
+    }
+
+    function repairInMemoryDataV39() {
+      const d = window.WHATSINDO_EXTERNAL_DATA;
+      if (!d) return;
+      if (Array.isArray(d.vocab)) {
+        for (let i = 0; i < d.vocab.length; i++) {
+          const it = d.vocab[i];
+          if (it && typeof it.note === "string" && (it.note.indexOf("頻出の") !== -1 || it.note.indexOf("【") !== -1)) {
+            const fixed = repairNoteBodyV39(it.note);
+            if (fixed !== it.note) it.note = fixed;
+          }
+        }
+      }
+      if (Array.isArray(d.acro)) {
+        for (let i = 0; i < d.acro.length; i++) {
+          const ac = d.acro[i];
+          if (ac && typeof ac.exp === "string" && (ac.exp.indexOf("頻出の") !== -1 || ac.exp.indexOf("【") !== -1)) {
+            const fixed = repairNoteBodyV39(ac.exp);
+            if (fixed !== ac.exp) ac.exp = fixed;
+          }
+        }
+      }
+    }
+
+    let isFixingDomV39 = false;
+
+    function fixNotesInContainerV39(rootEl) {
+      if (isFixingDomV39 || !rootEl) return;
+      const badges = rootEl.querySelectorAll(".v63-note-badge:not([data-wi-v39-ok])");
+      const texts = rootEl.querySelectorAll(".v63-note-lead:not([data-wi-v39-ok]), .v63-note-bullet:not([data-wi-v39-ok])");
+      if (!badges.length && !texts.length) return;
+
+      isFixingDomV39 = true;
+      try {
+        for (let i = 0; i < badges.length; i++) {
+          const b = badges[i];
+          b.setAttribute("data-wi-v39-ok", "1");
+          const orig = (b.textContent || "").trim();
+          const fixed = repairBadgeTitleV39(orig);
+          if (fixed && fixed !== orig) {
+            b.textContent = fixed;
+          }
+        }
+        for (let i = 0; i < texts.length; i++) {
+          const el = texts[i];
+          el.setAttribute("data-wi-v39-ok", "1");
+          const orig = el.textContent || "";
+          if (orig.indexOf("頻出の") !== -1 || orig.indexOf("【") !== -1) {
+            const fixed = repairNoteBodyV39(orig);
+            if (fixed !== orig) {
+              el.textContent = fixed;
+            }
+          }
+        }
+      } finally {
+        isFixingDomV39 = false;
+      }
+    }
+
+    function bootV39() {
+      repairInMemoryDataV39();
+
+      const dBox = document.getElementById("dict-detail-box");
+      if (dBox && !dBox.__wiV39Obs) {
+        dBox.__wiV39Obs = true;
+        new MutationObserver(function() {
+          fixNotesInContainerV39(dBox);
+        }).observe(dBox, { childList: true, subtree: true });
+        fixNotesInContainerV39(dBox);
+      }
+
+      const chatArea = document.getElementById("chat-messages-area");
+      if (chatArea && !chatArea.__wiV39Obs) {
+        chatArea.__wiV39Obs = true;
+        new MutationObserver(function() {
+          fixNotesInContainerV39(chatArea);
+        }).observe(chatArea, { childList: true, subtree: true });
+        fixNotesInContainerV39(chatArea);
+      }
+    }
+
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", function() { setTimeout(bootV39, 180); });
+    } else {
+      setTimeout(bootV39, 180);
+    }
+  } catch (e) {
+    console.error("WhatsIndo V3.9 patch error:", e);
+  }
+})();
+/* =====================================================================
+   WhatsIndo ご指名13語 追加・強化パック (ADV_U13)
+   - 出題対象（3語・tier: 1）：melekat, menggembar-gemborkan, riwayat
+   - 辞書専用（10語・dictOnly: true, tier: 3）：visioner, sentralisasi, sindiran, kerisauan,
+     pantang, baliho, statistika, luapan, meluap-luap, pengindonesiaan
+   - lapis型スッキリ解説統一・余計なメタ文言ゼロ・既存設定＆UI完全保護
+   ===================================================================== */
+(function() {
+  try {
+    const d = window.WHATSINDO_EXTERNAL_DATA;
+    if (!d || !Array.isArray(d.vocab)) return;
+
+    const dictOnlySet     = window.__wiDictOnlySet || (window.__wiDictOnlySet = new Set());
+    const persistentAdded = window.__wiPersistentAddedVocab || (window.__wiPersistentAddedVocab = new Map());
+    const vMap            = window.__wiMasterVocabMap || (window.__wiMasterVocabMap = new Map());
+    const catMap          = window.__WI_V5_VCAT || (window.__WI_V5_VCAT = new Map());
+
+    const NEW_ITEMS_ADV_U13 = [
+      // ==================== 出題対象（3語・tier: 1） ====================
+      {
+        "p": "v",
+        "w": "melekat",
+        "r": "lekat",
+        "tier": 1,
+        "topicCat": "🏠 日常・生活・移動",
+        "m": "①（表面などに）張り付く、くっつく、密着する ②（性質・イメージ・記憶・権利・習慣などが人や物に）深く結びついている、染み付いている、固有に備わっている",
+        "ex": "Citra kota pelajar sudah lama melekat erat pada Yogyakarta dan menjadi daya tarik utama bagi perantau.",
+        "tr": "「学園都市」というイメージは長年にわたりジョグジャカルタに深く根付いており、地方からの移住者にとって大きな魅力となっている。",
+        "note": "■ 【語構成】：\n・me- + lekat（くっつく・密着する）。物理的な接着だけでなく、イメージ・権利・記憶・文化などが「離れがたく結びついている」という比喩用法で広く使われる。\n■ 【コロケーション】：\n・melekat erat / kuat pada ~：〜に深く根付いている、強く結びついている\n・hak yang melekat：固有に備わっている権利（生得権・付随権）\n・citra / julukan yang melekat：定着しているイメージ ／ 通り名\n・melekat di ingatan / benak：記憶・脳裏に焼き付いている\n・pengawasan melekat：内部監査、日常業務に組み込まれた常時監督\n■ 【関連語】：\n・melekatkan（他動詞）：貼り付ける、接着させる\n・perekat（名詞）：接着剤、のり、結びつける絆\n・keterlekatan（名詞）：愛着、密着性、結びつき"
+      },
+      {
+        "p": "v",
+        "w": "menggembar-gemborkan",
+        "r": "gembar-gembor",
+        "tier": 1,
+        "topicCat": "⚖️ 政治・法律・社会",
+        "m": "（実績・スローガン・計画・噂などを大げさに）宣伝する、吹聴する、大々的に触れ回る",
+        "ex": "Masyarakat menilai pemerintah daerah sebaiknya fokus membuktikan hasil kerja nyata ketimbang terus menggembar-gemborkan janji politik.",
+        "tr": "市民は、地方政府が政治公約を大げさに宣伝し続けるよりも、具体的な成果を示すことに注力すべきだと見ている。",
+        "note": "■ 【語構成】：\n・meN- + gembar-gembor（大声で言いふらす・鳴り物入りで宣伝する）+ -kan。実態以上に派手にアピールする、やや批判的・懐疑的なニュアンスを伴うことが多い。\n■ 【コロケーション】：\n・menggembar-gemborkan janji / program：公約 ／ 施策を大々的に触れ回る\n・menggembar-gemborkan keberhasilan：成果を声高に吹聴する\n・digembar-gemborkan di media：メディアで大げさに宣伝される\n■ 【関連語】：\n・gembar-gembor（動詞・名詞）：大声で言いふらす、鳴り物入りの宣伝（tanpa gembar-gembor＝大騒ぎせず静かに）\n・menggaungkan（類義語）：（理念やスローガンを）広く響かせる・発信する\n・membesar-besarkan（類義語）：物事を大げさに誇張する"
+      },
+      {
+        "p": "n",
+        "w": "riwayat",
+        "r": "riwayat",
+        "tier": 1,
+        "topicCat": "🏥 健康・身体・感情",
+        "m": "①（個人・疾患・取引・検索などの）履歴、経歴、来歴 ②物語、伝記、歴史的経緯（daftar riwayat hidup＝履歴書）",
+        "ex": "Sebelum meresepkan obat, dokter selalu menanyakan riwayat penyakit dan alergi yang pernah dialami pasien.",
+        "tr": "薬を処方する前に、医師は必ず患者がこれまでに経験した病歴やアレルギー歴を尋ねる。",
+        "note": "■ 【コロケーション】：\n・daftar riwayat hidup (DRH)：履歴書、経歴書（＝CV）\n・riwayat penyakit / medis：病歴、既往歴 ／ 医療記録\n・riwayat pendidikan / pekerjaan：学歴 ／ 職歴\n・riwayat transaksi / pencarian / perjalanan：取引履歴 ／ 検索履歴 ／ 渡航・移動歴\n・riwayat singkat：略歴\n■ 【慣用表現】：\n・habis / tamat riwayatnya：命が尽きる、キャリア・組織などの命運が尽きる\n■ 【関連語】：\n・meriwayatkan（他動詞）：（歴史・伝承・出来事を）語り継ぐ、記録する\n・berriwayat（自動詞）：歴史・来歴を持つ"
+      },
+
+      // ==================== 辞書専用（10語・dictOnly: true, tier: 3） ====================
+      {
+        "p": "a",
+        "w": "visioner",
+        "r": "visioner",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "💼 仕事・経済・買い物",
+        "m": "先見の明がある、長期的なビジョン（構想力）を持った、未来志向の",
+        "ex": "Transformasi industri hijau membutuhkan pemimpin yang visioner serta berani mengambil kebijakan jangka panjang.",
+        "tr": "グリーン産業への転換には、先見の明があり長期的な政策を果敢に打ち出せる指導者が必要だ。",
+        "note": "■ 【語構成】：\n・名詞 visi（ビジョン・見通し）に対応する形容詞。将来を見据えた構想力を持つ人物・政策・計画を評するときに使う。\n■ 【コロケーション】：\n・pemimpin / tokoh visioner：先見の明のある指導者 ／ 人物\n・kebijakan / gagasan visioner：長期展望に立った政策 ／ 構想\n・langkah visioner：未来を見据えた一手\n■ 【関連語】：\n・visi（名詞）：ビジョン、将来像、見通し（visi dan misi＝ビジョンとミッション）\n・bervisi（自動詞・形容詞的）：ビジョンを持つ（bervisi jangka panjang＝長期的な視野を持つ）"
+      },
+      {
+        "p": "n",
+        "w": "sentralisasi",
+        "r": "sentralisasi",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "⚖️ 政治・法律・社会",
+        "m": "中央集権化、一元化、集中管理（権限・行政・データなどを中心機関へ集約すること ⇔ desentralisasi）",
+        "ex": "Kebijakan sentralisasi pengelolaan data kependudukan bertujuan mencegah tumpang tindih anggaran antarinstansi.",
+        "tr": "住民データ管理の一元化政策は、関係機関の間での予算の重複を防ぐことを目的としている。",
+        "note": "■ 【コロケーション】：\n・sentralisasi kekuasaan / pemerintahan：権力の中央集権化 ／ 中央集権統治\n・sentralisasi data / sistem：データの一元管理 ／ システムの集中化\n・sentralisasi anggaran / perizinan：予算 ／ 許認可の中央集約\n■ 【使い分け】：\n・sentralisasi：権限や管理を中央・本部へ集約すること（中央集権・一元化）\n・desentralisasi：権限を地方自治体などへ分散・委譲すること（地方分権：otonomi daerah と併せて使われる）\n■ 【関連語】：\n・tersentralisasi（受動・状態）：中央集約された、一元化された\n・sentralistik（形容詞）：中央集権的な\n・sentral（名詞・形容詞）：中心、中枢（bank sentral＝中央銀行）"
+      },
+      {
+        "p": "n",
+        "w": "sindiran",
+        "r": "sindir",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "❤️ 感情・性格・人間関係",
+        "m": "皮肉、当てこすり、遠回しな批判・風刺（sindiran halus＝やんわりした皮肉、sindiran tajam＝辛辣な皮肉）",
+        "ex": "Karikatur di halaman opini surat kabar itu memuat sindiran tajam terhadap lambannya penanganan proyek publik.",
+        "tr": "新聞のオピニオン面に掲載されたその風刺画には、公共事業の対応の遅さに対する辛辣な皮肉が込められていた。",
+        "note": "■ 【語構成】：\n・sindir（皮肉る・ほのめかす）+ -an。直接非難せず、遠回しにチクリと刺す表現や風刺を指す。\n■ 【コロケーション】：\n・sindiran halus / tajam / pedas：やんわりした皮肉 ／ 辛辣な皮肉 ／ 痛烈な当てこすり\n・melontarkan sindiran：皮肉を投げかける・飛ばす\n・kalimat / unggahan sindiran：当てこすりの言葉 ／ 投稿\n・sindiran sosial：社会風刺\n■ 【関連語】：\n・menyindir（他動詞）：皮肉る、当てこする、遠回しに批判する\n・tersindir（受動）：当てこすられたと感じる、図星を突かれて気にする\n・satire（類義語）：風刺（文学・芸術表現）"
+      },
+      {
+        "p": "n",
+        "w": "kerisauan",
+        "r": "risau",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "🏥 健康・身体・感情",
+        "m": "不安、心配、気掛かり、心のざわつき・動揺（＝kegelisahan / kekhawatiran）",
+        "ex": "Kenaikan harga bahan pangan pokok menjelang hari raya memicu kerisauan di kalangan keluarga berpenghasilan rendah.",
+        "tr": "祝祭日を控えた基礎食料品の価格上昇が、低所得世帯の間で不安を引き起こしている。",
+        "note": "■ 【語構成】：\n・ke- + risau（心が落ち着かない・心配な）+ -an。社会情勢や将来に対する「じわじわとした不安・気掛かり」を表す書き言葉寄りの名詞。\n■ 【コロケーション】：\n・memicu / menimbulkan kerisauan：不安を引き起こす・招く\n・meredakan kerisauan publik：世間の不安を鎮める・和らげる\n・menyampaikan kerisauan：懸念・気掛かりを伝える\n・kerisauan hati：胸騒ぎ、心の不安\n■ 【関連語】：\n・risau（形容詞）：不安な、落ち着かない、気掛かりな\n・merisaukan（他動詞）：①〜を心配する ②〜を不安にさせる\n・kegelisahan / keresahan（類義語）：不安、動揺、落ち着かなさ"
+      },
+      {
+        "p": "v",
+        "w": "pantang",
+        "r": "pantang",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "❤️ 感情・性格・人間関係",
+        "m": "①決して〜しない、断じて〜を拒む（pantang menyerah＝決して諦めない） ②（宗教・慣習・健康上の）禁忌、タブー、禁物（makanan pantang）",
+        "ex": "Dengan semangat pantang menyerah, tim peneliti muda itu terus menyempurnakan prototipe mesin hingga berhasil diuji.",
+        "tr": "決して諦めない精神で、その若手研究チームは試験に成功するまで機械の試作品を改良し続けた。",
+        "note": "■ 【コロケーション】：\n・pantang menyerah：決して諦めない、不屈の（semangat pantang menyerah＝不屈の精神）\n・pantang mundur：一歩も退かない、後退しない\n・pantang pulang sebelum menang：勝つまでは帰らない\n・pantang larang：禁忌、しきたり上のタブー\n■ 【関連語】：\n・pantangan（名詞）：タブー、禁忌、控えるべきもの（pantangan makanan＝食事制限・食べてはいけない物）\n・berpantang（自動詞）：（特定の食べ物や行為を）断つ、控える\n・memantangkan（他動詞）：〜を禁じる、タブーとする"
+      },
+      {
+        "p": "n",
+        "w": "baliho",
+        "r": "baliho",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "⚖️ 政治・法律・社会",
+        "m": "大型立て看板、屋外広告看板（道路沿いや交差点に設置される宣伝・選挙ポスター用の大型掲示板）",
+        "ex": "Satuan polisi pamong praja menertibkan ratusan baliho ilegal yang dipasang di pohon dan tiang listrik sepanjang jalan protokol.",
+        "tr": "自治体警察（Satpol PP）は、幹線道路沿いの街路樹や電柱に設置された数百枚の違法大型看板を撤去・整理した。",
+        "note": "■ 【コロケーション】：\n・memasang / menurunkan baliho：大型看板を設置する ／ 撤去する\n・baliho kampanye / politik：選挙運動用・政治家の大型看板\n・baliho iklan / promosi：広告・宣伝用の大型看板\n・penertiban baliho：違法看板の取り締まり・整理\n■ 【使い分け】：\n・baliho：支柱を立てて路上に設置する大型の縦長・横長看板（選挙やイベント告知で多い）\n・spanduk：布やビニール製で道路や壁に張る横断幕・バナー\n・reklame：ネオンサイン・看板・屋外広告全般を指す行政・税務用語（pajak reklame＝屋外広告税）"
+      },
+      {
+        "p": "n",
+        "w": "statistika",
+        "r": "statistika",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "🎓 教育・学術・IT",
+        "m": "統計学（データの収集・整理・分析・解釈・推論の理論と手法を扱う学問分野）",
+        "ex": "Mahasiswa ekonomi dan ilmu data wajib menguasai dasar-dasar statistika agar mampu membaca hasil survei secara objektif.",
+        "tr": "経済学やデータサイエンスの学生は、調査結果を客観的に読み取れるよう統計学の基礎を習得することが求められる。",
+        "note": "■ 【使い分け】：\n・statistika（-a あり）：学問としての「統計学」（jurusan statistika＝統計学科、metode statistika＝統計手法）\n・statistik（-a なし）：数値データそのもの「統計、統計数値」（data statistik＝統計データ、Badan Pusat Statistik / BPS＝中央統計局）\n■ 【コロケーション】：\n・ilmu statistika：統計学\n・statistika deskriptif / inferensial：記述統計学 ／ 推測統計学\n・analisis statistika：統計分析\n■ 【関連語】：\n・statistik（名詞）：統計、統計値、データ一覧\n・statistikawan（名詞）：統計学者"
+      },
+      {
+        "p": "n",
+        "w": "luapan",
+        "r": "luap",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "🌿 自然・天気・動植物",
+        "m": "①（河川・洪水・泥などの）氾濫、溢れ出し（luapan air sungai） ②（喜び・怒り・悲しみなどの感情の）爆発、迸り、込み上げ",
+        "ex": "Hujan deras sejak dini hari menyebabkan luapan air sungai yang merendam ratusan rumah warga di kawasan bantaran.",
+        "tr": "未明からの激しい雨により河川の氾濫が発生し、河川敷エリアの住民住宅数百棟が浸水した。",
+        "note": "■ 【語構成】：\n・luap（溢れ出る・噴き出す）+ -an。水の「氾濫」と感情の「溢れ出し」の両方で使われる。\n■ 【コロケーション】：\n・luapan air sungai / banjir：河川の氾濫 ／ 洪水による溢水\n・luapan lumpur：泥流の噴出・流出\n・luapan emosi / amarah / kegembiraan：感情の爆発 ／ 怒りの噴出 ／ 喜びの爆発\n■ 【関連語】：\n・meluap（自動詞）：溢れ出る、氾濫する、感情が高ぶる\n・meluap-luap（自動詞）：激しく湧き上がる、抑えきれないほど高ぶる\n・meluapkan（他動詞）：（怒り・不満・感情を）吐き出す、ぶちまける（meluapkan kekesalan）"
+      },
+      {
+        "p": "v",
+        "w": "meluap-luap",
+        "r": "luap",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "❤️ 感情・性格・人間関係",
+        "m": "①（意欲・喜び・怒り・愛国心などの感情が）抑えきれないほど激しく湧き上がる、満ち溢れる ②（水や炎が）激しく溢れ出す、勢いよく燃え上がる",
+        "ex": "Dengan semangat yang meluap-luap, para atlet muda itu menjalani latihan intensif menjelang kejuaraan tingkat Asia.",
+        "tr": "抑えきれないほど湧き上がる情熱を胸に、その若手選手たちはアジア大会に向けて集中トレーニングに取り組んでいる。",
+        "note": "■ 【語構成】：\n・meluap（溢れる）の語幹重複形。感情や熱気が次々と止めどなく湧き上がってくる強い勢いを表す。\n■ 【コロケーション】：\n・semangat yang meluap-luap：溢れんばかりの情熱・意欲\n・amarah / emosi yang meluap-luap：抑えきれない激しい怒り ／ 感情\n・kegembiraan / antusiasme yang meluap-luap：弾けるような喜び ／ 熱狂\n■ 【関連語】：\n・meluap（自動詞）：溢れ出る、氾濫する\n・luapan（名詞）：氾濫、溢れ出し、感情の爆発\n・meluapkan（他動詞）：（感情・不満を）ぶちまける、発散する"
+      },
+      {
+        "p": "n",
+        "w": "pengindonesiaan",
+        "r": "Indonesia",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "📚 教育・学術・文化",
+        "m": "①（外国語・専門用語・名称・文化などの）インドネシア語化、インドネシア風への適応・翻訳 ②（歴史・経済）インドネシア化（経営権や人事の自国民移行）",
+        "ex": "Badan Bahasa terus mendorong pengindonesiaan istilah asing di bidang teknologi agar lebih mudah dipahami masyarakat luas.",
+        "tr": "言語開発庁は、一般市民にとってより理解しやすいよう、技術分野における外国語用語のインドネシア語化を推進し続けている。",
+        "note": "■ 【語構成】：\n・peN- + Indonesia + -an。固有名詞に接頭辞・接尾辞を付けて普通名詞化するため、頭文字は小文字の『pengindonesiaan』で綴る。\n■ 【コロケーション】：\n・pengindonesiaan istilah asing：外国語専門用語のインドネシア語化（例：download ➔ unduh、gadget ➔ gawai）\n・pengindonesiaan nama tempat / lembaga：地名 ／ 機関名のインドネシア語表記化\n■ 【関連語】：\n・mengindonesiakan（他動詞）：インドネシア語化する、インドネシア化する\n・keindonesiaan（名詞）：インドネシアらしさ、インドネシア性・国民アイデンティティ\n・padanan kata（名詞句）：（外国語に対する）対応語・訳語"
+      }
+    ];
+
+    const idxListByWord = new Map();
+    for (let i = 0; i < d.vocab.length; i++) {
+      const it = d.vocab[i];
+      if (!it || !it.w) continue;
+      const key = String(it.w).trim().toLowerCase();
+      if (!idxListByWord.has(key)) idxListByWord.set(key, []);
+      idxListByWord.get(key).push(i);
+    }
+
+    const newlyDictOnlyKeys = new Set();
+
+    for (let i = 0; i < NEW_ITEMS_ADV_U13.length; i++) {
+      const item = NEW_ITEMS_ADV_U13[i];
+      const key = String(item.w).trim().toLowerCase();
+
+      if (item.dictOnly) {
+        item.dictOnly = true;
+        item.tier = 3;
+        dictOnlySet.add(key);
+        newlyDictOnlyKeys.add(key);
+      } else {
+        delete item.dictOnly;
+        item.tier = 1;
+        dictOnlySet.delete(key);
+      }
+      if (item.topicCat) {
+        catMap.set(key, item.topicCat);
+      }
+
+      if (idxListByWord.has(key)) {
+        const positions = idxListByWord.get(key);
+        for (let p = 0; p < positions.length; p++) {
+          const pos = positions[p];
+          Object.assign(d.vocab[pos], item);
+          if (item.tier === 1) {
+            delete d.vocab[pos].dictOnly;
+          }
+        }
+        const latestObj = d.vocab[positions[positions.length - 1]];
+        vMap.set(key, latestObj);
+        persistentAdded.set(key, latestObj);
+      } else {
+        d.vocab.push(item);
+        idxListByWord.set(key, [d.vocab.length - 1]);
+        vMap.set(key, item);
+        persistentAdded.set(key, item);
+      }
+    }
+
+    window.__wiDataRevision = (window.__wiDataRevision || 0) + 1;
+
+    ["wi_wrongs_v2", "wi_stars_v2", "wi_master_stars_v5"].forEach(function(storageKey) {
+      try {
+        const raw = localStorage.getItem(storageKey);
+        if (!raw) return;
+        const list = JSON.parse(raw);
+        if (!Array.isArray(list)) return;
+        const cleaned = list.filter(function(it) {
+          if (!it || typeof it !== "object") return false;
+          const qid = String(it.id || "");
+          const m = qid.match(/^(?:voc|voc_ja2id|ctx::voc|abbr_ja|abbr_full)::(.+)$/i);
+          const w = (m ? m[1] : (it.w || it.ttsWord || "")).trim().toLowerCase();
+          return !newlyDictOnlyKeys.has(w);
+        });
+        if (cleaned.length !== list.length) {
+          localStorage.setItem(storageKey, JSON.stringify(cleaned));
+        }
+      } catch (err) {}
+    });
+  } catch (e) {
+    console.error("WhatsIndo ADV_U13 pack error:", e);
+  }
+})();
+/* =====================================================================
+   WhatsIndo ご指名6語 ＋ 関連・似た綴り3語 追加・強化パック (ADV_U09)
+   - 出題対象（1語・tier: 1）：gerak-gerik
+   - ご指名・辞書専用（5語・dictOnly: true, tier: 3）：tameng, memanusiakan, melekatkan, perekat, keterlekatan
+   - 関連・似た綴り追加（3語・dictOnly: true, tier: 3）：merekatkan, keterikatan, gelagat
+   - lapis型スッキリ解説統一・似た綴り比較付き・余計なメタ文言ゼロ・既存設定＆UI完全保護
+   ===================================================================== */
+(function() {
+  try {
+    const d = window.WHATSINDO_EXTERNAL_DATA;
+    if (!d || !Array.isArray(d.vocab)) return;
+
+    const dictOnlySet     = window.__wiDictOnlySet || (window.__wiDictOnlySet = new Set());
+    const persistentAdded = window.__wiPersistentAddedVocab || (window.__wiPersistentAddedVocab = new Map());
+    const vMap            = window.__wiMasterVocabMap || (window.__wiMasterVocabMap = new Map());
+    const catMap          = window.__WI_V5_VCAT || (window.__WI_V5_VCAT = new Map());
+
+    const NEW_ITEMS_ADV_U09 = [
+      // ==================== 出題対象（1語・tier: 1） ====================
+      {
+        "p": "n",
+        "w": "gerak-gerik",
+        "r": "gerak",
+        "tier": 1,
+        "topicCat": "❤️ 感情・性格・人間関係",
+        "m": "（人の一連の）挙動、立ち居振る舞い、一挙手一投足、身振り手振り",
+        "ex": "Petugas keamanan stasiun segera melaporkan gerak-gerik mencurigakan seorang pria yang berulang kali memeriksa loker penitipan barang.",
+        "tr": "駅の警備員は、荷物ロッカーを何度も確認していた男の不審な挙動を直ちに通報した。",
+        "note": "■ 【語構成】：\n・gerak（動き）の音変化畳語。単なる1回の動きではなく、人の一連の仕草・態度・行動パターン全体を指す。\n■ 【コロケーション】：\n・gerak-gerik mencurigakan：不審な挙動・怪しい動き\n・memantau / mengawasi gerak-gerik：一挙手一投足を監視する・注視する\n・mengamati gerak-gerik：挙動・様子を観察する\n・gerak-gerik tubuh：体の動き、ボディランゲージ\n■ 【似た語・使い分け】：\n・gerak-gerik：外から目に見える具体的な動作・立ち居振る舞い・行動\n・gelagat：言動や表情の端々から読み取れる「気配・素振り・兆候・下心」\n・tingkah laku：日常的な行い、振る舞い、品行\n■ 【関連語】：\n・bergerak（自動詞）：動く、活動する\n・menggerakkan（他動詞）：動かす、駆動させる\n・pergerakan（名詞）：動き、移動、社会運動"
+      },
+
+      // ==================== ご指名・辞書専用（5語・dictOnly: true, tier: 3） ====================
+      {
+        "p": "n",
+        "w": "tameng",
+        "r": "tameng",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "⚖️ 政治・法律・社会",
+        "m": "①（武器・衝撃を防ぐ）盾 ②（責任回避・批判そらし・防御のための）盾、隠れ蓑、言い訳の口実",
+        "ex": "Sejumlah pengamat menilai aturan administratif itu kerap dijadikan tameng oleh oknum pejabat untuk menghindari pemeriksaan publik.",
+        "tr": "複数の専門家は、その行政規則が一部高官によって公の調査を逃れるための盾（隠れ蓑）にされがちだと見ている。",
+        "note": "■ 【コロケーション】：\n・dijadikan tameng / menjadikan ~ sebagai tameng：〜を盾（隠れ蓑・身代わり）にする\n・tameng hukum / politik：法的な盾 ／ 政治的な隠れ蓑\n・tameng hidup：人間の盾（＝perisai hidup）\n・berlindung di balik tameng：〜を盾にして身を守る・責任を逃れる\n■ 【似た綴り・使い分け】：\n・tameng：物理的な盾のほか、比喩的に「批判や責任から逃れる隠れ蓑・口実」というやや批判的な文脈でもよく使われる（標準綴りは tameng）\n・perisai：物理的な盾・防護シールド（perisai pajak＝タックスシールド、perisai sosial＝社会的防波堤など、公的・保護的な比喩が多い）\n■ 【関連語】：\n・bertameng / bertamengkan（自動詞）：〜を盾にする、〜を口実に隠れる"
+      },
+      {
+        "p": "v",
+        "w": "memanusiakan",
+        "r": "manusia",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "⚖️ 政治・法律・社会",
+        "m": "（人を）人間として尊重して扱う、尊厳を守る、人間らしく扱う、人間化する",
+        "ex": "Pembenahan ruang tahanan dan layanan kesehatan warga binaan bertujuan memanusiakan manusia tanpa mengabaikan proses hukum.",
+        "tr": "留置施設や受刑者向け医療サービスの改善は、法的手続きを軽視することなく人間の尊厳を守ることを目的としている。",
+        "note": "■ 【語構成】：\n・meN- + manusia（人間）+ -kan。相手を単なる数字・労働力・道具としてではなく、尊厳ある一人の人間として扱うことを表す他動詞。\n■ 【コロケーション】：\n・memanusiakan manusia：人間を人間として尊ぶ（教育・人権・労働・福祉の文脈で使われる標語的表現）\n・memanusiakan pekerja / buruh / pasien：労働者 ／ 患者を人間らしく大切に扱う\n・memanusiakan teknologi / ruang kota：技術 ／ 都市空間を人間に寄り添う形にする\n■ 【似た語・使い分け】：\n・memanusiakan：人権や尊厳を重んじて扱うこと（⇔ dehumanisasi＝非人間化）\n・manusiawi（形容詞）：人間味のある、人道的な、人間として自然な\n■ 【関連語】：\n・kemanusiaan（名詞）：人道、人間性（bantuan kemanusiaan＝人道支援）\n・pemanusiaan（名詞）：人間化、人間らしく扱うプロセス"
+      },
+      {
+        "p": "v",
+        "w": "melekatkan",
+        "r": "lekat",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "🏠 日常・生活・移動",
+        "m": "①（紙・シール・部品などを表面に）貼り付ける、くっつける、密着させる ②（ラベル・レッテル・価値観・意味などを対象に）結び付ける、植え付ける、付与する",
+        "ex": "Media massa diimbau berhati-hati agar tidak mudah melekatkan stigma negatif pada kelompok masyarakat tertentu.",
+        "tr": "マスメディアは、特定の社会集団に対して安易にネガティブなレッテルを貼らないよう慎重さが求められている。",
+        "note": "■ 【語構成】：\n・me- + lekat（くっつく・密着する）+ -kan。対象を別のものの表面に貼り付けたり、イメージやレッテルを結び付けたりする他動詞。\n■ 【コロケーション】：\n・melekatkan stigma / label / cap：スティグマ（汚名） ／ レッテルを貼る\n・melekatkan nilai-nilai / identitas：価値観 ／ アイデンティティを根付かせる・付与する\n・melekatkan stiker / materai：ステッカー ／ 収入印紙を貼る\n■ 【似た綴り・使い分け】：\n・melekatkan（語幹 lekat）：ある物・印象・レッテルを「対象の表面にくっつける・付与する」\n・merekatkan（語幹 rekat）：のり等で2つのものを「接着して一体化する」、比喩的に「人と人の関係・国民の団結を固く結びつける」\n■ 【関連語】：\n・melekat（自動詞）：張り付く、深く根付いている\n・keterlekatan（名詞）：愛着、密着性、結びつき"
+      },
+      {
+        "p": "n",
+        "w": "perekat",
+        "r": "rekat",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "⚖️ 政治・法律・社会",
+        "m": "①接着剤、のり、粘着材（＝lem） ②（多様な人々・地域・組織を一つに結びつける）絆、かすがい、結束の要",
+        "ex": "Bahasa Indonesia sejak Sumpah Pemuda berperan besar sebagai perekat bangsa di tengah keberagaman suku dan budaya.",
+        "tr": "インドネシア語は青年の誓い以来、民族や文化の多様性の中で国民を結びつける絆（かすがい）として大きな役割を果たしてきた。",
+        "note": "■ 【語構成】：\n・pe- + rekat（くっつく・接着する）。物理的な「のり・接着剤」の意味に加え、社会や国家を一つにつなぎ留める「絆・かすがい」の比喩で広く使われる。\n■ 【コロケーション】：\n・perekat bangsa / persatuan / sosial：国民統合の絆 ／ 団結の要 ／ 社会の結びつき\n・cairan / bahan perekat：液体のり・接着液 ／ 接着材\n・pita perekat：粘着テープ、セロハンテープ\n■ 【似た綴り・語幹注意】：\n・perekat の語幹は lekat ではなく『rekat』のため、他動詞は merekatkan（接着する・絆を固める）。語幹 lekat の melekatkan との混同に注意\n・plakat（名詞）：記念盾、表彰プレート、ポスター（綴りが似ている別語）\n■ 【関連語】：\n・merekatkan（他動詞）：接着する、関係や団結を固く結びつける\n・merekat（自動詞）：ぴったりくっつく、接着する"
+      },
+      {
+        "p": "n",
+        "w": "keterlekatan",
+        "r": "lekat",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "❤️ 感情・性格・人間関係",
+        "m": "（心理的・社会的・文化的な）愛着、結びつき、密着度、根付き（心理学の「アタッチメント」の訳語にも使われる）",
+        "ex": "Keterlekatan emosional antara orang tua dan anak sejak usia dini sangat memengaruhi rasa percaya diri anak saat dewasa.",
+        "tr": "幼少期からの親子の情緒的な愛着（結びつき）は、子どもが大人になったときの自己肯定感に大きく影響する。",
+        "note": "■ 【語構成】：\n・ke- + terlekat（くっついている・深く根付いている）+ -an。心理的な親密さや、地域・文化・ブランドに対する「離れがたい愛着・定着度」を表す抽象名詞。\n■ 【コロケーション】：\n・keterlekatan emosional / psikologis：情緒的な愛着（アタッチメント） ／ 心理的な結びつき\n・keterlekatan sosial / budaya：社会的な密着度 ／ 文化的な根付き\n・keterlekatan warga terhadap tradisi：住民の伝統に対する愛着\n■ 【似た綴り・使い分け】：\n・keterlekatan（語幹 lekat）：心や文化が自然に染み付いた「愛着・親密な結びつき・密着性」\n・keterikatan（語幹 ikat）：契約・法律・義務・しがらみ等で結ばれた「拘束・縛り・結びつき」\n■ 【関連語】：\n・melekat（自動詞）：張り付く、深く根付いている\n・melekatkan（他動詞）：貼り付ける、付与する"
+      },
+
+      // ==================== 関連・似た綴り追加（3語・dictOnly: true, tier: 3） ====================
+      {
+        "p": "v",
+        "w": "merekatkan",
+        "r": "rekat",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "⚖️ 政治・法律・社会",
+        "m": "①（のり・接着剤などで2つの物を）貼り合わせる、接着する ②（関係・団結・友情・国民の絆などを）固く結びつける、再び結束させる",
+        "ex": "Kegiatan gotong royong akhir pekan dinilai efektif untuk merekatkan kembali hubungan antarwarga di lingkungan perumahan baru.",
+        "tr": "週末の相互扶助活動は、新興住宅地における住民同士の関係を改めて固く結びつけるのに効果的だと評価されている。",
+        "note": "■ 【語構成】：\n・me- + rekat（くっつく・接着する）+ -kan。物理的に接着するほか、分断や疎遠になりがちな人間関係・社会を「固くつなぎ合わせる」比喩でよく使われる。\n■ 【コロケーション】：\n・merekatkan persatuan / kebersamaan：団結 ／ 一体感を固く結びつける\n・merekatkan hubungan / silaturahmi：関係 ／ 親睦を深めて結束させる\n・merekatkan kembali bangsa：国民の絆を再びつなぎ合わせる\n■ 【似た綴り・使い分け】：\n・merekatkan（語幹 rekat）：2つのもの同士を「接着して結び合わせる・結束を固める」\n・melekatkan（語幹 lekat）：ラベル・印象・価値観などを「対象の表面に貼り付ける・付与する」\n■ 【関連語】：\n・perekat（名詞）：接着剤、絆・かすがい\n・mempererat（類義語）：（関係や友好を）より緊密にする"
+      },
+      {
+        "p": "n",
+        "w": "keterikatan",
+        "r": "ikat",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "💼 仕事・経済・買い物",
+        "m": "①（契約・法律・規則などによる）拘束、縛り、義務的結びつき ②（人や土地・組織との）強いつながり、絆、執着",
+        "ex": "Perjanjian kerja sama itu tidak menimbulkan keterikatan hukum sebelum ditandatangani secara resmi oleh kedua belah pihak.",
+        "tr": "その協力合意書は、双方によって正式に署名されるまでは法的拘束力を生じない。",
+        "note": "■ 【語構成】：\n・ke- + terikat（縛られている・結び付いている）+ -an。契約や約束による「拘束・縛り」と、感情・連帯による「結びつき」の両面を表す。\n■ 【コロケーション】：\n・keterikatan hukum / kontrak：法的拘束 ／ 契約上の縛り\n・keterikatan batin / emosional：心のつながり、強い絆\n・keterikatan kerja (ikatan dinas)：勤務拘束、一定の就業義務\n・tanpa keterikatan：縛りなしで、制約なく\n■ 【似た綴り・使い分け】：\n・keterikatan（語幹 ikat＝結ぶ・縛る）：法的・契約的な拘束や、糸で結ばれたような関係性\n・keterlekatan（語幹 lekat＝くっつく）：心理的な愛着（アタッチメント）や文化的な根付き・密着度\n■ 【関連語】：\n・terikat（受動・状態）：縛られている、拘束されている\n・ikatan（名詞）：絆、結び目、団体・協会"
+      },
+      {
+        "p": "n",
+        "w": "gelagat",
+        "r": "gelagat",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "❤️ 感情・性格・人間関係",
+        "m": "（言動や状況の端々に表れる）兆候、気配、素振り、前触れ、下心",
+        "ex": "Sejak awal rapat, para peserta sudah menangkap gelagat bahwa usulan kenaikan iuran itu akan ditolak mayoritas anggota.",
+        "tr": "会議の序盤から、参加者たちは会費値上げ案が大多数の会員に否決されるだろうという気配（兆候）を感じ取っていた。",
+        "note": "■ 【コロケーション】：\n・gelagat mencurigakan / aneh：怪しい素振り ／ 奇妙な気配\n・membaca / menangkap gelagat：気配・兆候・空気を読み取る\n・menunjukkan gelagat：〜の兆候・素振りを見せる\n・gelagat buruk / kurang baik：良くない前触れ、不穏な気配\n■ 【似た語・使い分け】：\n・gelagat：言動の奥にある意図・これから起こりそうなことの「気配・兆候・素振り」\n・gerak-gerik：外から観察できる具体的な「動き・立ち居振る舞い・挙動」\n・indikasi / pertanda（類義語）：兆候、徴候、前触れ"
+      }
+    ];
+
+    const idxListByWord = new Map();
+    for (let i = 0; i < d.vocab.length; i++) {
+      const it = d.vocab[i];
+      if (!it || !it.w) continue;
+      const key = String(it.w).trim().toLowerCase();
+      if (!idxListByWord.has(key)) idxListByWord.set(key, []);
+      idxListByWord.get(key).push(i);
+    }
+
+    const newlyDictOnlyKeys = new Set();
+
+    for (let i = 0; i < NEW_ITEMS_ADV_U09.length; i++) {
+      const item = NEW_ITEMS_ADV_U09[i];
+      const key = String(item.w).trim().toLowerCase();
+
+      if (item.dictOnly) {
+        item.dictOnly = true;
+        item.tier = 3;
+        dictOnlySet.add(key);
+        newlyDictOnlyKeys.add(key);
+      } else {
+        delete item.dictOnly;
+        item.tier = 1;
+        dictOnlySet.delete(key);
+      }
+      if (item.topicCat) {
+        catMap.set(key, item.topicCat);
+      }
+
+      if (idxListByWord.has(key)) {
+        const positions = idxListByWord.get(key);
+        for (let p = 0; p < positions.length; p++) {
+          const pos = positions[p];
+          Object.assign(d.vocab[pos], item);
+          if (item.tier === 1) {
+            delete d.vocab[pos].dictOnly;
+          }
+        }
+        const latestObj = d.vocab[positions[positions.length - 1]];
+        vMap.set(key, latestObj);
+        persistentAdded.set(key, latestObj);
+      } else {
+        d.vocab.push(item);
+        idxListByWord.set(key, [d.vocab.length - 1]);
+        vMap.set(key, item);
+        persistentAdded.set(key, item);
+      }
+    }
+
+    window.__wiDataRevision = (window.__wiDataRevision || 0) + 1;
+
+    ["wi_wrongs_v2", "wi_stars_v2", "wi_master_stars_v5"].forEach(function(storageKey) {
+      try {
+        const raw = localStorage.getItem(storageKey);
+        if (!raw) return;
+        const list = JSON.parse(raw);
+        if (!Array.isArray(list)) return;
+        const cleaned = list.filter(function(it) {
+          if (!it || typeof it !== "object") return false;
+          const qid = String(it.id || "");
+          const m = qid.match(/^(?:voc|voc_ja2id|ctx::voc|abbr_ja|abbr_full)::(.+)$/i);
+          const w = (m ? m[1] : (it.w || it.ttsWord || "")).trim().toLowerCase();
+          return !newlyDictOnlyKeys.has(w);
+        });
+        if (cleaned.length !== list.length) {
+          localStorage.setItem(storageKey, JSON.stringify(cleaned));
+        }
+      } catch (err) {}
+    });
+  } catch (e) {
+    console.error("WhatsIndo ADV_U09 pack error:", e);
   }
 })();
