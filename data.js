@@ -212974,3 +212974,1311 @@ console.error("WhatsIndo Islam & 10-word pack error:", e);
     console.error("WhatsIndo ADV_U38 pack error:", e);
   }
 })();
+/* =====================================================================
+   WhatsIndo 単語カード「高自由度カラー ＆ 検索欄以外ぼかし ＆ 表示カスタマイズ」パッチ (V3.8)
+   1. 単語カードの色合いをスッキリ高自由度化（9色プリセット ＋ 折りたたみ「細かくアレンジ」）
+      - 固定項目：見出し語＆関連語は常に黒 / ()＆語構成は常に標準 / 解説背景はテーマ統一 / 語構成は常にシンプル
+      - 自由調整：ベース色（ピッカー＆色相）・鮮やかさ(彩度)・背景の濃さ(深み)・2色コーデ差し色・問題画面連動
+      - どの組み合わせでもHSL安全クランプで目疲れ防止＆高コントラストを維持
+   2. 問題画面で単語カードを開いたとき、左の辞書検索エリア（検索欄＋候補リスト）以外をぼかし（1-A・初期ON）
+      - ぼかしの強さ(2〜9px)・暗幕の濃さも調整可能。辞書モード・単語帳・Kompas・排除リスト等では自動OFF
+   3. 単語カードの表示アレンジ（文字サイズ・横幅・余白密度・角丸スタイル）
+      - 折りたたみ内は「色」「ぼかし」「カード表示」の3タブ構成でごちゃつかない設計
+   4. 問題解説カードの「語の発音」「文の発音」を純CSSで非表示（スラングの「🔊 相手文」は維持・2-B）
+   - 読み上げ速度(1倍速)・問題データ・V3.6太さバランス＆連続同問防止・既存全機能には一切干渉しません
+   ===================================================================== */
+(function() {
+  try {
+    const CONFIG_KEY_V38 = "wi_card_custom_v38";
+    const LEGACY_KEY_V35 = "wi_card_theme_v35";
+
+    const PRESETS_V38 = [
+      { id: "aqua",     label: "水色",         hue: 203, vivid: 55, depth: 45, dot: "#85c1e0" },
+      { id: "sage",     label: "緑",           hue: 155, vivid: 42, depth: 45, dot: "#88c2aa" },
+      { id: "washi",    label: "和紙",         hue: 40,  vivid: 45, depth: 45, dot: "#d9c8a3" },
+      { id: "paper",    label: "白グレー",     hue: 210, vivid: 12, depth: 38, dot: "#bcc5ce" },
+      { id: "lavender", label: "薄紫",         hue: 252, vivid: 40, depth: 45, dot: "#b2a8db" },
+      { id: "sakura",   label: "桜",           hue: 346, vivid: 48, depth: 42, dot: "#e6adc0" },
+      { id: "mint",     label: "ミント",       hue: 175, vivid: 48, depth: 44, dot: "#80cbc4" },
+      { id: "apricot",  label: "アプリコット", hue: 26,  vivid: 52, depth: 44, dot: "#e6b896" },
+      { id: "slate",    label: "スレート",     hue: 215, vivid: 28, depth: 50, dot: "#94a8bd" }
+    ];
+    const PRESET_MAP_V38 = Object.create(null);
+    for (let i = 0; i < PRESETS_V38.length; i++) {
+      PRESET_MAP_V38[PRESETS_V38[i].id] = PRESETS_V38[i];
+    }
+
+    const DEFAULT_CFG_V38 = {
+      preset: "aqua",
+      hue: 203,
+      vivid: 55,
+      depth: 45,
+      accentCustom: false,
+      accentHue: 155,
+      syncChat: false,
+      blurEnabled: true,
+      blurPx: 4.5,
+      dimAlpha: 36,
+      fontSize: "normal",
+      cardWidth: "normal",
+      density: "normal",
+      shape: "normal"
+    };
+
+    // 旧V3.7スタイルが残っていれば安全に解除
+    ["wi-v37-static-style", "wi-v37-vars-style", "wi-v38-static-style", "wi-v38-vars-style"].forEach(function(id) {
+      const el = document.getElementById(id);
+      if (el) el.remove();
+    });
+
+    // -----------------------------------------------------------------
+    // 1. 色変換 ＆ 安全クランプ付き高自由度HSLパレット生成
+    // -----------------------------------------------------------------
+    function clampNum(v, lo, hi) {
+      const n = Number(v);
+      if (!isFinite(n)) return lo;
+      return Math.max(lo, Math.min(hi, n));
+    }
+
+    function hslStr(h, s, l, a) {
+      const hh = ((Math.round(h) % 360) + 360) % 360;
+      const ss = Math.round(clampNum(s, 0, 100) * 10) / 10;
+      const ll = Math.round(clampNum(l, 0, 100) * 10) / 10;
+      if (a !== undefined) {
+        return "hsla(" + hh + ", " + ss + "%, " + ll + "%, " + a + ")";
+      }
+      return "hsl(" + hh + ", " + ss + "%, " + ll + "%)";
+    }
+
+    function hexToHsl(hex) {
+      const m = String(hex || "").trim().match(/^#?([0-9a-f]{6})$/i);
+      if (!m) return { h: 203, s: 55, l: 55 };
+      const num = parseInt(m[1], 16);
+      const r = ((num >> 16) & 255) / 255;
+      const g = ((num >> 8) & 255) / 255;
+      const b = (num & 255) / 255;
+      const mx = Math.max(r, g, b);
+      const mn = Math.min(r, g, b);
+      const l = (mx + mn) / 2;
+      let h = 0, s = 0;
+      if (mx !== mn) {
+        const d = mx - mn;
+        s = l > 0.5 ? d / (2 - mx - mn) : d / (mx + mn);
+        if (mx === r) h = (g - b) / d + (g < b ? 6 : 0);
+        else if (mx === g) h = (b - r) / d + 2;
+        else h = (r - g) / d + 4;
+        h *= 60;
+      }
+      return {
+        h: ((Math.round(h) % 360) + 360) % 360,
+        s: Math.round(s * 100),
+        l: Math.round(l * 100)
+      };
+    }
+
+    function hslToHex(h, s, l) {
+      const hh = (((h % 360) + 360) % 360) / 360;
+      const ss = clampNum(s, 0, 100) / 100;
+      const ll = clampNum(l, 0, 100) / 100;
+      let r, g, b;
+      if (ss === 0) {
+        r = g = b = ll;
+      } else {
+        const q = ll < 0.5 ? ll * (1 + ss) : ll + ss - ll * ss;
+        const p = 2 * ll - q;
+        const f = function(t) {
+          if (t < 0) t += 1;
+          if (t > 1) t -= 1;
+          if (t < 1 / 6) return p + (q - p) * 6 * t;
+          if (t < 1 / 2) return q;
+          if (t < 2 / 3) return p + (q - p) * (2 / 3 - t) * 6;
+          return p;
+        };
+        r = f(hh + 1 / 3);
+        g = f(hh);
+        b = f(hh - 1 / 3);
+      }
+      const toHex = function(x) {
+        const s2 = Math.round(x * 255).toString(16);
+        return s2.length === 1 ? "0" + s2 : s2;
+      };
+      return "#" + toHex(r) + toHex(g) + toHex(b);
+    }
+
+    function loadConfigV38() {
+      const cfg = Object.assign({}, DEFAULT_CFG_V38);
+      try {
+        const raw = localStorage.getItem(CONFIG_KEY_V38);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === "object") {
+            Object.assign(cfg, parsed);
+          }
+        } else {
+          const oldPreset = localStorage.getItem(LEGACY_KEY_V35);
+          if (oldPreset && PRESET_MAP_V38[oldPreset]) {
+            const pr = PRESET_MAP_V38[oldPreset];
+            cfg.preset = pr.id;
+            cfg.hue = pr.hue;
+            cfg.vivid = pr.vivid;
+            cfg.depth = pr.depth;
+          }
+        }
+      } catch (e) {}
+
+      cfg.hue = ((Math.round(clampNum(cfg.hue, 0, 360)) % 360) + 360) % 360;
+      cfg.vivid = Math.round(clampNum(cfg.vivid, 0, 100));
+      cfg.depth = Math.round(clampNum(cfg.depth, 0, 100));
+      cfg.accentCustom = Boolean(cfg.accentCustom);
+      cfg.accentHue = ((Math.round(clampNum(cfg.accentHue, 0, 360)) % 360) + 360) % 360;
+      cfg.syncChat = Boolean(cfg.syncChat);
+      cfg.blurEnabled = cfg.blurEnabled !== false;
+      cfg.blurPx = Math.round(clampNum(cfg.blurPx, 2, 9) * 2) / 2;
+      cfg.dimAlpha = Math.round(clampNum(cfg.dimAlpha, 15, 60));
+      if (["small", "normal", "large"].indexOf(cfg.fontSize) === -1) cfg.fontSize = "normal";
+      if (["normal", "wide", "xwide"].indexOf(cfg.cardWidth) === -1) cfg.cardWidth = "normal";
+      if (["compact", "normal", "relaxed"].indexOf(cfg.density) === -1) cfg.density = "normal";
+      if (["sharp", "normal", "soft"].indexOf(cfg.shape) === -1) cfg.shape = "normal";
+      if (cfg.preset !== "custom" && !PRESET_MAP_V38[cfg.preset]) cfg.preset = "aqua";
+      return cfg;
+    }
+
+    let cfgV38 = loadConfigV38();
+    let activeArrTabV38 = "color";
+
+    function saveConfigV38() {
+      try {
+        localStorage.setItem(CONFIG_KEY_V38, JSON.stringify(cfgV38));
+      } catch (e) {}
+    }
+
+    function computePaletteVarsV38(cfg) {
+      const h = cfg.hue;
+      const ah = cfg.accentCustom ? cfg.accentHue : h;
+      const v = cfg.vivid / 100;
+      const dp = cfg.depth / 100;
+
+      const sBox  = v * 58;
+      const sMean = v * 68;
+      const sNote = v * 54;
+      const sEx   = v * 34;
+
+      const lBox  = 98.2 - dp * 5.2;
+      const lMean = 96.6 - dp * 7.6;
+      const lNote = 97.6 - dp * 5.6;
+      const lEx   = 99.2 - dp * 2.2;
+
+      const isBrightAcc = ah >= 45 && ah <= 105;
+      const sAcc = clampNum(22 + v * 50, 14, 74);
+      const lAcc = (isBrightAcc ? 34 : 39) - dp * 3;
+      const lBadgeBg = 94.2 - dp * 5.2;
+      const lBadgeFg = (isBrightAcc ? 23 : 26) - dp * 2;
+
+      const morphH = (ah + 8) % 360;
+      const morphS = Math.min(24, v * 28 + 6);
+
+      const inkS = Math.min(22, v * 22);
+      const inkMain  = hslStr(h, Math.min(14, inkS), 9.5);
+      const inkBody  = hslStr(h, Math.min(16, inkS), 12.5);
+      const inkParen = hslStr(h, Math.min(22, inkS + 3), 20.5);
+      const inkMorph = hslStr(h, Math.min(20, inkS + 2), 21.5);
+      const inkSub   = hslStr(h, Math.min(18, inkS + 2), 25.5);
+
+      const overlayAlpha = Math.round((cfg.dimAlpha / 100) * 100) / 100;
+      const borderShift = cfg.shape === "sharp" ? -5 : (cfg.shape === "soft" ? 3 : 0);
+
+      const chatBg = hslStr(h, Math.min(34, sBox * 0.72), 94.6 - dp * 2.6);
+      const chatDockBg = hslStr(h, Math.min(32, sBox * 0.68), 92.4 - dp * 2.2, 0.96);
+      const chatHdrBg = hslStr(ah, clampNum(sAcc * 0.85, 16, 62), isBrightAcc ? 27 : 30);
+
+      return {
+        overlay:         hslStr(h, Math.min(26, v * 28), 11, overlayAlpha),
+        boxBg:           hslStr(h, sBox, lBox),
+        boxBorder:       hslStr(h, Math.min(48, sBox * 0.95), 88.0 - dp * 6.0 + borderShift),
+        divider:         hslStr(h, Math.min(42, sBox * 0.88), 89.5 - dp * 5.0),
+        btnBg:           hslStr(h, Math.min(50, sBox * 0.95), 95.8 - dp * 5.4),
+        btnBorder:       hslStr(h, Math.min(48, sBox * 0.95), 86.2 - dp * 6.0 + borderShift),
+        btnHover:        hslStr(h, Math.min(56, sMean * 0.92), 92.2 - dp * 5.6),
+        btnHoverBorder:  hslStr(ah, Math.min(56, sAcc * 0.82), 76.0 - dp * 4.0),
+        btnFolderBg:     hslStr(ah, Math.min(56, sAcc * 0.78), 91.5 - dp * 5.0),
+        btnFolderBorder: hslStr(ah, Math.min(56, sAcc * 0.82), 75.0 - dp * 4.0),
+        meaningBg:       hslStr(h, sMean, lMean),
+        meaningBorder:   hslStr(h, Math.min(58, sMean * 0.96), 85.4 - dp * 7.2 + borderShift),
+        meaningAccent:   hslStr(ah, sAcc, lAcc),
+        exBg:            hslStr(h, sEx, lEx),
+        exBorder:        hslStr(h, Math.min(44, sBox * 0.86), 89.0 - dp * 5.0 + borderShift),
+        exHlBg:          hslStr(ah, Math.min(64, sAcc * 0.88), 92.0 - dp * 5.0),
+        exHlLine:        hslStr(ah, Math.min(64, sAcc * 0.92), isBrightAcc ? 50 : 56),
+        noteBg:          hslStr(h, sNote, lNote),
+        noteBorder:      hslStr(h, Math.min(48, sNote * 0.95), 87.6 - dp * 5.8 + borderShift),
+        noteAccent:      hslStr(ah, sAcc * 0.96, lAcc + 2),
+        badgeBg:         hslStr(ah, Math.min(58, sAcc * 0.85), lBadgeBg),
+        badgeFg:         hslStr(ah, Math.min(64, sAcc), lBadgeFg),
+        badgeBorder:     hslStr(ah, Math.min(54, sAcc * 0.82), 83.5 - dp * 5.5),
+        morphAccent:     hslStr(morphH, morphS + 4, 55),
+        morphBadgeBg:    hslStr(morphH, morphS + 4, 94.0 - dp * 3.5),
+        morphBadgeFg:    hslStr(morphH, morphS + 8, 29),
+        morphBadgeBorder:hslStr(morphH, morphS + 4, 84.0 - dp * 4.0),
+        relBg:           hslStr(h, Math.min(52, sBox * 0.95), 96.4 - dp * 5.4),
+        relBorder:       hslStr(h, Math.min(48, sBox * 0.95), 87.2 - dp * 5.8 + borderShift),
+        chipBg:          hslStr(h, sEx, lEx),
+        chipBorder:      hslStr(h, Math.min(44, sBox * 0.88), 86.5 - dp * 5.5 + borderShift),
+        chipHoverBg:     hslStr(ah, Math.min(54, sAcc * 0.78), 92.5 - dp * 4.8),
+        chipHoverBorder: hslStr(ah, sAcc, lAcc),
+        inkMain:         inkMain,
+        inkBody:         inkBody,
+        inkParen:        inkParen,
+        inkMorph:        inkMorph,
+        inkSub:          inkSub,
+        chatBg:          chatBg,
+        chatDockBg:      chatDockBg,
+        chatHdrBg:       chatHdrBg
+      };
+    }
+
+    // -----------------------------------------------------------------
+    // 2. 静的CSS（解説発音ボタン整理[2-B]・ぼかし[1-A]・カード表示・設定UI）
+    // -----------------------------------------------------------------
+    const staticSt = document.createElement("style");
+    staticSt.id = "wi-v38-static-style";
+    staticSt.textContent = `
+      /* A) 問題解説カードの「語の発音」「文の発音」を純CSSで非表示（スラングの「相手文」だけは維持 [2-B]） */
+      #chat-messages-area .exp-compact-summary .exp-sum-word-tts,
+      #chat-messages-area .exp-compact-summary .exp-sum-sent-tts {
+        display: none !important;
+      }
+      #chat-messages-area .exp-compact-summary [id="wi-slang-act-slot"] .exp-sum-sent-tts {
+        display: inline-flex !important;
+      }
+
+      /* B) 問題画面で単語カードを開いたとき：左の辞書検索エリア(.search-box-wrap)以外をぼかし [1-A] */
+      .wa-main-chat,
+      .wa-sidebar > .sidebar-top,
+      .wa-sidebar > .wa-filter-pills,
+      .wa-sidebar > .wa-chat-list {
+        transition: filter 0.14s ease;
+      }
+      body.wi-card-bg-blur-active .wa-main-chat,
+      body.wi-card-bg-blur-active .wa-sidebar > .sidebar-top,
+      body.wi-card-bg-blur-active .wa-sidebar > .wa-filter-pills,
+      body.wi-card-bg-blur-active .wa-sidebar > .wa-chat-list {
+        filter: blur(var(--wc-blur-px, 4.5px)) !important;
+      }
+      body.wi-card-bg-blur-active .wa-sidebar > .search-box-wrap {
+        filter: none !important;
+        position: relative !important;
+        z-index: 50 !important;
+      }
+      body.wi-card-bg-blur-active #dict-dropdown {
+        filter: none !important;
+        z-index: 120 !important;
+      }
+
+      /* C) 固定保証：見出し語＆関連語は常に黒、語構成は常にシンプル（背景箱なし） */
+      html body[data-wi-v38-ready="1"]:not(.wi-dark) #dict-detail-box > div:first-child > div:first-child > div:first-child > span:first-child,
+      html body[data-wi-v38-ready="1"]:not(.wi-dark) #dict-detail-box .v35-jump-chip strong,
+      html body[data-wi-v38-ready="1"]:not(.wi-dark) #dict-detail-box .exp-fam-chip strong {
+        color: var(--wc-ink-main) !important;
+      }
+      html body[data-wi-v38-ready="1"]:not(.wi-dark) #dict-detail-box .v63-note-sec.wi-morph-dim {
+        background: transparent !important;
+        padding: 0 0 0 11px !important;
+        border-radius: 0 !important;
+      }
+
+      /* D) カード横幅・角丸・余白密度・文字サイズカスタマイズ（ポップアップ＆辞書モード両対応） */
+      html body[data-wi-v38-ready="1"] #dict-detail-box {
+        max-width: min(var(--wc-card-width, 560px), 96vw) !important;
+        border-radius: var(--wc-box-radius, 15px) !important;
+        padding: var(--wc-box-pad-y, 20px) var(--wc-box-pad-x, 22px) !important;
+      }
+      html body[data-wi-v38-ready="1"] #km-right-pane #dict-detail-box {
+        max-width: min(var(--wc-card-width, 600px), 100%) !important;
+      }
+      html body[data-wi-v38-ready="1"] #dict-detail-box .exp-sec-card,
+      html body[data-wi-v38-ready="1"] #dict-detail-box .v35-unified-rel-card,
+      html body[data-wi-v38-ready="1"] #km-right-pane #dict-detail-box .exp-sec-card,
+      html body[data-wi-v38-ready="1"] #km-right-pane #dict-detail-box .v35-unified-rel-card {
+        border-radius: var(--wc-sec-radius, 11px) !important;
+      }
+      html body[data-wi-v38-ready="1"] #dict-detail-box .exp-sec-card.green,
+      html body[data-wi-v38-ready="1"] #km-right-pane #dict-detail-box .exp-sec-card.green {
+        padding: var(--wc-mean-pad-y, 15px) var(--wc-sec-pad-x, 17px) !important;
+      }
+      html body[data-wi-v38-ready="1"] #dict-detail-box .exp-sec-card:not(.green),
+      html body[data-wi-v38-ready="1"] #km-right-pane #dict-detail-box .exp-sec-card:not(.green) {
+        padding: var(--wc-sec-pad-y, 13px) var(--wc-sec-pad-x, 16px) !important;
+      }
+      html body[data-wi-v38-ready="1"] #dict-detail-box .wi-dict-stage-v3,
+      html body[data-wi-v38-ready="1"] #dict-detail-box > div:nth-of-type(3) {
+        gap: var(--wc-sec-gap, 11px) !important;
+      }
+
+      /* 文字サイズ（小さめ / 標準 / 大きめ） */
+      html body[data-wi-v38-fsize="small"] #dict-detail-box > div:first-child > div:first-child > div:first-child > span:first-child {
+        font-size: 1.50rem !important;
+      }
+      html body[data-wi-v38-fsize="small"] #dict-detail-box .exp-sec-card.green .exp-sec-content,
+      html body[data-wi-v38-fsize="small"] #dict-detail-box .exp-sec-card.green .km-meaning-main,
+      html body[data-wi-v38-fsize="small"] #dict-detail-box .km-def-body {
+        font-size: 1.04rem !important;
+      }
+      html body[data-wi-v38-fsize="small"] #dict-detail-box .exp-sec-card:not(.green):not(.amber) .exp-sec-content,
+      html body[data-wi-v38-fsize="small"] #dict-detail-box .v63-note-sec,
+      html body[data-wi-v38-fsize="small"] #dict-detail-box .v63-note-lead,
+      html body[data-wi-v38-fsize="small"] #dict-detail-box .v63-note-bullet {
+        font-size: 0.88rem !important;
+      }
+
+      html body[data-wi-v38-fsize="large"] #dict-detail-box > div:first-child > div:first-child > div:first-child > span:first-child {
+        font-size: 1.82rem !important;
+      }
+      html body[data-wi-v38-fsize="large"] #dict-detail-box .exp-sec-card.green .exp-sec-content,
+      html body[data-wi-v38-fsize="large"] #dict-detail-box .exp-sec-card.green .km-meaning-main,
+      html body[data-wi-v38-fsize="large"] #dict-detail-box .km-def-body {
+        font-size: 1.26rem !important;
+      }
+      html body[data-wi-v38-fsize="large"] #dict-detail-box .exp-sec-card:not(.green):not(.amber) .exp-sec-content,
+      html body[data-wi-v38-fsize="large"] #dict-detail-box .v63-note-sec,
+      html body[data-wi-v38-fsize="large"] #dict-detail-box .v63-note-lead,
+      html body[data-wi-v38-fsize="large"] #dict-detail-box .v63-note-bullet {
+        font-size: 1.05rem !important;
+      }
+
+      /* E) 任意ON時のみ：問題画面のヘッダー＆チャット背景を控えめにテーマ連動（WordRushレベル演出＆4択は完全保護） */
+      html body[data-wi-v38-syncchat="1"]:not(.wi-dark) .wa-main-chat {
+        background-color: var(--wc-chat-bg) !important;
+      }
+      html body[data-wi-v38-syncchat="1"]:not(.wi-dark) .wa-main-chat:not([class*="wr-lv-"]) .chat-header-bar {
+        background: var(--wc-chat-hdr-bg) !important;
+      }
+      html body[data-wi-v38-syncchat="1"]:not(.wi-dark) .chat-bottom-dock {
+        background: var(--wc-chat-dock-bg) !important;
+      }
+
+      /* F) 設定モーダル：不要な「間違えた問題を空にする」ボタン非表示維持 */
+      #btn-clear-wrongs {
+        display: none !important;
+      }
+
+      /* G) 設定モーダル内のスッキリUI（3×3プリセット＋ぼかし1行＋3タブ折りたたみ） */
+      .wi-v38-preset-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 6px;
+      }
+      .wi-v38-preset-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        padding: 6px 8px;
+        border: 1px solid #cbd5e1;
+        background: #f8fafc;
+        color: #1e293b;
+        border-radius: 8px;
+        font-size: 0.76rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: background 0.12s, border-color 0.12s, box-shadow 0.12s;
+        white-space: nowrap;
+      }
+      .wi-v38-preset-btn:hover {
+        background: #eef2f6;
+        border-color: #94a3b8;
+      }
+      .wi-v38-preset-btn.active {
+        background: #008069;
+        color: #ffffff;
+        border-color: #008069;
+        box-shadow: 0 1px 4px rgba(0, 128, 105, 0.22);
+      }
+      .wi-v38-dot {
+        width: 11px;
+        height: 11px;
+        border-radius: 50%;
+        border: 1px solid rgba(0, 0, 0, 0.2);
+        flex-shrink: 0;
+      }
+      .wi-v38-preset-btn.active .wi-v38-dot {
+        border-color: rgba(255, 255, 255, 0.9);
+      }
+
+      .wi-v38-quick-bar {
+        margin-top: 8px;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+      }
+      .wi-v38-blur-pill {
+        padding: 6px 10px;
+        border: 1px solid #cbd5e1;
+        background: #f8fafc;
+        color: #334155;
+        border-radius: 8px;
+        font-size: 0.75rem;
+        font-weight: 600;
+        cursor: pointer;
+        white-space: nowrap;
+      }
+      .wi-v38-blur-pill.active {
+        background: #e6f4ef;
+        border-color: #6ab59f;
+        color: #0d5c4c;
+      }
+      .wi-v38-drawer-toggle {
+        flex: 1;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 6px 10px;
+        border: 1px solid #cbd5e1;
+        background: #f8fafc;
+        color: #334155;
+        border-radius: 8px;
+        font-size: 0.75rem;
+        font-weight: 600;
+        cursor: pointer;
+      }
+      .wi-v38-drawer-toggle:hover {
+        background: #f1f5f9;
+      }
+
+      .wi-v38-drawer-body {
+        display: none;
+        margin-top: 8px;
+        padding: 10px 11px;
+        border: 1px solid #dbe4ec;
+        border-radius: 10px;
+        background: #f8fafc;
+        flex-direction: column;
+        gap: 9px;
+      }
+      .wi-v38-drawer-body.open {
+        display: flex;
+      }
+
+      /* リアルタイム・ミニプレビュー */
+      .wi-v38-preview-card {
+        background: var(--wc-box-bg);
+        border: 1px solid var(--wc-box-border);
+        border-radius: var(--wc-box-radius, 12px);
+        padding: 9px 11px;
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+      }
+      .wi-v38-pv-head {
+        display: flex;
+        align-items: baseline;
+        gap: 7px;
+      }
+      .wi-v38-pv-word {
+        font-size: 0.96rem;
+        font-weight: 800;
+        color: var(--wc-ink-main);
+      }
+      .wi-v38-pv-root {
+        font-size: 0.72rem;
+        font-weight: 500;
+        color: var(--wc-ink-sub);
+      }
+      .wi-v38-pv-meaning {
+        background: var(--wc-meaning-bg);
+        border: 1px solid var(--wc-meaning-border);
+        border-left: 3.5px solid var(--wc-meaning-accent);
+        border-radius: var(--wc-sec-radius, 8px);
+        padding: 6px 9px;
+        font-size: 0.80rem;
+        font-weight: 700;
+        color: var(--wc-ink-main);
+        line-height: 1.45;
+      }
+      .wi-v38-pv-paren {
+        font-weight: 500;
+        font-size: 0.93em;
+        color: var(--wc-ink-paren);
+      }
+      .wi-v38-pv-note {
+        background: var(--wc-note-bg);
+        border: 1px solid var(--wc-note-border);
+        border-radius: var(--wc-sec-radius, 8px);
+        padding: 6px 9px;
+      }
+      .wi-v38-pv-sec {
+        border-left: 2.5px solid var(--wc-note-accent);
+        padding-left: 7px;
+        font-size: 0.74rem;
+        font-weight: 500;
+        color: var(--wc-ink-body);
+        line-height: 1.4;
+      }
+      .wi-v38-pv-badge {
+        display: inline-block;
+        background: var(--wc-badge-bg);
+        color: var(--wc-badge-fg);
+        border: 1px solid var(--wc-badge-border);
+        border-radius: 4px;
+        font-size: 0.65rem;
+        font-weight: 700;
+        padding: 0 5px;
+        margin-right: 5px;
+      }
+
+      /* 3タブバー（ごちゃつき完全解消） */
+      .wi-v38-tabs {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 4px;
+        background: #e9eff4;
+        padding: 3px;
+        border-radius: 8px;
+      }
+      .wi-v38-tab-btn {
+        border: none;
+        background: transparent;
+        color: #475569;
+        font-size: 0.74rem;
+        font-weight: 700;
+        padding: 5px 6px;
+        border-radius: 6px;
+        cursor: pointer;
+      }
+      .wi-v38-tab-btn.active {
+        background: #ffffff;
+        color: #008069;
+        box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08);
+      }
+      .wi-v38-pane {
+        display: none;
+        flex-direction: column;
+        gap: 9px;
+      }
+      .wi-v38-pane.active {
+        display: flex;
+      }
+
+      .wi-v38-ctrl-row {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+      }
+      .wi-v38-ctrl-label {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        font-size: 0.74rem;
+        font-weight: 600;
+        color: #334155;
+      }
+      .wi-v38-color-bar {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .wi-v38-color-input {
+        width: 32px;
+        height: 25px;
+        padding: 1px;
+        border: 1px solid #cbd5e1;
+        border-radius: 6px;
+        background: #ffffff;
+        cursor: pointer;
+        flex-shrink: 0;
+      }
+      .wi-v38-hue-slider {
+        flex: 1;
+        height: 8px;
+        border-radius: 999px;
+        cursor: pointer;
+        accent-color: #008069;
+        background: linear-gradient(to right, #e5989b, #e6c78a, #9bd1a5, #89c8db, #a5ace6, #d9a0d9, #e5989b);
+      }
+      .wi-v38-seg-row {
+        display: flex;
+        gap: 5px;
+      }
+      .wi-v38-seg-btn {
+        flex: 1;
+        padding: 5px 6px;
+        border: 1px solid #cbd5e1;
+        background: #ffffff;
+        color: #334155;
+        border-radius: 6px;
+        font-size: 0.73rem;
+        font-weight: 600;
+        cursor: pointer;
+        text-align: center;
+      }
+      .wi-v38-seg-btn.active {
+        background: #008069;
+        color: #ffffff;
+        border-color: #008069;
+      }
+      .wi-v38-reset-row {
+        display: flex;
+        justify-content: flex-end;
+        padding-top: 2px;
+        border-top: 1px dashed #e2e8f0;
+      }
+      .wi-v38-reset-btn {
+        background: #ffffff;
+        border: 1px solid #cbd5e1;
+        color: #475569;
+        border-radius: 6px;
+        font-size: 0.72rem;
+        font-weight: 600;
+        padding: 4px 10px;
+        cursor: pointer;
+      }
+      .wi-v38-reset-btn:hover {
+        background: #f1f5f9;
+        color: #0f172a;
+      }
+    `;
+    document.head.appendChild(staticSt);
+
+    // -----------------------------------------------------------------
+    // 3. 動的CSS変数適用（色・ぼかし・カード表示）
+    // -----------------------------------------------------------------
+    function applyAllStylesV38() {
+      const p = computePaletteVarsV38(cfgV38);
+      const widthMap = { normal: "560px", wide: "680px", xwide: "780px" };
+      const padMap = {
+        compact: { by: "14px", bx: "16px", my: "11px", sy: "9px",  sx: "13px", gap: "8px" },
+        normal:  { by: "20px", bx: "22px", my: "15px", sy: "13px", sx: "16px", gap: "11px" },
+        relaxed: { by: "24px", bx: "26px", my: "18px", sy: "16px", sx: "19px", gap: "14px" }
+      };
+      const radMap = {
+        sharp:  { box: "8px",  sec: "6px" },
+        normal: { box: "15px", sec: "11px" },
+        soft:   { box: "22px", sec: "15px" }
+      };
+      const pd = padMap[cfgV38.density] || padMap.normal;
+      const rd = radMap[cfgV38.shape] || radMap.normal;
+      const cw = widthMap[cfgV38.cardWidth] || "560px";
+
+      let varsSt = document.getElementById("wi-v38-vars-style");
+      if (!varsSt) {
+        varsSt = document.createElement("style");
+        varsSt.id = "wi-v38-vars-style";
+        document.head.appendChild(varsSt);
+      }
+      varsSt.textContent = `
+        html body[data-wi-v38-ready="1"] {
+          --wc-blur-px: ${cfgV38.blurPx}px;
+          --wc-card-width: ${cw};
+          --wc-box-pad-y: ${pd.by};
+          --wc-box-pad-x: ${pd.bx};
+          --wc-mean-pad-y: ${pd.my};
+          --wc-sec-pad-y: ${pd.sy};
+          --wc-sec-pad-x: ${pd.sx};
+          --wc-sec-gap: ${pd.gap};
+          --wc-box-radius: ${rd.box};
+          --wc-sec-radius: ${rd.sec};
+        }
+        html body[data-wi-v38-ready="1"]:not(.wi-dark) {
+          --wc-overlay: ${p.overlay};
+          --wc-box-bg: ${p.boxBg};
+          --wc-box-border: ${p.boxBorder};
+          --wc-divider: ${p.divider};
+          --wc-btn-bg: ${p.btnBg};
+          --wc-btn-border: ${p.btnBorder};
+          --wc-btn-hover: ${p.btnHover};
+          --wc-btn-hover-border: ${p.btnHoverBorder};
+          --wc-btn-folder-bg: ${p.btnFolderBg};
+          --wc-btn-folder-border: ${p.btnFolderBorder};
+          --wc-meaning-bg: ${p.meaningBg};
+          --wc-meaning-border: ${p.meaningBorder};
+          --wc-meaning-accent: ${p.meaningAccent};
+          --wc-ex-bg: ${p.exBg};
+          --wc-ex-border: ${p.exBorder};
+          --wc-ex-hl-bg: ${p.exHlBg};
+          --wc-ex-hl-line: ${p.exHlLine};
+          --wc-note-bg: ${p.noteBg};
+          --wc-note-border: ${p.noteBorder};
+          --wc-note-accent: ${p.noteAccent};
+          --wc-badge-bg: ${p.badgeBg};
+          --wc-badge-fg: ${p.badgeFg};
+          --wc-badge-border: ${p.badgeBorder};
+          --wc-morph-accent: ${p.morphAccent};
+          --wc-morph-badge-bg: ${p.morphBadgeBg};
+          --wc-morph-badge-fg: ${p.morphBadgeFg};
+          --wc-morph-badge-border: ${p.morphBadgeBorder};
+          --wc-rel-bg: ${p.relBg};
+          --wc-rel-border: ${p.relBorder};
+          --wc-chip-bg: ${p.chipBg};
+          --wc-chip-border: ${p.chipBorder};
+          --wc-chip-hover-bg: ${p.chipHoverBg};
+          --wc-chip-hover-border: ${p.chipHoverBorder};
+          --wc-ink-main: ${p.inkMain};
+          --wc-ink-body: ${p.inkBody};
+          --wc-ink-paren: ${p.inkParen};
+          --wc-ink-morph: ${p.inkMorph};
+          --wc-ink-sub: ${p.inkSub};
+          --wc-chat-bg: ${p.chatBg};
+          --wc-chat-dock-bg: ${p.chatDockBg};
+          --wc-chat-hdr-bg: ${p.chatHdrBg};
+        }
+      `;
+      if (document.body) {
+        document.body.setAttribute("data-wi-v38-ready", "1");
+        document.body.setAttribute("data-wi-v38-fsize", cfgV38.fontSize);
+        document.body.setAttribute("data-wi-v38-syncchat", cfgV38.syncChat ? "1" : "0");
+        if (cfgV38.preset !== "custom") {
+          document.body.setAttribute("data-wi-card-theme", cfgV38.preset);
+        }
+      }
+      syncSettingsControlsV38();
+      syncBackgroundBlurStateV38();
+    }
+
+    // -----------------------------------------------------------------
+    // 4. 背景ぼかし状態同期（4条件AND・誤爆ゼロ設計）
+    // -----------------------------------------------------------------
+    const SECONDARY_MODAL_IDS = [
+      "wi-wordbook-modal-vfast",
+      "wi-kompas-modal-v5",
+      "wi-exclude-modal",
+      "az-dict-modal",
+      "settings-modal"
+    ];
+
+    function isAnyVisibleSecondaryModalOpen() {
+      for (let i = 0; i < SECONDARY_MODAL_IDS.length; i++) {
+        const el = document.getElementById(SECONDARY_MODAL_IDS[i]);
+        if (!el || !el.classList.contains("open")) continue;
+        try {
+          if (window.getComputedStyle(el).display !== "none") return true;
+        } catch (e) {
+          return true;
+        }
+      }
+      return false;
+    }
+
+    function syncBackgroundBlurStateV38() {
+      if (!document.body) return;
+      const dModal = document.getElementById("dict-detail-modal");
+      const inKamusMode = document.body.classList.contains("wi-kamus-active");
+      const isPopupCardOpen = Boolean(
+        dModal &&
+        dModal.parentNode === document.body &&
+        dModal.classList.contains("open")
+      );
+      const shouldBlur = Boolean(
+        cfgV38.blurEnabled &&
+        !inKamusMode &&
+        isPopupCardOpen &&
+        !isAnyVisibleSecondaryModalOpen()
+      );
+      document.body.classList.toggle("wi-card-bg-blur-active", shouldBlur);
+    }
+
+    function watchModalClassForBlurV38(el) {
+      if (!el || el.__wiV38BlurWatched) return;
+      el.__wiV38BlurWatched = true;
+      new MutationObserver(syncBackgroundBlurStateV38).observe(el, {
+        attributes: true,
+        attributeFilter: ["class", "style"]
+      });
+    }
+
+    function setupBlurObserversV38() {
+      if (!document.body) return;
+      watchModalClassForBlurV38(document.body);
+      watchModalClassForBlurV38(document.getElementById("dict-detail-modal"));
+      for (let i = 0; i < SECONDARY_MODAL_IDS.length; i++) {
+        watchModalClassForBlurV38(document.getElementById(SECONDARY_MODAL_IDS[i]));
+      }
+      if (!document.body.__wiV38BodyChildObs) {
+        document.body.__wiV38BodyChildObs = true;
+        new MutationObserver(function(mutations) {
+          let touched = false;
+          for (let i = 0; i < mutations.length; i++) {
+            const added = mutations[i].addedNodes;
+            for (let j = 0; j < added.length; j++) {
+              const node = added[j];
+              if (node && node.nodeType === 1) {
+                if (node.id === "dict-detail-modal" || SECONDARY_MODAL_IDS.indexOf(node.id) !== -1) {
+                  watchModalClassForBlurV38(node);
+                  touched = true;
+                }
+              }
+            }
+          }
+          if (touched) syncBackgroundBlurStateV38();
+        }).observe(document.body, { childList: true });
+      }
+      syncBackgroundBlurStateV38();
+    }
+
+    // -----------------------------------------------------------------
+    // 5. 設定モーダルUI（スッキリ1段＋3タブ折りたたみ）
+    // -----------------------------------------------------------------
+    function syncSettingsControlsV38() {
+      const grp = document.getElementById("wi-setting-card-theme-group");
+      if (!grp) return;
+
+      grp.querySelectorAll(".wi-v38-preset-btn").forEach(function(b) {
+        b.classList.toggle("active", b.getAttribute("data-v38-preset") === cfgV38.preset);
+      });
+
+      const blurPill = grp.querySelector("#wi-v38-blur-quick");
+      if (blurPill) {
+        blurPill.classList.toggle("active", cfgV38.blurEnabled);
+        blurPill.textContent = cfgV38.blurEnabled ? "背景ぼかし: ON" : "背景ぼかし: OFF";
+      }
+
+      grp.querySelectorAll(".wi-v38-tab-btn").forEach(function(b) {
+        b.classList.toggle("active", b.getAttribute("data-v38-tab") === activeArrTabV38);
+      });
+      grp.querySelectorAll(".wi-v38-pane").forEach(function(pn) {
+        pn.classList.toggle("active", pn.getAttribute("data-v38-pane") === activeArrTabV38);
+      });
+
+      const basePicker = grp.querySelector("#wi-v38-base-picker");
+      if (basePicker && document.activeElement !== basePicker) {
+        basePicker.value = hslToHex(cfgV38.hue, clampNum(cfgV38.vivid, 18, 85), 62);
+      }
+      const baseHueSl = grp.querySelector("#wi-v38-base-hue");
+      const baseHueLbl = grp.querySelector("#wi-v38-base-hue-val");
+      if (baseHueSl) baseHueSl.value = String(cfgV38.hue);
+      if (baseHueLbl) baseHueLbl.textContent = cfgV38.hue + "°";
+
+      const vividSl = grp.querySelector("#wi-v38-vivid-sl");
+      const vividLbl = grp.querySelector("#wi-v38-vivid-val");
+      if (vividSl) vividSl.value = String(cfgV38.vivid);
+      if (vividLbl) vividLbl.textContent = cfgV38.vivid + "%";
+
+      const depthSl = grp.querySelector("#wi-v38-depth-sl");
+      const depthLbl = grp.querySelector("#wi-v38-depth-val");
+      if (depthSl) depthSl.value = String(cfgV38.depth);
+      if (depthLbl) depthLbl.textContent = cfgV38.depth + "%";
+
+      grp.querySelectorAll("[data-v38-accmode]").forEach(function(b) {
+        b.classList.toggle("active", (b.getAttribute("data-v38-accmode") === "1") === cfgV38.accentCustom);
+      });
+      const accWrap = grp.querySelector("#wi-v38-acc-wrap");
+      if (accWrap) accWrap.style.display = cfgV38.accentCustom ? "flex" : "none";
+      const accPicker = grp.querySelector("#wi-v38-acc-picker");
+      if (accPicker && document.activeElement !== accPicker) {
+        accPicker.value = hslToHex(cfgV38.accentHue, 60, 44);
+      }
+      const accHueSl = grp.querySelector("#wi-v38-acc-hue");
+      if (accHueSl) accHueSl.value = String(cfgV38.accentHue);
+
+      grp.querySelectorAll("[data-v38-syncchat]").forEach(function(b) {
+        b.classList.toggle("active", (b.getAttribute("data-v38-syncchat") === "1") === cfgV38.syncChat);
+      });
+
+      grp.querySelectorAll("[data-v38-blur]").forEach(function(b) {
+        b.classList.toggle("active", (b.getAttribute("data-v38-blur") === "1") === cfgV38.blurEnabled);
+      });
+      const blurSub = grp.querySelector("#wi-v38-blur-sub");
+      if (blurSub) blurSub.style.display = cfgV38.blurEnabled ? "flex" : "none";
+
+      const blurSl = grp.querySelector("#wi-v38-blur-sl");
+      const blurLbl = grp.querySelector("#wi-v38-blur-val");
+      if (blurSl) blurSl.value = String(cfgV38.blurPx);
+      if (blurLbl) blurLbl.textContent = cfgV38.blurPx.toFixed(1) + "px";
+
+      const dimSl = grp.querySelector("#wi-v38-dim-sl");
+      const dimLbl = grp.querySelector("#wi-v38-dim-val");
+      if (dimSl) dimSl.value = String(cfgV38.dimAlpha);
+      if (dimLbl) dimLbl.textContent = cfgV38.dimAlpha + "%";
+
+      grp.querySelectorAll("[data-v38-fsize]").forEach(function(b) {
+        b.classList.toggle("active", b.getAttribute("data-v38-fsize") === cfgV38.fontSize);
+      });
+      grp.querySelectorAll("[data-v38-cwidth]").forEach(function(b) {
+        b.classList.toggle("active", b.getAttribute("data-v38-cwidth") === cfgV38.cardWidth);
+      });
+      grp.querySelectorAll("[data-v38-density]").forEach(function(b) {
+        b.classList.toggle("active", b.getAttribute("data-v38-density") === cfgV38.density);
+      });
+      grp.querySelectorAll("[data-v38-shape]").forEach(function(b) {
+        b.classList.toggle("active", b.getAttribute("data-v38-shape") === cfgV38.shape);
+      });
+    }
+
+    function upgradeSettingsModalV38() {
+      const sModal = document.getElementById("settings-modal");
+      if (!sModal) return;
+      const box = sModal.querySelector(".modal-box");
+      if (!box) return;
+
+      const clearWrongBtn = document.getElementById("btn-clear-wrongs");
+      if (clearWrongBtn) clearWrongBtn.style.display = "none";
+
+      let grp = document.getElementById("wi-setting-card-theme-group");
+      if (!grp) {
+        grp = document.createElement("div");
+        grp.className = "setting-group";
+        grp.id = "wi-setting-card-theme-group";
+        const groups = Array.from(box.querySelectorAll(".setting-group"));
+        let anchor = null;
+        for (let i = 0; i < groups.length; i++) {
+          if ((groups[i].textContent || "").indexOf("キーボード操作") !== -1) {
+            anchor = groups[i];
+            break;
+          }
+        }
+        if (!anchor && groups.length) anchor = groups[groups.length - 1];
+        if (anchor && anchor.parentNode) anchor.parentNode.insertBefore(grp, anchor);
+        else box.appendChild(grp);
+      }
+
+      if (grp.getAttribute("data-wi-v38-ui") === "1") {
+        syncSettingsControlsV38();
+        return;
+      }
+      grp.setAttribute("data-wi-v38-ui", "1");
+
+      const presetButtonsHtml = PRESETS_V38.map(function(pr) {
+        return (
+          '<button type="button" class="wi-v38-preset-btn" data-v38-preset="' + pr.id + '">' +
+            '<span class="wi-v38-dot" style="background:' + pr.dot + ';"></span>' +
+            '<span>' + pr.label + '</span>' +
+          '</button>'
+        );
+      }).join("");
+
+      grp.innerHTML =
+        '<div class="setting-title"><span>単語カードの色合い ＆ 表示</span></div>' +
+        '<div class="wi-v38-preset-grid">' + presetButtonsHtml + '</div>' +
+        '<div class="wi-v38-quick-bar">' +
+          '<button type="button" class="wi-v38-blur-pill" id="wi-v38-blur-quick" title="左の辞書検索欄以外をぼかす">背景ぼかし: ON</button>' +
+          '<button type="button" class="wi-v38-drawer-toggle" id="wi-v38-drawer-toggle">' +
+            '<span>細かくアレンジ（色・ぼかし・カード表示）</span>' +
+            '<span id="wi-v38-drawer-arrow">▼</span>' +
+          '</button>' +
+        '</div>' +
+        '<div class="wi-v38-drawer-body" id="wi-v38-drawer-body">' +
+          '<div class="wi-v38-preview-card">' +
+            '<div class="wi-v38-pv-head">' +
+              '<span class="wi-v38-pv-word">tajam</span>' +
+              '<span class="wi-v38-pv-root">基本語（語幹そのまま：tajam）</span>' +
+            '</div>' +
+            '<div class="wi-v38-pv-meaning">鋭い、よく切れる <span class="wi-v38-pv-paren">（⇔ tumpul＝鈍い）</span></div>' +
+            '<div class="wi-v38-pv-note">' +
+              '<div class="wi-v38-pv-sec"><span class="wi-v38-pv-badge">コロケーション</span>kritik tajam：辛辣な批判</div>' +
+            '</div>' +
+          '</div>' +
+
+          '<div class="wi-v38-tabs">' +
+            '<button type="button" class="wi-v38-tab-btn active" data-v38-tab="color">色アレンジ</button>' +
+            '<button type="button" class="wi-v38-tab-btn" data-v38-tab="blur">ぼかし</button>' +
+            '<button type="button" class="wi-v38-tab-btn" data-v38-tab="layout">カード表示</button>' +
+          '</div>' +
+
+          '<div class="wi-v38-pane active" data-v38-pane="color">' +
+            '<div class="wi-v38-ctrl-row">' +
+              '<div class="wi-v38-ctrl-label"><span>ベース色（自由選択）</span><span id="wi-v38-base-hue-val">203°</span></div>' +
+              '<div class="wi-v38-color-bar">' +
+                '<input type="color" class="wi-v38-color-input" id="wi-v38-base-picker" title="好きな色を選択" />' +
+                '<input type="range" class="wi-v38-hue-slider" id="wi-v38-base-hue" min="0" max="360" step="1" />' +
+              '</div>' +
+            '</div>' +
+            '<div class="wi-v38-ctrl-row">' +
+              '<div class="wi-v38-ctrl-label"><span>色の鮮やかさ（くすみ ⇔ パステル）</span><span id="wi-v38-vivid-val">55%</span></div>' +
+              '<div class="slider-row">' +
+                '<span style="font-size:0.7rem;color:#64748b;">控えめ</span>' +
+                '<input type="range" id="wi-v38-vivid-sl" min="0" max="100" step="2" />' +
+                '<span style="font-size:0.7rem;color:#64748b;">鮮やか</span>' +
+              '</div>' +
+            '</div>' +
+            '<div class="wi-v38-ctrl-row">' +
+              '<div class="wi-v38-ctrl-label"><span>背景の濃さ（白寄り ⇔ 深め）</span><span id="wi-v38-depth-val">45%</span></div>' +
+              '<div class="slider-row">' +
+                '<span style="font-size:0.7rem;color:#64748b;">ごく淡い</span>' +
+                '<input type="range" id="wi-v38-depth-sl" min="0" max="100" step="2" />' +
+                '<span style="font-size:0.7rem;color:#64748b;">しっかり</span>' +
+              '</div>' +
+            '</div>' +
+            '<div class="wi-v38-ctrl-row">' +
+              '<div class="wi-v38-ctrl-label"><span>差し色（左ライン・バッジ・番号）</span></div>' +
+              '<div class="wi-v38-seg-row">' +
+                '<button type="button" class="wi-v38-seg-btn" data-v38-accmode="0">ベースに連動</button>' +
+                '<button type="button" class="wi-v38-seg-btn" data-v38-accmode="1">別色で2色コーデ</button>' +
+              '</div>' +
+              '<div class="wi-v38-color-bar" id="wi-v38-acc-wrap" style="margin-top:4px;display:none;">' +
+                '<input type="color" class="wi-v38-color-input" id="wi-v38-acc-picker" title="差し色を選択" />' +
+                '<input type="range" class="wi-v38-hue-slider" id="wi-v38-acc-hue" min="0" max="360" step="1" />' +
+              '</div>' +
+            '</div>' +
+            '<div class="wi-v38-ctrl-row">' +
+              '<div class="wi-v38-ctrl-label"><span>問題画面の背景・ヘッダーも連動</span></div>' +
+              '<div class="wi-v38-seg-row">' +
+                '<button type="button" class="wi-v38-seg-btn" data-v38-syncchat="0">OFF（カードのみ）</button>' +
+                '<button type="button" class="wi-v38-seg-btn" data-v38-syncchat="1">ON（画面も連動）</button>' +
+              '</div>' +
+            '</div>' +
+          '</div>' +
+
+          '<div class="wi-v38-pane" data-v38-pane="blur">' +
+            '<div class="wi-v38-ctrl-row">' +
+              '<div class="wi-v38-ctrl-label"><span>問題画面で単語カード表示中の背景ぼかし</span></div>' +
+              '<div class="wi-v38-seg-row">' +
+                '<button type="button" class="wi-v38-seg-btn" data-v38-blur="1">ON（左の検索欄以外）</button>' +
+                '<button type="button" class="wi-v38-seg-btn" data-v38-blur="0">OFF</button>' +
+              '</div>' +
+            '</div>' +
+            '<div id="wi-v38-blur-sub" style="display:flex;flex-direction:column;gap:9px;">' +
+              '<div class="wi-v38-ctrl-row">' +
+                '<div class="wi-v38-ctrl-label"><span>ぼかしの強さ</span><span id="wi-v38-blur-val">4.5px</span></div>' +
+                '<div class="slider-row">' +
+                  '<span style="font-size:0.7rem;color:#64748b;">うっすら</span>' +
+                  '<input type="range" id="wi-v38-blur-sl" min="2" max="9" step="0.5" />' +
+                  '<span style="font-size:0.7rem;color:#64748b;">強め</span>' +
+                '</div>' +
+              '</div>' +
+              '<div class="wi-v38-ctrl-row">' +
+                '<div class="wi-v38-ctrl-label"><span>背景暗幕の濃さ</span><span id="wi-v38-dim-val">36%</span></div>' +
+                '<div class="slider-row">' +
+                  '<span style="font-size:0.7rem;color:#64748b;">明るめ</span>' +
+                  '<input type="range" id="wi-v38-dim-sl" min="15" max="60" step="3" />' +
+                  '<span style="font-size:0.7rem;color:#64748b;">暗め</span>' +
+                '</div>' +
+              '</div>' +
+            '</div>' +
+          '</div>' +
+
+          '<div class="wi-v38-pane" data-v38-pane="layout">' +
+            '<div class="wi-v38-ctrl-row">' +
+              '<div class="wi-v38-ctrl-label"><span>文字サイズ</span></div>' +
+              '<div class="wi-v38-seg-row">' +
+                '<button type="button" class="wi-v38-seg-btn" data-v38-fsize="small">小さめ</button>' +
+                '<button type="button" class="wi-v38-seg-btn" data-v38-fsize="normal">標準</button>' +
+                '<button type="button" class="wi-v38-seg-btn" data-v38-fsize="large">大きめ</button>' +
+              '</div>' +
+            '</div>' +
+            '<div class="wi-v38-ctrl-row">' +
+              '<div class="wi-v38-ctrl-label"><span>カードの横幅</span></div>' +
+              '<div class="wi-v38-seg-row">' +
+                '<button type="button" class="wi-v38-seg-btn" data-v38-cwidth="normal">標準</button>' +
+                '<button type="button" class="wi-v38-seg-btn" data-v38-cwidth="wide">広め</button>' +
+                '<button type="button" class="wi-v38-seg-btn" data-v38-cwidth="xwide">ワイド</button>' +
+              '</div>' +
+            '</div>' +
+            '<div class="wi-v38-ctrl-row">' +
+              '<div class="wi-v38-ctrl-label"><span>余白の密度</span></div>' +
+              '<div class="wi-v38-seg-row">' +
+                '<button type="button" class="wi-v38-seg-btn" data-v38-density="compact">コンパクト</button>' +
+                '<button type="button" class="wi-v38-seg-btn" data-v38-density="normal">標準</button>' +
+                '<button type="button" class="wi-v38-seg-btn" data-v38-density="relaxed">ゆったり</button>' +
+              '</div>' +
+            '</div>' +
+            '<div class="wi-v38-ctrl-row">' +
+              '<div class="wi-v38-ctrl-label"><span>角丸・枠の雰囲気</span></div>' +
+              '<div class="wi-v38-seg-row">' +
+                '<button type="button" class="wi-v38-seg-btn" data-v38-shape="sharp">シャープ</button>' +
+                '<button type="button" class="wi-v38-seg-btn" data-v38-shape="normal">標準</button>' +
+                '<button type="button" class="wi-v38-seg-btn" data-v38-shape="soft">やわらか</button>' +
+              '</div>' +
+            '</div>' +
+          '</div>' +
+
+          '<div class="wi-v38-reset-row">' +
+            '<button type="button" class="wi-v38-reset-btn" id="wi-v38-reset-btn">初期値に戻す</button>' +
+          '</div>' +
+        '</div>';
+
+      grp.addEventListener("keydown", function(e) {
+        if (e.key !== "Escape") e.stopPropagation();
+      });
+
+      grp.querySelectorAll(".wi-v38-preset-btn").forEach(function(btn) {
+        btn.addEventListener("click", function() {
+          const pr = PRESET_MAP_V38[btn.getAttribute("data-v38-preset")];
+          if (!pr) return;
+          cfgV38.preset = pr.id;
+          cfgV38.hue = pr.hue;
+          cfgV38.vivid = pr.vivid;
+          cfgV38.depth = pr.depth;
+          saveConfigV38();
+          applyAllStylesV38();
+        });
+      });
+
+      const blurQuick = grp.querySelector("#wi-v38-blur-quick");
+      if (blurQuick) {
+        blurQuick.addEventListener("click", function() {
+          cfgV38.blurEnabled = !cfgV38.blurEnabled;
+          saveConfigV38();
+          applyAllStylesV38();
+        });
+      }
+
+      const toggleBtn = grp.querySelector("#wi-v38-drawer-toggle");
+      const drawerBody = grp.querySelector("#wi-v38-drawer-body");
+      const drawerArrow = grp.querySelector("#wi-v38-drawer-arrow");
+      if (toggleBtn && drawerBody) {
+        toggleBtn.addEventListener("click", function() {
+          const isOpen = drawerBody.classList.toggle("open");
+          if (drawerArrow) drawerArrow.textContent = isOpen ? "▲" : "▼";
+        });
+      }
+
+      grp.querySelectorAll(".wi-v38-tab-btn").forEach(function(btn) {
+        btn.addEventListener("click", function() {
+          activeArrTabV38 = btn.getAttribute("data-v38-tab") || "color";
+          syncSettingsControlsV38();
+        });
+      });
+
+      const basePicker = grp.querySelector("#wi-v38-base-picker");
+      if (basePicker) {
+        basePicker.addEventListener("input", function(e) {
+          const hsl = hexToHsl(e.target.value);
+          cfgV38.preset = "custom";
+          cfgV38.hue = hsl.h;
+          cfgV38.vivid = Math.round(clampNum(hsl.s, 5, 100));
+          saveConfigV38();
+          applyAllStylesV38();
+        });
+      }
+      const baseHue = grp.querySelector("#wi-v38-base-hue");
+      if (baseHue) {
+        baseHue.addEventListener("input", function(e) {
+          cfgV38.preset = "custom";
+          cfgV38.hue = Math.round(clampNum(e.target.value, 0, 360)) % 360;
+          if (cfgV38.vivid < 22) cfgV38.vivid = 48;
+          saveConfigV38();
+          applyAllStylesV38();
+        });
+      }
+      const vividSl = grp.querySelector("#wi-v38-vivid-sl");
+      if (vividSl) {
+        vividSl.addEventListener("input", function(e) {
+          cfgV38.preset = "custom";
+          cfgV38.vivid = Math.round(clampNum(e.target.value, 0, 100));
+          saveConfigV38();
+          applyAllStylesV38();
+        });
+      }
+      const depthSl = grp.querySelector("#wi-v38-depth-sl");
+      if (depthSl) {
+        depthSl.addEventListener("input", function(e) {
+          cfgV38.depth = Math.round(clampNum(e.target.value, 0, 100));
+          saveConfigV38();
+          applyAllStylesV38();
+        });
+      }
+      grp.querySelectorAll("[data-v38-accmode]").forEach(function(btn) {
+        btn.addEventListener("click", function() {
+          cfgV38.accentCustom = btn.getAttribute("data-v38-accmode") === "1";
+          saveConfigV38();
+          applyAllStylesV38();
+        });
+      });
+      const accPicker = grp.querySelector("#wi-v38-acc-picker");
+      if (accPicker) {
+        accPicker.addEventListener("input", function(e) {
+          const hsl = hexToHsl(e.target.value);
+          cfgV38.accentCustom = true;
+          cfgV38.accentHue = hsl.h;
+          saveConfigV38();
+          applyAllStylesV38();
+        });
+      }
+      const accHue = grp.querySelector("#wi-v38-acc-hue");
+      if (accHue) {
+        accHue.addEventListener("input", function(e) {
+          cfgV38.accentCustom = true;
+          cfgV38.accentHue = Math.round(clampNum(e.target.value, 0, 360)) % 360;
+          saveConfigV38();
+          applyAllStylesV38();
+        });
+      }
+      grp.querySelectorAll("[data-v38-syncchat]").forEach(function(btn) {
+        btn.addEventListener("click", function() {
+          cfgV38.syncChat = btn.getAttribute("data-v38-syncchat") === "1";
+          saveConfigV38();
+          applyAllStylesV38();
+        });
+      });
+
+      grp.querySelectorAll("[data-v38-blur]").forEach(function(btn) {
+        btn.addEventListener("click", function() {
+          cfgV38.blurEnabled = btn.getAttribute("data-v38-blur") === "1";
+          saveConfigV38();
+          applyAllStylesV38();
+        });
+      });
+      const blurSl = grp.querySelector("#wi-v38-blur-sl");
+      if (blurSl) {
+        blurSl.addEventListener("input", function(e) {
+          cfgV38.blurPx = Math.round(clampNum(e.target.value, 2, 9) * 2) / 2;
+          saveConfigV38();
+          applyAllStylesV38();
+        });
+      }
+      const dimSl = grp.querySelector("#wi-v38-dim-sl");
+      if (dimSl) {
+        dimSl.addEventListener("input", function(e) {
+          cfgV38.dimAlpha = Math.round(clampNum(e.target.value, 15, 60));
+          saveConfigV38();
+          applyAllStylesV38();
+        });
+      }
+
+      grp.querySelectorAll("[data-v38-fsize]").forEach(function(btn) {
+        btn.addEventListener("click", function() {
+          cfgV38.fontSize = btn.getAttribute("data-v38-fsize") || "normal";
+          saveConfigV38();
+          applyAllStylesV38();
+        });
+      });
+      grp.querySelectorAll("[data-v38-cwidth]").forEach(function(btn) {
+        btn.addEventListener("click", function() {
+          cfgV38.cardWidth = btn.getAttribute("data-v38-cwidth") || "normal";
+          saveConfigV38();
+          applyAllStylesV38();
+        });
+      });
+      grp.querySelectorAll("[data-v38-density]").forEach(function(btn) {
+        btn.addEventListener("click", function() {
+          cfgV38.density = btn.getAttribute("data-v38-density") || "normal";
+          saveConfigV38();
+          applyAllStylesV38();
+        });
+      });
+      grp.querySelectorAll("[data-v38-shape]").forEach(function(btn) {
+        btn.addEventListener("click", function() {
+          cfgV38.shape = btn.getAttribute("data-v38-shape") || "normal";
+          saveConfigV38();
+          applyAllStylesV38();
+        });
+      });
+
+      const resetBtn = grp.querySelector("#wi-v38-reset-btn");
+      if (resetBtn) {
+        resetBtn.addEventListener("click", function() {
+          cfgV38 = Object.assign({}, DEFAULT_CFG_V38);
+          saveConfigV38();
+          applyAllStylesV38();
+        });
+      }
+
+      syncSettingsControlsV38();
+    }
+
+    function bootV38() {
+      applyAllStylesV38();
+      upgradeSettingsModalV38();
+      setupBlurObserversV38();
+    }
+
+    if (document.body) {
+      applyAllStylesV38();
+    }
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", function() { setTimeout(bootV38, 160); });
+    } else {
+      setTimeout(bootV38, 160);
+    }
+  } catch (e) {
+    console.error("WhatsIndo V3.8 patch error:", e);
+  }
+})();
