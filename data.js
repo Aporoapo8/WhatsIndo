@@ -218564,41 +218564,43 @@ console.error("WhatsIndo Islam & 10-word pack error:", e);
   }
 })();
 /* =====================================================================
-   WhatsIndo 「Gemini AI 学習ハブ 完全版 (V4.4)」
-   - GAS v5 専用（Fast / Deep 思考モード切替・写真送受信・実写真返信対応）
-   - 既存要素・既存ボタン・ペン書き込み・V3.8/V3.9/V4.0 に一切干渉しません
-   - 問題画面 ＆ 辞書モード（Kamus）両方の上部にボタン自動配置
-   - V3.8 の色・角丸・背景ぼかし設定へ完全連動
-   - フルキーボード操作（辞書モードでも横取りゼロ・全4モード完全統一）：
-     * @キー       : Geminiを開く（入力欄フォーカス中・他モーダル表示中は無効）
-     * 1〜4キー    : メニューの4択を左上から即起動
-     * ↑ / ↓キー   : 添削モードの上下2欄移動（送信待機中は入力欄へ復帰）
-     * Esc (1回目) : 入力解除 → 送信待機状態（ここで Enter で即送信）
-     * Esc (2回目) : メニューへ戻る
-     * Esc (3回目) : Geminiを閉じる
-   - 解説・添削・構造分解・チャット内の単語ダブルクリックで単語カードへ即ジャンプ
+   WhatsIndo 「Gemini AI 学習ハブ 完全一本化版 (V5.0 — ブラウザ直結ストリーミング)」
+   ※ data.js の旧 V4.4〜V4.7 をすべて削除し、代わりにこの V5.0 だけを貼ってください
+      （V4.0「未収録語」パッチはそのまま残してください）
+   - GAS経由のボトルネックを完全撤去し、ブラウザから Gemini API へ直接ストリーミング接続
+   - APIキーは初回のみモーダル内で入力 → ブラウザ(localStorage)に安全保存（共有時も漏洩ゼロ）
+   - 実在モデル自動検出（/v1beta/models）＋ 3段階モード「Cepat / Pelan / Mendalam」
+   - 捏造・知ったかぶりゼロ：内蔵辞書＋Wiktionary(id/en)先行照会＋exists実在判定
+   - ノーマウス完結（辞書モード・既存Shift等と干渉ゼロ）：
+     * @キー       : Gemini起動
+     * 1〜4キー    : メニュー4択（数字混入ゼロ）
+     * Enter       : 送信（Shift+Enterで改行）＆ 送信直後に自動クリア（エラー時のみ復元）
+     * 空欄で ↑    : 直前の入力を呼び戻し
+     * Shift       : 結果画面から入力ボックスへ即フォーカス（裏の辞書Shiftと干渉ゼロ）
+     * Tab         : 入力欄外で Cepat / Pelan / Mendalam 切替
+     * Esc         : 入力解除 → メニューへ戻る → 閉じる
    ===================================================================== */
 (function() {
   try {
-    // ★ここに Google Apps Script (v5) のウェブアプリURLを貼り付けてください
-    const GAS_WEBAPP_URL = "https://script.google.com/macros/s/AKfycbyHBJ6_W9YmOlIxXHajnAeHovX7JXCBtHiemWP5JwytbtLKqRMmofOtA_JpiHiRvQxr/exec";
+    // 未収録語送信専用の既存 GAS URL（AI通信には使いません）
+    const MISSING_GAS_URL = "[https://script.google.com/macros/s/AKfycbyHBJ6_W9YmOlIxXHajnAeHovX7JXCBtHiemWP5JwytbtLKqRMmofOtA_JpiHiRvQxr/exec](https://script.google.com/macros/s/AKfycbyHBJ6_W9YmOlIxXHajnAeHovX7JXCBtHiemWP5JwytbtLKqRMmofOtA_JpiHiRvQxr/exec)";
 
-    const V38_CFG_KEY = "wi_card_custom_v38";
-    const THINK_PREF_KEY = "wi_gemini_think_v44";
+    const V38_CFG_KEY     = "wi_card_custom_v38";
+    const API_KEY_STORAGE = "wi_gemini_apikey_v50";
+    const SPEED_STORAGE   = "wi_gemini_speed_v50";
+    const HIST_STORAGE    = "wi_gemini_hist_v50";
+    const CACHE_STORAGE   = "wi_gemini_cache_v50";
 
-    // 旧 V4.1〜V4.4 の要素が残っていればクリーンアップ（V4.0 未収録語本体には触れない）
+    // 旧バージョンの残骸要素があれば安全にクリーンアップ（V4.0未収録語本体には触れない）
     [
       "wi-gemini-v41-style", "wi-gemini-v42-style", "wi-gemini-v43-style", "wi-gemini-v44-style",
+      "wi-gemini-v45-style", "wi-gemini-v46-style", "wi-gemini-v50-style",
       "wi-gemini-modal", "btn-gemini-hub-top", "km-btn-gemini-v43", "km-btn-gemini-v44",
-      "btn-dict-modal-gemini-v41"
+      "km-btn-gemini-v50", "btn-dict-modal-gemini-v41"
     ].forEach(function(id) {
       const el = document.getElementById(id);
       if (el) el.remove();
     });
-
-    function isAiUrlReady() {
-      return /^https:\/\/script\.google\.com\/macros\/s\/.+/.test(String(GAS_WEBAPP_URL || "").trim());
-    }
 
     function escH(s) {
       return String(s || "").replace(/[&<>"']/g, function(ch) {
@@ -218606,8 +218608,7 @@ console.error("WhatsIndo Islam & 10-word pack error:", e);
       });
     }
 
-    // AI特有の記号(#, *, `)を除去し、見出し【...】と「・」箇条書きを見やすくHTML化
-    function formatCleanReplyHtml(rawStr) {
+    function cleanDisplayText(rawStr) {
       let s = String(rawStr || "").replace(/\r\n/g, "\n");
       s = s.replace(/^[ \t]*#{1,6}[ \t]*(.+)$/gm, "【$1】");
       s = s.replace(/^[ \t]*[\*\-•][ \t]+/gm, "・");
@@ -218615,27 +218616,47 @@ console.error("WhatsIndo Islam & 10-word pack error:", e);
       s = s.replace(/(^|[\s（(「『])\*([^*\n]+)\*(?=[\s）)」』、。.,!?]|$)/g, "$1$2");
       s = s.replace(/`([^`\n]+)`/g, "$1");
       s = s.replace(/\n{3,}/g, "\n\n").trim();
+      return s;
+    }
 
+    function formatCleanReplyHtml(rawStr) {
+      const s = cleanDisplayText(rawStr);
+      if (!s) return "";
       const lines = s.split("\n");
       const out = [];
       for (let i = 0; i < lines.length; i++) {
         const ln = lines[i].trim();
         if (!ln) {
-          out.push('<div class="wi-g44-gap"></div>');
+          out.push('<div class="wi-g50-gap"></div>');
         } else if (/^【[^】]+】$/.test(ln)) {
-          out.push('<div class="wi-g44-chat-h">' + escH(ln.slice(1, -1)) + '</div>');
+          out.push('<div class="wi-g50-chat-h">' + escH(ln.slice(1, -1)) + '</div>');
         } else if (ln.charAt(0) === "・") {
-          out.push('<div class="wi-g44-chat-li"><span class="wi-g44-dot">・</span><span>' + escH(ln.slice(1).trim()) + '</span></div>');
+          out.push('<div class="wi-g50-chat-li"><span class="wi-g50-dot">・</span><span>' + escH(ln.slice(1).trim()) + '</span></div>');
         } else {
-          out.push('<div class="wi-g44-chat-p">' + escH(ln) + '</div>');
+          out.push('<div class="wi-g50-chat-p">' + escH(ln) + '</div>');
         }
       }
       return out.join("");
     }
 
+    function parseJsonSafe(rawText) {
+      let clean = String(rawText || "").trim();
+      clean = clean.replace(/^```json\s*/i, "").replace(/^```\s*/i, "").replace(/```$/i, "").trim();
+      try {
+        return JSON.parse(clean);
+      } catch (e1) {
+        const first = clean.indexOf("{");
+        const last  = clean.lastIndexOf("}");
+        if (first !== -1 && last > first) {
+          return JSON.parse(clean.slice(first, last + 1));
+        }
+        throw e1;
+      }
+    }
+
     function geminiIconSvg(size, gradId) {
       const sz = size || 14;
-      const gid = gradId || "wi-gem44-g";
+      const gid = gradId || "wi-gem50-g";
       return (
         '<svg class="wi-gem-star" width="' + sz + '" height="' + sz + '" viewBox="0 0 24 24" fill="none" aria-hidden="true">' +
           '<defs><linearGradient id="' + gid + '" x1="0%" y1="0%" x2="100%" y2="100%">' +
@@ -218659,13 +218680,24 @@ console.error("WhatsIndo Islam & 10-word pack error:", e);
       );
     }
 
+    function keyIconSvg(size) {
+      const sz = size || 13;
+      return (
+        '<svg width="' + sz + '" height="' + sz + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+          '<circle cx="7.5" cy="15.5" r="5.5"/>' +
+          '<path d="m21 2-9.6 9.6"/>' +
+          '<path d="m15.5 7.5 3 3L22 7l-3-3"/>' +
+        '</svg>'
+      );
+    }
+
     function sendArrowSvg(size) {
-      const sz = size || 15;
+      const sz = size || 14;
       return '<svg width="' + sz + '" height="' + sz + '" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg>';
     }
 
     // -----------------------------------------------------------------
-    // 1. V3.8 ぼかし設定の取得 ＆ 同期
+    // 1. V3.8 ぼかし設定同期 ＆ 永続キャッシュ / 履歴 / APIキー管理
     // -----------------------------------------------------------------
     function isV38BlurEnabled() {
       try {
@@ -218673,26 +218705,80 @@ console.error("WhatsIndo Islam & 10-word pack error:", e);
         if (!raw) return true;
         const parsed = JSON.parse(raw);
         return parsed.blurEnabled !== false;
-      } catch (e) {
-        return true;
-      }
+      } catch (e) { return true; }
     }
 
-    function syncModalBlurV44() {
+    function syncModalBlurV50() {
       const on = isV38BlurEnabled();
       const gMod = document.getElementById("wi-gemini-modal");
       const mMod = document.getElementById("wi-missing-modal");
-      if (gMod) gMod.classList.toggle("wi-v44-blur-on", on);
-      if (mMod) mMod.classList.toggle("wi-v44-blur-on", on);
+      if (gMod) gMod.classList.toggle("wi-v50-blur-on", on);
+      if (mMod) mMod.classList.toggle("wi-v50-blur-on", on);
+    }
+
+    function getApiKeyV50() {
+      try { return String(localStorage.getItem(API_KEY_STORAGE) || "").trim(); } catch (e) { return ""; }
+    }
+    function setApiKeyV50(k) {
+      try {
+        const clean = String(k || "").trim();
+        if (clean) localStorage.setItem(API_KEY_STORAGE, clean);
+        else localStorage.removeItem(API_KEY_STORAGE);
+      } catch (e) {}
+      discoveredChains = null;
+    }
+
+    let speedMode = "pelan"; // "cepat" | "pelan" | "mendalam"
+    try {
+      const sv = localStorage.getItem(SPEED_STORAGE);
+      if (sv === "cepat" || sv === "pelan" || sv === "mendalam") speedMode = sv;
+    } catch (e) {}
+
+    let explainHistory = [];
+    try {
+      const rh = JSON.parse(localStorage.getItem(HIST_STORAGE) || "[]");
+      if (Array.isArray(rh)) explainHistory = rh.slice(0, 6);
+    } catch (e) {}
+
+    function pushExplainHistory(word) {
+      const w = String(word || "").trim();
+      if (!w) return;
+      explainHistory = [w].concat(explainHistory.filter(function(x) {
+        return x.toLowerCase() !== w.toLowerCase();
+      })).slice(0, 6);
+      try { localStorage.setItem(HIST_STORAGE, JSON.stringify(explainHistory)); } catch (e) {}
+    }
+
+    // 永続単語解説キャッシュ（直近300件・実在語のみ・モード別管理）
+    let explainDiskCache = {};
+    try {
+      const rc = JSON.parse(localStorage.getItem(CACHE_STORAGE) || "{}");
+      if (rc && typeof rc === "object") explainDiskCache = rc;
+    } catch (e) {}
+
+    function getExplainCache(key) {
+      const item = explainDiskCache[key];
+      if (!item || !item.data) return null;
+      return item;
+    }
+    function saveExplainCache(key, dataObj, modelName, grounded) {
+      if (!dataObj || dataObj.exists === false) return;
+      explainDiskCache[key] = { data: dataObj, model: modelName || "", grounded: Boolean(grounded), ts: Date.now() };
+      const keys = Object.keys(explainDiskCache);
+      if (keys.length > 300) {
+        keys.sort(function(a, b) { return (explainDiskCache[a].ts || 0) - (explainDiskCache[b].ts || 0); });
+        for (let i = 0; i < keys.length - 260; i++) delete explainDiskCache[keys[i]];
+      }
+      try { localStorage.setItem(CACHE_STORAGE, JSON.stringify(explainDiskCache)); } catch (e) {}
     }
 
     // -----------------------------------------------------------------
-    // 2. 収録語照合（接尾辞 -nya/-ku/-mu・重複語対応）＆ カード直開き ＆ 音声
+    // 2. 内蔵辞書照合・同語幹ファミリー・単語カード直開き・音声・外部リンク
     // -----------------------------------------------------------------
     let dictCacheMap = new Map();
     let dictCacheSig = "";
 
-    function getDictMapV44() {
+    function getDictMapV50() {
       const d = window.WHATSINDO_EXTERNAL_DATA;
       if (!d) return dictCacheMap;
       const vArr = Array.isArray(d.vocab) ? d.vocab : [];
@@ -218725,10 +218811,10 @@ console.error("WhatsIndo Islam & 10-word pack error:", e);
       return dictCacheMap;
     }
 
-    function resolveDictWordV44(rawSel) {
+    function resolveDictWordV50(rawSel) {
       const cleaned = String(rawSel || "").replace(/^[^a-zA-Z]+|[^a-zA-Z]+$/g, "").trim();
       if (!cleaned || cleaned.length > 42) return null;
-      const map = getDictMapV44();
+      const map = getDictMapV50();
       const low = cleaned.toLowerCase();
       if (map.has(low)) return map.get(low);
       const stripped = low.replace(/(nya|ku|mu|lah|kah|pun)$/i, "");
@@ -218738,17 +218824,38 @@ console.error("WhatsIndo Islam & 10-word pack error:", e);
       return null;
     }
 
-    function openNativeCardV44(targetWord) {
+    function findLocalRootFamilyV50(rootWord, excludeWord) {
+      const r  = String(rootWord || "").trim().toLowerCase();
+      const ex = String(excludeWord || "").trim().toLowerCase();
+      if (!r || r.length < 2) return [];
+      const d = window.WHATSINDO_EXTERNAL_DATA;
+      if (!d || !Array.isArray(d.vocab)) return [];
+      const seen = {};
+      const list = [];
+      for (let i = 0; i < d.vocab.length; i++) {
+        const it = d.vocab[i];
+        if (!it || !it.w || it.isDup) continue;
+        const wl = String(it.w).trim().toLowerCase();
+        const rl = String(it.r || "").trim().toLowerCase();
+        if (!wl || wl === ex || seen[wl]) continue;
+        if (rl === r || wl === r) {
+          seen[wl] = true;
+          list.push({ w: it.w, m: String(it.m || "").slice(0, 42) });
+          if (list.length >= 8) break;
+        }
+      }
+      return list;
+    }
+
+    function openNativeCardV50(targetWord) {
       const dIn   = document.getElementById("dict-input");
       const dDrop = document.getElementById("dict-dropdown");
       const dClr  = document.getElementById("dict-clear");
       if (!dIn || !dDrop || !targetWord) return false;
-
       const prevVal = dIn.value;
       const prevVis = dDrop.style.visibility;
       const low = String(targetWord).trim().toLowerCase();
       let ok = false;
-
       dDrop.style.visibility = "hidden";
       try {
         dIn.value = targetWord;
@@ -218762,10 +218869,7 @@ console.error("WhatsIndo Islam & 10-word pack error:", e);
             break;
           }
         }
-        if (!ok && rows.length > 0) {
-          rows[0].click();
-          ok = true;
-        }
+        if (!ok && rows.length > 0) { rows[0].click(); ok = true; }
       } finally {
         dIn.value = prevVal;
         if (!prevVal) {
@@ -218779,7 +218883,7 @@ console.error("WhatsIndo Islam & 10-word pack error:", e);
       return ok;
     }
 
-    function speakIdV44(text) {
+    function speakIdV50(text) {
       if (!text || !window.speechSynthesis) return;
       try {
         window.speechSynthesis.cancel();
@@ -218796,22 +218900,661 @@ console.error("WhatsIndo Islam & 10-word pack error:", e);
       } catch (e) {}
     }
 
-    function highlightWordV44(sentence, word) {
+    function highlightWordV50(sentence, word) {
       const safe = escH(sentence || "");
       const w = String(word || "").trim();
       if (!w || w.length < 2) return safe;
       const reStr = w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
       try {
-        return safe.replace(new RegExp("(" + reStr + ")", "gi"), '<span class="wi-g44-hl">$1</span>');
-      } catch (e) {
-        return safe;
+        return safe.replace(new RegExp("(" + reStr + ")", "gi"), '<span class="wi-g50-hl">$1</span>');
+      } catch (e) { return safe; }
+    }
+
+    function buildExternalLinksHtmlV50(terms, opts) {
+      const list = Array.isArray(terms) ? terms.filter(Boolean).slice(0, 2) : [];
+      if (!list.length) return "";
+      const cfg = opts || { wantKbbi: true, wantImage: false, wantWiki: false };
+      if (!cfg.wantKbbi && !cfg.wantImage && !cfg.wantWiki) return "";
+      const out = [];
+      for (let i = 0; i < list.length; i++) {
+        const term = String(list[i]).trim();
+        const enc = encodeURIComponent(term);
+        const prefix = list.length > 1 ? ("「" + escH(term) + "」") : "";
+        if (cfg.wantImage) {
+          out.push('<a class="wi-g50-ext-link" href="https://www.google.com/search?tbm=isch&q=' + encodeURIComponent(term + " Indonesia") + '" target="_blank" rel="noopener">' + prefix + 'Google画像</a>');
+        }
+        if (cfg.wantKbbi) {
+          out.push('<a class="wi-g50-ext-link" href="https://kbbi.kemendikdasmen.go.id/entri/' + enc + '" target="_blank" rel="noopener">' + prefix + 'KBBI公式</a>');
+        }
+        if (cfg.wantWiki) {
+          out.push('<a class="wi-g50-ext-link" href="https://id.wikipedia.org/wiki/Special:Search?search=' + enc + '" target="_blank" rel="noopener">' + prefix + 'Wikipedia</a>');
+        }
       }
+      return out.join("");
     }
 
     // -----------------------------------------------------------------
-    // 3. クライアント側 自動画像リサイズ ＆ JPEG圧縮（最大長辺1024px）
+    // 3. 無料リアルタイム辞書裏取り（id/en Wiktionary & id Wikipedia：上限1.2秒）
     // -----------------------------------------------------------------
-    function compressImageFileV44(file) {
+    const dictEvCache = new Map();
+
+    function fetchJsonFast(url, timeoutMs) {
+      const ctrl = typeof AbortController !== "undefined" ? new AbortController() : null;
+      const tid = setTimeout(function() { if (ctrl) { try { ctrl.abort(); } catch (e) {} } }, timeoutMs || 1200);
+      return fetch(url, ctrl ? { signal: ctrl.signal } : undefined)
+        .then(function(r) { clearTimeout(tid); return r.ok ? r.json() : null; })
+        .catch(function() { clearTimeout(tid); return null; });
+    }
+
+    function lookupExactWikiV50(host, word) {
+      const url = "https://" + host + "/w/api.php?action=query&format=json&formatversion=2&origin=*"
+        + "&titles=" + encodeURIComponent(word)
+        + "&prop=extracts&exintro=1&explaintext=1&exchars=340&redirects=1";
+      return fetchJsonFast(url, 1200).then(function(j) {
+        const pg = j && j.query && Array.isArray(j.query.pages) ? j.query.pages[0] : null;
+        if (!pg || pg.missing) return null;
+        return {
+          host: host,
+          title: String(pg.title || word),
+          extract: String(pg.extract || "").replace(/\s+/g, " ").trim().slice(0, 280)
+        };
+      });
+    }
+
+    function lookupSimilarWiktV50(word) {
+      const url = "https://id.wiktionary.org/w/api.php?action=query&format=json&formatversion=2&origin=*"
+        + "&list=search&srsearch=" + encodeURIComponent(word) + "&srlimit=4";
+      return fetchJsonFast(url, 1100).then(function(j) {
+        const arr = j && j.query && Array.isArray(j.query.search) ? j.query.search : [];
+        return arr.map(function(x) { return String(x.title || "").trim(); }).filter(Boolean);
+      });
+    }
+
+    function gatherDictEvidenceV50(rawWord) {
+      const w = String(rawWord || "").trim();
+      if (!w) return Promise.resolve({ found: false, text: "", summaryLabel: "" });
+      const key = w.toLowerCase();
+      if (dictEvCache.has(key)) return Promise.resolve(dictEvCache.get(key));
+
+      return Promise.all([
+        lookupExactWikiV50("id.wiktionary.org", key),
+        lookupExactWikiV50("en.wiktionary.org", key),
+        lookupExactWikiV50("id.wikipedia.org", w),
+        lookupSimilarWiktV50(key)
+      ]).then(function(res) {
+        const idWikt = res[0];
+        const enWikt = res[1];
+        const idWiki = res[2];
+        const sims   = res[3] || [];
+        const lines  = [];
+        const found  = Boolean(idWikt || enWikt || idWiki);
+
+        if (idWikt) lines.push("・id.wiktionary.org 完全一致あり（" + idWikt.title + "）: " + (idWikt.extract || "項目あり"));
+        else lines.push("・id.wiktionary.org 完全一致なし");
+        if (enWikt) lines.push("・en.wiktionary.org 完全一致あり（" + enWikt.title + "）: " + (enWikt.extract || "項目あり"));
+        else lines.push("・en.wiktionary.org 完全一致なし");
+        if (idWiki) lines.push("・id.wikipedia.org 記事あり（" + idWiki.title + "）: " + (idWiki.extract || "記事あり"));
+        if (!idWikt && !enWikt && sims.length) lines.push("・id.wiktionary.org 類似見出し候補: " + sims.join(", "));
+
+        const out = {
+          found: found,
+          text: lines.join("\n"),
+          summaryLabel: found ? "Wiktionary確認済" : "Wiktionary未一致",
+          sims: sims
+        };
+        dictEvCache.set(key, out);
+        return out;
+      }).catch(function() {
+        return { found: false, text: "", summaryLabel: "", sims: [] };
+      });
+    }
+
+    function extractChatLookupWord(msg) {
+      const s = String(msg || "").trim();
+      if (!s || s.length > 120) return "";
+      if (!/(意味|とは|ある？|ありますか|実在|KBBI|使い分け|違い|って何|なんですか|ニュアンス)/i.test(s)) return "";
+      const matches = s.match(/[a-zA-Z][a-zA-Z-]{2,32}/g) || [];
+      const stop = { kbbi: 1, gemini: 1, indonesia: 1, cepat: 1, pelan: 1, mendalam: 1 };
+      for (let i = 0; i < matches.length; i++) {
+        const low = matches[i].toLowerCase();
+        if (!stop[low]) return low;
+      }
+      return "";
+    }
+
+    // -----------------------------------------------------------------
+    // 4. ブラウザ直結 Gemini API エンジン（強制分散チェーン ＋ 503自動隔離 ＋ 3モード品質保証）
+    // -----------------------------------------------------------------
+    const COOLDOWN_STORAGE = "wi_gemini_cooldown_v51";
+    let discoveredChains = null;
+
+    function loadCooldownMapV50() {
+      const map = {};
+      try {
+        const raw = sessionStorage.getItem(COOLDOWN_STORAGE);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          const now = Date.now();
+          Object.keys(parsed || {}).forEach(function(k) {
+            if (parsed[k] > now) map[k] = parsed[k];
+          });
+        }
+      } catch (e) {}
+      return map;
+    }
+
+    function saveCooldownMapV50(map) {
+      try { sessionStorage.setItem(COOLDOWN_STORAGE, JSON.stringify(map)); } catch (e) {}
+    }
+
+    let modelCooldownMap = loadCooldownMapV50();
+
+    function markModelCooldownV50(modelId, durationMs) {
+      if (!modelId) return;
+      modelCooldownMap[modelId] = Date.now() + durationMs;
+      saveCooldownMapV50(modelCooldownMap);
+    }
+
+    function clearModelCooldownV50(modelId) {
+      if (modelId && modelCooldownMap[modelId]) {
+        delete modelCooldownMap[modelId];
+        saveCooldownMapV50(modelCooldownMap);
+      }
+    }
+
+    function isModelCoolingDownV50(modelId) {
+      const until = modelCooldownMap[modelId] || 0;
+      if (!until) return false;
+      if (Date.now() >= until) {
+        delete modelCooldownMap[modelId];
+        saveCooldownMapV50(modelCooldownMap);
+        return false;
+      }
+      return true;
+    }
+
+    function getFallbackChains() {
+      return {
+        cepat:    ["gemini-2.5-flash-lite", "gemini-2.0-flash-lite", "gemini-2.5-flash", "gemini-2.0-flash"],
+        pelan:    ["gemini-2.5-flash", "gemini-2.0-flash", "gemini-2.5-flash-lite", "gemini-2.0-flash-lite"],
+        mendalam: ["gemini-2.5-flash", "gemini-2.5-pro", "gemini-2.0-flash", "gemini-2.5-flash-lite", "gemini-2.0-flash-lite"]
+      };
+    }
+
+    function parseModelMetaV50(id) {
+      const low = String(id || "").toLowerCase();
+      if (!/^gemini-/.test(low)) return null;
+      if (/embedding|aqa|imagen|veo|tts|audio|live|robotics|computer-use|image|learnlm|gemma|bisect|nano|customtools|deep-research|thinking-exp/.test(low)) return null;
+      const verM = low.match(/^gemini-(\d+(?:\.\d+)?)/);
+      const ver = verM ? parseFloat(verM[1]) : 0;
+      if (!ver || ver < 2.0) return null; // 古い1.x系や latest 重複エイリアスを除外
+      const isLite  = /flash-lite/.test(low);
+      const isFlash = /flash/.test(low) && !isLite;
+      const isPro   = /(?:^|-)pro(?:$|-)/.test(low);
+      if (!isLite && !isFlash && !isPro) return null;
+      const isPreview = /preview|exp/.test(low);
+      const isDated   = /-\d{3,4}(?:$|-)/.test(low);
+      const tier      = isLite ? "lite" : (isFlash ? "flash" : "pro");
+      const familyKey = ver + "-" + tier + (isPreview ? "-p" : "");
+      return { id: id, ver: ver, tier: tier, isPreview: isPreview, isDated: isDated, familyKey: familyKey };
+    }
+
+    function pickBestPerFamilyV50(rawIds) {
+      const byFam = {};
+      for (let i = 0; i < rawIds.length; i++) {
+        const meta = parseModelMetaV50(rawIds[i]);
+        if (!meta) continue;
+        // 同じ世代・系統からは最良の公式エイリアス1つだけ残す（日付スナップショット重複を排除）
+        const cleanScore = (meta.isDated ? 0 : 10) + (meta.isPreview ? 0 : 20) - (meta.id.length * 0.01);
+        if (!byFam[meta.familyKey] || cleanScore > byFam[meta.familyKey].cleanScore) {
+          meta.cleanScore = cleanScore;
+          byFam[meta.familyKey] = meta;
+        }
+      }
+      return Object.keys(byFam).map(function(k) { return byFam[k]; });
+    }
+
+    function buildDiverseChainV50(models, buckets, backupIds) {
+      const picked = [];
+      const used = {};
+      for (let b = 0; b < buckets.length; b++) {
+        const rule = buckets[b];
+        const cands = models.filter(function(m) {
+          if (used[m.id]) return false;
+          if (rule.tier && m.tier !== rule.tier) return false;
+          if (rule.stableOnly && m.isPreview) return false;
+          if (rule.previewOnly && !m.isPreview) return false;
+          return true;
+        }).sort(function(a, b) {
+          if (a.isPreview !== b.isPreview) return a.isPreview ? 1 : -1;
+          if (b.ver !== a.ver) return b.ver - a.ver;
+          return a.id.length - b.id.length;
+        });
+        const take = rule.max || 1;
+        for (let i = 0; i < Math.min(take, cands.length); i++) {
+          used[cands[i].id] = true;
+          picked.push(cands[i].id);
+        }
+      }
+      // 念のため別系統の定番安定版が抜けていれば末尾に補完
+      const bList = Array.isArray(backupIds) ? backupIds : [];
+      for (let j = 0; j < bList.length && picked.length < 6; j++) {
+        if (!used[bList[j]]) {
+          used[bList[j]] = true;
+          picked.push(bList[j]);
+        }
+      }
+      return picked.slice(0, 6);
+    }
+
+    function discoverAvailableChainsV50(apiKey) {
+      if (discoveredChains) return Promise.resolve(discoveredChains);
+      const url = "https://generativelanguage.googleapis.com/v1beta/models?pageSize=100&key=" + encodeURIComponent(apiKey);
+      return fetchJsonFast(url, 4000).then(function(json) {
+        const rawModels = json && Array.isArray(json.models) ? json.models : [];
+        const usable = [];
+        for (let i = 0; i < rawModels.length; i++) {
+          const m = rawModels[i];
+          const methods = Array.isArray(m.supportedGenerationMethods) ? m.supportedGenerationMethods : [];
+          if (methods.indexOf("generateContent") === -1) continue;
+          const id = String(m.name || "").replace(/^models\//, "");
+          if (id) usable.push(id);
+        }
+        const fb = getFallbackChains();
+        const deduped = pickBestPerFamilyV50(usable);
+        if (!deduped.length) {
+          discoveredChains = fb;
+          return discoveredChains;
+        }
+
+        // ① 安定版最優先 ＋ 必ず別世代・別系統(Flash-Lite含む)へ逃げる強制分散チェーン
+        const cepatChain = buildDiverseChainV50(deduped, [
+          { tier: "lite",  stableOnly: true,  max: 2 },
+          { tier: "flash", stableOnly: true,  max: 2 },
+          { tier: "lite",  previewOnly: true, max: 1 }
+        ], fb.cepat);
+
+        const pelanChain = buildDiverseChainV50(deduped, [
+          { tier: "flash", stableOnly: true,  max: 2 },
+          { tier: "lite",  stableOnly: true,  max: 2 },
+          { tier: "flash", previewOnly: true, max: 1 },
+          { tier: "lite",  previewOnly: true, max: 1 }
+        ], fb.pelan);
+
+        const mendalamChain = buildDiverseChainV50(deduped, [
+          { tier: "flash", stableOnly: true,  max: 1 },
+          { tier: "pro",   stableOnly: true,  max: 1 },
+          { tier: "flash", stableOnly: true,  max: 1 },
+          { tier: "lite",  stableOnly: true,  max: 2 },
+          { tier: "flash", previewOnly: true, max: 1 }
+        ], fb.mendalam);
+
+        discoveredChains = {
+          cepat:    cepatChain.length    ? cepatChain    : fb.cepat,
+          pelan:    pelanChain.length    ? pelanChain    : fb.pelan,
+          mendalam: mendalamChain.length ? mendalamChain : fb.mendalam
+        };
+        return discoveredChains;
+      }).catch(function() {
+        discoveredChains = getFallbackChains();
+        return discoveredChains;
+      });
+    }
+
+    // ③ 混雑時に別系統(Flash-Lite等)へ逃げても、思考量で3モードの品質差を維持
+    function buildThinkingConfigForModel(modelId, mode, disableThinking) {
+      if (disableThinking) return null;
+      const low = String(modelId || "").toLowerCase();
+      if (/^gemini-2\.0-/.test(low)) return null; // 2.0系はthinkingConfig非対応なので無駄な400を防ぐ
+      if (/^gemini-2\.5-/.test(low)) {
+        if (/pro/.test(low)) {
+          return { thinkingBudget: mode === "mendalam" ? 1024 : 256, includeThoughts: false };
+        }
+        if (/flash-lite/.test(low)) {
+          if (mode === "cepat") return { thinkingBudget: 0 };
+          if (mode === "pelan") return { thinkingBudget: 512, includeThoughts: false };
+          return { thinkingBudget: 2048, includeThoughts: false };
+        }
+        // gemini-2.5-flash
+        if (mode === "cepat") return { thinkingBudget: 0 };
+        if (mode === "pelan") return { thinkingBudget: 256, includeThoughts: false };
+        return { thinkingBudget: 1536, includeThoughts: false };
+      }
+      if (/^gemini-[34]/.test(low)) {
+        if (mode === "cepat") return { thinkingLevel: "MINIMAL", includeThoughts: false };
+        return { thinkingLevel: "LOW", includeThoughts: false };
+      }
+      return null;
+    }
+
+    function friendlyApiErrorMessage(status, rawMsg) {
+      const m = String(rawMsg || "");
+      if (status === 401 || status === 403 || /api key|API_KEY_INVALID/i.test(m)) {
+        return "APIキーが無効か権限エラーです。右上の鍵ボタンから正しい Gemini APIキーを設定してください。";
+      }
+      if (status === 429 || /quota|rate limit|RESOURCE_EXHAUSTED/i.test(m)) {
+        return "Gemini API の無料枠リクエスト上限（429）に達しました。数十秒待ってから再試行してください。";
+      }
+      if (status === 503 || /overloaded|unavailable/i.test(m)) {
+        return "Gemini サーバーが一時的に混雑しています（503）。数秒後にもう一度お試しください。";
+      }
+      return m || ("通信エラー (" + status + ")");
+    }
+
+    let activeAbortCtrl = null;
+
+    function abortOngoingRequestV50() {
+      if (activeAbortCtrl) {
+        try { activeAbortCtrl.abort(); } catch (e) {}
+        activeAbortCtrl = null;
+      }
+    }
+
+    function callGeminiDirectStreamV50(opts) {
+      const apiKey = getApiKeyV50().replace(/[\s\u200B-\u200D\uFEFF]+/g, "");
+      if (!apiKey) {
+        return Promise.reject(new Error("APIキーが未設定です。右上の鍵ボタンから Gemini APIキーを設定してください。"));
+      }
+
+      abortOngoingRequestV50();
+      let userAborted = false;
+      let currentAttemptCtrl = null;
+      const masterHandle = {
+        abort: function() {
+          userAborted = true;
+          if (currentAttemptCtrl) {
+            try { currentAttemptCtrl.abort(); } catch (e) {}
+          }
+        }
+      };
+      activeAbortCtrl = masterHandle;
+
+      const curMode     = opts.speedMode || speedMode || "pelan";
+      const wantJson    = Boolean(opts.wantJson);
+      const maxTokens   = opts.maxTokens || (curMode === "mendalam" ? 8192 : (curMode === "cepat" ? 4096 : 6144));
+      const temperature = typeof opts.temperature === "number" ? opts.temperature : 0.15;
+      const systemText  = String(opts.systemText || "").trim();
+      const contents    = opts.contents || [];
+      const onChunk     = typeof opts.onChunk === "function" ? opts.onChunk : null;
+
+      function extractPartsText(obj) {
+        const cand = obj && obj.candidates && obj.candidates[0];
+        const parts = cand && cand.content && cand.content.parts;
+        let out = "";
+        if (Array.isArray(parts)) {
+          for (let p = 0; p < parts.length; p++) {
+            if (parts[p] && !parts[p].thought && parts[p].text) out += parts[p].text;
+          }
+        }
+        return out;
+      }
+
+      function sleepMs(ms) {
+        return new Promise(function(resolve) { setTimeout(resolve, ms); });
+      }
+
+      function tryModel(modelId, omitThinking, useSse) {
+        if (userAborted) {
+          const ae0 = new Error("中止しました。");
+          ae0.isUserAbort = true;
+          return Promise.reject(ae0);
+        }
+
+        const attemptCtrl = typeof AbortController !== "undefined" ? new AbortController() : null;
+        currentAttemptCtrl = attemptCtrl;
+
+        const endpoint = "https://generativelanguage.googleapis.com/v1beta/models/" +
+          encodeURIComponent(modelId) +
+          (useSse ? ":streamGenerateContent?alt=sse&key=" : ":generateContent?key=") +
+          encodeURIComponent(apiKey);
+
+        const genCfg = { maxOutputTokens: maxTokens, temperature: temperature };
+        const tc = buildThinkingConfigForModel(modelId, curMode, omitThinking);
+        if (tc) genCfg.thinkingConfig = tc;
+        if (wantJson) genCfg.responseMimeType = "application/json";
+
+        const bodyObj = { contents: contents, generationConfig: genCfg };
+        if (systemText) bodyObj.systemInstruction = { parts: [{ text: systemText }] };
+
+        let idleTimedOut = false;
+        let idleTimer = null;
+        function resetIdleTimer() {
+          if (idleTimer) clearTimeout(idleTimer);
+          idleTimer = setTimeout(function() {
+            idleTimedOut = true;
+            if (attemptCtrl) { try { attemptCtrl.abort(); } catch (e) {} }
+          }, useSse ? 25000 : 35000);
+        }
+        resetIdleTimer();
+
+        return fetch(endpoint, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(bodyObj),
+          signal: attemptCtrl ? attemptCtrl.signal : undefined
+        }).then(function(res) {
+          if (!res.ok) {
+            return res.text().then(function(errTxt) {
+              if (idleTimer) clearTimeout(idleTimer);
+              let errMsg = errTxt;
+              try {
+                const ej = JSON.parse(errTxt);
+                if (ej && ej.error && ej.error.message) errMsg = ej.error.message;
+              } catch (e) {}
+              const err = new Error(friendlyApiErrorMessage(res.status, errMsg));
+              err.httpStatus = res.status;
+              err.rawMsg = errMsg;
+              throw err;
+            });
+          }
+
+          if (!useSse) {
+            return res.text().then(function(rawTxt) {
+              if (idleTimer) clearTimeout(idleTimer);
+              const text = extractPartsText(JSON.parse(rawTxt)).trim();
+              if (!text) {
+                const eEmpty = new Error("AI出力が空でした (" + modelId + ")");
+                eEmpty.retryable = true;
+                throw eEmpty;
+              }
+              if (wantJson) {
+                try { parseJsonSafe(text); } catch (je) {
+                  const eJson = new Error("AI出力のJSONが不完全でした (" + modelId + ")");
+                  eJson.retryable = true;
+                  throw eJson;
+                }
+              }
+              clearModelCooldownV50(modelId);
+              if (onChunk) onChunk(text);
+              return { text: text, model: modelId };
+            });
+          }
+
+          if (!res.body || !res.body.getReader) {
+            return res.text().then(function(allTxt) {
+              if (idleTimer) clearTimeout(idleTimer);
+              let fullText = "";
+              const lines = allTxt.split("\n");
+              for (let i = 0; i < lines.length; i++) {
+                const ln = lines[i].trim();
+                if (!ln.startsWith("data:")) continue;
+                const js = ln.slice(5).trim();
+                if (!js || js === "[DONE]") continue;
+                try { fullText += extractPartsText(JSON.parse(js)); } catch (e) {}
+              }
+              const trimmed = fullText.trim();
+              if (!trimmed) {
+                const eEmpty = new Error("AI出力が空でした (" + modelId + ")");
+                eEmpty.retryable = true;
+                throw eEmpty;
+              }
+              if (wantJson) {
+                try { parseJsonSafe(trimmed); } catch (je) {
+                  const eJson = new Error("AI出力のJSONが不完全でした (" + modelId + ")");
+                  eJson.retryable = true;
+                  throw eJson;
+                }
+              }
+              clearModelCooldownV50(modelId);
+              if (onChunk) onChunk(trimmed);
+              return { text: trimmed, model: modelId };
+            });
+          }
+
+          const reader = res.body.getReader();
+          const decoder = new TextDecoder("utf-8");
+          let buffer = "";
+          let fullText = "";
+
+          function consumeLines(linesArr) {
+            let added = false;
+            for (let i = 0; i < linesArr.length; i++) {
+              const ln = linesArr[i].trim();
+              if (!ln.startsWith("data:")) continue;
+              const js = ln.slice(5).trim();
+              if (!js || js === "[DONE]") continue;
+              try {
+                const t = extractPartsText(JSON.parse(js));
+                if (t) { fullText += t; added = true; }
+              } catch (e) {}
+            }
+            if (added && onChunk && !wantJson) onChunk(fullText);
+          }
+
+          function pump() {
+            return reader.read().then(function(step) {
+              resetIdleTimer();
+              if (step.done) {
+                if (idleTimer) clearTimeout(idleTimer);
+                buffer += decoder.decode();
+                if (buffer.trim()) consumeLines(buffer.split("\n"));
+                const trimmed = fullText.trim();
+                if (!trimmed) {
+                  const eEmpty = new Error("AI出力が空でした (" + modelId + ")");
+                  eEmpty.retryable = true;
+                  throw eEmpty;
+                }
+                if (wantJson) {
+                  try { parseJsonSafe(trimmed); } catch (je) {
+                    const eJson = new Error("AI出力のJSONが途中で切れました (" + modelId + ")");
+                    eJson.retryable = true;
+                    throw eJson;
+                  }
+                }
+                clearModelCooldownV50(modelId);
+                return { text: trimmed, model: modelId };
+              }
+              buffer += decoder.decode(step.value, { stream: true });
+              const lines = buffer.split("\n");
+              buffer = lines.pop() || "";
+              consumeLines(lines);
+              return pump();
+            });
+          }
+
+          return pump();
+        }).catch(function(err) {
+          if (idleTimer) clearTimeout(idleTimer);
+          if (userAborted) {
+            const ae = new Error("中止しました。");
+            ae.isUserAbort = true;
+            throw ae;
+          }
+          if (idleTimedOut) {
+            const te = new Error("応答に時間がかかりすぎたため中断しました。もう一度お試しください。");
+            te.isTimeout = true;
+            throw te;
+          }
+          if (err && err.name === "AbortError") {
+            const ae2 = new Error("中止しました。");
+            ae2.isUserAbort = true;
+            throw ae2;
+          }
+          throw err;
+        });
+      }
+
+      return discoverAvailableChainsV50(apiKey).then(function(chains) {
+        const rawList = (chains && chains[curMode]) ? chains[curMode] : getFallbackChains().pelan;
+        // ② 503/429 サーキットブレーカー：健全なモデルを先頭に、混雑中モデルを末尾に回す
+        const healthy = [];
+        const cooled  = [];
+        for (let i = 0; i < rawList.length; i++) {
+          if (isModelCoolingDownV50(rawList[i])) cooled.push(rawList[i]);
+          else healthy.push(rawList[i]);
+        }
+        const list = healthy.concat(cooled);
+        let idx = 0;
+
+        function runNext() {
+          if (userAborted) {
+            const ae = new Error("中止しました。");
+            ae.isUserAbort = true;
+            return Promise.reject(ae);
+          }
+          if (idx >= list.length) {
+            return Promise.reject(new Error("利用可能な全モデルが混雑または上限に達しています。少し待ってから再度お試しください。"));
+          }
+          const modelId = list[idx++];
+
+          return tryModel(modelId, false, true).catch(function(err) {
+            if (err && (err.isUserAbort || err.httpStatus === 401 || err.httpStatus === 403)) {
+              throw err;
+            }
+            // 503/500/504 は3分間一時隔離して即座に次の別系統モデルへ逃げる
+            if (err && (err.httpStatus === 503 || err.httpStatus === 500 || err.httpStatus === 504)) {
+              markModelCooldownV50(modelId, 180000);
+              if (idx < list.length) return runNext();
+              throw err;
+            }
+            // 429(上限) は45秒間一時隔離して即座に次モデルへ逃げる
+            if (err && err.httpStatus === 429) {
+              markModelCooldownV50(modelId, 45000);
+              if (idx < list.length) return runNext();
+              throw err;
+            }
+            // 404(モデル未存在) は10分間スキップ
+            if (err && err.httpStatus === 404) {
+              markModelCooldownV50(modelId, 600000);
+              if (idx < list.length) return runNext();
+              throw err;
+            }
+            // thinkingConfig 非対応の 400 → thinkingConfig を外して同一モデルで再試行
+            if (err && err.httpStatus === 400 && /thinking|budget|level/i.test(err.rawMsg || "")) {
+              return tryModel(modelId, true, true).catch(function(err2) {
+                if (err2 && (err2.httpStatus === 503 || err2.httpStatus === 429)) {
+                  markModelCooldownV50(modelId, err2.httpStatus === 503 ? 180000 : 45000);
+                }
+                if (idx < list.length) return runNext();
+                throw err2;
+              });
+            }
+            // Failed to fetch（ネットワーク瞬断/SSE失敗）→ 300ms待って :generateContent で1回リトライ
+            const isNetErr = err && /Failed to fetch|NetworkError|Load failed/i.test(String(err.message || ""));
+            if (isNetErr) {
+              return sleepMs(300).then(function() {
+                return tryModel(modelId, false, false);
+              }).catch(function(err2) {
+                if (err2 && err2.isUserAbort) throw err2;
+                if (idx < list.length) return runNext();
+                throw new Error("通信エラー（Failed to fetch）：ネット接続・ブラウザ拡張・APIキーを確認してください（対象: " + modelId + "）。");
+              });
+            }
+            if (idx < list.length) return runNext();
+            throw err;
+          });
+        }
+
+        return runNext();
+      }).finally(function() {
+        if (activeAbortCtrl === masterHandle) activeAbortCtrl = null;
+      });
+    }
+
+    // -----------------------------------------------------------------
+    // 5. クライアント側 画像リサイズ＆圧縮（ユーザー → Gemini 送信用）
+    // -----------------------------------------------------------------
+    function compressImageFileV50(file) {
       return new Promise(function(resolve, reject) {
         if (!file || !/^image\//i.test(file.type || "")) {
           reject(new Error("画像ファイルを選択してください。"));
@@ -218827,27 +219570,20 @@ console.error("WhatsIndo Islam & 10-word pack error:", e);
             let w = img.naturalWidth || img.width || 1;
             let h = img.naturalHeight || img.height || 1;
             if (w > MAX_SIDE || h > MAX_SIDE) {
-              if (w >= h) {
-                h = Math.max(1, Math.round(h * (MAX_SIDE / w)));
-                w = MAX_SIDE;
-              } else {
-                w = Math.max(1, Math.round(w * (MAX_SIDE / h)));
-                h = MAX_SIDE;
-              }
+              if (w >= h) { h = Math.max(1, Math.round(h * (MAX_SIDE / w))); w = MAX_SIDE; }
+              else        { w = Math.max(1, Math.round(w * (MAX_SIDE / h))); h = MAX_SIDE; }
             }
             const canvas = document.createElement("canvas");
-            canvas.width = w;
-            canvas.height = h;
+            canvas.width = w; canvas.height = h;
             const ctx = canvas.getContext("2d");
             ctx.fillStyle = "#ffffff";
             ctx.fillRect(0, 0, w, h);
             ctx.drawImage(img, 0, 0, w, h);
             const dataUrl = canvas.toDataURL("image/jpeg", 0.82);
-            const commaIdx = dataUrl.indexOf(",");
-            const base64 = commaIdx !== -1 ? dataUrl.slice(commaIdx + 1) : dataUrl;
+            const comma = dataUrl.indexOf(",");
             resolve({
               mime: "image/jpeg",
-              data: base64,
+              data: comma !== -1 ? dataUrl.slice(comma + 1) : dataUrl,
               previewUrl: dataUrl,
               name: file.name || "image.jpg"
             });
@@ -218859,770 +219595,532 @@ console.error("WhatsIndo Islam & 10-word pack error:", e);
     }
 
     // -----------------------------------------------------------------
-    // 4. スタイル注入（3段完全分離レイアウト・V3.8テーマ＆ぼかし完全連動）
+    // 6. スタイル注入（V3.8 テーマ・ぼかし完全連動・3段固定レイアウト）
     // -----------------------------------------------------------------
     const st = document.createElement("style");
-    st.id = "wi-gemini-v44-style";
+    st.id = "wi-gemini-v50-style";
     st.textContent = `
       .wi-gem-star { display: inline-block; vertical-align: middle; flex-shrink: 0; }
+      .wi-brand-subrow-v50 { display: inline-flex; align-items: center; gap: 5px; }
 
-      /* 問題画面：左上「未収録語」の隣の Gemini ボタン */
-      .wi-brand-subrow-v44 {
-        display: inline-flex;
-        align-items: center;
-        gap: 5px;
-      }
       #btn-gemini-hub-top {
-        width: 26px;
-        height: 24px;
-        padding: 0;
-        border-radius: 999px;
-        border: 1px solid #d1d7db;
-        background: #f0f2f5;
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        cursor: pointer;
-        transition: background 0.12s, border-color 0.12s, transform 0.08s;
-        flex-shrink: 0;
+        width: 26px; height: 24px; padding: 0; border-radius: 999px;
+        border: 1px solid #d1d7db; background: #f0f2f5;
+        display: inline-flex; align-items: center; justify-content: center;
+        cursor: pointer; transition: background 0.12s, border-color 0.12s, transform 0.08s; flex-shrink: 0;
       }
       #btn-gemini-hub-top:hover { background: #e2e8f0; border-color: #94a3b8; }
       #btn-gemini-hub-top:active { transform: scale(0.95); }
       body.wi-dark #btn-gemini-hub-top { background: #202c33; border-color: #334155; }
       body.wi-dark #btn-gemini-hub-top:hover { background: #2a3942; }
 
-      /* 辞書モード（Kamus）上部ヘッダー用ボタン */
       #km-btn-missing-v43 { gap: 5px; }
-      #km-btn-gemini-v44 { width: 35px; padding: 0 !important; justify-content: center; }
+      #km-btn-gemini-v50 { width: 35px; padding: 0 !important; justify-content: center; }
 
-      /* 単語カード内の「詳しく解説」ボタン */
       #dict-detail-box #btn-dict-modal-gemini-v41 {
-        display: inline-flex !important;
-        align-items: center !important;
-        gap: 5px !important;
-        background: var(--wc-btn-bg, #eaf3f9) !important;
-        color: var(--wc-ink-main, #182229) !important;
+        display: inline-flex !important; align-items: center !important; gap: 5px !important;
+        background: var(--wc-btn-bg, #eaf3f9) !important; color: var(--wc-ink-main, #182229) !important;
         border: 1px solid var(--wc-btn-border, #c5dce9) !important;
-        padding: 5px 10px !important;
-        border-radius: 8px !important;
-        font-size: 0.78rem !important;
-        font-weight: 600 !important;
-        cursor: pointer !important;
-        line-height: 1.3 !important;
+        padding: 5px 10px !important; border-radius: 8px !important;
+        font-size: 0.78rem !important; font-weight: 600 !important; cursor: pointer !important; line-height: 1.3 !important;
       }
       #dict-detail-box #btn-dict-modal-gemini-v41:hover {
-        background: var(--wc-btn-hover, #dcebf5) !important;
-        border-color: var(--wc-btn-hover-border, #9dc4dc) !important;
+        background: var(--wc-btn-hover, #dcebf5) !important; border-color: var(--wc-btn-hover-border, #9dc4dc) !important;
       }
       body.wi-dark #dict-detail-box #btn-dict-modal-gemini-v41 {
-        background: #22303c !important;
-        color: #e9edef !important;
-        border-color: #364a5b !important;
+        background: #22303c !important; color: #e9edef !important; border-color: #364a5b !important;
       }
 
-      /* 検索0件エリアの Gemini ボタン */
       .wi-gem-zero-btn {
-        margin-top: 8px;
-        margin-left: 6px;
-        display: inline-flex;
-        align-items: center;
-        gap: 5px;
-        padding: 6px 12px;
-        border-radius: 8px;
-        border: 1px solid var(--wc-meaning-border, #b9d9ec);
-        background: var(--wc-meaning-bg, #eef6fb);
-        color: var(--wc-ink-main, #111b21);
-        font-size: 0.78rem;
-        font-weight: 600;
-        cursor: pointer;
+        margin-top: 8px; margin-left: 6px; display: inline-flex; align-items: center; gap: 5px;
+        padding: 6px 12px; border-radius: 8px; border: 1px solid var(--wc-meaning-border, #b9d9ec);
+        background: var(--wc-meaning-bg, #eef6fb); color: var(--wc-ink-main, #111b21);
+        font-size: 0.78rem; font-weight: 600; cursor: pointer;
       }
       .wi-gem-zero-btn:hover { opacity: 0.88; }
       body.wi-dark .wi-gem-zero-btn { background: #1d2d3a; border-color: #385870; color: #e9edef; }
 
-      /* V3.8 ぼかし設定の完全反映 */
-      #wi-gemini-modal.wi-v44-blur-on,
-      #wi-missing-modal.wi-v44-blur-on {
+      #wi-gemini-modal.wi-v50-blur-on,
+      #wi-missing-modal.wi-v50-blur-on {
         -webkit-backdrop-filter: blur(var(--wc-blur-px, 4.5px)) !important;
         backdrop-filter: blur(var(--wc-blur-px, 4.5px)) !important;
       }
 
-      /* Gemini 統合モーダル（3段完全分離構造） */
       #wi-gemini-modal {
-        position: fixed;
-        inset: 0;
-        z-index: 100080;
+        position: fixed; inset: 0; z-index: 100080;
         background: var(--wc-overlay, rgba(11, 20, 26, 0.44));
-        display: none;
-        align-items: center;
-        justify-content: center;
-        padding: 14px;
+        display: none; align-items: center; justify-content: center; padding: 14px;
       }
       #wi-gemini-modal.open { display: flex; }
 
-      .wi-g44-box {
-        width: 100%;
-        max-width: min(var(--wc-card-width, 640px), 96vw);
-        height: min(86vh, 720px);
-        max-height: 88vh;
-        display: flex;
-        flex-direction: column;
-        background: var(--wc-box-bg, #f6fafd);
-        border: 1px solid var(--wc-box-border, #cde0ec);
-        border-radius: var(--wc-box-radius, 15px);
-        box-shadow: 0 16px 42px rgba(15, 23, 42, 0.24);
-        overflow: hidden;
-        color: var(--wc-ink-body, #182229);
-        position: relative;
-      }
-      .wi-g44-box.is-home {
-        height: auto;
-      }
-      .wi-g44-box.drag-over {
-        outline: 2px dashed var(--wc-meaning-accent, #008069);
-        outline-offset: -4px;
-      }
-      body.wi-dark .wi-g44-box {
-        background: #172027;
-        border-color: #2a3c4a;
-        color: #e2edf5;
+      #wi-g50-kb-trap {
+        position: fixed; top: -9999px; left: -9999px; width: 1px; height: 1px;
+        opacity: 0; pointer-events: none; border: 0; padding: 0;
       }
 
-      /* 辞書モードの既存ショートカットを無干渉で停止させるための隠し待機トラップ */
-      #wi-g44-kb-trap {
-        position: fixed;
-        top: -9999px;
-        left: -9999px;
-        width: 1px;
-        height: 1px;
-        opacity: 0;
-        pointer-events: none;
-        border: 0;
-        padding: 0;
+      .wi-g50-box {
+        width: 100%; max-width: min(var(--wc-card-width, 650px), 96vw);
+        height: min(87vh, 740px); max-height: 89vh;
+        display: flex; flex-direction: column;
+        background: var(--wc-box-bg, #f6fafd); border: 1px solid var(--wc-box-border, #cde0ec);
+        border-radius: var(--wc-box-radius, 15px); box-shadow: 0 16px 42px rgba(15, 23, 42, 0.24);
+        overflow: hidden; color: var(--wc-ink-body, #182229); position: relative;
       }
+      .wi-g50-box.is-home { height: auto; }
+      .wi-g50-box.drag-over { outline: 2px dashed var(--wc-meaning-accent, #008069); outline-offset: -4px; }
+      body.wi-dark .wi-g50-box { background: #172027; border-color: #2a3c4a; color: #e2edf5; }
 
-      /* ① 固定ヘッダー */
-      .wi-g44-hdr {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 8px;
-        padding: 11px 15px;
+      .wi-g50-hdr {
+        display: flex; align-items: center; justify-content: space-between; gap: 8px;
+        padding: 10px 14px; border-bottom: 1px solid var(--wc-divider, #d8e6ef);
+        background: var(--wc-meaning-bg, #eaf4fa); flex-shrink: 0; flex-wrap: wrap;
+      }
+      body.wi-dark .wi-g50-hdr { background: #1c2934; border-bottom-color: #2a3c4a; }
+      .wi-g50-hdr-l { display: flex; align-items: center; gap: 7px; min-width: 0; }
+      .wi-g50-hdr-r { display: flex; align-items: center; gap: 5px; flex-shrink: 0; }
+
+      .wi-g50-back-btn {
+        border: 1px solid var(--wc-btn-border, #cbd5e1); background: var(--wc-btn-bg, #ffffff);
+        color: var(--wc-ink-main, #182229); border-radius: 7px; font-size: 0.74rem; font-weight: 600;
+        padding: 4px 8px; cursor: pointer; display: none; white-space: nowrap;
+      }
+      .wi-g50-back-btn.show { display: inline-flex; align-items: center; gap: 3px; }
+      body.wi-dark .wi-g50-back-btn { background: #22303c; border-color: #364a5b; color: #e2edf5; }
+
+      .wi-g50-hdr-title {
+        font-size: 0.94rem; font-weight: 700; color: var(--wc-ink-main, #0f172a);
+        white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+      }
+      body.wi-dark .wi-g50-hdr-title { color: #f8fafc; }
+
+      .wi-g50-speed-seg {
+        display: inline-flex; align-items: center; padding: 2px; border-radius: 999px;
+        border: 1px solid var(--wc-btn-border, #cbd5e1); background: var(--wc-box-bg, #ffffff);
+      }
+      body.wi-dark .wi-g50-speed-seg { background: #111b21; border-color: #364a5b; }
+      .wi-g50-speed-opt {
+        border: none; background: transparent; color: var(--wc-ink-sub, #64748b);
+        font-size: 0.71rem; font-weight: 700; padding: 3px 8px; border-radius: 999px;
+        cursor: pointer; transition: background 0.12s, color 0.12s; line-height: 1.25;
+      }
+      .wi-g50-speed-opt.active { background: var(--wc-meaning-accent, #008069); color: #ffffff; }
+      body.wi-dark .wi-g50-speed-opt { color: #94a3b8; }
+      body.wi-dark .wi-g50-speed-opt.active { background: #008069; color: #ffffff; }
+
+      .wi-g50-btn {
+        display: inline-flex; align-items: center; justify-content: center; gap: 4px;
+        padding: 5px 9px; border-radius: 8px; font-size: 0.75rem; font-weight: 600; cursor: pointer;
+        border: 1px solid var(--wc-btn-border, #cbd5e1); background: var(--wc-btn-bg, #ffffff);
+        color: var(--wc-ink-main, #182229); white-space: nowrap;
+      }
+      .wi-g50-btn:hover:not(:disabled) { background: var(--wc-btn-hover, #e8f1f8); border-color: var(--wc-btn-hover-border, #94b8d0); }
+      .wi-g50-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+      .wi-g50-btn.primary { background: var(--wc-meaning-accent, #008069); border-color: var(--wc-meaning-accent, #008069); color: #ffffff; }
+      .wi-g50-btn.key-missing { border-color: #f59e0b; background: #fffbeb; color: #92400e; }
+      body.wi-dark .wi-g50-btn { background: #22303c; border-color: #364a5b; color: #e2edf5; }
+      body.wi-dark .wi-g50-btn.primary { background: #008069; border-color: #008069; color: #ffffff; }
+
+      .wi-g50-key-bar {
+        display: none; flex-direction: column; gap: 7px; padding: 11px 14px;
         border-bottom: 1px solid var(--wc-divider, #d8e6ef);
-        background: var(--wc-meaning-bg, #eaf4fa);
-        flex-shrink: 0;
+        background: var(--wc-note-bg, #f1f7fb); flex-shrink: 0;
       }
-      body.wi-dark .wi-g44-hdr { background: #1c2934; border-bottom-color: #2a3c4a; }
-      .wi-g44-hdr-l { display: flex; align-items: center; gap: 8px; min-width: 0; }
-      .wi-g44-hdr-r { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+      .wi-g50-key-bar.open { display: flex; }
+      body.wi-dark .wi-g50-key-bar { background: #131b21; border-bottom-color: #2a3c4a; }
+      .wi-g50-key-desc { font-size: 0.76rem; line-height: 1.5; color: var(--wc-ink-sub, #475569); }
+      body.wi-dark .wi-g50-key-desc { color: #94a3b8; }
 
-      .wi-g44-back-btn {
-        border: 1px solid var(--wc-btn-border, #cbd5e1);
-        background: var(--wc-btn-bg, #ffffff);
-        color: var(--wc-ink-main, #182229);
-        border-radius: 7px;
-        font-size: 0.74rem;
-        font-weight: 600;
-        padding: 4px 8px;
-        cursor: pointer;
-        display: none;
-        white-space: nowrap;
-      }
-      .wi-g44-back-btn.show { display: inline-flex; align-items: center; gap: 3px; }
-      body.wi-dark .wi-g44-back-btn { background: #22303c; border-color: #364a5b; color: #e2edf5; }
-
-      .wi-g44-hdr-title {
-        font-size: 0.95rem;
-        font-weight: 700;
-        color: var(--wc-ink-main, #0f172a);
-        white-space: nowrap;
-        overflow: hidden;
-        text-overflow: ellipsis;
-      }
-      body.wi-dark .wi-g44-hdr-title { color: #f8fafc; }
-
-      /* Fast / Deep 思考モード切替セグメント（余計な絵文字なし） */
-      .wi-g44-think-seg {
-        display: inline-flex;
-        align-items: center;
-        padding: 2px;
-        border-radius: 999px;
-        border: 1px solid var(--wc-btn-border, #cbd5e1);
-        background: var(--wc-box-bg, #ffffff);
-      }
-      body.wi-dark .wi-g44-think-seg { background: #111b21; border-color: #364a5b; }
-      .wi-g44-think-opt {
-        border: none;
-        background: transparent;
-        color: var(--wc-ink-sub, #64748b);
-        font-size: 0.72rem;
-        font-weight: 700;
-        padding: 3px 9px;
-        border-radius: 999px;
-        cursor: pointer;
-        transition: background 0.12s, color 0.12s;
-        line-height: 1.25;
-      }
-      .wi-g44-think-opt.active {
-        background: var(--wc-meaning-accent, #008069);
-        color: #ffffff;
-      }
-      body.wi-dark .wi-g44-think-opt { color: #94a3b8; }
-      body.wi-dark .wi-g44-think-opt.active { background: #008069; color: #ffffff; }
-
-      .wi-g44-btn {
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        gap: 4px;
-        padding: 5px 10px;
-        border-radius: 8px;
-        font-size: 0.76rem;
-        font-weight: 600;
-        cursor: pointer;
-        border: 1px solid var(--wc-btn-border, #cbd5e1);
-        background: var(--wc-btn-bg, #ffffff);
-        color: var(--wc-ink-main, #182229);
-        white-space: nowrap;
-      }
-      .wi-g44-btn:hover:not(:disabled) {
-        background: var(--wc-btn-hover, #e8f1f8);
-        border-color: var(--wc-btn-hover-border, #94b8d0);
-      }
-      .wi-g44-btn:disabled { opacity: 0.45; cursor: not-allowed; }
-      .wi-g44-btn.primary {
-        background: var(--wc-meaning-accent, #008069);
-        border-color: var(--wc-meaning-accent, #008069);
-        color: #ffffff;
-      }
-      .wi-g44-btn.primary:hover:not(:disabled) { opacity: 0.9; background: var(--wc-meaning-accent, #008069); }
-      .wi-g44-btn.ready-glow {
-        box-shadow: 0 0 0 3px rgba(0, 128, 105, 0.28);
-      }
-      body.wi-dark .wi-g44-btn { background: #22303c; border-color: #364a5b; color: #e2edf5; }
-      body.wi-dark .wi-g44-btn.primary { background: #008069; border-color: #008069; color: #ffffff; }
-
-      /* ② スクロール専用メイン領域（入力欄とは完全分離で絶対にかぶらない） */
-      .wi-g44-body {
-        flex: 1;
-        min-height: 0;
-        overflow-y: auto;
-        padding: 14px 16px;
-        display: flex;
-        flex-direction: column;
-        gap: 11px;
+      .wi-g50-body {
+        flex: 1; min-height: 0; overflow-y: auto; padding: 14px 16px;
+        display: flex; flex-direction: column; gap: 10px;
       }
 
-      /* ③ 固定フッター（モード1〜4の入力エリア） */
-      .wi-g44-ftr {
-        flex-shrink: 0;
-        border-top: 1px solid var(--wc-divider, #d8e6ef);
-        background: var(--wc-note-bg, #f1f7fb);
-        padding: 10px 14px 11px;
-        display: none;
-        flex-direction: column;
-        gap: 7px;
+      .wi-g50-ftr {
+        flex-shrink: 0; border-top: 1px solid var(--wc-divider, #d8e6ef);
+        background: var(--wc-note-bg, #f1f7fb); padding: 9px 14px 11px;
+        display: none; flex-direction: column; gap: 7px;
       }
-      .wi-g44-ftr.show { display: flex; }
-      body.wi-dark .wi-g44-ftr { background: #131b21; border-top-color: #2a3c4a; }
+      .wi-g50-ftr.show { display: flex; }
+      body.wi-dark .wi-g50-ftr { background: #131b21; border-top-color: #2a3c4a; }
 
-      /* 送信待機ステータスバー */
-      .wi-g44-keybar {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 8px;
-        font-size: 0.72rem;
-        color: var(--wc-ink-sub, #64748b);
-        min-height: 18px;
+      .wi-g50-keyhint { font-size: 0.71rem; color: var(--wc-ink-sub, #64748b); }
+      .wi-g50-in-row { display: flex; gap: 7px; align-items: flex-end; }
+      .wi-g50-in {
+        flex: 1; min-width: 0; padding: 8px 11px; border-radius: var(--wc-sec-radius, 9px);
+        border: 1px solid var(--wc-ex-border, #cbd5e1); background: var(--wc-ex-bg, #ffffff);
+        color: var(--wc-ink-main, #0f172a); font-size: 0.88rem; outline: none; font-family: inherit; line-height: 1.5;
       }
-      .wi-g44-ready-pill {
-        display: none;
-        align-items: center;
-        gap: 6px;
-        padding: 2px 9px;
-        border-radius: 999px;
-        background: var(--wc-meaning-bg, #e7f3fa);
-        border: 1px solid var(--wc-meaning-accent, #008069);
-        color: var(--wc-ink-main, #0f172a);
-        font-weight: 700;
-        font-size: 0.72rem;
-      }
-      .wi-g44-ftr.send-ready .wi-g44-ready-pill { display: inline-flex; }
-      .wi-g44-ftr.send-ready .wi-g44-edit-hint { display: none; }
-      body.wi-dark .wi-g44-ready-pill { background: #134e4a; border-color: #2dd4bf; color: #f0fdfa; }
+      .wi-g50-in:focus { border-color: var(--wc-meaning-accent, #008069); }
+      textarea.wi-g50-in { resize: none; min-height: 40px; max-height: 120px; overflow-y: auto; }
+      textarea.wi-g50-in.tall { min-height: 64px; max-height: 140px; }
+      body.wi-dark .wi-g50-in { background: #202c33; border-color: #364a5b; color: #f8fafc; }
 
-      /* 添付画像プレビュー */
-      .wi-g44-attach-bar {
-        display: none;
-        align-items: center;
-        gap: 8px;
-        padding: 6px 8px;
-        border-radius: 9px;
-        border: 1px solid var(--wc-ex-border, #d2e3ee);
-        background: var(--wc-ex-bg, #ffffff);
+      .wi-g50-icon-btn {
+        height: 36px; padding: 0 9px; border-radius: 8px;
+        border: 1px solid var(--wc-btn-border, #cbd5e1); background: var(--wc-btn-bg, #ffffff);
+        color: var(--wc-ink-main, #182229); display: inline-flex; align-items: center; justify-content: center;
+        font-size: 0.76rem; font-weight: 600; cursor: pointer; flex-shrink: 0;
       }
-      .wi-g44-attach-bar.show { display: flex; }
-      body.wi-dark .wi-g44-attach-bar { background: #1e2a34; border-color: #364a5b; }
-      .wi-g44-attach-thumb {
-        width: 44px;
-        height: 44px;
-        border-radius: 6px;
-        object-fit: cover;
-        border: 1px solid var(--wc-divider, #cbd5e1);
-        flex-shrink: 0;
-      }
-      .wi-g44-attach-name {
-        flex: 1;
-        min-width: 0;
-        font-size: 0.76rem;
-        color: var(--wc-ink-sub, #475569);
-        white-space: nowrap;
-        overflow: hidden;
-        text-overflow: ellipsis;
-      }
-      body.wi-dark .wi-g44-attach-name { color: #cbd5e1; }
+      .wi-g50-icon-btn:hover:not(:disabled) { background: var(--wc-btn-hover, #e8f1f8); }
+      body.wi-dark .wi-g50-icon-btn { background: #22303c; border-color: #364a5b; color: #e2edf5; }
 
-      /* フッター入力欄 */
-      .wi-g44-in-row { display: flex; gap: 7px; align-items: flex-end; }
-      .wi-g44-in {
-        flex: 1;
-        min-width: 0;
-        padding: 8px 11px;
-        border-radius: var(--wc-sec-radius, 9px);
-        border: 1px solid var(--wc-ex-border, #cbd5e1);
-        background: var(--wc-ex-bg, #ffffff);
-        color: var(--wc-ink-main, #0f172a);
-        font-size: 0.88rem;
-        outline: none;
-        font-family: inherit;
-        line-height: 1.5;
+      .wi-g50-send-btn {
+        height: 36px; padding: 0 14px; border-radius: 8px; border: none;
+        background: var(--wc-meaning-accent, #008069); color: #ffffff;
+        font-size: 0.8rem; font-weight: 700; display: inline-flex; align-items: center; justify-content: center;
+        gap: 5px; cursor: pointer; flex-shrink: 0;
       }
-      .wi-g44-in:focus { border-color: var(--wc-meaning-accent, #008069); }
-      textarea.wi-g44-in { resize: none; min-height: 40px; max-height: 120px; overflow-y: auto; }
-      textarea.wi-g44-in.tall { min-height: 68px; max-height: 140px; }
-      body.wi-dark .wi-g44-in { background: #202c33; border-color: #364a5b; color: #f8fafc; }
+      .wi-g50-send-btn:hover:not(:disabled) { opacity: 0.92; }
+      .wi-g50-send-btn:disabled { opacity: 0.45; cursor: not-allowed; }
 
-      .wi-g44-icon-btn {
-        height: 36px;
-        padding: 0 9px;
-        border-radius: 8px;
-        border: 1px solid var(--wc-btn-border, #cbd5e1);
-        background: var(--wc-btn-bg, #ffffff);
-        color: var(--wc-ink-main, #182229);
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        gap: 4px;
-        font-size: 0.75rem;
-        font-weight: 600;
-        cursor: pointer;
-        flex-shrink: 0;
+      .wi-g50-attach-bar {
+        display: none; align-items: center; gap: 8px; padding: 6px 8px; border-radius: 9px;
+        border: 1px solid var(--wc-ex-border, #d2e3ee); background: var(--wc-ex-bg, #ffffff);
       }
-      .wi-g44-icon-btn:hover:not(:disabled) {
-        background: var(--wc-btn-hover, #e8f1f8);
-        border-color: var(--wc-btn-hover-border, #94b8d0);
-      }
-      body.wi-dark .wi-g44-icon-btn { background: #22303c; border-color: #364a5b; color: #e2edf5; }
+      .wi-g50-attach-bar.show { display: flex; }
+      body.wi-dark .wi-g50-attach-bar { background: #1e2a34; border-color: #364a5b; }
+      .wi-g50-attach-thumb { width: 42px; height: 42px; border-radius: 6px; object-fit: cover; flex-shrink: 0; }
+      .wi-g50-attach-name { flex: 1; min-width: 0; font-size: 0.76rem; color: var(--wc-ink-sub, #475569); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
-      .wi-g44-send-btn {
-        height: 36px;
-        padding: 0 14px;
-        border-radius: 8px;
-        border: none;
-        background: var(--wc-meaning-accent, #008069);
-        color: #ffffff;
-        font-size: 0.8rem;
-        font-weight: 700;
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        gap: 5px;
-        cursor: pointer;
-        flex-shrink: 0;
+      .wi-g50-menu-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
+      @media (max-width: 520px) { .wi-g50-menu-grid { grid-template-columns: 1fr; } }
+      .wi-g50-menu-card {
+        display: flex; flex-direction: column; align-items: flex-start; gap: 5px; padding: 13px 14px;
+        border-radius: var(--wc-sec-radius, 11px); border: 1px solid var(--wc-ex-border, #d2e3ee);
+        background: var(--wc-ex-bg, #ffffff); color: var(--wc-ink-body, #182229);
+        text-align: left; cursor: pointer; transition: border-color 0.12s, background 0.12s;
       }
-      .wi-g44-send-btn:hover:not(:disabled) { opacity: 0.92; }
-      .wi-g44-send-btn:disabled { opacity: 0.45; cursor: not-allowed; }
-      .wi-g44-ftr.send-ready .wi-g44-send-btn:not(:disabled) {
-        box-shadow: 0 0 0 3px rgba(0, 128, 105, 0.32);
+      .wi-g50-menu-card:hover { border-color: var(--wc-meaning-accent, #008069); background: var(--wc-meaning-bg, #eef7fb); }
+      .wi-g50-menu-top { display: flex; align-items: center; gap: 7px; width: 100%; }
+      .wi-g50-kbd {
+        display: inline-flex; align-items: center; justify-content: center; min-width: 20px; height: 20px; padding: 0 5px;
+        border-radius: 5px; font-size: 0.72rem; font-weight: 700; font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+        background: var(--wc-badge-bg, #e1f0f9); color: var(--wc-badge-fg, #0e4e75); border: 1px solid var(--wc-badge-border, #bdd9eb); flex-shrink: 0;
       }
+      body.wi-dark .wi-g50-kbd { background: #1e3344; color: #93c5fd; border-color: #33536d; }
+      .wi-g50-menu-name { font-size: 0.92rem; font-weight: 700; color: var(--wc-ink-main, #0f172a); }
+      .wi-g50-menu-desc { font-size: 0.77rem; line-height: 1.5; color: var(--wc-ink-sub, #475569); }
+      body.wi-dark .wi-g50-menu-card { background: #1e2a34; border-color: #2f4252; }
+      body.wi-dark .wi-g50-menu-card:hover { background: #233340; border-color: #38bdf8; }
+      body.wi-dark .wi-g50-menu-name { color: #f8fafc; }
+      body.wi-dark .wi-g50-menu-desc { color: #94a3b8; }
 
-      /* ホーム画面（4択カード） */
-      .wi-g44-menu-grid {
-        display: grid;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 9px;
+      .wi-g50-loading {
+        padding: 20px 14px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 8px;
+        color: var(--wc-ink-sub, #475569); font-size: 0.85rem; font-weight: 600;
       }
-      @media (max-width: 520px) {
-        .wi-g44-menu-grid { grid-template-columns: 1fr; }
-      }
-      .wi-g44-menu-card {
-        display: flex;
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 5px;
-        padding: 13px 14px;
-        border-radius: var(--wc-sec-radius, 11px);
-        border: 1px solid var(--wc-ex-border, #d2e3ee);
-        background: var(--wc-ex-bg, #ffffff);
-        color: var(--wc-ink-body, #182229);
-        text-align: left;
-        cursor: pointer;
-        transition: border-color 0.12s, background 0.12s;
-      }
-      .wi-g44-menu-card:hover {
-        border-color: var(--wc-meaning-accent, #008069);
-        background: var(--wc-meaning-bg, #eef7fb);
-      }
-      .wi-g44-menu-top { display: flex; align-items: center; gap: 7px; width: 100%; }
-      .wi-g44-kbd {
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        min-width: 20px;
-        height: 20px;
-        padding: 0 5px;
-        border-radius: 5px;
-        font-size: 0.72rem;
-        font-weight: 700;
-        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-        background: var(--wc-badge-bg, #e1f0f9);
-        color: var(--wc-badge-fg, #0e4e75);
-        border: 1px solid var(--wc-badge-border, #bdd9eb);
-        flex-shrink: 0;
-      }
-      body.wi-dark .wi-g44-kbd { background: #1e3344; color: #93c5fd; border-color: #33536d; }
-      .wi-g44-menu-name { font-size: 0.92rem; font-weight: 700; color: var(--wc-ink-main, #0f172a); }
-      .wi-g44-menu-desc { font-size: 0.77rem; line-height: 1.5; color: var(--wc-ink-sub, #475569); }
-      body.wi-dark .wi-g44-menu-card { background: #1e2a34; border-color: #2f4252; }
-      body.wi-dark .wi-g44-menu-card:hover { background: #233340; border-color: #38bdf8; }
-      body.wi-dark .wi-g44-menu-name { color: #f8fafc; }
-      body.wi-dark .wi-g44-menu-desc { color: #94a3b8; }
+      .wi-g50-spin { animation: wiG50Pulse 1.1s ease-in-out infinite; }
+      @keyframes wiG50Pulse { 0%, 100% { transform: scale(0.92); opacity: 0.7; } 50% { transform: scale(1.1); opacity: 1; } }
 
-      /* ロード・中止・エラー */
-      .wi-g44-loading {
-        padding: 26px 14px;
-        text-align: center;
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        gap: 9px;
-        color: var(--wc-ink-sub, #475569);
-        font-size: 0.85rem;
-        font-weight: 600;
+      .wi-g50-err {
+        padding: 11px 14px; border-radius: var(--wc-sec-radius, 10px);
+        background: #fef2f2; border: 1px solid #fecaca; color: #991b1b; font-size: 0.83rem; line-height: 1.6;
       }
-      .wi-g44-spin { animation: wiG44Pulse 1.15s ease-in-out infinite; }
-      @keyframes wiG44Pulse {
-        0%, 100% { transform: scale(0.92); opacity: 0.72; }
-        50% { transform: scale(1.12); opacity: 1; }
-      }
-      .wi-g44-err {
-        padding: 11px 14px;
-        border-radius: var(--wc-sec-radius, 10px);
-        background: #fef2f2;
-        border: 1px solid #fecaca;
-        color: #991b1b;
-        font-size: 0.83rem;
-        line-height: 1.6;
-      }
-      body.wi-dark .wi-g44-err { background: #450a0a; border-color: #f87171; color: #fecaca; }
+      body.wi-dark .wi-g50-err { background: #450a0a; border-color: #f87171; color: #fecaca; }
 
-      /* 結果カード */
-      .wi-g44-res-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; flex-wrap: wrap; padding-bottom: 4px; }
-      .wi-g44-hw { font-size: 1.44rem; font-weight: 800; color: var(--wc-ink-main, #0f172a); line-height: 1.2; }
-      body.wi-dark .wi-g44-hw { color: #f8fafc; }
-      .wi-g44-tag {
-        display: inline-flex;
-        align-items: center;
-        padding: 2px 8px;
-        border-radius: 999px;
-        font-size: 0.71rem;
-        font-weight: 700;
-        background: var(--wc-badge-bg, #e1f0f9);
-        color: var(--wc-badge-fg, #0e4e75);
-        border: 1px solid var(--wc-badge-border, #bdd9eb);
+      .wi-g50-warn-card {
+        border-radius: var(--wc-sec-radius, 11px); padding: 13px 15px;
+        background: #fffbeb; border: 1.5px solid #f59e0b; color: #78350f;
+        display: flex; flex-direction: column; gap: 9px;
       }
-      .wi-g44-tag.sub { background: var(--wc-morph-badge-bg, #edf2f6); color: var(--wc-morph-badge-fg, #334155); border-color: var(--wc-morph-badge-border, #cbd5e1); }
-      body.wi-dark .wi-g44-tag { background: #1e3344; color: #93c5fd; border-color: #33536d; }
-      .wi-g44-subline { margin-top: 3px; font-size: 0.82rem; font-weight: 500; color: var(--wc-ink-sub, #475569); }
-      body.wi-dark .wi-g44-subline { color: #94a3b8; }
-
-      .wi-g44-sec {
-        border-radius: var(--wc-sec-radius, 11px);
-        padding: 11px 14px;
-        display: flex;
-        flex-direction: column;
-        gap: 7px;
+      body.wi-dark .wi-g50-warn-card { background: #2b2110; border-color: #d97706; color: #fde68a; }
+      .wi-g50-warn-head { font-size: 0.96rem; font-weight: 800; display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+      .wi-g50-warn-badge { font-size: 0.71rem; font-weight: 700; padding: 2px 8px; border-radius: 999px; background: #fef3c7; border: 1px solid #f59e0b; color: #92400e; }
+      body.wi-dark .wi-g50-warn-badge { background: #451a03; color: #fcd34d; border-color: #b45309; }
+      .wi-g50-sugg-row { display: flex; flex-wrap: wrap; gap: 6px; }
+      .wi-g50-sugg-btn {
+        padding: 5px 11px; border-radius: 8px; border: 1px solid var(--wc-meaning-accent, #008069);
+        background: var(--wc-box-bg, #ffffff); color: var(--wc-ink-main, #0f172a);
+        font-size: 0.83rem; font-weight: 700; cursor: pointer;
       }
-      .wi-g44-sec.meaning { background: var(--wc-meaning-bg, #e7f3fa); border: 1px solid var(--wc-meaning-border, #b9d9ec); border-left: 4px solid var(--wc-meaning-accent, #1c73a8); }
-      .wi-g44-sec.example { background: var(--wc-ex-bg, #fafcfe); border: 1px solid var(--wc-ex-border, #d2e3ee); }
-      .wi-g44-sec.note { background: var(--wc-note-bg, #f1f7fb); border: 1px solid var(--wc-note-border, #cde0ed); }
-      .wi-g44-sec.rel { background: var(--wc-rel-bg, #ebf3f9); border: 1px solid var(--wc-rel-border, #c8ddeb); }
-      body.wi-dark .wi-g44-sec.meaning { background: #1a2a36; border-color: #2b485e; border-left-color: #3898cf; }
-      body.wi-dark .wi-g44-sec.example { background: #1c262e; border-color: #2c3d4a; }
-      body.wi-dark .wi-g44-sec.note { background: #19242d; border-color: #2b3e4d; }
-      body.wi-dark .wi-g44-sec.rel { background: #1a2630; border-color: #2c3e4d; }
+      body.wi-dark .wi-g50-sugg-btn { background: #1e2a34; color: #f8fafc; border-color: #2dd4bf; }
 
-      .wi-g44-sec-h { font-size: 0.76rem; font-weight: 700; color: var(--wc-badge-fg, #0e4e75); }
-      body.wi-dark .wi-g44-sec-h { color: #7dd3fc; }
-
-      .wi-g44-mean-row { display: flex; align-items: baseline; gap: 7px; line-height: 1.62; }
-      .wi-g44-mean-num { font-weight: 700; color: var(--wc-meaning-accent, #1c73a8); flex-shrink: 0; }
-      .wi-g44-mean-core { font-size: 1.03rem; font-weight: 700; color: var(--wc-ink-main, #0f172a); }
-      .wi-g44-mean-det { font-size: 0.87rem; font-weight: 500; color: var(--wc-ink-paren, #233747); margin-left: 3px; }
-      body.wi-dark .wi-g44-mean-core { color: #f8fafc; }
-      body.wi-dark .wi-g44-mean-det { color: #cbd5e1; }
-
-      .wi-g44-line { border-left: 3px solid var(--wc-note-accent, #1c73a8); padding-left: 10px; font-size: 0.9rem; font-weight: 500; line-height: 1.7; color: var(--wc-ink-body, #182229); }
-      .wi-g44-line.morph { border-left-color: var(--wc-morph-accent, #6b8ca8); color: var(--wc-ink-morph, #263947); }
-      body.wi-dark .wi-g44-line { color: #e2edf5; }
-
-      .wi-g44-ex-item { padding: 7px 0; border-bottom: 1px dashed var(--wc-divider, #d8e6ef); display: flex; flex-direction: column; gap: 3px; }
-      .wi-g44-ex-item:first-of-type { padding-top: 0; }
-      .wi-g44-ex-item:last-of-type { border-bottom: none; padding-bottom: 0; }
-      .wi-g44-ex-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-      .wi-g44-ex-id { font-size: 0.94rem; font-weight: 600; line-height: 1.62; color: var(--wc-ink-main, #0f172a); }
-      .wi-g44-ex-ja { font-size: 0.86rem; font-weight: 500; line-height: 1.58; color: var(--wc-ink-sub, #334155); }
-      body.wi-dark .wi-g44-ex-id { color: #f8fafc; }
-      body.wi-dark .wi-g44-ex-ja { color: #cbd5e1; }
-
-      .wi-g44-hl { background: var(--wc-ex-hl-bg, #dbeeff); border-bottom: 2px solid var(--wc-ex-hl-line, #2b7eb3); border-radius: 3px; padding: 0 3px; font-weight: 700; }
-      body.wi-dark .wi-g44-hl { background: rgba(56, 152, 207, 0.28); border-bottom-color: #60a5fa; }
-
-      .wi-g44-bullets { display: flex; flex-direction: column; gap: 5px; border-left: 3px solid var(--wc-note-accent, #1c73a8); padding-left: 10px; }
-      .wi-g44-bullet { font-size: 0.89rem; line-height: 1.62; color: var(--wc-ink-body, #182229); }
-      .wi-g44-bullet strong { color: var(--wc-ink-main, #0f172a); font-weight: 700; }
-      body.wi-dark .wi-g44-bullet { color: #cbd5e1; }
-      body.wi-dark .wi-g44-bullet strong { color: #f8fafc; }
-
-      .wi-g44-chips { display: flex; flex-wrap: wrap; gap: 6px; }
-      .wi-g44-chip {
-        background: var(--wc-chip-bg, #ffffff);
-        border: 1px solid var(--wc-chip-border, #c5d9e8);
-        border-radius: 8px;
-        padding: 5px 10px;
-        font-size: 0.82rem;
-        color: var(--wc-ink-body, #182229);
-        cursor: pointer;
-        text-align: left;
+      .wi-g50-precheck {
+        border-radius: var(--wc-sec-radius, 10px); padding: 9px 12px;
+        background: var(--wc-ex-bg, #ffffff); border: 1px solid var(--wc-divider, #d8e6ef);
+        font-size: 0.8rem; color: var(--wc-ink-sub, #475569); display: flex; flex-direction: column; gap: 4px;
       }
-      .wi-g44-chip:hover { background: var(--wc-chip-hover-bg, #e3f1fa); border-color: var(--wc-chip-hover-border, #1c73a8); }
-      .wi-g44-chip strong { color: var(--wc-ink-main, #0f172a); font-weight: 700; }
-      .wi-g44-chip-pos { font-size: 0.71rem; color: var(--wc-ink-sub, #64748b); margin-left: 3px; }
-      body.wi-dark .wi-g44-chip { background: #22303c; border-color: #364a5b; color: #cbd5e1; }
-      body.wi-dark .wi-g44-chip strong { color: #f8fafc; }
+      body.wi-dark .wi-g50-precheck { background: #1c262e; border-color: #2c3d4a; color: #cbd5e1; }
 
-      .wi-g44-chunk { display: flex; flex-direction: column; gap: 2px; padding: 6px 0; border-bottom: 1px dashed var(--wc-divider, #d8e6ef); }
-      .wi-g44-chunk:last-of-type { border-bottom: none; padding-bottom: 0; }
+      .wi-g50-hist-bar { display: flex; align-items: center; flex-wrap: wrap; gap: 5px; }
+      .wi-g50-hist-lbl { font-size: 0.71rem; color: var(--wc-ink-sub, #64748b); font-weight: 600; }
+      .wi-g50-hist-chip {
+        border: 1px solid var(--wc-chip-border, #c5d9e8); background: var(--wc-chip-bg, #ffffff);
+        color: var(--wc-ink-main, #0f172a); border-radius: 999px; padding: 2px 9px;
+        font-size: 0.74rem; font-weight: 600; cursor: pointer;
+      }
+      .wi-g50-hist-chip:hover { border-color: var(--wc-meaning-accent, #008069); background: var(--wc-meaning-bg, #e7f3fa); }
+      body.wi-dark .wi-g50-hist-chip { background: #1e2a34; border-color: #364a5b; color: #e2edf5; }
 
-      /* チャットログ（独立スクロール内なので絶対にかぶらない） */
-      .wi-g44-chat-log { display: flex; flex-direction: column; gap: 10px; }
-      .wi-g44-msg {
-        max-width: 92%;
-        padding: 10px 13px;
-        border-radius: 11px;
-        font-size: 0.89rem;
-        line-height: 1.66;
-        word-break: break-word;
-        display: flex;
-        flex-direction: column;
-        gap: 6px;
+      .wi-g50-orig-pill {
+        border-radius: var(--wc-sec-radius, 9px); padding: 7px 11px;
+        background: var(--wc-box-bg, #ffffff); border: 1px dashed var(--wc-divider, #cbd5e1);
+        font-size: 0.8rem; color: var(--wc-ink-sub, #475569); line-height: 1.5; word-break: break-word;
       }
-      .wi-g44-msg.user {
-        align-self: flex-end;
-        background: var(--wc-meaning-bg, #dff2ec);
-        border: 1px solid var(--wc-meaning-border, #b7dfcf);
-        color: var(--wc-ink-main, #0f172a);
-      }
-      .wi-g44-msg.ai {
-        align-self: flex-start;
-        background: var(--wc-ex-bg, #ffffff);
-        border: 1px solid var(--wc-ex-border, #d2e3ee);
-        color: var(--wc-ink-body, #182229);
-      }
-      body.wi-dark .wi-g44-msg.user { background: #005c4b; border-color: #0f766e; color: #f0fdfa; }
-      body.wi-dark .wi-g44-msg.ai { background: #1e2a34; border-color: #2f4252; color: #e2edf5; }
+      .wi-g50-orig-pill strong { color: var(--wc-ink-main, #0f172a); }
+      body.wi-dark .wi-g50-orig-pill { background: #141d24; border-color: #364a5b; color: #94a3b8; }
+      body.wi-dark .wi-g50-orig-pill strong { color: #f8fafc; }
 
-      .wi-g44-chat-h {
-        font-size: 0.88rem;
-        font-weight: 700;
-        color: var(--wc-badge-fg, #0e4e75);
-        margin-top: 6px;
-        padding-bottom: 2px;
-        border-bottom: 1px dashed var(--wc-divider, #d8e6ef);
+      .wi-g50-res-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; flex-wrap: wrap; padding-bottom: 4px; }
+      .wi-g50-hw { font-size: 1.42rem; font-weight: 800; color: var(--wc-ink-main, #0f172a); line-height: 1.2; }
+      body.wi-dark .wi-g50-hw { color: #f8fafc; }
+      .wi-g50-tag {
+        display: inline-flex; align-items: center; padding: 2px 8px; border-radius: 999px; font-size: 0.71rem; font-weight: 700;
+        background: var(--wc-badge-bg, #e1f0f9); color: var(--wc-badge-fg, #0e4e75); border: 1px solid var(--wc-badge-border, #bdd9eb);
       }
-      .wi-g44-chat-h:first-child { margin-top: 0; }
-      body.wi-dark .wi-g44-chat-h { color: #7dd3fc; border-bottom-color: #364a5b; }
-      .wi-g44-chat-p { margin: 0; }
-      .wi-g44-chat-li { display: flex; align-items: flex-start; gap: 4px; padding-left: 2px; }
-      .wi-g44-dot { color: var(--wc-meaning-accent, #1c73a8); font-weight: 700; flex-shrink: 0; }
-      .wi-g44-gap { height: 5px; }
+      .wi-g50-tag.sub { background: var(--wc-morph-badge-bg, #edf2f6); color: var(--wc-morph-badge-fg, #334155); border-color: var(--wc-morph-badge-border, #cbd5e1); }
+      .wi-g50-tag.ok  { background: #ecfdf5; border-color: #6ee7b7; color: #065f46; }
+      body.wi-dark .wi-g50-tag { background: #1e3344; color: #93c5fd; border-color: #33536d; }
+      body.wi-dark .wi-g50-tag.ok { background: #064e3b; border-color: #10b981; color: #a7f3d0; }
+      .wi-g50-subline { margin-top: 3px; font-size: 0.82rem; font-weight: 500; color: var(--wc-ink-sub, #475569); }
+      body.wi-dark .wi-g50-subline { color: #94a3b8; }
 
-      /* ユーザー添付画像・Gemini返信写真カード */
-      .wi-g44-user-img {
-        max-width: 220px;
-        max-height: 180px;
-        border-radius: 8px;
-        object-fit: cover;
-        border: 1px solid rgba(0, 0, 0, 0.08);
-      }
-      .wi-g44-photo-grid {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
-        gap: 8px;
-        margin-top: 4px;
-      }
-      .wi-g44-photo-card {
-        display: flex;
-        flex-direction: column;
-        border-radius: 9px;
-        overflow: hidden;
-        border: 1px solid var(--wc-divider, #d8e6ef);
-        background: var(--wc-box-bg, #ffffff);
-        text-decoration: none;
-        color: inherit;
-      }
-      body.wi-dark .wi-g44-photo-card { background: #141d24; border-color: #2f4252; }
-      .wi-g44-photo-card img {
-        width: 100%;
-        height: 155px;
-        object-fit: cover;
-        display: block;
-        background: #e2e8f0;
-      }
-      .wi-g44-photo-cap {
-        padding: 5px 8px;
-        font-size: 0.72rem;
-        color: var(--wc-ink-sub, #475569);
-        display: flex;
-        justify-content: space-between;
-        gap: 6px;
-      }
-      body.wi-dark .wi-g44-photo-cap { color: #94a3b8; }
+      .wi-g50-sec { border-radius: var(--wc-sec-radius, 11px); padding: 11px 14px; display: flex; flex-direction: column; gap: 7px; }
+      .wi-g50-sec.meaning { background: var(--wc-meaning-bg, #e7f3fa); border: 1px solid var(--wc-meaning-border, #b9d9ec); border-left: 4px solid var(--wc-meaning-accent, #1c73a8); }
+      .wi-g50-sec.example { background: var(--wc-ex-bg, #fafcfe); border: 1px solid var(--wc-ex-border, #d2e3ee); }
+      .wi-g50-sec.note    { background: var(--wc-note-bg, #f1f7fb); border: 1px solid var(--wc-note-border, #cde0ed); }
+      .wi-g50-sec.rel     { background: var(--wc-rel-bg, #ebf3f9); border: 1px solid var(--wc-rel-border, #c8ddeb); }
+      body.wi-dark .wi-g50-sec.meaning { background: #1a2a36; border-color: #2b485e; border-left-color: #3898cf; }
+      body.wi-dark .wi-g50-sec.example { background: #1c262e; border-color: #2c3d4a; }
+      body.wi-dark .wi-g50-sec.note    { background: #19242d; border-color: #2b3e4d; }
+      body.wi-dark .wi-g50-sec.rel     { background: #1a2630; border-color: #2c3e4d; }
 
-      .wi-g44-foot-meta { font-size: 0.71rem; color: var(--wc-ink-sub, #64748b); text-align: right; }
+      .wi-g50-sec-h { font-size: 0.76rem; font-weight: 700; color: var(--wc-badge-fg, #0e4e75); }
+      body.wi-dark .wi-g50-sec-h { color: #7dd3fc; }
+
+      .wi-g50-mean-row { display: flex; align-items: baseline; gap: 7px; line-height: 1.62; }
+      .wi-g50-mean-num { font-weight: 700; color: var(--wc-meaning-accent, #1c73a8); flex-shrink: 0; }
+      .wi-g50-mean-core { font-size: 1.03rem; font-weight: 700; color: var(--wc-ink-main, #0f172a); }
+      .wi-g50-mean-det { font-size: 0.87rem; font-weight: 500; color: var(--wc-ink-paren, #233747); margin-left: 3px; }
+      body.wi-dark .wi-g50-mean-core { color: #f8fafc; }
+      body.wi-dark .wi-g50-mean-det { color: #cbd5e1; }
+
+      .wi-g50-line { border-left: 3px solid var(--wc-note-accent, #1c73a8); padding-left: 10px; font-size: 0.9rem; font-weight: 500; line-height: 1.7; color: var(--wc-ink-body, #182229); }
+      .wi-g50-line.morph { border-left-color: var(--wc-morph-accent, #6b8ca8); color: var(--wc-ink-morph, #263947); }
+      body.wi-dark .wi-g50-line { color: #e2edf5; }
+
+      .wi-g50-ex-item { padding: 7px 0; border-bottom: 1px dashed var(--wc-divider, #d8e6ef); display: flex; flex-direction: column; gap: 3px; }
+      .wi-g50-ex-item:first-of-type { padding-top: 0; }
+      .wi-g50-ex-item:last-of-type { border-bottom: none; padding-bottom: 0; }
+      .wi-g50-ex-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+      .wi-g50-ex-id { font-size: 0.94rem; font-weight: 600; line-height: 1.62; color: var(--wc-ink-main, #0f172a); }
+      .wi-g50-ex-ja { font-size: 0.86rem; font-weight: 500; line-height: 1.58; color: var(--wc-ink-sub, #334155); }
+      body.wi-dark .wi-g50-ex-id { color: #f8fafc; }
+      body.wi-dark .wi-g50-ex-ja { color: #cbd5e1; }
+
+      .wi-g50-hl { background: var(--wc-ex-hl-bg, #dbeeff); border-bottom: 2px solid var(--wc-ex-hl-line, #2b7eb3); border-radius: 3px; padding: 0 3px; font-weight: 700; }
+      body.wi-dark .wi-g50-hl { background: rgba(56, 152, 207, 0.28); border-bottom-color: #60a5fa; }
+
+      .wi-g50-bullets { display: flex; flex-direction: column; gap: 5px; border-left: 3px solid var(--wc-note-accent, #1c73a8); padding-left: 10px; }
+      .wi-g50-bullet { font-size: 0.89rem; line-height: 1.62; color: var(--wc-ink-body, #182229); }
+      .wi-g50-bullet strong { color: var(--wc-ink-main, #0f172a); font-weight: 700; }
+      body.wi-dark .wi-g50-bullet { color: #cbd5e1; }
+      body.wi-dark .wi-g50-bullet strong { color: #f8fafc; }
+
+      .wi-g50-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+      .wi-g50-chip {
+        background: var(--wc-chip-bg, #ffffff); border: 1px solid var(--wc-chip-border, #c5d9e8);
+        border-radius: 8px; padding: 5px 10px; font-size: 0.82rem; color: var(--wc-ink-body, #182229);
+        cursor: pointer; text-align: left;
+      }
+      .wi-g50-chip:hover { background: var(--wc-chip-hover-bg, #e3f1fa); border-color: var(--wc-chip-hover-border, #1c73a8); }
+      .wi-g50-chip strong { color: var(--wc-ink-main, #0f172a); font-weight: 700; }
+      .wi-g50-chip-pos { font-size: 0.71rem; color: var(--wc-ink-sub, #64748b); margin-left: 3px; }
+      body.wi-dark .wi-g50-chip { background: #22303c; border-color: #364a5b; color: #cbd5e1; }
+      body.wi-dark .wi-g50-chip strong { color: #f8fafc; }
+
+      .wi-g50-chunk { display: flex; flex-direction: column; gap: 2px; padding: 6px 0; border-bottom: 1px dashed var(--wc-divider, #d8e6ef); }
+      .wi-g50-chunk:last-of-type { border-bottom: none; padding-bottom: 0; }
+
+      .wi-g50-action-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 2px; }
+      .wi-g50-ext-link {
+        display: inline-flex; align-items: center; gap: 4px; padding: 4px 10px; border-radius: 999px;
+        border: 1px solid var(--wc-btn-border, #cbd5e1); background: var(--wc-btn-bg, #ffffff);
+        color: var(--wc-ink-main, #182229); font-size: 0.74rem; font-weight: 600; text-decoration: none;
+      }
+      .wi-g50-ext-link:hover { border-color: var(--wc-meaning-accent, #008069); background: var(--wc-meaning-bg, #e7f3fa); }
+      body.wi-dark .wi-g50-ext-link { background: #22303c; border-color: #364a5b; color: #e2edf5; }
+
+      .wi-g50-followup-btn {
+        display: inline-flex; align-items: center; padding: 4px 10px; border-radius: 8px;
+        border: 1px solid var(--wc-meaning-border, #b9d9ec); background: var(--wc-meaning-bg, #eef6fb);
+        color: var(--wc-badge-fg, #0e4e75); font-size: 0.75rem; font-weight: 700; cursor: pointer;
+      }
+      .wi-g50-followup-btn:hover { opacity: 0.86; }
+      body.wi-dark .wi-g50-followup-btn { background: #1b2f3d; border-color: #385870; color: #7dd3fc; }
+
+      .wi-g50-chat-log { display: flex; flex-direction: column; gap: 10px; }
+      .wi-g50-msg {
+        max-width: 92%; padding: 10px 13px; border-radius: 11px; font-size: 0.89rem; line-height: 1.66;
+        word-break: break-word; display: flex; flex-direction: column; gap: 6px;
+      }
+      .wi-g50-msg.user { align-self: flex-end; background: var(--wc-meaning-bg, #dff2ec); border: 1px solid var(--wc-meaning-border, #b7dfcf); color: var(--wc-ink-main, #0f172a); }
+      .wi-g50-msg.ai   { align-self: flex-start; background: var(--wc-ex-bg, #ffffff); border: 1px solid var(--wc-ex-border, #d2e3ee); color: var(--wc-ink-body, #182229); }
+      body.wi-dark .wi-g50-msg.user { background: #005c4b; border-color: #0f766e; color: #f0fdfa; }
+      body.wi-dark .wi-g50-msg.ai   { background: #1e2a34; border-color: #2f4252; color: #e2edf5; }
+
+      .wi-g50-chat-h { font-size: 0.88rem; font-weight: 700; color: var(--wc-badge-fg, #0e4e75); margin-top: 6px; padding-bottom: 2px; border-bottom: 1px dashed var(--wc-divider, #d8e6ef); }
+      .wi-g50-chat-h:first-child { margin-top: 0; }
+      body.wi-dark .wi-g50-chat-h { color: #7dd3fc; border-bottom-color: #364a5b; }
+      .wi-g50-chat-p { margin: 0; }
+      .wi-g50-chat-li { display: flex; align-items: flex-start; gap: 4px; padding-left: 2px; }
+      .wi-g50-dot { color: var(--wc-meaning-accent, #1c73a8); font-weight: 700; flex-shrink: 0; }
+      .wi-g50-gap { height: 5px; }
+      .wi-g50-user-img { max-width: 220px; max-height: 180px; border-radius: 8px; object-fit: cover; border: 1px solid rgba(0, 0, 0, 0.08); }
+      .wi-g50-foot-meta { font-size: 0.71rem; color: var(--wc-ink-sub, #64748b); text-align: right; }
     `;
     document.head.appendChild(st);
 
     // -----------------------------------------------------------------
-    // 5. モーダルDOM（固定ヘッダー / スクロール本文 / 固定フッター / 隠し待機トラップ）
+    // 7. モーダルDOM構築
     // -----------------------------------------------------------------
     const aiModal = document.createElement("div");
     aiModal.id = "wi-gemini-modal";
     aiModal.innerHTML = `
-      <input type="text" id="wi-g44-kb-trap" readonly tabindex="-1" aria-hidden="true" />
-      <div class="wi-g44-box is-home" role="dialog" aria-modal="true" aria-label="Gemini AI">
-        <div class="wi-g44-hdr">
-          <div class="wi-g44-hdr-l">
-            <button type="button" class="wi-g44-back-btn" id="wi-g44-back">← メニュー</button>
-            <span id="wi-g44-hdr-ico"></span>
-            <span class="wi-g44-hdr-title" id="wi-g44-hdr-title">Gemini</span>
+      <input type="text" id="wi-g50-kb-trap" readonly tabindex="-1" aria-hidden="true" />
+      <div class="wi-g50-box is-home" role="dialog" aria-modal="true" aria-label="Gemini">
+        <div class="wi-g50-hdr">
+          <div class="wi-g50-hdr-l">
+            <button type="button" class="wi-g50-back-btn" id="wi-g50-back">← メニュー</button>
+            <span id="wi-g50-hdr-ico"></span>
+            <span class="wi-g50-hdr-title" id="wi-g50-hdr-title">Gemini</span>
           </div>
-          <div class="wi-g44-hdr-r">
-            <div class="wi-g44-think-seg" role="group" aria-label="思考モード">
-              <button type="button" class="wi-g44-think-opt" data-think="fast">Fast</button>
-              <button type="button" class="wi-g44-think-opt" data-think="think">Deep</button>
+          <div class="wi-g50-hdr-r">
+            <div class="wi-g50-speed-seg" role="group" aria-label="速度モード">
+              <button type="button" class="wi-g50-speed-opt" data-speed="cepat" title="最速・要点厳選">Cepat</button>
+              <button type="button" class="wi-g50-speed-opt" data-speed="pelan" title="標準Flash＋辞書裏取り">Pelan</button>
+              <button type="button" class="wi-g50-speed-opt" data-speed="mendalam" title="徹底比較・深掘り">Mendalam</button>
             </div>
-            <button type="button" class="wi-g44-btn" id="wi-g44-close">✕ 閉じる</button>
+            <button type="button" class="wi-g50-btn" id="wi-g50-key-toggle" title="Gemini APIキー設定">${keyIconSvg(13)}</button>
+            <button type="button" class="wi-g50-btn" id="wi-g50-close">✕ 閉じる</button>
           </div>
         </div>
-        <div class="wi-g44-body" id="wi-g44-body"></div>
-        <div class="wi-g44-ftr" id="wi-g44-ftr"></div>
+        <div class="wi-g50-key-bar" id="wi-g50-key-bar">
+          <div class="wi-g50-key-desc">
+            Google AI Studio の Gemini APIキーを入力してください（このブラウザの localStorage のみに保存され、data.js には書き込まれません）。
+          </div>
+          <div class="wi-g50-in-row">
+            <input type="password" class="wi-g50-in" id="wi-g50-key-in" placeholder="AIzaSy..." autocomplete="off" />
+            <button type="button" class="wi-g50-btn primary" id="wi-g50-key-save">保存</button>
+            <button type="button" class="wi-g50-btn" id="wi-g50-key-del">削除</button>
+          </div>
+        </div>
+        <div class="wi-g50-body" id="wi-g50-body"></div>
+        <div class="wi-g50-ftr" id="wi-g50-ftr"></div>
       </div>
     `;
     document.body.appendChild(aiModal);
 
-    const kbTrapEl = aiModal.querySelector("#wi-g44-kb-trap");
-    const boxEl    = aiModal.querySelector(".wi-g44-box");
-    const backBtn  = aiModal.querySelector("#wi-g44-back");
-    const hdrIco   = aiModal.querySelector("#wi-g44-hdr-ico");
-    const hdrTitle = aiModal.querySelector("#wi-g44-hdr-title");
-    const closeBtn = aiModal.querySelector("#wi-g44-close");
-    const bodyEl   = aiModal.querySelector("#wi-g44-body");
-    const ftrEl    = aiModal.querySelector("#wi-g44-ftr");
+    const kbTrapEl = aiModal.querySelector("#wi-g50-kb-trap");
+    const boxEl    = aiModal.querySelector(".wi-g50-box");
+    const backBtn  = aiModal.querySelector("#wi-g50-back");
+    const hdrIco   = aiModal.querySelector("#wi-g50-hdr-ico");
+    const hdrTitle = aiModal.querySelector("#wi-g50-hdr-title");
+    const keyBtn   = aiModal.querySelector("#wi-g50-key-toggle");
+    const keyBar   = aiModal.querySelector("#wi-g50-key-bar");
+    const keyIn    = aiModal.querySelector("#wi-g50-key-in");
+    const keySave  = aiModal.querySelector("#wi-g50-key-save");
+    const keyDel   = aiModal.querySelector("#wi-g50-key-del");
+    const closeBtn = aiModal.querySelector("#wi-g50-close");
+    const bodyEl   = aiModal.querySelector("#wi-g50-body");
+    const ftrEl    = aiModal.querySelector("#wi-g50-ftr");
 
-    hdrIco.innerHTML = geminiIconSvg(18, "wi-g44-hdr-grad");
+    hdrIco.innerHTML = geminiIconSvg(18, "wi-g50-hdr-grad");
 
-    // 状態管理
-    let thinkingMode = "fast";
-    try {
-      const savedT = localStorage.getItem(THINK_PREF_KEY);
-      if (savedT === "think" || savedT === "fast") thinkingMode = savedT;
-    } catch (e) {}
-
-    const explainSessionCache = new Map();
-    let activeView = "home"; // "home" | "explain" | "correct" | "analyze" | "chat"
-    let sendReadyMode = false;
-    let currentSubmitFn = null;
-    let currentFocusFirstInputFn = null;
-    let activeAbortCtrl = null;
-    let activeElapsedTimer = null;
-    let pendingImage = null; // { mime, data, previewUrl, name }
-    let chatHistory = [];    // { role, text, userImgUrl?, images? }
+    let activeView = "home";
+    let pendingImage = null;
+    let chatHistory = [];
     let reqSerial = 0;
+    let currentSubmitFn = null;
+    let lastSentExplain = "";
+    let lastSentCorrect = { text: "", intent: "" };
+    let lastSentAnalyze = "";
+    let lastSentChat    = "";
 
-    function syncThinkButtonsV44() {
-      aiModal.querySelectorAll(".wi-g44-think-opt").forEach(function(b) {
-        b.classList.toggle("active", b.getAttribute("data-think") === thinkingMode);
+    function syncSpeedUI() {
+      aiModal.querySelectorAll("[data-speed]").forEach(function(b) {
+        b.classList.toggle("active", b.getAttribute("data-speed") === speedMode);
       });
     }
-    syncThinkButtonsV44();
+    syncSpeedUI();
 
-    aiModal.querySelectorAll(".wi-g44-think-opt").forEach(function(b) {
+    function syncKeyBtnUI() {
+      const hasK = Boolean(getApiKeyV50());
+      keyBtn.classList.toggle("key-missing", !hasK);
+      keyBtn.title = hasK ? "Gemini APIキー設定済み（クリックで変更）" : "Gemini APIキーを設定してください";
+    }
+    syncKeyBtnUI();
+
+    aiModal.querySelectorAll("[data-speed]").forEach(function(b) {
       b.addEventListener("click", function() {
-        const next = b.getAttribute("data-think") === "think" ? "think" : "fast";
-        thinkingMode = next;
-        try { localStorage.setItem(THINK_PREF_KEY, thinkingMode); } catch (e) {}
-        syncThinkButtonsV44();
-        if (activeView === "home") focusKbTrapV44();
+        const next = b.getAttribute("data-speed");
+        if (next === "cepat" || next === "pelan" || next === "mendalam") {
+          speedMode = next;
+          try { localStorage.setItem(SPEED_STORAGE, speedMode); } catch (e) {}
+          syncSpeedUI();
+          if (activeView === "home") focusKbTrapV50();
+        }
       });
     });
 
-    function focusKbTrapV44() {
+    keyBtn.addEventListener("click", function() {
+      const open = keyBar.classList.toggle("open");
+      if (open) {
+        keyIn.value = getApiKeyV50();
+        keyIn.focus();
+      }
+    });
+    keySave.addEventListener("click", function() {
+      setApiKeyV50(keyIn.value);
+      syncKeyBtnUI();
+      if (getApiKeyV50()) {
+        keyBar.classList.remove("open");
+        if (activeView === "home") focusKbTrapV50();
+      }
+    });
+    keyDel.addEventListener("click", function() {
+      setApiKeyV50("");
+      keyIn.value = "";
+      syncKeyBtnUI();
+    });
+    keyIn.addEventListener("keydown", function(e) {
+      if (e.key === "Enter") { e.preventDefault(); keySave.click(); }
+    });
+
+    function focusKbTrapV50() {
       try { kbTrapEl.focus({ preventScroll: true }); } catch (e) { try { kbTrapEl.focus(); } catch (e2) {} }
     }
 
-    function setSendReadyStateV44(ready) {
-      sendReadyMode = Boolean(ready) && activeView !== "home";
-      ftrEl.classList.toggle("send-ready", sendReadyMode);
-      if (sendReadyMode) {
-        focusKbTrapV44();
-      }
+    function focusActiveInputV50() {
+      const inp = ftrEl.querySelector("#wi-g50-exp-in, #wi-g50-cor-in, #wi-g50-an-in, #wi-g50-chat-in");
+      if (!inp) return false;
+      inp.focus();
+      try { inp.setSelectionRange(inp.value.length, inp.value.length); } catch (e) {}
+      return true;
     }
 
-    function abortOngoingRequestV44() {
-      if (activeAbortCtrl) {
-        try { activeAbortCtrl.abort(); } catch (e) {}
-        activeAbortCtrl = null;
-      }
-      if (activeElapsedTimer) {
-        clearInterval(activeElapsedTimer);
-        activeElapsedTimer = null;
-      }
-    }
-
-    function closeModalV44() {
-      abortOngoingRequestV44();
-      sendReadyMode = false;
+    function closeModalV50() {
+      abortOngoingRequestV50();
       aiModal.classList.remove("open");
       try { if (window.speechSynthesis) window.speechSynthesis.cancel(); } catch (e) {}
     }
 
-    closeBtn.addEventListener("click", closeModalV44);
+    closeBtn.addEventListener("click", closeModalV50);
+    backBtn.addEventListener("click", function() {
+      abortOngoingRequestV50();
+      renderHomeViewV50();
+    });
     aiModal.addEventListener("click", function(e) {
-      if (e.target === aiModal) { closeModalV44(); return; }
+      if (e.target === aiModal) { closeModalV50(); return; }
       if (!e.target.closest("input, textarea, button, a")) {
         const sel = window.getSelection ? window.getSelection().toString() : "";
-        if (!sel) focusKbTrapV44();
+        if (!sel) focusKbTrapV50();
       }
     });
-    backBtn.addEventListener("click", function() {
-      abortOngoingRequestV44();
-      renderHomeViewV44();
-    });
 
-    // ダブルクリック辞書ジャンプ（収録語→単語カード / 未収録語→Gemini解説）
+    // ダブルクリックで収録語→単語カード / 未収録語→Gemini詳細解説
     aiModal.addEventListener("dblclick", function(e) {
-      if (e.target.closest("button, input, textarea, a, .wi-g44-chip")) return;
+      if (e.target.closest("button, input, textarea, a, .wi-g50-chip")) return;
       const sel = window.getSelection ? window.getSelection() : null;
       const rawSel = sel ? sel.toString().trim() : "";
       if (!rawSel) return;
@@ -219633,126 +220131,58 @@ console.error("WhatsIndo Islam & 10-word pack error:", e);
       e.stopPropagation();
       if (typeof e.stopImmediatePropagation === "function") e.stopImmediatePropagation();
 
-      const hit = resolveDictWordV44(cleanToken);
+      const hit = resolveDictWordV50(cleanToken);
       if (hit && hit.w) {
-        closeModalV44();
-        openNativeCardV44(hit.w);
+        closeModalV50();
+        openNativeCardV50(hit.w);
       } else {
-        renderExplainViewV44(cleanToken, false, false);
+        renderExplainViewV50(cleanToken, false, false);
       }
     }, true);
 
-    // -----------------------------------------------------------------
-    // 6. GAS通信（タイムアウト ＆ 中止ボタン ＆ 経過秒表示）
-    // -----------------------------------------------------------------
-    function postGasV44(payloadObj, onCancelCleanup) {
-      if (!isAiUrlReady()) {
-        return Promise.reject(new Error("GAS_WEBAPP_URL が未設定です。"));
-      }
-      abortOngoingRequestV44();
-      const ctrl = typeof AbortController !== "undefined" ? new AbortController() : null;
-      activeAbortCtrl = ctrl;
-
-      const isDeep = payloadObj.thinkingMode === "think";
-      const timeoutMs = isDeep ? 42000 : 24000;
-      let timedOut = false;
-
-      const timer = setTimeout(function() {
-        timedOut = true;
-        if (ctrl) { try { ctrl.abort(); } catch (e) {} }
-      }, timeoutMs);
-
-      return fetch(GAS_WEBAPP_URL, {
-        method: "POST",
-        headers: { "Content-Type": "text/plain;charset=utf-8" },
-        body: JSON.stringify(payloadObj),
-        signal: ctrl ? ctrl.signal : undefined
-      }).then(function(res) {
-        clearTimeout(timer);
-        return res.text().then(function(txt) {
-          try { return JSON.parse(txt); } catch (e) { throw new Error("サーバー応答の解析に失敗しました。"); }
-        });
-      }).then(function(json) {
-        if (!json || !json.ok) {
-          throw new Error((json && json.error) || "処理に失敗しました。");
-        }
-        return json;
-      }).catch(function(err) {
-        clearTimeout(timer);
-        if (timedOut) {
-          throw new Error("時間がかかりすぎたため中断しました。Fastモードにするか、もう一度お試しください。");
-        }
-        if (err && err.name === "AbortError") {
-          const aborted = new Error("中止しました。");
-          aborted.isUserAbort = true;
-          throw aborted;
-        }
-        throw err;
-      }).finally(function() {
-        if (activeAbortCtrl === ctrl) activeAbortCtrl = null;
-        if (activeElapsedTimer) {
-          clearInterval(activeElapsedTimer);
-          activeElapsedTimer = null;
-        }
-        if (typeof onCancelCleanup === "function") onCancelCleanup();
+    function mountLoadingV50(containerEl, labelText, onAbort) {
+      containerEl.innerHTML =
+        '<div class="wi-g50-loading">' +
+          '<span class="wi-g50-spin">' + geminiIconSvg(24, "wi-g50-sp") + '</span>' +
+          '<span>' + escH(labelText) + '</span>' +
+          '<button type="button" class="wi-g50-btn" id="wi-g50-abort">中止する</button>' +
+        '</div>';
+      const ab = containerEl.querySelector("#wi-g50-abort");
+      if (ab) ab.addEventListener("click", function() {
+        abortOngoingRequestV50();
+        if (typeof onAbort === "function") onAbort();
       });
     }
 
-    function mountLoadingBoxV44(containerEl, labelText, onAbortClick) {
-      if (activeElapsedTimer) {
-        clearInterval(activeElapsedTimer);
-        activeElapsedTimer = null;
-      }
-      containerEl.innerHTML =
-        '<div class="wi-g44-loading">' +
-          '<span class="wi-g44-spin">' + geminiIconSvg(26, "wi-g44-sp") + '</span>' +
-          '<span id="wi-g44-load-msg">' + escH(labelText) + '</span>' +
-          '<button type="button" class="wi-g44-btn" id="wi-g44-abort-btn">中止する</button>' +
-        '</div>';
-      const abBtn = containerEl.querySelector("#wi-g44-abort-btn");
-      if (abBtn) {
-        abBtn.addEventListener("click", function() {
-          abortOngoingRequestV44();
-          if (typeof onAbortClick === "function") onAbortClick();
-        });
-      }
-    }
-
-    // -----------------------------------------------------------------
-    // 7. 共通：画像添付コントロール（ファイル選択 / Ctrl+V貼り付け / ドラッグ＆ドロップ）
-    // -----------------------------------------------------------------
-    function setupImageAttachV44(fileInputEl, attachBtnEl, barEl, pasteTargets) {
+    function setupImageAttachV50(fileInputEl, attachBtnEl, barEl, pasteTargets) {
       pendingImage = null;
-
       function refreshBar() {
         if (pendingImage) {
           barEl.classList.add("show");
           barEl.innerHTML =
-            '<img class="wi-g44-attach-thumb" src="' + pendingImage.previewUrl + '" alt="" />' +
-            '<span class="wi-g44-attach-name">' + escH(pendingImage.name) + '</span>' +
-            '<button type="button" class="wi-g44-btn" id="wi-g44-img-rm" style="padding:3px 8px;font-size:0.72rem;">✕</button>';
-          const rm = barEl.querySelector("#wi-g44-img-rm");
+            '<img class="wi-g50-attach-thumb" src="' + pendingImage.previewUrl + '" alt="" />' +
+            '<span class="wi-g50-attach-name">' + escH(pendingImage.name) + '</span>' +
+            '<button type="button" class="wi-g50-btn" id="wi-g50-img-rm" style="padding:3px 8px;font-size:0.72rem;">✕</button>';
+          const rm = barEl.querySelector("#wi-g50-img-rm");
           if (rm) rm.addEventListener("click", function() { pendingImage = null; refreshBar(); });
         } else {
           barEl.classList.remove("show");
           barEl.innerHTML = "";
         }
       }
-
       function loadFile(file) {
         if (!file) return;
         barEl.classList.add("show");
-        barEl.innerHTML = '<span class="wi-g44-attach-name">画像を処理中...</span>';
-        compressImageFileV44(file).then(function(imgObj) {
-          pendingImage = imgObj;
+        barEl.innerHTML = '<span class="wi-g50-attach-name">画像を処理中...</span>';
+        compressImageFileV50(file).then(function(obj) {
+          pendingImage = obj;
           refreshBar();
         }).catch(function(err) {
           pendingImage = null;
           barEl.classList.add("show");
-          barEl.innerHTML = '<span class="wi-g44-attach-name" style="color:#b91c1c;">' + escH(err.message || "画像を読み込めませんでした") + '</span>';
+          barEl.innerHTML = '<span class="wi-g50-attach-name" style="color:#b91c1c;">' + escH(err.message || "読み込み失敗") + '</span>';
         });
       }
-
       if (attachBtnEl && fileInputEl) {
         attachBtnEl.addEventListener("click", function() { fileInputEl.click(); });
         fileInputEl.addEventListener("change", function() {
@@ -219761,7 +220191,6 @@ console.error("WhatsIndo Islam & 10-word pack error:", e);
           if (f) loadFile(f);
         });
       }
-
       (pasteTargets || []).forEach(function(el) {
         if (!el) return;
         el.addEventListener("paste", function(e) {
@@ -219770,17 +220199,11 @@ console.error("WhatsIndo Islam & 10-word pack error:", e);
           for (let i = 0; i < items.length; i++) {
             if (items[i].type && items[i].type.indexOf("image/") === 0) {
               const f = items[i].getAsFile();
-              if (f) {
-                e.preventDefault();
-                loadFile(f);
-                return;
-              }
+              if (f) { e.preventDefault(); loadFile(f); return; }
             }
           }
         });
       });
-
-      // モーダル全体へのドラッグ＆ドロップ
       boxEl.ondragover = function(e) {
         if (activeView === "home" || activeView === "explain") return;
         e.preventDefault();
@@ -219791,51 +220214,50 @@ console.error("WhatsIndo Islam & 10-word pack error:", e);
         boxEl.classList.remove("drag-over");
         if (activeView === "home" || activeView === "explain") return;
         const f = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
-        if (f && /^image\//i.test(f.type || "")) {
-          e.preventDefault();
-          loadFile(f);
-        }
+        if (f && /^image\//i.test(f.type || "")) { e.preventDefault(); loadFile(f); }
       };
-
       return {
         clear: function() { pendingImage = null; refreshBar(); },
         get: function() { return pendingImage; }
       };
     }
 
-    // -----------------------------------------------------------------
-    // 8-A. ホーム画面（1〜4キーで即選択）
-    // -----------------------------------------------------------------
-    function renderHomeViewV44() {
-      activeView = "home";
-      sendReadyMode = false;
-      currentSubmitFn = null;
-      currentFocusFirstInputFn = null;
-      pendingImage = null;
+    function jumpToChatWithPromptV50(promptText) {
+      renderChatViewV50(promptText);
+    }
 
+    // -----------------------------------------------------------------
+    // 8-A. ホーム（4択メニュー）
+    // -----------------------------------------------------------------
+    function renderHomeViewV50() {
+      activeView = "home";
+      currentSubmitFn = null;
+      pendingImage = null;
       boxEl.classList.add("is-home");
       backBtn.classList.remove("show");
       hdrTitle.textContent = "Gemini";
-      ftrEl.classList.remove("show", "send-ready");
+      ftrEl.classList.remove("show");
       ftrEl.innerHTML = "";
 
+      if (!getApiKeyV50()) keyBar.classList.add("open");
+
       bodyEl.innerHTML = `
-        <div class="wi-g44-menu-grid">
-          <button type="button" class="wi-g44-menu-card" data-mode="explain">
-            <div class="wi-g44-menu-top"><span class="wi-g44-kbd">1</span><span class="wi-g44-menu-name">単語・表現の詳しい解説</span></div>
-            <span class="wi-g44-menu-desc">意味・例文・接辞と語構成・コロケーション・使い分け・派生語を整理</span>
+        <div class="wi-g50-menu-grid">
+          <button type="button" class="wi-g50-menu-card" data-mode="explain">
+            <div class="wi-g50-menu-top"><span class="wi-g50-kbd">1</span><span class="wi-g50-menu-name">単語・表現の詳しい解説</span></div>
+            <span class="wi-g50-menu-desc">Wiktionary先行照会＋意味・接辞・例文・連語・使い分け・同語幹ファミリー</span>
           </button>
-          <button type="button" class="wi-g44-menu-card" data-mode="correct">
-            <div class="wi-g44-menu-top"><span class="wi-g44-kbd">2</span><span class="wi-g44-menu-name">インドネシア文を添削</span></div>
-            <span class="wi-g44-menu-desc">書いた文の文法や接辞を直し、フォーマル／カジュアル版も提案（画像対応）</span>
+          <button type="button" class="wi-g50-menu-card" data-mode="correct">
+            <div class="wi-g50-menu-top"><span class="wi-g50-kbd">2</span><span class="wi-g50-menu-name">インドネシア文を添削</span></div>
+            <span class="wi-g50-menu-desc">文法や接辞を直し、フォーマル／カジュアル版も提案（画像対応）</span>
           </button>
-          <button type="button" class="wi-g44-menu-card" data-mode="analyze">
-            <div class="wi-g44-menu-top"><span class="wi-g44-kbd">3</span><span class="wi-g44-menu-name">長文・ニュースを構造分解</span></div>
-            <span class="wi-g44-menu-desc">難しい1文やスクショをカタマリごとに分解＆和訳し、重要語を抽出</span>
+          <button type="button" class="wi-g50-menu-card" data-mode="analyze">
+            <div class="wi-g50-menu-top"><span class="wi-g50-kbd">3</span><span class="wi-g50-menu-name">長文・ニュースを構造分解</span></div>
+            <span class="wi-g50-menu-desc">難しい1文やスクショをカタマリごとに分解＆和訳し、重要語を抽出</span>
           </button>
-          <button type="button" class="wi-g44-menu-card" data-mode="chat">
-            <div class="wi-g44-menu-top"><span class="wi-g44-kbd">4</span><span class="wi-g44-menu-name">自由に質問する</span></div>
-            <span class="wi-g44-menu-desc">ニュアンス・文法・文化を質問（画像送信＆実写真付き回答に対応）</span>
+          <button type="button" class="wi-g50-menu-card" data-mode="chat">
+            <div class="wi-g50-menu-top"><span class="wi-g50-kbd">4</span><span class="wi-g50-menu-name">自由に質問する</span></div>
+            <span class="wi-g50-menu-desc">リアルタイム表示でニュアンス・文法・文化を相談（スクショ貼付対応）</span>
           </button>
         </div>
       `;
@@ -219843,127 +220265,126 @@ console.error("WhatsIndo Islam & 10-word pack error:", e);
       bodyEl.querySelectorAll("[data-mode]").forEach(function(btn) {
         btn.addEventListener("click", function() {
           const m = btn.getAttribute("data-mode");
-          if (m === "explain") renderExplainViewV44("", null, false);
-          else if (m === "correct") renderCorrectViewV44();
-          else if (m === "analyze") renderAnalyzeViewV44();
-          else if (m === "chat") renderChatViewV44();
+          if (m === "explain") renderExplainViewV50("", null, false);
+          else if (m === "correct") renderCorrectViewV50();
+          else if (m === "analyze") renderAnalyzeViewV50();
+          else if (m === "chat") renderChatViewV50("");
         });
       });
 
-      // メニュー画面では隠しトラップへフォーカス → 辞書モードでも 1〜4 と Esc が100%効く
-      focusKbTrapV44();
+      focusKbTrapV50();
     }
 
     // -----------------------------------------------------------------
-    // 8-B. モード1：単語・表現の詳しい解説（完全統一：Escで入力解除→Enter送信）
+    // 8-B. モード1：単語・表現の詳しい解説（先行辞書照会＋永続キャッシュ＋捏造ゼロ）
     // -----------------------------------------------------------------
-    function renderExplainViewV44(initialWord, isRecordedOpt, forceRefresh) {
+    function renderExplainViewV50(initialWord, isRecordedOpt, forceRefresh) {
       activeView = "explain";
-      sendReadyMode = false;
       pendingImage = null;
       boxEl.classList.remove("is-home");
       backBtn.classList.add("show");
       hdrTitle.textContent = "単語・表現の詳しい解説";
 
-      bodyEl.innerHTML = '<div id="wi-g44-exp-out" style="display:flex;flex-direction:column;gap:10px;"><div class="wi-g44-subline" style="padding:8px 2px;">下の欄にインドネシア語の単語・表現を入力してください。</div></div>';
+      bodyEl.innerHTML = '<div id="wi-g50-exp-out" style="display:flex;flex-direction:column;gap:10px;"></div>';
 
       ftrEl.classList.add("show");
-      ftrEl.classList.remove("send-ready");
       ftrEl.innerHTML = `
-        <div class="wi-g44-keybar">
-          <span class="wi-g44-edit-hint">入力後 Esc → Enter で解説（Ctrl+Enter でも即送信）</span>
-          <span class="wi-g44-ready-pill">送信待機中：Enter で送信 ／ Esc でメニュー</span>
-        </div>
-        <div class="wi-g44-in-row">
-          <textarea class="wi-g44-in" id="wi-g44-exp-in" rows="1" placeholder="インドネシア語の単語・表現を入力..."></textarea>
-          <button type="button" class="wi-g44-send-btn" id="wi-g44-exp-go"><span>解説</span>${sendArrowSvg(14)}</button>
+        <div class="wi-g50-keyhint">Enterで送信 ／ Shiftで入力欄へ ／ 空欄↑で直前の語 ／ Tabで速度切替 ／ Escでメニュー</div>
+        <div class="wi-g50-in-row">
+          <textarea class="wi-g50-in" id="wi-g50-exp-in" rows="1" placeholder="インドネシア語の単語・表現を入力..."></textarea>
+          <button type="button" class="wi-g50-send-btn" id="wi-g50-exp-go"><span>解説</span>${sendArrowSvg(14)}</button>
         </div>
       `;
 
-      const out   = bodyEl.querySelector("#wi-g44-exp-out");
-      const inp   = ftrEl.querySelector("#wi-g44-exp-in");
-      const goBtn = ftrEl.querySelector("#wi-g44-exp-go");
-      inp.value = String(initialWord || "");
+      const out   = bodyEl.querySelector("#wi-g50-exp-out");
+      const inp   = ftrEl.querySelector("#wi-g50-exp-in");
+      const goBtn = ftrEl.querySelector("#wi-g50-exp-go");
 
-      function runExplain(wRaw, recOpt, doForce) {
-        const w = String(wRaw || "").replace(/\s+/g, " ").trim();
-        if (!w) { inp.focus(); return; }
-        inp.value = w;
-        setSendReadyStateV44(false);
+      function buildHistBarHtml() {
+        if (!explainHistory.length) return "";
+        return '<div class="wi-g50-hist-bar"><span class="wi-g50-hist-lbl">最近の履歴：</span>' +
+          explainHistory.map(function(w) {
+            return '<button type="button" class="wi-g50-hist-chip" data-hword="' + escH(w) + '">' + escH(w) + '</button>';
+          }).join("") + '</div>';
+      }
 
-        const entry = resolveDictWordV44(w);
-        const isRec = typeof recOpt === "boolean" ? recOpt : Boolean(entry);
-        const curMode = thinkingMode;
-        const cacheKey = (isRec ? "deep_" : "unknown_") + curMode + "::" + w.toLowerCase();
-
-        if (!doForce && explainSessionCache.has(cacheKey)) {
-          const hit = explainSessionCache.get(cacheKey);
-          drawExplainResult(hit.data, isRec, { cached: true, model: hit.model, mode: curMode }, w);
-          focusKbTrapV44();
-          return;
-        }
-
-        const myReq = ++reqSerial;
-        goBtn.disabled = true;
-        mountLoadingBoxV44(out, "「" + w + "」を解析中...", function() {
-          if (myReq === reqSerial) {
-            goBtn.disabled = false;
-            out.innerHTML = '<div class="wi-g44-subline" style="padding:8px 2px;">中止しました。</div>';
-          }
-        });
-
-        postGasV44({
-          action: "ai_explain",
-          word: w,
-          isRecorded: isRec,
-          forceRefresh: Boolean(doForce),
-          thinkingMode: curMode,
-          existingMeaning: entry ? entry.m : "",
-          existingRoot: entry ? entry.r : ""
-        }).then(function(json) {
-          if (myReq !== reqSerial || activeView !== "explain") return;
-          explainSessionCache.set(cacheKey, { data: json.data, model: json.model || "" });
-          drawExplainResult(json.data, isRec, { cached: Boolean(json.cached), model: json.model || "", mode: curMode }, w);
-          focusKbTrapV44();
-        }).catch(function(err) {
-          if (myReq !== reqSerial || activeView !== "explain") return;
-          if (err && err.isUserAbort) return;
-          out.innerHTML = '<div class="wi-g44-err">' + escH(err.message || String(err)) + '</div>';
-        }).finally(function() {
-          if (myReq === reqSerial) goBtn.disabled = false;
+      function bindHistChips() {
+        out.querySelectorAll("[data-hword]").forEach(function(b) {
+          b.addEventListener("click", function() {
+            const w = b.getAttribute("data-hword") || "";
+            if (w) runExplain(w, null, false);
+          });
         });
       }
 
+      function drawEmptyExplain() {
+        out.innerHTML = buildHistBarHtml() + '<div class="wi-g50-subline" style="padding:6px 2px;">下の欄にインドネシア語の単語・表現を入力してください。</div>';
+        bindHistChips();
+      }
+
       function drawExplainResult(data, isRec, meta, origWord) {
+        const modeLabel = meta.speedMode === "mendalam" ? "Mendalam" : (meta.speedMode === "cepat" ? "Cepat" : "Pelan");
         const dw = String(data.word || origWord || "").trim();
-        const parts = [];
+        const parts = [buildHistBarHtml()];
+
+        if (data.exists === false) {
+          const suggs = Array.isArray(data.suggestions) ? data.suggestions.filter(Boolean).slice(0, 4) : [];
+          parts.push(
+            '<div class="wi-g50-warn-card">' +
+              '<div class="wi-g50-warn-head">' +
+                '<span>「' + escH(origWord) + '」</span>' +
+                '<span class="wi-g50-warn-badge">' + escH(data.verification || "実在が確認できません") + '</span>' +
+              '</div>' +
+              '<div style="font-size:0.88rem;line-height:1.65;">' + escH(data.warning || "KBBIおよび一般的なインドネシア語に実在が確認できませんでした。") + '</div>' +
+              (suggs.length
+                ? '<div style="font-size:0.78rem;font-weight:700;">もしかしてこちらの単語ですか？（タップで解説）</div>' +
+                  '<div class="wi-g50-sugg-row">' +
+                    suggs.map(function(sw) { return '<button type="button" class="wi-g50-sugg-btn" data-sugg-w="' + escH(sw) + '">' + escH(sw) + '</button>'; }).join("") +
+                  '</div>'
+                : '') +
+            '</div>' +
+            '<div class="wi-g50-action-bar">' + buildExternalLinksHtmlV50([origWord]) + '</div>' +
+            '<div class="wi-g50-foot-meta">' + escH(modeLabel + (meta.grounded ? " ・ 辞書照合済" : "")) + (meta.model ? (" (" + escH(meta.model) + ")") : "") + '</div>'
+          );
+          out.innerHTML = parts.join("");
+          bindHistChips();
+          out.querySelectorAll("[data-sugg-w]").forEach(function(sb) {
+            sb.addEventListener("click", function() { runExplain(sb.getAttribute("data-sugg-w"), null, false); });
+          });
+          bodyEl.scrollTop = 0;
+          focusKbTrapV50();
+          return;
+        }
+
+        const mArr = Array.isArray(data.meanings) ? data.meanings : [];
+        const coreSummary = mArr.map(function(x) { return (x.num || "") + (x.core || ""); }).filter(Boolean).join(" / ");
 
         parts.push(
-          '<div class="wi-g44-res-head">' +
+          '<div class="wi-g50-res-head">' +
             '<div>' +
-              '<div style="display:flex;align-items:center;gap:7px;flex-wrap:wrap;">' +
-                '<span class="wi-g44-hw">' + escH(dw) + '</span>' +
-                (data.pos ? '<span class="wi-g44-tag">' + escH(data.pos) + '</span>' : '') +
-                (data.register ? '<span class="wi-g44-tag sub">' + escH(data.register) + '</span>' : '') +
+              '<div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">' +
+                '<span class="wi-g50-hw">' + escH(dw) + '</span>' +
+                (data.pos ? '<span class="wi-g50-tag">' + escH(data.pos) + '</span>' : '') +
+                (data.register ? '<span class="wi-g50-tag sub">' + escH(data.register) + '</span>' : '') +
+                (data.verification ? '<span class="wi-g50-tag ok">' + escH(data.verification) + '</span>' : '') +
               '</div>' +
-              (data.root ? '<div class="wi-g44-subline">語幹 (Kata Dasar)：' + escH(data.root) + '</div>' : '') +
+              (data.root ? '<div class="wi-g50-subline">語幹 (Kata Dasar)：' + escH(data.root) + '</div>' : '') +
             '</div>' +
             '<div style="display:flex;gap:5px;flex-wrap:wrap;">' +
-              '<button type="button" class="wi-g44-btn" id="wi-g44-res-tts">発音</button>' +
-              (!isRec ? '<button type="button" class="wi-g44-btn" id="wi-g44-res-miss">＋ 未収録語へ</button>' : '') +
-              '<button type="button" class="wi-g44-btn" id="wi-g44-res-redo" title="再生成">↻</button>' +
+              '<button type="button" class="wi-g50-btn" id="wi-g50-res-tts">発音</button>' +
+              (!isRec ? '<button type="button" class="wi-g50-btn" id="wi-g50-res-miss">＋ 未収録語へ</button>' : '') +
+              '<button type="button" class="wi-g50-btn" id="wi-g50-res-redo" title="再生成">↻</button>' +
             '</div>' +
           '</div>'
         );
 
-        const meanings = Array.isArray(data.meanings) ? data.meanings : [];
-        if (meanings.length) {
+        if (mArr.length) {
           parts.push(
-            '<div class="wi-g44-sec meaning">' +
-              meanings.map(function(m, idx) {
+            '<div class="wi-g50-sec meaning">' +
+              mArr.map(function(m, idx) {
                 const num = m.num || ("①②③④⑤⑥"[idx] || ((idx + 1) + "."));
-                const det = m.detail ? '<span class="wi-g44-mean-det">（' + escH(m.detail) + '）</span>' : '';
-                return '<div class="wi-g44-mean-row"><span class="wi-g44-mean-num">' + escH(num) + '</span><div><span class="wi-g44-mean-core">' + escH(m.core || "") + '</span>' + det + '</div></div>';
+                const det = m.detail ? '<span class="wi-g50-mean-det">（' + escH(m.detail) + '）</span>' : '';
+                return '<div class="wi-g50-mean-row"><span class="wi-g50-mean-num">' + escH(num) + '</span><div><span class="wi-g50-mean-core">' + escH(m.core || "") + '</span>' + det + '</div></div>';
               }).join("") +
             '</div>'
           );
@@ -219972,16 +220393,16 @@ console.error("WhatsIndo Islam & 10-word pack error:", e);
         const examples = Array.isArray(data.examples) ? data.examples : [];
         if (examples.length) {
           parts.push(
-            '<div class="wi-g44-sec example">' +
-              '<div class="wi-g44-sec-h">実用例文</div>' +
+            '<div class="wi-g50-sec example">' +
+              '<div class="wi-g50-sec-h">実用例文</div>' +
               examples.map(function(ex, idx) {
-                return '<div class="wi-g44-ex-item">' +
-                  '<div class="wi-g44-ex-top">' +
-                    '<span class="wi-g44-tag">' + escH(ex.tag || ("例文 " + (idx + 1))) + '</span>' +
-                    '<button type="button" class="wi-g44-btn" style="padding:2px 8px;font-size:0.71rem;" data-ex-tts="' + escH(ex.id || "") + '">発音</button>' +
+                return '<div class="wi-g50-ex-item">' +
+                  '<div class="wi-g50-ex-top">' +
+                    '<span class="wi-g50-tag">' + escH(ex.tag || ("例文 " + (idx + 1))) + '</span>' +
+                    '<button type="button" class="wi-g50-btn" style="padding:2px 8px;font-size:0.71rem;" data-ex-tts="' + escH(ex.id || "") + '">発音</button>' +
                   '</div>' +
-                  '<div class="wi-g44-ex-id">' + highlightWordV44(ex.id || "", dw) + '</div>' +
-                  '<div class="wi-g44-ex-ja">' + escH(ex.ja || "") + '</div>' +
+                  '<div class="wi-g50-ex-id">' + highlightWordV50(ex.id || "", dw) + '</div>' +
+                  '<div class="wi-g50-ex-ja">' + escH(ex.ja || "") + '</div>' +
                 '</div>';
               }).join("") +
             '</div>'
@@ -219989,46 +220410,40 @@ console.error("WhatsIndo Islam & 10-word pack error:", e);
         }
 
         const noteBlocks = [];
-        if (data.morphology) {
-          noteBlocks.push('<div class="wi-g44-sec-h">語構成・接辞の仕組み</div><div class="wi-g44-line morph">' + escH(data.morphology) + '</div>');
-        }
-        if (data.nuance) {
-          noteBlocks.push('<div class="wi-g44-sec-h" style="margin-top:3px;">ニュアンス・語法</div><div class="wi-g44-line">' + escH(data.nuance) + '</div>');
-        }
+        if (data.morphology) noteBlocks.push('<div class="wi-g50-sec-h">語構成・接辞の仕組み</div><div class="wi-g50-line morph">' + escH(data.morphology) + '</div>');
+        if (data.nuance)     noteBlocks.push('<div class="wi-g50-sec-h" style="margin-top:3px;">ニュアンス・語法</div><div class="wi-g50-line">' + escH(data.nuance) + '</div>');
         const colls = Array.isArray(data.collocations) ? data.collocations : [];
         if (colls.length) {
           noteBlocks.push(
-            '<div class="wi-g44-sec-h" style="margin-top:3px;">コロケーション</div>' +
-            '<div class="wi-g44-bullets">' +
-              colls.map(function(c) { return '<div class="wi-g44-bullet"><strong>' + escH(c.id || "") + '</strong>：' + escH(c.ja || "") + '</div>'; }).join("") +
+            '<div class="wi-g50-sec-h" style="margin-top:3px;">コロケーション</div>' +
+            '<div class="wi-g50-bullets">' +
+              colls.map(function(c) { return '<div class="wi-g50-bullet"><strong>' + escH(c.id || "") + '</strong>：' + escH(c.ja || "") + '</div>'; }).join("") +
             '</div>'
           );
         }
         const comps = Array.isArray(data.comparisons) ? data.comparisons : [];
         if (comps.length) {
           noteBlocks.push(
-            '<div class="wi-g44-sec-h" style="margin-top:3px;">似た語・使い分け</div>' +
-            '<div class="wi-g44-bullets">' +
-              comps.map(function(c) { return '<div class="wi-g44-bullet"><strong>' + escH(c.word || "") + '</strong>：' + escH(c.diff || "") + '</div>'; }).join("") +
+            '<div class="wi-g50-sec-h" style="margin-top:3px;">似た語・使い分け</div>' +
+            '<div class="wi-g50-bullets">' +
+              comps.map(function(c) { return '<div class="wi-g50-bullet"><strong>' + escH(c.word || "") + '</strong>：' + escH(c.diff || "") + '</div>'; }).join("") +
             '</div>'
           );
         }
-        if (noteBlocks.length) {
-          parts.push('<div class="wi-g44-sec note">' + noteBlocks.join("") + '</div>');
-        }
+        if (noteBlocks.length) parts.push('<div class="wi-g50-sec note">' + noteBlocks.join("") + '</div>');
 
         const rels = Array.isArray(data.related) ? data.related : [];
         if (rels.length) {
           parts.push(
-            '<div class="wi-g44-sec rel">' +
-              '<div class="wi-g44-sec-h">派生語・関連語（タップまたは単語ダブルクリックで表示）</div>' +
-              '<div class="wi-g44-chips">' +
+            '<div class="wi-g50-sec rel">' +
+              '<div class="wi-g50-sec-h">派生語・関連語（タップまたは単語ダブルクリックで表示）</div>' +
+              '<div class="wi-g50-chips">' +
                 rels.map(function(r) {
                   const rw = String(r.word || "").trim();
-                  const hit = resolveDictWordV44(rw);
-                  return '<button type="button" class="wi-g44-chip" data-rel-w="' + escH(hit ? hit.w : rw) + '" data-in-dict="' + (hit ? "1" : "0") + '">' +
+                  const hit = resolveDictWordV50(rw);
+                  return '<button type="button" class="wi-g50-chip" data-rel-w="' + escH(hit ? hit.w : rw) + '" data-in-dict="' + (hit ? "1" : "0") + '">' +
                     '<strong>' + escH(rw) + '</strong>' +
-                    (r.pos ? '<span class="wi-g44-chip-pos">(' + escH(r.pos) + ')</span>' : '') +
+                    (r.pos ? '<span class="wi-g50-chip-pos">(' + escH(r.pos) + ')</span>' : '') +
                     '：' + escH(r.ja || "") +
                   '</button>';
                 }).join("") +
@@ -220037,152 +220452,330 @@ console.error("WhatsIndo Islam & 10-word pack error:", e);
           );
         }
 
-        if (meta) {
-          const modeLabel = meta.mode === "think" ? "Deep" : "Fast";
-          parts.push('<div class="wi-g44-foot-meta">' + (meta.cached ? ("キャッシュ表示 / " + modeLabel) : (modeLabel + " (" + (meta.model || "") + ")")) + '</div>');
+        const localFam = findLocalRootFamilyV50(data.root || dw, dw);
+        if (localFam.length) {
+          parts.push(
+            '<div class="wi-g50-sec rel">' +
+              '<div class="wi-g50-sec-h">WhatsIndo収録済みの同語幹ファミリー（タップで単語カードへ）</div>' +
+              '<div class="wi-g50-chips">' +
+                localFam.map(function(f) {
+                  return '<button type="button" class="wi-g50-chip" data-local-w="' + escH(f.w) + '"><strong>' + escH(f.w) + '</strong>：' + escH(f.m) + '</button>';
+                }).join("") +
+              '</div>' +
+            '</div>'
+          );
         }
 
+        parts.push(
+          '<div class="wi-g50-action-bar">' +
+            '<button type="button" class="wi-g50-followup-btn" data-fq="「' + escH(dw) + '」は日常会話や口語ではどう言い換えますか？自然な例文付きで教えて">口語では？</button>' +
+            '<button type="button" class="wi-g50-followup-btn" data-fq="「' + escH(dw) + '」と似た意味のインドネシア語との精密な使い分けを教えて">類義語と比較</button>' +
+            '<button type="button" class="wi-g50-followup-btn" data-fq="「' + escH(dw) + '」を使った別の場面の実用例文を2つ和訳付きで作って">例文を追加</button>' +
+            buildExternalLinksHtmlV50([dw]) +
+          '</div>' +
+          '<div class="wi-g50-foot-meta">' +
+            (meta.cached ? "キャッシュ即表示 / " : "") + escH(modeLabel) +
+            (meta.grounded ? " ・ 辞書裏取り済" : "") +
+            (meta.model ? (" (" + escH(meta.model) + ")") : "") +
+          '</div>'
+        );
+
         out.innerHTML = parts.join("");
+        bindHistChips();
         bodyEl.scrollTop = 0;
 
-        const ttsB = out.querySelector("#wi-g44-res-tts");
-        if (ttsB) ttsB.addEventListener("click", function() { speakIdV44(dw); });
-        const redoB = out.querySelector("#wi-g44-res-redo");
+        const ttsB = out.querySelector("#wi-g50-res-tts");
+        if (ttsB) ttsB.addEventListener("click", function() { speakIdV50(dw); });
+        const redoB = out.querySelector("#wi-g50-res-redo");
         if (redoB) redoB.addEventListener("click", function() { runExplain(dw, isRec, true); });
-        const missB = out.querySelector("#wi-g44-res-miss");
+        const missB = out.querySelector("#wi-g50-res-miss");
         if (missB) {
           missB.addEventListener("click", function() {
             missB.disabled = true;
             missB.textContent = "送信中...";
             const sender = (function() { try { return localStorage.getItem("wi_missing_sender_v40") || "匿名"; } catch (e) { return "匿名"; } })();
-            postGasV44({ action: "add_missing", sender: sender, items: [{ word: dw, memo: "AI解説から追加" }] })
-              .then(function() { missB.textContent = "送信済み"; })
-              .catch(function() { missB.disabled = false; missB.textContent = "＋ 未収録語へ"; });
+            fetch(MISSING_GAS_URL, {
+              method: "POST",
+              headers: { "Content-Type": "text/plain;charset=utf-8" },
+              body: JSON.stringify({
+                action: "add_missing",
+                sender: sender,
+                items: [{ word: dw, memo: (coreSummary || "AI解説から追加").slice(0, 120) }]
+              })
+            }).then(function(r) { return r.json(); }).then(function(j) {
+              if (j && j.ok) missB.textContent = "送信済み";
+              else throw new Error("fail");
+            }).catch(function() {
+              missB.disabled = false;
+              missB.textContent = "＋ 未収録語へ";
+            });
           });
         }
         out.querySelectorAll("[data-ex-tts]").forEach(function(b) {
-          b.addEventListener("click", function() { speakIdV44(b.getAttribute("data-ex-tts") || ""); });
+          b.addEventListener("click", function() { speakIdV50(b.getAttribute("data-ex-tts") || ""); });
         });
         out.querySelectorAll("[data-rel-w]").forEach(function(ch) {
           ch.addEventListener("click", function() {
             const rw = ch.getAttribute("data-rel-w") || "";
             if (!rw) return;
-            if (ch.getAttribute("data-in-dict") === "1") {
-              closeModalV44();
-              openNativeCardV44(rw);
-            } else {
-              runExplain(rw, false, false);
-            }
+            if (ch.getAttribute("data-in-dict") === "1") { closeModalV50(); openNativeCardV50(rw); }
+            else { runExplain(rw, false, false); }
           });
+        });
+        out.querySelectorAll("[data-local-w]").forEach(function(ch) {
+          ch.addEventListener("click", function() {
+            const lw = ch.getAttribute("data-local-w") || "";
+            if (lw) { closeModalV50(); openNativeCardV50(lw); }
+          });
+        });
+        out.querySelectorAll("[data-fq]").forEach(function(b) {
+          b.addEventListener("click", function() { jumpToChatWithPromptV50(b.getAttribute("data-fq")); });
+        });
+
+        focusKbTrapV50();
+      }
+
+      function runExplain(wRaw, recOpt, doForce) {
+        const w = String(wRaw || "").replace(/\s+/g, " ").trim();
+        if (!w) { inp.focus(); return; }
+        lastSentExplain = w;
+        inp.value = "";
+        pushExplainHistory(w);
+
+        const entry = resolveDictWordV50(w);
+        const isRec = typeof recOpt === "boolean" ? recOpt : Boolean(entry);
+        const curMode = speedMode;
+        const cacheKey = (isRec ? "r_" : "u_") + curMode + "::" + w.toLowerCase();
+
+        if (!doForce) {
+          const hit = getExplainCache(cacheKey);
+          if (hit) {
+            drawExplainResult(hit.data, isRec, { cached: true, model: hit.model, speedMode: curMode, grounded: hit.grounded }, w);
+            return;
+          }
+        }
+
+        if (!getApiKeyV50()) {
+          keyBar.classList.add("open");
+          inp.value = w;
+          out.innerHTML = buildHistBarHtml() + '<div class="wi-g50-err">右上のAPIキー欄に Gemini APIキーを入力して「保存」を押してください。</div>';
+          bindHistChips();
+          keyIn.focus();
+          return;
+        }
+
+        const myReq = ++reqSerial;
+        goBtn.disabled = true;
+
+        out.innerHTML =
+          buildHistBarHtml() +
+          '<div class="wi-g50-precheck" id="wi-g50-precheck">' +
+            '<div><strong>「' + escH(w) + '」</strong> ' + (entry ? ('— 内蔵辞書収録済：' + escH(entry.m)) : '— 外部辞書（Wiktionary）を確認中...') + '</div>' +
+          '</div>' +
+          '<div id="wi-g50-load-slot"></div>';
+        bindHistChips();
+
+        const loadSlot = out.querySelector("#wi-g50-load-slot");
+        mountLoadingV50(loadSlot, "「" + w + "」を解析中...", function() {
+          if (myReq === reqSerial) {
+            goBtn.disabled = false;
+            inp.value = w;
+            loadSlot.innerHTML = '<div class="wi-g50-subline">中止しました。</div>';
+          }
+        });
+
+        const evPromise = curMode === "cepat"
+          ? Promise.resolve({ found: false, text: "", summaryLabel: "" })
+          : gatherDictEvidenceV50(w);
+
+        evPromise.then(function(ev) {
+          if (myReq !== reqSerial || activeView !== "explain") return;
+          const preEl = out.querySelector("#wi-g50-precheck");
+          if (preEl && ev.summaryLabel && !entry) {
+            preEl.innerHTML = '<div><strong>「' + escH(w) + '」</strong> — ' + escH(ev.summaryLabel) + '</div>';
+          }
+
+          const systemText = [
+            "あなたはインドネシア語学・KBBIに精通した厳格な辞書編纂者である。",
+            "【捏造・知ったかぶり絶対禁止】",
+            "1. 対象語がKBBIまたは実際のインドネシア語に実在するか厳密に検証すること。",
+            "2. 外部辞書照合データがある場合、その結果を最優先で尊重する。完全一致なしで誤った接辞結合やスペルミスが疑われる語は絶対に実在扱いしない。",
+            "3. 実在しない造語・誤綴り・確認できない語は、意味・例文・連語・派生語を一切捏造せず exists:false にして各配列を [] とし、warningに率直な理由、suggestionsに実在語候補(最大4個)のみ入れよ。",
+            "4. 確認できない派生語は書かない。自然な日本語のみ・Markdown記号(#,*,`)禁止・純粋JSONのみ出力。"
+          ].join("\n");
+
+          const ctx = isRec
+            ? ("収録済み語（訳:" + (entry ? entry.m : "") + " / 語幹:" + (entry ? entry.r : "") + "）。語感・接辞・連語・例文・使い分けを解説。")
+            : "未収録語。実在しない・スペルミスなら必ず exists:false。実在する場合のみKBBI基準で正確に解説。";
+
+          const depthNote = curMode === "cepat"
+            ? "【Cepat】実在語なら核心訳・語構成・例文1文・連語2〜3個・使い分け1個・派生語2個に厳選して簡潔に出力。"
+            : (curMode === "mendalam"
+              ? "【Mendalam】実在語なら例文3文(場面別)・連語5個・類義語使い分け2〜3個・派生語4〜5個を載せ、nuanceにmeN-kan/-i・前置詞・フォーマル対口語まで詳しく解説。"
+              : "【Pelan】実在語なら例文2文・連語3〜4個・使い分け2個・派生語3〜4個を正確に出力。");
+
+          const prompt = [
+            "対象語: " + w,
+            ctx,
+            ev.text ? ("【外部辞書照合】\n" + ev.text) : "",
+            depthNote,
+            'JSON: {"exists":true,"verification":"KBBI公式収録 / 口語・スラング / 綴り誤りの可能性 / 実在しない表現","warning":"","suggestions":[],"word":"標準見出し語","pos":"品詞","root":"語幹","register":"使用域","morphology":"語構成と接辞","meanings":[{"num":"①","core":"核心訳","detail":"補足"}],"nuance":"語法ポイント","collocations":[{"id":"連語","ja":"訳"}],"examples":[{"tag":"場面","id":"例文","ja":"訳"}],"comparisons":[{"word":"比較語","diff":"違い"}],"related":[{"word":"派生語","pos":"品詞","ja":"意味"}]}'
+          ].filter(Boolean).join("\n");
+
+          return callGeminiDirectStreamV50({
+            speedMode: curMode,
+            wantJson: true,
+            systemText: systemText,
+            temperature: 0.1,
+            contents: [{ role: "user", parts: [{ text: prompt }] }]
+          }).then(function(res) {
+            if (myReq !== reqSerial || activeView !== "explain") return;
+            const dataObj = parseJsonSafe(res.text);
+            if (dataObj && dataObj.exists === false) {
+              dataObj.meanings = []; dataObj.examples = []; dataObj.collocations = [];
+              dataObj.comparisons = []; dataObj.related = [];
+            } else {
+              saveExplainCache(cacheKey, dataObj, res.model, Boolean(ev.text));
+            }
+            drawExplainResult(dataObj, isRec, { cached: false, model: res.model, speedMode: curMode, grounded: Boolean(ev.text) }, w);
+          });
+        }).catch(function(err) {
+          if (myReq !== reqSerial || activeView !== "explain") return;
+          if (err && err.isUserAbort) return;
+          inp.value = w;
+          out.innerHTML = buildHistBarHtml() + '<div class="wi-g50-err">' + escH(err.message || String(err)) + '</div>';
+          bindHistChips();
+        }).finally(function() {
+          if (myReq === reqSerial) goBtn.disabled = false;
         });
       }
 
       currentSubmitFn = function() { runExplain(inp.value, null, false); };
-      currentFocusFirstInputFn = function() { setSendReadyStateV44(false); inp.focus(); };
-
-      inp.addEventListener("focus", function() { setSendReadyStateV44(false); });
       goBtn.addEventListener("click", currentSubmitFn);
 
       if (initialWord && String(initialWord).trim()) {
         runExplain(initialWord, isRecordedOpt, Boolean(forceRefresh));
       } else {
+        drawEmptyExplain();
         inp.focus();
       }
     }
 
     // -----------------------------------------------------------------
-    // 8-C. モード2：インドネシア文を添削（↑↓移動 / 画像添付 / Esc→Enter送信）
+    // 8-C. モード2：インドネシア文を添削（↑↓欄移動・画像添付・自動クリア＆深掘り）
     // -----------------------------------------------------------------
-    function renderCorrectViewV44() {
+    function renderCorrectViewV50() {
       activeView = "correct";
-      sendReadyMode = false;
       boxEl.classList.remove("is-home");
       backBtn.classList.add("show");
       hdrTitle.textContent = "インドネシア文を添削";
 
-      bodyEl.innerHTML = '<div id="wi-g44-cor-out" style="display:flex;flex-direction:column;gap:10px;"><div class="wi-g44-subline" style="padding:8px 2px;">添削したいインドネシア語の文（または画像）を入力してください。</div></div>';
+      bodyEl.innerHTML = '<div id="wi-g50-cor-out" style="display:flex;flex-direction:column;gap:10px;"><div class="wi-g50-subline" style="padding:6px 2px;">添削したいインドネシア語の文（または画像）を入力してください。</div></div>';
 
       ftrEl.classList.add("show");
-      ftrEl.classList.remove("send-ready");
       ftrEl.innerHTML = `
-        <div class="wi-g44-keybar">
-          <span class="wi-g44-edit-hint">↑↓で上下の欄を移動 ／ Esc → Enter で送信</span>
-          <span class="wi-g44-ready-pill">送信待機中：Enter で送信 ／ Esc でメニュー</span>
-        </div>
-        <div class="wi-g44-attach-bar" id="wi-g44-cor-attbar"></div>
-        <textarea class="wi-g44-in tall" id="wi-g44-cor-in" placeholder="添削したいインドネシア語の文を入力（Enterで改行 / ↓で下の欄へ）..."></textarea>
-        <div class="wi-g44-in-row">
-          <input type="file" id="wi-g44-cor-file" accept="image/*" style="display:none;" />
-          <button type="button" class="wi-g44-icon-btn" id="wi-g44-cor-imgbtn" title="画像を添付（Ctrl+V貼り付け可）">${photoIconSvg(15)}</button>
-          <textarea class="wi-g44-in" id="wi-g44-cor-intent" rows="1" placeholder="伝えたい日本語の意味（任意・↑で上の欄へ）"></textarea>
-          <button type="button" class="wi-g44-send-btn" id="wi-g44-cor-go"><span>添削</span>${sendArrowSvg(14)}</button>
+        <div class="wi-g50-keyhint">Enterで送信 ／ Shift+Enterで改行 ／ ↑↓で上下の欄移動 ／ Escでメニュー</div>
+        <div class="wi-g50-attach-bar" id="wi-g50-cor-attbar"></div>
+        <textarea class="wi-g50-in tall" id="wi-g50-cor-in" placeholder="添削したいインドネシア語の文を入力（↓で下の欄へ）..."></textarea>
+        <div class="wi-g50-in-row">
+          <input type="file" id="wi-g50-cor-file" accept="image/*" style="display:none;" />
+          <button type="button" class="wi-g50-icon-btn" id="wi-g50-cor-imgbtn" title="画像を添付（Ctrl+V貼り付け可）">${photoIconSvg(15)}</button>
+          <textarea class="wi-g50-in" id="wi-g50-cor-intent" rows="1" placeholder="伝えたい日本語の意味（任意・↑で上の欄へ）"></textarea>
+          <button type="button" class="wi-g50-send-btn" id="wi-g50-cor-go"><span>添削</span>${sendArrowSvg(14)}</button>
         </div>
       `;
 
-      const out    = bodyEl.querySelector("#wi-g44-cor-out");
-      const txtIn  = ftrEl.querySelector("#wi-g44-cor-in");
-      const intIn  = ftrEl.querySelector("#wi-g44-cor-intent");
-      const goBtn  = ftrEl.querySelector("#wi-g44-cor-go");
-      const attCtl = setupImageAttachV44(
-        ftrEl.querySelector("#wi-g44-cor-file"),
-        ftrEl.querySelector("#wi-g44-cor-imgbtn"),
-        ftrEl.querySelector("#wi-g44-cor-attbar"),
+      const out    = bodyEl.querySelector("#wi-g50-cor-out");
+      const txtIn  = ftrEl.querySelector("#wi-g50-cor-in");
+      const intIn  = ftrEl.querySelector("#wi-g50-cor-intent");
+      const goBtn  = ftrEl.querySelector("#wi-g50-cor-go");
+      const attCtl = setupImageAttachV50(
+        ftrEl.querySelector("#wi-g50-cor-file"),
+        ftrEl.querySelector("#wi-g50-cor-imgbtn"),
+        ftrEl.querySelector("#wi-g50-cor-attbar"),
         [txtIn, intIn]
       );
 
       function runCorrect() {
-        const text = String(txtIn.value || "").trim();
-        const img  = attCtl.get();
+        const text   = String(txtIn.value || "").trim();
+        const intent = String(intIn.value || "").trim();
+        const img    = attCtl.get();
         if (!text && !img) { txtIn.focus(); return; }
-        setSendReadyStateV44(false);
+
+        if (!getApiKeyV50()) {
+          keyBar.classList.add("open");
+          out.innerHTML = '<div class="wi-g50-err">右上のAPIキー欄に Gemini APIキーを入力して「保存」を押してください。</div>';
+          keyIn.focus();
+          return;
+        }
+
+        lastSentCorrect = { text: text, intent: intent };
+        txtIn.value = "";
+        intIn.value = "";
 
         const myReq = ++reqSerial;
-        const curMode = thinkingMode;
+        const curMode = speedMode;
+        const modeLabel = curMode === "mendalam" ? "Mendalam" : (curMode === "cepat" ? "Cepat" : "Pelan");
         goBtn.disabled = true;
-        mountLoadingBoxV44(out, "添削中...", function() {
+
+        mountLoadingV50(out, "添削中...", function() {
           if (myReq === reqSerial) {
             goBtn.disabled = false;
-            out.innerHTML = '<div class="wi-g44-subline" style="padding:8px 2px;">中止しました。</div>';
+            txtIn.value = text; intIn.value = intent;
+            out.innerHTML = '<div class="wi-g50-subline">中止しました。</div>';
           }
         });
 
-        const payload = {
-          action: "ai_correct",
-          text: text,
-          intent: String(intIn.value || "").trim(),
-          thinkingMode: curMode
-        };
-        if (img) {
-          payload.imageData = img.data;
-          payload.imageMime = img.mime;
-        }
+        const systemText = "ネイティブ水準のインドネシア語添削講師。造語禁止・自然な日本語のみ・Markdown記号(#,*,`)禁止・純粋JSONのみ出力。";
+        const depth = curMode === "cepat"
+          ? "要点だけ簡潔かつ正確に添削せよ。"
+          : (curMode === "mendalam" ? "接辞・前置詞・語順・連語の理由を詳しく解説し、フォーマル版とカジュアル版も的確に示せ。" : "的確に添削し、修正理由と言い換えを示せ。");
 
-        postGasV44(payload).then(function(json) {
+        const prompt = [
+          depth,
+          text ? ("入力文: " + text) : "画像内のインドネシア語文を読み取って添削せよ。",
+          intent ? ("意図: " + intent) : "",
+          'JSON: {"scoreLabel":"そのまま通じる / 少し不自然 / 要修正","corrected":"自然なインドネシア語","ja":"和訳","points":[{"before":"元","after":"改善後","reason":"理由"}],"variants":[{"label":"フォーマル","id":"言い換え","ja":"和訳"},{"label":"カジュアル","id":"言い換え","ja":"和訳"}]}'
+        ].filter(Boolean).join("\n");
+
+        const userParts = [{ text: prompt }];
+        if (img) userParts.push({ inlineData: { mimeType: img.mime, data: img.data } });
+
+        callGeminiDirectStreamV50({
+          speedMode: curMode,
+          wantJson: true,
+          systemText: systemText,
+          temperature: 0.15,
+          contents: [{ role: "user", parts: userParts }]
+        }).then(function(res) {
           if (myReq !== reqSerial || activeView !== "correct") return;
           attCtl.clear();
-          const d = json.data || {};
+          const d = parseJsonSafe(res.text) || {};
           const parts = [];
 
+          if (text) {
+            parts.push('<div class="wi-g50-orig-pill"><strong>元の文：</strong>' + escH(text) + (intent ? ('<br><strong>意図：</strong>' + escH(intent)) : '') + '</div>');
+          }
           parts.push(
-            '<div class="wi-g44-sec meaning">' +
-              '<div class="wi-g44-ex-top">' +
-                '<span class="wi-g44-tag">' + escH(d.scoreLabel || "添削結果") + '</span>' +
-                '<button type="button" class="wi-g44-btn" style="padding:2px 8px;font-size:0.71rem;" data-cor-tts="' + escH(d.corrected || "") + '">発音</button>' +
+            '<div class="wi-g50-sec meaning">' +
+              '<div class="wi-g50-ex-top">' +
+                '<span class="wi-g50-tag">' + escH(d.scoreLabel || "添削結果") + '</span>' +
+                '<button type="button" class="wi-g50-btn" style="padding:2px 8px;font-size:0.71rem;" data-cor-tts="' + escH(d.corrected || "") + '">発音</button>' +
               '</div>' +
-              '<div class="wi-g44-ex-id" style="font-size:1.02rem;">' + escH(d.corrected || "") + '</div>' +
-              (d.ja ? '<div class="wi-g44-ex-ja">' + escH(d.ja) + '</div>' : '') +
+              '<div class="wi-g50-ex-id" style="font-size:1.02rem;">' + escH(d.corrected || "") + '</div>' +
+              (d.ja ? '<div class="wi-g50-ex-ja">' + escH(d.ja) + '</div>' : '') +
             '</div>'
           );
 
           const pts = Array.isArray(d.points) ? d.points : [];
           if (pts.length) {
             parts.push(
-              '<div class="wi-g44-sec note">' +
-                '<div class="wi-g44-sec-h">修正ポイント</div>' +
-                '<div class="wi-g44-bullets">' +
+              '<div class="wi-g50-sec note">' +
+                '<div class="wi-g50-sec-h">修正ポイント</div>' +
+                '<div class="wi-g50-bullets">' +
                   pts.map(function(p) {
                     const diffHead = (p.before || p.after) ? ('<strong>' + escH(p.before || "") + ' → ' + escH(p.after || "") + '</strong>：') : '';
-                    return '<div class="wi-g44-bullet">' + diffHead + escH(p.reason || "") + '</div>';
+                    return '<div class="wi-g50-bullet">' + diffHead + escH(p.reason || "") + '</div>';
                   }).join("") +
                 '</div>' +
               '</div>'
@@ -220192,48 +220785,56 @@ console.error("WhatsIndo Islam & 10-word pack error:", e);
           const vars = Array.isArray(d.variants) ? d.variants : [];
           if (vars.length) {
             parts.push(
-              '<div class="wi-g44-sec example">' +
-                '<div class="wi-g44-sec-h">場面別の言い換え</div>' +
+              '<div class="wi-g50-sec example">' +
+                '<div class="wi-g50-sec-h">場面別の言い換え</div>' +
                 vars.map(function(v) {
-                  return '<div class="wi-g44-ex-item">' +
-                    '<div class="wi-g44-ex-top">' +
-                      '<span class="wi-g44-tag sub">' + escH(v.label || "") + '</span>' +
-                      '<button type="button" class="wi-g44-btn" style="padding:2px 8px;font-size:0.71rem;" data-cor-tts="' + escH(v.id || "") + '">発音</button>' +
+                  return '<div class="wi-g50-ex-item">' +
+                    '<div class="wi-g50-ex-top">' +
+                      '<span class="wi-g50-tag sub">' + escH(v.label || "") + '</span>' +
+                      '<button type="button" class="wi-g50-btn" style="padding:2px 8px;font-size:0.71rem;" data-cor-tts="' + escH(v.id || "") + '">発音</button>' +
                     '</div>' +
-                    '<div class="wi-g44-ex-id">' + escH(v.id || "") + '</div>' +
-                    (v.ja ? '<div class="wi-g44-ex-ja">' + escH(v.ja) + '</div>' : '') +
+                    '<div class="wi-g50-ex-id">' + escH(v.id || "") + '</div>' +
+                    (v.ja ? '<div class="wi-g50-ex-ja">' + escH(v.ja) + '</div>' : '') +
                   '</div>';
                 }).join("") +
               '</div>'
             );
           }
 
-          parts.push('<div class="wi-g44-foot-meta">' + (curMode === "think" ? "Deep" : "Fast") + (json.model ? (" (" + json.model + ")") : "") + '</div>');
+          const baseS = d.corrected || text;
+          parts.push(
+            '<div class="wi-g50-action-bar">' +
+              '<button type="button" class="wi-g50-followup-btn" data-fq="「' + escH(baseS) + '」を仲の良い友達にWhatsAppで送るような自然なカジュアル表現にして（複数案）">もっとカジュアルに</button>' +
+              '<button type="button" class="wi-g50-followup-btn" data-fq="「' + escH(baseS) + '」を大学レポートやビジネスメールで使える丁寧なフォーマル表現にして">丁寧・ビジネス版</button>' +
+            '</div>' +
+            '<div class="wi-g50-foot-meta">' + escH(modeLabel) + (res.model ? (" (" + escH(res.model) + ")") : "") + '</div>'
+          );
+
           out.innerHTML = parts.join("");
           bodyEl.scrollTop = 0;
           out.querySelectorAll("[data-cor-tts]").forEach(function(b) {
-            b.addEventListener("click", function() { speakIdV44(b.getAttribute("data-cor-tts") || ""); });
+            b.addEventListener("click", function() { speakIdV50(b.getAttribute("data-cor-tts") || ""); });
           });
-          focusKbTrapV44();
+          out.querySelectorAll("[data-fq]").forEach(function(b) {
+            b.addEventListener("click", function() { jumpToChatWithPromptV50(b.getAttribute("data-fq")); });
+          });
+          focusKbTrapV50();
         }).catch(function(err) {
           if (myReq !== reqSerial || activeView !== "correct") return;
           if (err && err.isUserAbort) return;
-          out.innerHTML = '<div class="wi-g44-err">' + escH(err.message || String(err)) + '</div>';
+          txtIn.value = text; intIn.value = intent;
+          out.innerHTML = '<div class="wi-g50-err">' + escH(err.message || String(err)) + '</div>';
         }).finally(function() {
           if (myReq === reqSerial) goBtn.disabled = false;
         });
       }
 
-      // ↑ / ↓ で上下の入力欄をスムーズに移動
       txtIn.addEventListener("keydown", function(e) {
         if (e.isComposing || e.keyCode === 229) return;
         if (e.key === "ArrowDown") {
           const val = txtIn.value || "";
           const pos = txtIn.selectionEnd || 0;
-          if (val.indexOf("\n", pos) === -1) {
-            e.preventDefault();
-            intIn.focus();
-          }
+          if (val.indexOf("\n", pos) === -1) { e.preventDefault(); intIn.focus(); }
         }
       });
       intIn.addEventListener("keydown", function(e) {
@@ -220249,10 +220850,7 @@ console.error("WhatsIndo Islam & 10-word pack error:", e);
         }
       });
 
-      txtIn.addEventListener("focus", function() { setSendReadyStateV44(false); });
-      intIn.addEventListener("focus", function() { setSendReadyStateV44(false); });
       currentSubmitFn = runCorrect;
-      currentFocusFirstInputFn = function() { setSendReadyStateV44(false); txtIn.focus(); };
       goBtn.addEventListener("click", runCorrect);
       txtIn.focus();
     }
@@ -220260,38 +220858,33 @@ console.error("WhatsIndo Islam & 10-word pack error:", e);
     // -----------------------------------------------------------------
     // 8-D. モード3：長文・ニュースを構造分解（画像・スクショ読取対応）
     // -----------------------------------------------------------------
-    function renderAnalyzeViewV44() {
+    function renderAnalyzeViewV50() {
       activeView = "analyze";
-      sendReadyMode = false;
       boxEl.classList.remove("is-home");
       backBtn.classList.add("show");
       hdrTitle.textContent = "長文・ニュースを構造分解";
 
-      bodyEl.innerHTML = '<div id="wi-g44-an-out" style="display:flex;flex-direction:column;gap:10px;"><div class="wi-g44-subline" style="padding:8px 2px;">Kompas記事や課題文のテキスト、またはスクショ画像を貼ってください。</div></div>';
+      bodyEl.innerHTML = '<div id="wi-g50-an-out" style="display:flex;flex-direction:column;gap:10px;"><div class="wi-g50-subline" style="padding:6px 2px;">Kompas記事や課題文のテキスト、またはスクショ画像を貼ってください。</div></div>';
 
       ftrEl.classList.add("show");
-      ftrEl.classList.remove("send-ready");
       ftrEl.innerHTML = `
-        <div class="wi-g44-keybar">
-          <span class="wi-g44-edit-hint">Enterで改行 ／ Esc → Enter で分解（スクショの Ctrl+V 貼付可）</span>
-          <span class="wi-g44-ready-pill">送信待機中：Enter で送信 ／ Esc でメニュー</span>
-        </div>
-        <div class="wi-g44-attach-bar" id="wi-g44-an-attbar"></div>
-        <div class="wi-g44-in-row">
-          <input type="file" id="wi-g44-an-file" accept="image/*" style="display:none;" />
-          <button type="button" class="wi-g44-icon-btn" id="wi-g44-an-imgbtn" title="画像を添付（Ctrl+V貼り付け可）">${photoIconSvg(15)}</button>
-          <textarea class="wi-g44-in tall" id="wi-g44-an-in" placeholder="インドネシア語の長文を入力、または画像を貼り付け..."></textarea>
-          <button type="button" class="wi-g44-send-btn" id="wi-g44-an-go"><span>分解</span>${sendArrowSvg(14)}</button>
+        <div class="wi-g50-keyhint">Enterで送信 ／ Shift+Enterで改行 ／ スクショの Ctrl+V 貼付可 ／ Escでメニュー</div>
+        <div class="wi-g50-attach-bar" id="wi-g50-an-attbar"></div>
+        <div class="wi-g50-in-row">
+          <input type="file" id="wi-g50-an-file" accept="image/*" style="display:none;" />
+          <button type="button" class="wi-g50-icon-btn" id="wi-g50-an-imgbtn" title="画像を添付（Ctrl+V貼り付け可）">${photoIconSvg(15)}</button>
+          <textarea class="wi-g50-in tall" id="wi-g50-an-in" placeholder="インドネシア語の長文を入力、または画像を貼り付け..."></textarea>
+          <button type="button" class="wi-g50-send-btn" id="wi-g50-an-go"><span>分解</span>${sendArrowSvg(14)}</button>
         </div>
       `;
 
-      const out    = bodyEl.querySelector("#wi-g44-an-out");
-      const txtIn  = ftrEl.querySelector("#wi-g44-an-in");
-      const goBtn  = ftrEl.querySelector("#wi-g44-an-go");
-      const attCtl = setupImageAttachV44(
-        ftrEl.querySelector("#wi-g44-an-file"),
-        ftrEl.querySelector("#wi-g44-an-imgbtn"),
-        ftrEl.querySelector("#wi-g44-an-attbar"),
+      const out    = bodyEl.querySelector("#wi-g50-an-out");
+      const txtIn  = ftrEl.querySelector("#wi-g50-an-in");
+      const goBtn  = ftrEl.querySelector("#wi-g50-an-go");
+      const attCtl = setupImageAttachV50(
+        ftrEl.querySelector("#wi-g50-an-file"),
+        ftrEl.querySelector("#wi-g50-an-imgbtn"),
+        ftrEl.querySelector("#wi-g50-an-attbar"),
         [txtIn]
       );
 
@@ -220299,251 +220892,301 @@ console.error("WhatsIndo Islam & 10-word pack error:", e);
         const text = String(txtIn.value || "").trim();
         const img  = attCtl.get();
         if (!text && !img) { txtIn.focus(); return; }
-        setSendReadyStateV44(false);
+
+        if (!getApiKeyV50()) {
+          keyBar.classList.add("open");
+          out.innerHTML = '<div class="wi-g50-err">右上のAPIキー欄に Gemini APIキーを入力して「保存」を押してください。</div>';
+          keyIn.focus();
+          return;
+        }
+
+        lastSentAnalyze = text;
+        txtIn.value = "";
 
         const myReq = ++reqSerial;
-        const curMode = thinkingMode;
+        const curMode = speedMode;
+        const modeLabel = curMode === "mendalam" ? "Mendalam" : (curMode === "cepat" ? "Cepat" : "Pelan");
         goBtn.disabled = true;
-        mountLoadingBoxV44(out, "文構造を分解中...", function() {
+
+        mountLoadingV50(out, "文構造を分解中...", function() {
           if (myReq === reqSerial) {
             goBtn.disabled = false;
-            out.innerHTML = '<div class="wi-g44-subline" style="padding:8px 2px;">中止しました。</div>';
+            txtIn.value = text;
+            out.innerHTML = '<div class="wi-g50-subline">中止しました。</div>';
           }
         });
 
-        const payload = { action: "ai_analyze", text: text, thinkingMode: curMode };
-        if (img) {
-          payload.imageData = img.data;
-          payload.imageMime = img.mime;
-        }
+        const systemText = "インドネシア語読解の専門講師。捏造禁止・自然な日本語のみ・Markdown記号(#,*,`)禁止・純粋JSONのみ出力。";
+        const prompt = [
+          text ? ("対象文: " + text) : "画像内のインドネシア語文を読み取り、sourceTextに原文を入れた上で構造分解・精密和訳せよ。",
+          "chunksで前からカタマリ分解し、vocabに重要語を3〜6個抽出せよ。",
+          'JSON: {"sourceText":"原文","translation":"全体和訳","structure":"骨組み解説(2文)","chunks":[{"id":"カタマリ","ja":"訳","role":"役割"}],"vocab":[{"word":"語","root":"語幹","morph":"接辞","ja":"意味"}]}'
+        ].join("\n");
 
-        postGasV44(payload).then(function(json) {
+        const userParts = [{ text: prompt }];
+        if (img) userParts.push({ inlineData: { mimeType: img.mime, data: img.data } });
+
+        callGeminiDirectStreamV50({
+          speedMode: curMode,
+          wantJson: true,
+          systemText: systemText,
+          temperature: 0.15,
+          contents: [{ role: "user", parts: userParts }]
+        }).then(function(res) {
           if (myReq !== reqSerial || activeView !== "analyze") return;
           attCtl.clear();
-          const d = json.data || {};
+          const d = parseJsonSafe(res.text) || {};
+          const srcTxt = String(d.sourceText || text || "");
           const parts = [];
-          const srcSpeak = String(d.sourceText || text || "");
 
+          if (srcTxt) parts.push('<div class="wi-g50-orig-pill"><strong>原文：</strong>' + escH(srcTxt) + '</div>');
           if (d.translation) {
             parts.push(
-              '<div class="wi-g44-sec meaning">' +
-                '<div class="wi-g44-ex-top">' +
-                  '<span class="wi-g44-sec-h">全体和訳</span>' +
-                  (srcSpeak ? '<button type="button" class="wi-g44-btn" style="padding:2px 8px;font-size:0.71rem;" id="wi-g44-an-tts">原文発音</button>' : '') +
+              '<div class="wi-g50-sec meaning">' +
+                '<div class="wi-g50-ex-top">' +
+                  '<span class="wi-g50-sec-h">全体和訳</span>' +
+                  (srcTxt ? '<button type="button" class="wi-g50-btn" style="padding:2px 8px;font-size:0.71rem;" id="wi-g50-an-tts">原文発音</button>' : '') +
                 '</div>' +
-                '<div class="wi-g44-mean-core" style="font-size:0.98rem;">' + escH(d.translation) + '</div>' +
+                '<div class="wi-g50-mean-core" style="font-size:0.98rem;">' + escH(d.translation) + '</div>' +
               '</div>'
             );
           }
-
           if (d.structure) {
-            parts.push(
-              '<div class="wi-g44-sec note">' +
-                '<div class="wi-g44-sec-h">文の骨組み</div>' +
-                '<div class="wi-g44-line">' + escH(d.structure) + '</div>' +
-              '</div>'
-            );
+            parts.push('<div class="wi-g50-sec note"><div class="wi-g50-sec-h">文の骨組み</div><div class="wi-g50-line">' + escH(d.structure) + '</div></div>');
           }
-
           const chunks = Array.isArray(d.chunks) ? d.chunks : [];
           if (chunks.length) {
             parts.push(
-              '<div class="wi-g44-sec example">' +
-                '<div class="wi-g44-sec-h">カタマリごとの分解</div>' +
-                chunks.map(function(c) {
-                  return '<div class="wi-g44-chunk">' +
-                    '<div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">' +
-                      (c.role ? '<span class="wi-g44-tag sub">' + escH(c.role) + '</span>' : '') +
-                      '<span class="wi-g44-ex-id">' + escH(c.id || "") + '</span>' +
-                    '</div>' +
-                    '<div class="wi-g44-ex-ja">' + escH(c.ja || "") + '</div>' +
-                  '</div>';
-                }).join("") +
-              '</div>'
+              '<div class="wi-g50-sec example"><div class="wi-g50-sec-h">カタマリごとの分解</div>' +
+              chunks.map(function(c) {
+                return '<div class="wi-g50-chunk"><div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">' +
+                  (c.role ? '<span class="wi-g50-tag sub">' + escH(c.role) + '</span>' : '') +
+                  '<span class="wi-g50-ex-id">' + escH(c.id || "") + '</span></div>' +
+                  '<div class="wi-g50-ex-ja">' + escH(c.ja || "") + '</div></div>';
+              }).join("") + '</div>'
             );
           }
-
           const vocab = Array.isArray(d.vocab) ? d.vocab : [];
           if (vocab.length) {
             parts.push(
-              '<div class="wi-g44-sec rel">' +
-                '<div class="wi-g44-sec-h">重要語・接辞（タップで詳細）</div>' +
-                '<div class="wi-g44-chips">' +
-                  vocab.map(function(v) {
-                    const vw = String(v.word || "").trim();
-                    const hit = resolveDictWordV44(vw);
-                    const mSub = v.morph ? (" [" + v.morph + "]") : (v.root ? (" [語幹:" + v.root + "]") : "");
-                    return '<button type="button" class="wi-g44-chip" data-an-w="' + escH(hit ? hit.w : vw) + '" data-in-dict="' + (hit ? "1" : "0") + '">' +
-                      '<strong>' + escH(vw) + '</strong>' +
-                      '<span class="wi-g44-chip-pos">' + escH(mSub) + '</span>：' + escH(v.ja || "") +
-                    '</button>';
-                  }).join("") +
-                '</div>' +
-              '</div>'
+              '<div class="wi-g50-sec rel"><div class="wi-g50-sec-h">重要語・接辞（タップで詳細）</div><div class="wi-g50-chips">' +
+              vocab.map(function(v) {
+                const vw = String(v.word || "").trim();
+                const hit = resolveDictWordV50(vw);
+                const mSub = v.morph ? (" [" + v.morph + "]") : (v.root ? (" [語幹:" + v.root + "]") : "");
+                return '<button type="button" class="wi-g50-chip" data-an-w="' + escH(hit ? hit.w : vw) + '" data-in-dict="' + (hit ? "1" : "0") + '"><strong>' + escH(vw) + '</strong><span class="wi-g50-chip-pos">' + escH(mSub) + '</span>：' + escH(v.ja || "") + '</button>';
+              }).join("") + '</div></div>'
             );
           }
+          parts.push('<div class="wi-g50-foot-meta">' + escH(modeLabel) + (res.model ? (" (" + escH(res.model) + ")") : "") + '</div>');
 
-          parts.push('<div class="wi-g44-foot-meta">' + (curMode === "think" ? "Deep" : "Fast") + (json.model ? (" (" + json.model + ")") : "") + '</div>');
           out.innerHTML = parts.join("");
           bodyEl.scrollTop = 0;
-
-          const tBtn = out.querySelector("#wi-g44-an-tts");
-          if (tBtn) tBtn.addEventListener("click", function() { speakIdV44(srcSpeak); });
+          const tBtn = out.querySelector("#wi-g50-an-tts");
+          if (tBtn) tBtn.addEventListener("click", function() { speakIdV50(srcTxt); });
           out.querySelectorAll("[data-an-w]").forEach(function(ch) {
             ch.addEventListener("click", function() {
               const vw = ch.getAttribute("data-an-w") || "";
               if (!vw) return;
-              if (ch.getAttribute("data-in-dict") === "1") {
-                closeModalV44();
-                openNativeCardV44(vw);
-              } else {
-                renderExplainViewV44(vw, false, false);
-              }
+              if (ch.getAttribute("data-in-dict") === "1") { closeModalV50(); openNativeCardV50(vw); }
+              else { renderExplainViewV50(vw, false, false); }
             });
           });
-          focusKbTrapV44();
+          focusKbTrapV50();
         }).catch(function(err) {
           if (myReq !== reqSerial || activeView !== "analyze") return;
           if (err && err.isUserAbort) return;
-          out.innerHTML = '<div class="wi-g44-err">' + escH(err.message || String(err)) + '</div>';
+          txtIn.value = text;
+          out.innerHTML = '<div class="wi-g50-err">' + escH(err.message || String(err)) + '</div>';
         }).finally(function() {
           if (myReq === reqSerial) goBtn.disabled = false;
         });
       }
 
-      txtIn.addEventListener("focus", function() { setSendReadyStateV44(false); });
       currentSubmitFn = runAnalyze;
-      currentFocusFirstInputFn = function() { setSendReadyStateV44(false); txtIn.focus(); };
       goBtn.addEventListener("click", runAnalyze);
       txtIn.focus();
     }
 
     // -----------------------------------------------------------------
-    // 8-E. モード4：自由に質問する（3段分離・画像送信＆実写真付き返信対応）
+    // 8-E. モード4：自由に質問する（本家並みリアルタイム・ストリーミング表示！）
     // -----------------------------------------------------------------
-    function renderChatViewV44() {
+    function renderChatViewV50(autoSendPrompt) {
       activeView = "chat";
-      sendReadyMode = false;
       boxEl.classList.remove("is-home");
       backBtn.classList.add("show");
       hdrTitle.textContent = "自由に質問する";
 
-      bodyEl.innerHTML = '<div class="wi-g44-chat-log" id="wi-g44-chat-log"></div>';
+      bodyEl.innerHTML = '<div class="wi-g50-chat-log" id="wi-g50-chat-log"></div>';
 
       ftrEl.classList.add("show");
-      ftrEl.classList.remove("send-ready");
       ftrEl.innerHTML = `
-        <div class="wi-g44-keybar">
-          <span class="wi-g44-edit-hint">Enterで改行 ／ Esc → Enter で送信（画像添付・Ctrl+V可）</span>
-          <span class="wi-g44-ready-pill">送信待機中：Enter で送信 ／ Esc でメニュー</span>
-        </div>
-        <div class="wi-g44-attach-bar" id="wi-g44-chat-attbar"></div>
-        <div class="wi-g44-in-row">
-          <button type="button" class="wi-g44-icon-btn" id="wi-g44-chat-clr" title="会話履歴をクリア">↺</button>
-          <input type="file" id="wi-g44-chat-file" accept="image/*" style="display:none;" />
-          <button type="button" class="wi-g44-icon-btn" id="wi-g44-chat-imgbtn" title="画像を添付（Ctrl+V貼り付け可）">${photoIconSvg(15)}</button>
-          <textarea class="wi-g44-in" id="wi-g44-chat-in" rows="1" placeholder="質問を入力（写真付きで教えて、等もOK）..."></textarea>
-          <button type="button" class="wi-g44-send-btn" id="wi-g44-chat-send"><span>送信</span>${sendArrowSvg(14)}</button>
+        <div class="wi-g50-keyhint">Enterで送信 ／ Shift+Enterで改行 ／ スクショの Ctrl+V 貼付可 ／ Shiftで入力欄へ</div>
+        <div class="wi-g50-attach-bar" id="wi-g50-chat-attbar"></div>
+        <div class="wi-g50-in-row">
+          <button type="button" class="wi-g50-icon-btn" id="wi-g50-chat-clr" title="会話履歴をクリア">↺</button>
+          <input type="file" id="wi-g50-chat-file" accept="image/*" style="display:none;" />
+          <button type="button" class="wi-g50-icon-btn" id="wi-g50-chat-imgbtn" title="画像を添付（Ctrl+V貼り付け可）">${photoIconSvg(15)}</button>
+          <textarea class="wi-g50-in" id="wi-g50-chat-in" rows="1" placeholder="インドネシア語・文化について何でも質問..."></textarea>
+          <button type="button" class="wi-g50-send-btn" id="wi-g50-chat-send"><span>送信</span>${sendArrowSvg(14)}</button>
         </div>
       `;
 
-      const logEl   = bodyEl.querySelector("#wi-g44-chat-log");
-      const inp     = ftrEl.querySelector("#wi-g44-chat-in");
-      const sendBtn = ftrEl.querySelector("#wi-g44-chat-send");
-      const clrBtn  = ftrEl.querySelector("#wi-g44-chat-clr");
-      const attCtl  = setupImageAttachV44(
-        ftrEl.querySelector("#wi-g44-chat-file"),
-        ftrEl.querySelector("#wi-g44-chat-imgbtn"),
-        ftrEl.querySelector("#wi-g44-chat-attbar"),
+      const logEl   = bodyEl.querySelector("#wi-g50-chat-log");
+      const inp     = ftrEl.querySelector("#wi-g50-chat-in");
+      const sendBtn = ftrEl.querySelector("#wi-g50-chat-send");
+      const clrBtn  = ftrEl.querySelector("#wi-g50-chat-clr");
+      const attCtl  = setupImageAttachV50(
+        ftrEl.querySelector("#wi-g50-chat-file"),
+        ftrEl.querySelector("#wi-g50-chat-imgbtn"),
+        ftrEl.querySelector("#wi-g50-chat-attbar"),
         [inp]
       );
 
       function drawLog() {
         if (!chatHistory.length) {
-          logEl.innerHTML = '<div class="wi-g44-subline" style="padding:10px 4px;">例：「baksoの写真付きで何か教えて」「menghindari と menghindarkan の違いは？」<br>画像だけを貼って送ると、中のインドネシア語や写っているものを自動で解説します。</div>';
+          logEl.innerHTML = '<div class="wi-g50-subline" style="padding:8px 4px;">例：「baksoってどんな料理？」「menghindari と menghindarkan の違いは？」<br>画像だけを貼って送ると、中のインドネシア語や写っているものを自動で解説します。</div>';
           return;
         }
         logEl.innerHTML = chatHistory.map(function(m) {
           if (m.role === "user") {
-            const imgHtml = m.userImgUrl ? ('<img class="wi-g44-user-img" src="' + m.userImgUrl + '" alt="" />') : "";
+            const imgHtml = m.userImgUrl ? ('<img class="wi-g50-user-img" src="' + m.userImgUrl + '" alt="" />') : "";
             const txtHtml = m.text ? ('<div>' + escH(m.text).replace(/\n/g, "<br>") + '</div>') : "";
-            return '<div class="wi-g44-msg user">' + imgHtml + txtHtml + '</div>';
+            return '<div class="wi-g50-msg user">' + imgHtml + txtHtml + '</div>';
           }
-          let photosHtml = "";
-          if (Array.isArray(m.images) && m.images.length) {
-            photosHtml = '<div class="wi-g44-photo-grid">' + m.images.map(function(im) {
-              return '<a class="wi-g44-photo-card" href="' + escH(im.sourceUrl || im.url) + '" target="_blank" rel="noopener">' +
-                '<img src="' + escH(im.url) + '" alt="' + escH(im.title || "") + '" loading="lazy" onerror="this.parentNode.style.display=\'none\'" />' +
-                '<div class="wi-g44-photo-cap"><span>' + escH(im.title || "") + '</span><span>' + escH(im.source || "") + '</span></div>' +
-              '</a>';
-            }).join("") + '</div>';
-          }
-          return '<div class="wi-g44-msg ai">' + formatCleanReplyHtml(m.text) + photosHtml + '</div>';
+          const linksBody = (Array.isArray(m.linkTerms) && m.linkTerms.length && m.linkOpts)
+            ? buildExternalLinksHtmlV50(m.linkTerms, m.linkOpts)
+            : "";
+          const linksHtml = linksBody ? ('<div class="wi-g50-action-bar">' + linksBody + '</div>') : "";
+          return '<div class="wi-g50-msg ai">' + formatCleanReplyHtml(m.text) + linksHtml + '</div>';
         }).join("");
         bodyEl.scrollTop = bodyEl.scrollHeight;
       }
 
-      function sendChat() {
-        const msg = String(inp.value || "").trim();
+      function extractInlineLinkTerms(rawReply) {
+        let text = String(rawReply || "");
+        let terms = [];
+        const m = text.match(/\[\[\s*LINKS\s*:\s*([^\]]+)\s*\]\]/i);
+        if (m) {
+          terms = m[1].split(/[,、]/).map(function(x) { return x.trim(); }).filter(Boolean).slice(0, 2);
+          text = text.replace(m[0], "").trim();
+        }
+        return { text: text, terms: terms };
+      }
+
+      function sendChat(overrideText) {
+        const msg = String(overrideText !== undefined ? overrideText : inp.value || "").trim();
         const img = attCtl.get();
         if (!msg && !img) { inp.focus(); return; }
-        setSendReadyStateV44(false);
 
-        const prevHist = chatHistory.slice(-8).map(function(h) {
-          return { role: h.role, text: h.text || "" };
-        });
-        const displayUserText = msg || "（画像を送信）";
-        chatHistory.push({
-          role: "user",
-          text: displayUserText,
-          userImgUrl: img ? img.previewUrl : ""
-        });
+        if (!getApiKeyV50()) {
+          keyBar.classList.add("open");
+          keyIn.focus();
+          return;
+        }
+
+        const effectiveMsg = msg || "この画像の中のインドネシア語（または写っているもの・表現）を読み取って、日本語で分かりやすく解説してください。";
+        const linkOpts = {
+          wantImage: /(写真|画像|フォト|photo|foto|gambar|見た目|見せて)/i.test(effectiveMsg),
+          wantWiki:  /(wikipedia|ウィキペディア|ウィキ|wiki|wiktionary)/i.test(effectiveMsg),
+          wantKbbi:  /(kbbi|公式辞書|辞書リンク)/i.test(effectiveMsg)
+        };
+        const needAnyLink = linkOpts.wantImage || linkOpts.wantWiki || linkOpts.wantKbbi;
+
+        lastSentChat = msg;
         inp.value = "";
         attCtl.clear();
+
+        const prevHist = chatHistory.slice(-6).map(function(h) { return { role: h.role, text: h.text || "" }; });
+        chatHistory.push({
+          role: "user",
+          text: msg || "（画像を送信）",
+          userImgUrl: img ? img.previewUrl : ""
+        });
         drawLog();
 
         const myReq = ++reqSerial;
-        const curMode = thinkingMode;
+        const curMode = speedMode;
         sendBtn.disabled = true;
 
-        const waitWrap = document.createElement("div");
-        waitWrap.className = "wi-g44-msg ai";
-        logEl.appendChild(waitWrap);
-        mountLoadingBoxV44(waitWrap, "回答を作成中...", function() {
+        const streamBubble = document.createElement("div");
+        streamBubble.className = "wi-g50-msg ai";
+        logEl.appendChild(streamBubble);
+        mountLoadingV50(streamBubble, "回答を作成中...", function() {
           if (myReq === reqSerial) {
-            waitWrap.remove();
+            streamBubble.remove();
             sendBtn.disabled = false;
+            inp.value = msg;
             inp.focus();
           }
         });
         bodyEl.scrollTop = bodyEl.scrollHeight;
 
-        const payload = {
-          action: "ai_chat",
-          message: msg,
-          history: prevHist,
-          thinkingMode: curMode
-        };
-        if (img) {
-          payload.imageData = img.data;
-          payload.imageMime = img.mime;
-        }
+        const candW = curMode !== "cepat" ? extractChatLookupWord(effectiveMsg) : "";
+        const evPromise = candW ? gatherDictEvidenceV50(candW) : Promise.resolve({ text: "" });
 
-        postGasV44(payload).then(function(json) {
+        evPromise.then(function(ev) {
           if (myReq !== reqSerial || activeView !== "chat") return;
-          chatHistory.push({
-            role: "model",
-            text: String(json.reply || ""),
-            images: Array.isArray(json.images) ? json.images : []
+
+          const conciseGuide = curMode === "cepat" ? "要点を短く的確に答えよ。" : "分かりやすく的確に答えよ。";
+          const systemLines = [
+            "あなたはインドネシア語とインドネシア文化の誠実な専門アシスタント。" + conciseGuide,
+            "1. 前置き・挨拶禁止。質問の意図に真っ直ぐ答える。",
+            "2. 捏造・知ったかぶり厳禁。KBBIに確認できない語や不確かな事実は『確認できません』と正直に答える。外部辞書照合データがあれば尊重する。",
+            "3. 料理・場所・文化等の話題では、見た目や特徴を言葉で具体的に描写する。",
+            "4. 自然な日本語のみ・Markdown記号(#,*,`)禁止。見出しは【見出し】、箇条書きは「・」。"
+          ];
+          if (needAnyLink) {
+            systemLines.push("5. ユーザーが外部リンク（画像・Wikipedia・KBBI）を求めている。対象を表す正確なインドネシア語キーワードを最後尾に1行だけ [[LINKS: 語1]]（最大2語までカンマ区切り）と添えよ。本文中で『写真を送りました』等とは書かないこと。");
+          } else {
+            systemLines.push("5. [[LINKS:...]] タグは一切出力しないこと。");
+          }
+          const systemText = systemLines.join("\n");
+
+          const contents = [];
+          for (let i = 0; i < prevHist.length; i++) {
+            if (!prevHist[i].text) continue;
+            contents.push({
+              role: prevHist[i].role === "model" ? "model" : "user",
+              parts: [{ text: prevHist[i].text.slice(0, 1000) }]
+            });
+          }
+          const finalPrompt = ev.text ? (effectiveMsg + "\n\n【外部辞書照合】\n" + ev.text) : effectiveMsg;
+          const userParts = [{ text: finalPrompt }];
+          if (img) userParts.push({ inlineData: { mimeType: img.mime, data: img.data } });
+          contents.push({ role: "user", parts: userParts });
+
+          return callGeminiDirectStreamV50({
+            speedMode: curMode,
+            wantJson: false,
+            systemText: systemText,
+            temperature: 0.2,
+            contents: contents,
+            onChunk: function(soFar) {
+              if (myReq !== reqSerial || activeView !== "chat") return;
+              const liveText = soFar.replace(/\[\[\s*LINKS[\s\S]*$/i, "").trim();
+              streamBubble.innerHTML = formatCleanReplyHtml(liveText || "...");
+              bodyEl.scrollTop = bodyEl.scrollHeight;
+            }
+          }).then(function(res) {
+            if (myReq !== reqSerial || activeView !== "chat") return;
+            const parsed = extractInlineLinkTerms(res.text);
+            chatHistory.push({
+              role: "model",
+              text: parsed.text,
+              linkTerms: needAnyLink ? parsed.terms : [],
+              linkOpts: needAnyLink ? linkOpts : null
+            });
+            drawLog();
+            focusKbTrapV50();
           });
-          drawLog();
-          focusKbTrapV44();
         }).catch(function(err) {
           if (myReq !== reqSerial || activeView !== "chat") return;
-          waitWrap.remove();
+          streamBubble.remove();
           if (err && err.isUserAbort) return;
+          inp.value = msg;
           const errEl = document.createElement("div");
-          errEl.className = "wi-g44-err";
+          errEl.className = "wi-g50-err";
           errEl.textContent = err.message || String(err);
           logEl.appendChild(errEl);
           bodyEl.scrollTop = bodyEl.scrollHeight;
@@ -220552,39 +221195,39 @@ console.error("WhatsIndo Islam & 10-word pack error:", e);
         });
       }
 
-      inp.addEventListener("focus", function() { setSendReadyStateV44(false); });
       clrBtn.addEventListener("click", function() {
-        abortOngoingRequestV44();
+        abortOngoingRequestV50();
         chatHistory = [];
         attCtl.clear();
         drawLog();
         inp.focus();
       });
-      currentSubmitFn = sendChat;
-      currentFocusFirstInputFn = function() { setSendReadyStateV44(false); inp.focus(); };
-      sendBtn.addEventListener("click", sendChat);
+      currentSubmitFn = function() { sendChat(); };
+      sendBtn.addEventListener("click", function() { sendChat(); });
 
       drawLog();
-      inp.focus();
+      if (autoSendPrompt) {
+        sendChat(autoSendPrompt);
+      } else {
+        inp.focus();
+      }
     }
 
-    function openGeminiHubV44(mode, word, isRecorded) {
-      syncModalBlurV44();
+    function openGeminiHubV50(mode, word, isRecorded) {
+      syncModalBlurV50();
+      syncKeyBtnUI();
       aiModal.classList.add("open");
       if (mode === "explain" && word) {
-        renderExplainViewV44(word, isRecorded, false);
+        renderExplainViewV50(word, isRecorded, false);
       } else {
-        renderHomeViewV44();
+        renderHomeViewV50();
       }
     }
 
     // -----------------------------------------------------------------
-    // 9. フルキーボード操作（辞書モードでも完全無干渉・全モード統一Escフロー）
+    // 9. 一本化キーボード制御（@ / 1-4 / Enter / ↑復元 / Shift復帰 / Tab / Esc — 干渉ゼロ）
     // -----------------------------------------------------------------
-    // -----------------------------------------------------------------
-    // 9. フルキーボード操作（1〜4混入防止・入力中Enter即送信・辞書モード完全無干渉）
-    // -----------------------------------------------------------------
-    function isAnyOtherModalOpenV44() {
+    function isAnyOtherModalOpenV50() {
       const ids = [
         "settings-modal", "wi-wordbook-modal-vfast", "wi-wordbook-modal",
         "wi-kompas-modal-v5", "wi-exclude-modal", "wi-missing-modal", "wi-wb-popover-v5"
@@ -220596,13 +221239,13 @@ console.error("WhatsIndo Islam & 10-word pack error:", e);
       return false;
     }
 
-    function isUserEditableElV44(el) {
+    function isUserEditableElV50(el) {
       if (!el || el === kbTrapEl) return false;
       const tag = (el.tagName || "").toUpperCase();
       return tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT" || Boolean(el.isContentEditable);
     }
 
-    function stopKeyCompletelyV44(e) {
+    function stopKeyCompletelyV50(e) {
       e.preventDefault();
       e.__wiAllowFinalStop = true;
       e.__wiMasterFinalStop = true;
@@ -220610,66 +221253,74 @@ console.error("WhatsIndo Islam & 10-word pack error:", e);
       if (typeof e.stopImmediatePropagation === "function") e.stopImmediatePropagation();
     }
 
-    let lastMenuKeyV44 = "";
-    let lastMenuKeyAtV44 = 0;
+    // モーダル表示中のみ裏の辞書検索バー(#dict-input / #km-search-input)へのフォーカス奪取を完全ブロック
+    if (typeof HTMLElement !== "undefined" && HTMLElement.prototype && !HTMLElement.prototype.__wiV50FocusShield) {
+      HTMLElement.prototype.__wiV50FocusShield = true;
+      const origFocusV50 = HTMLElement.prototype.focus;
+      HTMLElement.prototype.focus = function() {
+        if (this && (this.id === "dict-input" || this.id === "km-search-input") && aiModal.classList.contains("open")) {
+          return;
+        }
+        return origFocusV50.apply(this, arguments);
+      };
+    }
 
-    function launchModeFromKeyV44(modeNum) {
-      lastMenuKeyV44 = modeNum;
-      lastMenuKeyAtV44 = Date.now();
-      // keydown処理が完全に終わった次のティックで画面生成＆フォーカスすることで1〜4の混入を100%防止
+    let lastMenuKeyV50 = "";
+    let lastMenuKeyAtV50 = 0;
+
+    function launchModeFromKeyV50(modeNum) {
+      lastMenuKeyV50 = modeNum;
+      lastMenuKeyAtV50 = Date.now();
       setTimeout(function() {
         if (!aiModal.classList.contains("open") || activeView !== "home") return;
-        if (modeNum === "1") renderExplainViewV44("", null, false);
-        else if (modeNum === "2") renderCorrectViewV44();
-        else if (modeNum === "3") renderAnalyzeViewV44();
-        else if (modeNum === "4") renderChatViewV44();
+        if (modeNum === "1") renderExplainViewV50("", null, false);
+        else if (modeNum === "2") renderCorrectViewV50();
+        else if (modeNum === "3") renderAnalyzeViewV50();
+        else if (modeNum === "4") renderChatViewV50("");
       }, 0);
     }
 
-    // フッターの操作ヒント文言も Enter即送信仕様へ自動同期
-    new MutationObserver(function() {
-      const hintEl = ftrEl.querySelector(".wi-g44-edit-hint");
-      if (!hintEl) return;
-      hintEl.textContent = activeView === "correct"
-        ? "Enterで送信 ／ Shift+Enterで改行 ／ ↑↓で欄移動"
-        : "Enterで送信 ／ Shift+Enterで改行 ／ Escで入力解除";
-    }).observe(ftrEl, { childList: true });
+    function cycleSpeedModeV50() {
+      const order = ["cepat", "pelan", "mendalam"];
+      speedMode = order[(order.indexOf(speedMode) + 1) % order.length];
+      try { localStorage.setItem(SPEED_STORAGE, speedMode); } catch (e) {}
+      syncSpeedUI();
+    }
 
-    // 1) 隠し待機トラップ上でのキー処理（メニュー選択・待機Enter・Esc）
+    // 1) 隠し待機トラップ上でのキー処理（辞書モードでも一切横取りされない）
     kbTrapEl.addEventListener("keydown", function(e) {
       if (!aiModal.classList.contains("open")) return;
-      if (e.isComposing || e.keyCode === 229) { stopKeyCompletelyV44(e); return; }
+      if (e.isComposing || e.keyCode === 229) { stopKeyCompletelyV50(e); return; }
 
       if (e.key === "Escape") {
-        stopKeyCompletelyV44(e);
-        if (activeView === "home") {
-          closeModalV44();
-        } else {
-          abortOngoingRequestV44();
-          renderHomeViewV44();
-        }
+        stopKeyCompletelyV50(e);
+        if (activeView === "home") closeModalV50();
+        else { abortOngoingRequestV50(); renderHomeViewV50(); }
         return;
       }
 
-      if (activeView === "home" && !e.repeat && !e.ctrlKey && !e.metaKey && !e.altKey) {
-        if (["1", "2", "3", "4"].includes(e.key)) {
-          stopKeyCompletelyV44(e);
-          launchModeFromKeyV44(e.key);
-          return;
-        }
+      if (e.key === "Tab" && !e.ctrlKey && !e.metaKey && !e.altKey) {
+        stopKeyCompletelyV50(e);
+        cycleSpeedModeV50();
+        return;
       }
 
-      if (activeView !== "home") {
-        if (e.key === "Enter" && sendReadyMode && typeof currentSubmitFn === "function") {
-          stopKeyCompletelyV44(e);
-          currentSubmitFn();
-          return;
-        }
-        if ((e.key === "ArrowUp" || e.key === "ArrowDown") && typeof currentFocusFirstInputFn === "function") {
-          stopKeyCompletelyV44(e);
-          currentFocusFirstInputFn();
-          return;
-        }
+      if (e.key === "Shift" && !e.repeat && !e.ctrlKey && !e.metaKey && !e.altKey) {
+        stopKeyCompletelyV50(e);
+        if (activeView !== "home") focusActiveInputV50();
+        return;
+      }
+
+      if (activeView === "home" && !e.repeat && !e.ctrlKey && !e.metaKey && !e.altKey && ["1", "2", "3", "4"].includes(e.key)) {
+        stopKeyCompletelyV50(e);
+        launchModeFromKeyV50(e.key);
+        return;
+      }
+
+      if (activeView !== "home" && (e.key === "ArrowUp" || e.key === "ArrowDown")) {
+        stopKeyCompletelyV50(e);
+        focusActiveInputV50();
+        return;
       }
 
       e.__wiAllowFinalStop = true;
@@ -220678,39 +221329,55 @@ console.error("WhatsIndo Islam & 10-word pack error:", e);
       if (typeof e.stopImmediatePropagation === "function") e.stopImmediatePropagation();
     });
 
-    // 2) モーダル内の入力欄でのキー制御（Enterで即送信 / Shift+Enterで改行 / Escで入力解除）
+    // 2) モーダル内の入力欄キー制御（Enter即送信 / Shift+Enter改行 / 空欄↑復元 / Esc段階戻り）
     aiModal.addEventListener("keydown", function(e) {
       if (!aiModal.classList.contains("open")) return;
       if (e.target === kbTrapEl) return;
 
-      if (e.isComposing || e.keyCode === 229) {
-        e.stopPropagation();
+      if (e.isComposing || e.keyCode === 229) { e.stopPropagation(); return; }
+
+      if (e.repeat && e.key === lastMenuKeyV50 && (Date.now() - lastMenuKeyAtV50) < 300) {
+        stopKeyCompletelyV50(e);
         return;
       }
 
-      // メニューから1〜4で遷移した直後のキー長押しリピート混入をガード
-      if (e.repeat && e.key === lastMenuKeyV44 && (Date.now() - lastMenuKeyAtV44) < 300) {
-        stopKeyCompletelyV44(e);
-        return;
+      if (e.key === "ArrowUp" && !e.ctrlKey && !e.metaKey && !e.altKey && e.target) {
+        if (e.target.id === "wi-g50-exp-in" && !e.target.value && lastSentExplain) {
+          e.preventDefault(); e.target.value = lastSentExplain; e.stopPropagation(); return;
+        }
+        if (e.target.id === "wi-g50-cor-in" && !e.target.value && lastSentCorrect.text) {
+          e.preventDefault(); e.target.value = lastSentCorrect.text;
+          const iEl = ftrEl.querySelector("#wi-g50-cor-intent");
+          if (iEl && !iEl.value && lastSentCorrect.intent) iEl.value = lastSentCorrect.intent;
+          e.stopPropagation(); return;
+        }
+        if (e.target.id === "wi-g50-an-in" && !e.target.value && lastSentAnalyze) {
+          e.preventDefault(); e.target.value = lastSentAnalyze; e.stopPropagation(); return;
+        }
+        if (e.target.id === "wi-g50-chat-in" && !e.target.value && lastSentChat) {
+          e.preventDefault(); e.target.value = lastSentChat; e.stopPropagation(); return;
+        }
       }
 
       if (e.key === "Escape") {
-        stopKeyCompletelyV44(e);
-        if (activeView === "home") {
-          closeModalV44();
-        } else if (isUserEditableElV44(e.target)) {
-          setSendReadyStateV44(true);
+        stopKeyCompletelyV50(e);
+        if (keyBar.classList.contains("open")) {
+          keyBar.classList.remove("open");
+          focusKbTrapV50();
+        } else if (activeView === "home") {
+          closeModalV50();
+        } else if (isUserEditableElV50(e.target)) {
+          focusKbTrapV50();
         } else {
-          abortOngoingRequestV44();
-          renderHomeViewV44();
+          abortOngoingRequestV50();
+          renderHomeViewV50();
         }
         return;
       }
 
-      // 入力中の Enter で即送信（Shift+Enter は改行として通す）
-      if (e.key === "Enter" && !e.shiftKey && !e.altKey && activeView !== "home" && isUserEditableElV44(e.target)) {
+      if (e.key === "Enter" && !e.shiftKey && !e.altKey && activeView !== "home" && isUserEditableElV50(e.target) && e.target.id !== "wi-g50-key-in") {
         if (typeof currentSubmitFn === "function") {
-          stopKeyCompletelyV44(e);
+          stopKeyCompletelyV50(e);
           currentSubmitFn();
           return;
         }
@@ -220724,39 +221391,53 @@ console.error("WhatsIndo Islam & 10-word pack error:", e);
       e.stopPropagation();
     }, false);
 
-    // 3) グローバル監視：「@」で起動 ＆ モーダル表示中の安全フォールバック
+    // 3) グローバル監視：「@」で起動 ＆ モーダル表示中の完全ガード（Shift/Tab/Esc/1-4）
     window.addEventListener("keydown", function(e) {
       if (aiModal.classList.contains("open")) {
         if (e.target === kbTrapEl) return;
         if (e.isComposing || e.keyCode === 229) return;
+
+        if (e.key === "Shift") {
+          if (!isUserEditableElV50(document.activeElement) && !e.repeat && !e.ctrlKey && !e.altKey && !e.metaKey && activeView !== "home") {
+            stopKeyCompletelyV50(e);
+            focusActiveInputV50();
+            return;
+          }
+          e.__wiAllowFinalStop = true;
+          e.__wiMasterFinalStop = true;
+          e.stopPropagation();
+          if (typeof e.stopImmediatePropagation === "function") e.stopImmediatePropagation();
+          return;
+        }
+
+        if (!isUserEditableElV50(document.activeElement) && e.key === "Tab" && !e.ctrlKey && !e.metaKey && !e.altKey) {
+          stopKeyCompletelyV50(e);
+          cycleSpeedModeV50();
+          return;
+        }
+
         if (!aiModal.contains(e.target)) {
           if (e.key === "Escape") {
-            stopKeyCompletelyV44(e);
-            if (activeView === "home") closeModalV44();
-            else { abortOngoingRequestV44(); renderHomeViewV44(); }
+            stopKeyCompletelyV50(e);
+            if (activeView === "home") closeModalV50();
+            else { abortOngoingRequestV50(); renderHomeViewV50(); }
             return;
           }
           if (activeView === "home" && !e.repeat && !e.ctrlKey && !e.metaKey && !e.altKey && ["1", "2", "3", "4"].includes(e.key)) {
-            stopKeyCompletelyV44(e);
-            launchModeFromKeyV44(e.key);
+            stopKeyCompletelyV50(e);
+            launchModeFromKeyV50(e.key);
             return;
           }
-          if (activeView !== "home" && sendReadyMode && e.key === "Enter" && typeof currentSubmitFn === "function") {
-            stopKeyCompletelyV44(e);
-            currentSubmitFn();
-            return;
-          }
-          stopKeyCompletelyV44(e);
+          stopKeyCompletelyV50(e);
         }
         return;
       }
 
-      // モーダル閉鎖中：「@」キーで起動（入力欄フォーカス中・他モーダル表示中は絶対無効）
       if (e.key === "@" && !e.ctrlKey && !e.metaKey && !e.altKey && !e.isComposing && e.keyCode !== 229) {
-        if (isUserEditableElV44(document.activeElement) || isUserEditableElV44(e.target)) return;
-        if (isAnyOtherModalOpenV44()) return;
-        stopKeyCompletelyV44(e);
-        openGeminiHubV44("home");
+        if (isUserEditableElV50(document.activeElement) || isUserEditableElV50(e.target)) return;
+        if (isAnyOtherModalOpenV50()) return;
+        stopKeyCompletelyV50(e);
+        openGeminiHubV50("home");
       }
     }, true);
 
@@ -220769,11 +221450,11 @@ console.error("WhatsIndo Islam & 10-word pack error:", e);
     }, true);
 
     // -----------------------------------------------------------------
-    // 10. ボタン配置（ゾンビボタン絶対防止：バージョン属性チェック）
+    // 10. ボタン配置（問題画面・辞書モード・単語カード・検索0件）
     // -----------------------------------------------------------------
-    function mountTopGeminiBtnV44() {
+    function mountTopGeminiBtnV50() {
       const existing = document.getElementById("btn-gemini-hub-top");
-      if (existing && existing.getAttribute("data-v44") === "1") return;
+      if (existing && existing.getAttribute("data-v50") === "1") return;
       if (existing) existing.remove();
 
       const missBtn = document.getElementById("btn-missing-word-top");
@@ -220782,20 +221463,17 @@ console.error("WhatsIndo Islam & 10-word pack error:", e);
       const gemBtn = document.createElement("button");
       gemBtn.type = "button";
       gemBtn.id = "btn-gemini-hub-top";
-      gemBtn.setAttribute("data-v44", "1");
+      gemBtn.setAttribute("data-v50", "1");
       gemBtn.title = "Gemini (@キー)";
       gemBtn.setAttribute("aria-label", "Gemini");
-      gemBtn.innerHTML = geminiIconSvg(14, "wi-gem44-top-g");
-      gemBtn.addEventListener("click", function(e) {
-        e.stopPropagation();
-        openGeminiHubV44("home");
-      });
+      gemBtn.innerHTML = geminiIconSvg(14, "wi-gem50-top-g");
+      gemBtn.addEventListener("click", function(e) { e.stopPropagation(); openGeminiHubV50("home"); });
 
       if (missBtn && missBtn.parentNode) {
         let row = missBtn.parentNode;
-        if (!row.classList.contains("wi-brand-subrow-v44") && !row.classList.contains("wi-brand-subrow-v43") && !row.classList.contains("wi-brand-subrow-v42")) {
+        if (!row.classList.contains("wi-brand-subrow-v50") && !row.classList.contains("wi-brand-subrow-v44")) {
           row = document.createElement("div");
-          row.className = "wi-brand-subrow-v44";
+          row.className = "wi-brand-subrow-v50";
           missBtn.parentNode.insertBefore(row, missBtn);
           row.appendChild(missBtn);
         }
@@ -220809,13 +221487,13 @@ console.error("WhatsIndo Islam & 10-word pack error:", e);
           stack.appendChild(brand);
         }
         const row = document.createElement("div");
-        row.className = "wi-brand-subrow-v44";
+        row.className = "wi-brand-subrow-v50";
         row.appendChild(gemBtn);
         stack.appendChild(row);
       }
     }
 
-    function mountKamusHeaderButtonsV44() {
+    function mountKamusHeaderButtonsV50() {
       const actions = document.querySelector("#wi-kamus-shell .km-hdr-actions");
       if (!actions) return;
 
@@ -220829,42 +221507,33 @@ console.error("WhatsIndo Islam & 10-word pack error:", e);
           '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="color:var(--wc-meaning-accent,#0d5c4c);flex-shrink:0;"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>'
           + '<span>未収録語</span>';
         kmMiss.addEventListener("click", function() {
-          syncModalBlurV44();
+          syncModalBlurV50();
           const origMissBtn = document.getElementById("btn-missing-word-top");
           if (origMissBtn) origMissBtn.click();
         });
         actions.insertBefore(kmMiss, actions.firstChild);
       }
 
-      const oldKmGem = document.getElementById("km-btn-gemini-v43");
-      if (oldKmGem) oldKmGem.remove();
-
-      if (!document.getElementById("km-btn-gemini-v44")) {
+      if (!document.getElementById("km-btn-gemini-v50")) {
         const kmGem = document.createElement("button");
         kmGem.type = "button";
-        kmGem.id = "km-btn-gemini-v44";
+        kmGem.id = "km-btn-gemini-v50";
         kmGem.className = "km-hdr-btn";
         kmGem.title = "Gemini (@キー)";
         kmGem.setAttribute("aria-label", "Gemini");
-        kmGem.innerHTML = geminiIconSvg(16, "wi-gem44-km-g");
-        kmGem.addEventListener("click", function(e) {
-          e.stopPropagation();
-          openGeminiHubV44("home");
-        });
+        kmGem.innerHTML = geminiIconSvg(16, "wi-gem50-km-g");
+        kmGem.addEventListener("click", function(e) { e.stopPropagation(); openGeminiHubV50("home"); });
         const missRef = document.getElementById("km-btn-missing-v43");
-        if (missRef && missRef.nextSibling) {
-          actions.insertBefore(kmGem, missRef.nextSibling);
-        } else {
-          actions.insertBefore(kmGem, actions.firstChild);
-        }
+        if (missRef && missRef.nextSibling) actions.insertBefore(kmGem, missRef.nextSibling);
+        else actions.insertBefore(kmGem, actions.firstChild);
       }
     }
 
-    function injectCardGeminiBtnV44() {
+    function injectCardGeminiBtnV50() {
       const dBox = document.getElementById("dict-detail-box");
       if (!dBox) return;
       const oldBtn = dBox.querySelector("#btn-dict-modal-gemini-v41");
-      if (oldBtn && oldBtn.getAttribute("data-v44") === "1") return;
+      if (oldBtn && oldBtn.getAttribute("data-v50") === "1") return;
       if (oldBtn) oldBtn.remove();
 
       const wordTtsBtn = dBox.querySelector("#btn-dict-modal-word-tts");
@@ -220878,19 +221547,19 @@ console.error("WhatsIndo Islam & 10-word pack error:", e);
       const btn = document.createElement("button");
       btn.type = "button";
       btn.id = "btn-dict-modal-gemini-v41";
-      btn.setAttribute("data-v44", "1");
+      btn.setAttribute("data-v50", "1");
       btn.title = "Geminiで詳しく解説";
-      btn.innerHTML = geminiIconSvg(14, "wi-gem44-card-g") + '<span>詳しく解説</span>';
+      btn.innerHTML = geminiIconSvg(14, "wi-gem50-card-g") + '<span>詳しく解説</span>';
       btn.addEventListener("click", function(e) {
         e.stopPropagation();
         const curHead = dBox.querySelector("div:first-child > div:first-child > div:first-child > span:first-child");
         const curW = curHead ? String(curHead.textContent || "").trim() : hw;
-        openGeminiHubV44("explain", curW, true);
+        openGeminiHubV50("explain", curW, true);
       });
       btnBar.appendChild(btn);
     }
 
-    function injectZeroHitGeminiBtnV44() {
+    function injectZeroHitGeminiBtnV50() {
       const dDrop = document.getElementById("dict-dropdown");
       const dIn   = document.getElementById("dict-input");
       if (dDrop && dIn && dDrop.style.display !== "none") {
@@ -220898,18 +221567,18 @@ console.error("WhatsIndo Islam & 10-word pack error:", e);
         const txt = dDrop.textContent || "";
         if (q && txt.indexOf("見つかりませんでした") !== -1) {
           const oldZ = dDrop.querySelector("[data-wi-gem-zero]");
-          if (oldZ && oldZ.getAttribute("data-v44") !== "1") oldZ.remove();
-          if (!dDrop.querySelector("[data-wi-gem-zero='1'][data-v44='1']")) {
+          if (oldZ && oldZ.getAttribute("data-v50") !== "1") oldZ.remove();
+          if (!dDrop.querySelector("[data-wi-gem-zero='1'][data-v50='1']")) {
             const b = document.createElement("button");
             b.type = "button";
             b.setAttribute("data-wi-gem-zero", "1");
-            b.setAttribute("data-v44", "1");
+            b.setAttribute("data-v50", "1");
             b.className = "wi-gem-zero-btn";
-            b.innerHTML = geminiIconSvg(14, "wi-gem44-z1") + '<span>「' + escH(q) + '」を詳しく調べる</span>';
+            b.innerHTML = geminiIconSvg(14, "wi-gem50-z1") + '<span>「' + escH(q) + '」を詳しく調べる</span>';
             b.addEventListener("click", function(e) {
               e.stopPropagation();
               dDrop.style.display = "none";
-              openGeminiHubV44("explain", q, false);
+              openGeminiHubV50("explain", q, false);
             });
             const missWrap = dDrop.querySelector("[data-wi-miss-zero]");
             if (missWrap) missWrap.appendChild(b);
@@ -220930,17 +221599,17 @@ console.error("WhatsIndo Islam & 10-word pack error:", e);
         const q = String(kmIn.value || "").trim();
         if (q) {
           const oldZ = kmEmpty.querySelector("[data-wi-gem-zero]");
-          if (oldZ && oldZ.getAttribute("data-v44") !== "1") oldZ.remove();
-          if (!kmEmpty.querySelector("[data-wi-gem-zero='1'][data-v44='1']")) {
+          if (oldZ && oldZ.getAttribute("data-v50") !== "1") oldZ.remove();
+          if (!kmEmpty.querySelector("[data-wi-gem-zero='1'][data-v50='1']")) {
             const btnRow = kmEmpty.querySelector("div:last-child");
             const b = document.createElement("button");
             b.type = "button";
             b.setAttribute("data-wi-gem-zero", "1");
-            b.setAttribute("data-v44", "1");
+            b.setAttribute("data-v50", "1");
             b.className = "wi-gem-zero-btn";
             b.style.margin = "0";
-            b.innerHTML = geminiIconSvg(14, "wi-gem44-z2") + '<span>「' + escH(q) + '」を詳しく調べる</span>';
-            b.addEventListener("click", function() { openGeminiHubV44("explain", q, false); });
+            b.innerHTML = geminiIconSvg(14, "wi-gem50-z2") + '<span>「' + escH(q) + '」を詳しく調べる</span>';
+            b.addEventListener("click", function() { openGeminiHubV50("explain", q, false); });
             if (btnRow) btnRow.appendChild(b);
             else kmEmpty.appendChild(b);
           }
@@ -220948,60 +221617,56 @@ console.error("WhatsIndo Islam & 10-word pack error:", e);
       }
     }
 
-    function bootV44() {
-      syncModalBlurV44();
-      mountTopGeminiBtnV44();
-      mountKamusHeaderButtonsV44();
+    function bootV50() {
+      syncModalBlurV50();
+      mountTopGeminiBtnV50();
+      mountKamusHeaderButtonsV50();
       setTimeout(function() {
-        mountTopGeminiBtnV44();
-        mountKamusHeaderButtonsV44();
-        syncModalBlurV44();
+        mountTopGeminiBtnV50();
+        mountKamusHeaderButtonsV50();
+        syncModalBlurV50();
       }, 280);
 
       document.addEventListener("click", function(e) {
         if (!e.target || !e.target.closest) return;
-        if (e.target.closest("#btn-missing-word-top")) {
-          syncModalBlurV44();
-        }
+        if (e.target.closest("#btn-missing-word-top")) syncModalBlurV50();
         if (e.target.closest("#btn-kamus-mode-top")) {
           setTimeout(function() {
-            mountKamusHeaderButtonsV44();
+            mountKamusHeaderButtonsV50();
             const ke = document.getElementById("km-empty-state");
-            if (ke && !ke.__wiGem44KmObs) {
-              ke.__wiGem44KmObs = true;
-              new MutationObserver(injectZeroHitGeminiBtnV44).observe(ke, { childList: true, attributes: true, attributeFilter: ["class"] });
+            if (ke && !ke.__wiGem50KmObs) {
+              ke.__wiGem50KmObs = true;
+              new MutationObserver(injectZeroHitGeminiBtnV50).observe(ke, { childList: true, attributes: true, attributeFilter: ["class"] });
             }
           }, 120);
         }
-        if (e.target.closest("#wi-v38-card-setting-grp")) {
-          setTimeout(syncModalBlurV44, 30);
-        }
+        if (e.target.closest("#wi-v38-card-setting-grp")) setTimeout(syncModalBlurV50, 30);
       }, true);
 
       const dBox = document.getElementById("dict-detail-box");
-      if (dBox && !dBox.__wiGem44BoxObs) {
-        dBox.__wiGem44BoxObs = true;
-        new MutationObserver(injectCardGeminiBtnV44).observe(dBox, { childList: true });
-        injectCardGeminiBtnV44();
+      if (dBox && !dBox.__wiGem50BoxObs) {
+        dBox.__wiGem50BoxObs = true;
+        new MutationObserver(injectCardGeminiBtnV50).observe(dBox, { childList: true });
+        injectCardGeminiBtnV50();
       }
       const dDrop = document.getElementById("dict-dropdown");
-      if (dDrop && !dDrop.__wiGem44DropObs) {
-        dDrop.__wiGem44DropObs = true;
-        new MutationObserver(injectZeroHitGeminiBtnV44).observe(dDrop, { childList: true });
+      if (dDrop && !dDrop.__wiGem50DropObs) {
+        dDrop.__wiGem50DropObs = true;
+        new MutationObserver(injectZeroHitGeminiBtnV50).observe(dDrop, { childList: true });
       }
       const kmEmpty = document.getElementById("km-empty-state");
-      if (kmEmpty && !kmEmpty.__wiGem44KmObs) {
-        kmEmpty.__wiGem44KmObs = true;
-        new MutationObserver(injectZeroHitGeminiBtnV44).observe(kmEmpty, { childList: true, attributes: true, attributeFilter: ["class"] });
+      if (kmEmpty && !kmEmpty.__wiGem50KmObs) {
+        kmEmpty.__wiGem50KmObs = true;
+        new MutationObserver(injectZeroHitGeminiBtnV50).observe(kmEmpty, { childList: true, attributes: true, attributeFilter: ["class"] });
       }
     }
 
     if (document.readyState === "loading") {
-      document.addEventListener("DOMContentLoaded", function() { setTimeout(bootV44, 360); });
+      document.addEventListener("DOMContentLoaded", function() { setTimeout(bootV50, 320); });
     } else {
-      setTimeout(bootV44, 360);
+      setTimeout(bootV50, 320);
     }
   } catch (e) {
-    console.error("WhatsIndo V4.4 Gemini hub error:", e);
+    console.error("WhatsIndo V5.0 Gemini hub error:", e);
   }
 })();
