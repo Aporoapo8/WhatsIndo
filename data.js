@@ -196030,7 +196030,7 @@ console.error("WhatsIndo Islam & 10-word pack error:", e);
       },
       {
         keys: ["anting"], id: "anting", ja: "イヤリング・ピアス",
-        desc: "耳たぶに付ける装飾品（通常2個1組で anting-anting とも言う）。",
+        desc: "耳たぶに付ける装飾品（通常2個1組 �� anting-anting とも言う）。",
         svg: `<path d="M32,20 A6,6 0 1,1 40,22" fill="none" stroke="#ca8a04" stroke-width="2.2"/>
               <circle cx="34" cy="28" r="3" fill="#eab308"/>
               <polygon points="34,32 42,46 34,58 26,46" fill="#f472b6" stroke="#be185d" stroke-width="1.5"/>
@@ -214582,7 +214582,7 @@ console.error("WhatsIndo Islam & 10-word pack error:", e);
         "m": "①（個人・疾患・取引・検索などの）履歴、経歴、来歴 ②物語、伝記、歴史的経緯（daftar riwayat hidup＝履歴書）",
         "ex": "Sebelum meresepkan obat, dokter selalu menanyakan riwayat penyakit dan alergi yang pernah dialami pasien.",
         "tr": "薬を処方する前に、医師は必ず患者がこれまでに経験した病歴やアレルギー歴を尋ねる。",
-        "note": "■ 【コロケーション】：\n・daftar riwayat hidup (DRH)：履歴書、経歴書（＝CV）\n・riwayat penyakit / medis：病歴、既往歴 ／ 医療記録\n・riwayat pendidikan / pekerjaan：学歴 ／ 職歴\n・riwayat transaksi / pencarian / perjalanan：取引履歴 ／ 検索履歴 ／ 渡航・移動歴\n・riwayat singkat：略歴\n■ 【慣用表現】：\n・habis / tamat riwayatnya：命が尽きる、キャリア・組織などの命運が尽きる\n■ 【関連語】：\n・meriwayatkan（他動詞）：（歴史・伝承・出来事を）語り継ぐ、記録する\n・berriwayat（自動詞）：歴史・来歴を持つ"
+        "note": "■ 【コロケーション】：\n・daftar riwayat hidup (DRH)：履歴書、経歴書（＝CV）\n・riwayat penyakit / medis：病歴、既往歴 ／ 医療記録\n・riwayat pendidikan / pekerjaan：学歴 ／ 職歴\n・riwayat transaksi / pencarian / perjalanan：取引履歴 ／ 検索履歴 ／ 渡航・移動歴\n・riwayat singkat：略歴\n■ 【慣用表現】：\n・habis / tamat riwayatnya：命が尽きる、キャリア・組織などの命運が尽きる\n■ 【関連語】：\n・meriwayatkan（他動詞）：（歴史・伝承・出来事を）語り継ぐ、記録する\n・beriwayat（自動詞）：歴史・来歴を持つ"
       },
 
       // ==================== 辞書専用（10語・dictOnly: true, tier: 3） ====================
@@ -216581,5 +216581,4427 @@ console.error("WhatsIndo Islam & 10-word pack error:", e);
     });
   } catch (e) {
     console.error("WhatsIndo ADV_U23 pack error:", e);
+  }
+})();
+/* =====================================================================
+   WhatsIndo ご指名51語 ＋ 関連3語 追加・強化パック (ADV_U54)
+   - 出題対象（28語・tier: 1）：dakwah, serba, mewadahi, beregu, andil, kencan,
+     permintaan dan penawaran, kuli, keju, mempermainkan, sepuh, aula, bineka,
+     melepasliarkan, amplop, cikal bakal, vas, keping darah, goblok, menghalau,
+     takhta, pajangan, Dewi, menaklukkan, nampak, meninju, berkecap-kecap, mengecap
+   - ご指名・辞書専用（23語・dictOnly: true, tier: 3）：pendakwah, dai, berdakwah, kilau,
+     kepahlawanan, berkencan, pelepasliaran, ketokohan, berasumsi, pemanenan, berduri,
+     tahta, pajang, kahyangan（kayangan/kehyangan紹介込み）, takluk, bermandikan, pertapa,
+     santap, bersantap, bertinju, petinju, meringis, aduhai
+   - 関連追加（3語・dictOnly: true, tier: 3）：memajang, bertapa, sesepuh
+   - lapis型スッキリ解説統一・似た綴り＆同綴語幹比較付き・余計なメタ文言ゼロ・既存UI＆データ完全保護
+   ===================================================================== */
+(function() {
+  try {
+    const d = window.WHATSINDO_EXTERNAL_DATA;
+    if (!d || !Array.isArray(d.vocab)) return;
+
+    const dictOnlySet     = window.__wiDictOnlySet || (window.__wiDictOnlySet = new Set());
+    const persistentAdded = window.__wiPersistentAddedVocab || (window.__wiPersistentAddedVocab = new Map());
+    const vMap            = window.__wiMasterVocabMap || (window.__wiMasterVocabMap = new Map());
+    const catMap          = window.__WI_V5_VCAT || (window.__WI_V5_VCAT = new Map());
+
+    const NEW_ITEMS_ADV_U54 = [
+      // ==================== 出題対象（28語・tier: 1） ====================
+      {
+        "p": "n",
+        "w": "dakwah",
+        "r": "dakwah",
+        "tier": 1,
+        "topicCat": "📚 教育・学術・文化",
+        "m": "（特にイスラームの教えを広め善行を呼びかける）布教、伝道、宣教活動、法話・講話",
+        "ex": "Para ulama muda kini memanfaatkan media digital untuk menyampaikan dakwah yang sejuk dan mudah dipahami generasi muda.",
+        "tr": "若手イスラーム学者たちは現在、穏やかで若い世代にも理解しやすい布教（講話）を届けるためデジタルメディアを活用している。",
+        "note": "■ 【コロケーション】：\n・menyampaikan dakwah：布教・説法を行う\n・dakwah digital / daring：デジタル布教、オンライン伝道\n・media / lembaga dakwah：布教媒体 ／ 伝道機関\n■ 【関連語】：\n・berdakwah（自動詞）：布教する、教えを説く\n・pendakwah / dai（名詞）：布教者、伝道師、説教師"
+      },
+      {
+        "p": "other",
+        "w": "serba",
+        "r": "serba",
+        "tier": 1,
+        "topicCat": "🏠 日常・生活・移動",
+        "m": "①すべて〜、万事〜、あらゆる面で〜（serba otomatis＝全自動の、serba digital＝オールデジタルの） ②まったく〜、どうにも〜（serba salah＝板挟みでどうしようもない）",
+        "ex": "Di era yang serba cepat dan serba digital ini, kemampuan menyaring informasi secara kritis menjadi sangat penting.",
+        "tr": "あらゆるものが高速化しデジタル化されたこの時代において、情報を批判的に見極める能力が非常に重要になっている。",
+        "note": "■ 【語構成】：\n・形容詞・名詞・動詞の前に付いて「すべて〜・全面的に〜」を表す副詞的要素（独立語として後ろの語とスペースを空けて綴る）。\n■ 【コロケーション】：\n・serba salah：板挟みだ、何をしても裏目に出る・どうにも動きが取れない\n・serba cepat / praktis / otomatis：何でも速い ／ 万事手軽な ／ 全自動の\n・serba bisa：何でもこなせる、万能な\n・serba kekurangan / terbatas：何かと不足している ／ 制約だらけの\n・toko serba ada (toserba)：総合スーパー、デパート\n■ 【関連語】：\n・serba-serbi（名詞）：あれこれの話題、こぼれ話、アラカルト"
+      },
+      {
+        "p": "v",
+        "w": "mewadahi",
+        "r": "wadah",
+        "tier": 1,
+        "topicCat": "💼 仕事・経済・買い物",
+        "m": "①（意見・才能・要望・活動などを）受け止める、集約する、受け皿となる ②（容器・器に）収める、入れる",
+        "ex": "Forum dialog terbuka itu dibentuk untuk mewadahi aspirasi para pelaku usaha kecil sebelum aturan baru ditetapkan.",
+        "tr": "その公開対話フォーラムは、新規則が制定される前に小規模事業者の要望を受け止めるために設立された。",
+        "note": "■ 【語構成】：\n・me- + wadah（容器・受け皿）+ -i。組織・制度・イベントが人々の声や才能の「受け皿になる」という意味で広く使われる。\n■ 【コロケーション】：\n・mewadahi aspirasi masyarakat：市民の要望・民意を受け止める\n・mewadahi bakat / kreativitas：才能 ／ 創造力を伸ばす場を提供する\n・mewadahi kepentingan berbagai pihak：各当事者の利害を集約・調整する\n■ 【関連語】：\n・wadah（名詞）：①容器、入れ物 ②受け皿、組織、活動の場\n・pewadahan（名詞）：容器への収納、包装・受け皿づくり"
+      },
+      {
+        "p": "v",
+        "w": "beregu",
+        "r": "regu",
+        "tier": 1,
+        "topicCat": "🏠 日常・生活・移動",
+        "m": "①（スポーツなどが）団体戦の、チーム戦の（⇔ perorangan＝個人戦の） ②班・組・チームを組んでいる",
+        "ex": "Tim bulu tangkis Indonesia berhasil melaju ke babak final pada nomor beregu putra setelah mengalahkan lawan tangguh.",
+        "tr": "インドネシアのバドミントンチームは、強敵を破って男子団体戦の決勝へ進出することに成功した。",
+        "note": "■ 【語構成】：\n・ber- + regu（班・チーム・分隊）。スポーツの種目区分で「団体戦（の）」を表す。\n■ 【コロケーション】：\n・nomor / cabang beregu：団体種目（beregu putra / putri / campuran＝男子 ／ 女子 ／ 混合団体）\n・olahraga beregu：チームスポーツ（サッカー・バスケ等）\n・kerja / lomba beregu：チーム作業 ／ 団体競技\n■ 【使い分け】：\n・beregu（団体戦） ⇔ perorangan / tunggal（個人戦 ／ シングルス）\n■ 【関連語】：\n・regu（名詞）：班、チーム、分隊、組（regu penyelamat＝救助隊）"
+      },
+      {
+        "p": "n",
+        "w": "andil",
+        "r": "andil",
+        "tier": 1,
+        "topicCat": "💼 仕事・経済・買い物",
+        "m": "①貢献、寄与、関与、功績（memberikan / memiliki andil besar＝大きな貢献・役割を果たす） ②（金融・商事）出資金、持ち分、株式（＝saham）",
+        "ex": "Kenaikan harga beras dan cabai memiliki andil terbesar terhadap laju inflasi bulanan di sejumlah kota besar.",
+        "tr": "米と唐辛子の価格上昇は、複数の大都市における月次インフレ率に最大の寄与（影響）をもたらした。",
+        "note": "■ 【コロケーション】：\n・memiliki / memberikan andil besar：大きな貢献・寄与を果たす\n・andil inflasi / pertumbuhan ekonomi：インフレ寄与度 ／ 経済成長への寄与\n・turut mengambil andil：一翼を担う、積極的に関与する\n■ 【似た語・使い分け】：\n・andil：良い貢献だけでなく、統計・経済では「インフレへの寄与（押し上げ要因）」のように中立的な寄与度にも使う\n・kontribusi / peran（類義語）：貢献、寄与 ／ 役割\n・saham（類義語）：株式（第2義の持ち分・出資）"
+      },
+      {
+        "p": "n",
+        "w": "kencan",
+        "r": "kencan",
+        "tier": 1,
+        "topicCat": "❤️ 感情・性格・人間関係",
+        "m": "デート、恋人同士の約束・待ち合わせ",
+        "ex": "Mereka merencanakan kencan sederhana di taman kota sambil menikmati kopi sore setelah jam kerja berakhir.",
+        "tr": "彼らは仕事が終わったあと、夕方のコーヒーを楽しみながら都市公園でささやかなデートをする計画を立てた。",
+        "note": "■ 【コロケーション】：\n・kencan pertama / buta：初デート ／ ブラインドデート\n・aplikasi kencan daring：マッチングアプリ（オンラインデートアプリ）\n・teman kencan：デート相手\n・pergi kencan：デートに出かける\n■ 【関連語】：\n・berkencan（自動詞）：デートする、交際する（berkencan dengan ~）\n・pacaran（類義語）：付き合っていること、交際"
+      },
+      {
+        "p": "n",
+        "w": "permintaan dan penawaran",
+        "r": "minta",
+        "tier": 1,
+        "topicCat": "💼 仕事・経済・買い物",
+        "m": "需要と供給（経済学の基本概念である需給バランス・市場メカニズム）",
+        "ex": "Harga komoditas pangan di pasar tradisional sangat dipengaruhi oleh hukum permintaan dan penawaran menjelang hari raya.",
+        "tr": "伝統市場における食料品の価格は、祝祭日を前に需要と供給の法則によって大きく左右される。",
+        "note": "■ 【語構成】：\n・permintaan（需要・要求：語幹 minta）+ dan + penawaran（供給・提示：語幹 tawar）。\n■ 【コロケーション】：\n・hukum permintaan dan penawaran：需要と供給の法則\n・keseimbangan permintaan dan penawaran：需給均衡、需給バランス\n・mekanisme permintaan dan penawaran：需給メカニズム\n■ 【関連語】：\n・permintaan（名詞）：①経済の「需要」 ②依頼、要求\n・penawaran（名詞）：①経済の「供給」 ②提案、見積もり提示、オファー（penawaran umum perdana / IPO＝新規株式公開）"
+      },
+      {
+        "p": "n",
+        "w": "kuli",
+        "r": "kuli",
+        "tier": 1,
+        "topicCat": "💼 仕事・経済・買い物",
+        "m": "①肉体労働者、現場作業員、荷運び人（kuli bangunan＝建設作業員、kuli panggul＝荷揚げ・運搬作業員） ②（比喩）『kuli tinta』＝新聞記者、ジャーナリスト（直訳：インクの労働者）",
+        "ex": "Para kuli bangunan mengenakan helm pengaman selama bekerja memperbaiki atap gedung sekolah yang rusak akibat angin kencang.",
+        "tr": "建設作業員たちは、強風で損傷した校舎の屋根を修理する作業中、安全ヘルメットを着用していた。",
+        "note": "■ 【コロケーション】：\n・kuli bangunan：建設作業員、大工・左官の手元作業員\n・kuli panggul / angkut：市場や港の荷運び人夫\n・kuli tinta：新聞記者、ジャーナリスト（＝wartawan の親しみや皮肉を込めた比喩表現）\n■ 【関連語】：\n・buruh（類義語）：労働者、工場労働者（Hari Buruh＝メーデー）\n・pekerja lapangan（類義語）：現場作業員"
+      },
+      {
+        "p": "n",
+        "w": "keju",
+        "r": "keju",
+        "tier": 1,
+        "topicCat": "🍽️ 食・料理・味",
+        "m": "チーズ（ポルトガル語 queijo 由来）",
+        "ex": "Martabak manis dengan isian cokelat, kacang tanah, dan taburan keju parut sangat digemari sebagai camilan malam.",
+        "tr": "チョコレート、ピーナッツ、そして削りチーズをたっぷりかけた甘いマルタバは、夜のおやつとして非常に人気がある。",
+        "note": "■ 【コロケーション】：\n・keju parut / leleh：削りチーズ ／ とろけるチーズ\n・keju cheddar / mozarela：チェダーチーズ ／ モッツァレラチーズ\n・roti / pisang bakar keju：チーズトースト ／ チーズ焼きバナナ\n・kue keju (kastengel)：チーズクッキー（レバラン菓子のカステンゲル）"
+      },
+      {
+        "p": "v",
+        "w": "mempermainkan",
+        "r": "main",
+        "tier": 1,
+        "topicCat": "❤️ 感情・性格・人間関係",
+        "m": "（人の気持ち・信頼・法律・価格などを）弄ぶ、からかう、いい加減に扱う、おもちゃにする、不正に操る",
+        "ex": "Otoritas pasar menindak tegas spekulan yang mempermainkan harga bahan pokok saat pasokan sedang menipis.",
+        "tr": "市場監督当局は、供給が薄くなっている時期に生活必需品の価格を不正に操る投機業者を厳しく取り締まった。",
+        "note": "■ 【語構成】：\n・memper- + main（遊ぶ）+ -kan。相手やルールを「おもちゃにして軽んじる」という強いネガティブ表現。\n■ 【コロケーション】：\n・mempermainkan perasaan / hati：人の気持ち・心を弄ぶ\n・mempermainkan hukum / aturan：法を愚弄する、規則をいい加減に扱う\n・mempermainkan harga / pasar：価格を不正に操作する ／ 市場をかき乱す\n■ 【使い分け】：\n・memainkan：（楽器・役・スポーツ・ゲームを）演奏する、演じる、プレーする（中立・前向き）\n・mempermainkan：（心・法律・価格を）弄ぶ、馬鹿にする、不正に操る（否定的）"
+      },
+      {
+        "p": "a",
+        "w": "sepuh",
+        "r": "sepuh",
+        "tier": 1,
+        "topicCat": "📚 教育・学術・文化",
+        "m": "①（ジャワ語由来の敬語）年老いた、年長の、大御所の（orang sepuh＝年配者・ご老体） ②（名詞・動詞語幹）金属メッキ、金メッキ、刃物の焼き入れ（sepuh emas＝金メッキ）",
+        "ex": "Para tokoh sepuh desa diundang dalam musyawarah adat untuk memberikan nasihat sebelum keputusan besar diambil.",
+        "tr": "村の長老（年長の有力者）たちは、大きな決定が下される前に助言を与えるため慣習協議に招かれた。",
+        "note": "■ 【意味の2つの系統】：\n・① 年長・長老（ジャワ語由来）：年配の人を敬って呼ぶ表現（orang sepuh＝ご年配の方・両親、tokoh sepuh＝長老・重鎮）\n・② メッキ・焼き入れ（固有語）：金属の表面に金銀を施したり刃物を鍛えたりすること（perhiasan sepuh emas＝金メッキの装身具）\n■ 【コロケーション】：\n・sepuh emas / perak：金メッキ ／ 銀メッキ\n・orang sepuh / tokoh sepuh：年配者・親 ／ 地域の長老・大御所\n■ 【関連語】：\n・sesepuh（名詞）：長老、重鎮、創設世代の先輩\n・menyepuh（他動詞）：メッキをかける、刃物を焼き入れする\n・penyepuhan（名詞）：メッキ加工、焼き入れ"
+      },
+      {
+        "p": "n",
+        "w": "aula",
+        "r": "aula",
+        "tier": 1,
+        "topicCat": "🎓 教育・学術・IT",
+        "m": "講堂、大ホール、多目的ホール（大学・学校・役所・ホテルなどの大きな集会・式典用ホール）",
+        "ex": "Kuliah umum bersama peneliti tamu dari Jepang diselenggarakan di aula utama fakultas yang mampu menampung ratusan peserta.",
+        "tr": "日本からの客員研究者による公開講義は、数百人の参加者を収容できる学部のメイン講堂で開催された。",
+        "note": "■ 【コロケーション】：\n・aula utama / serbaguna：メイン講堂 ／ 多目的ホール\n・gedung / ruang aula：講堂棟 ／ ホール室\n・aula kampus / sekolah / kelurahan：大学講堂 ／ 学校講堂 ／ 町役場の集会ホール\n■ 【似た語・使い分け】：\n・aula：学校・大学・役所・施設内にある講堂・大広間\n・auditorium：階段状の客席や音響設備を備えた本格的な講堂・ホール\n・balai：公共の会館、庁舎（balai kota＝市庁舎、balai desa＝村役場・集会所）"
+      },
+      {
+        "p": "a",
+        "w": "bineka",
+        "r": "bineka",
+        "tier": 1,
+        "topicCat": "⚖️ 政治・法律・社会",
+        "m": "多様な、種々様々な、多種多様な（＝beragam / beraneka ragam）",
+        "ex": "Masyarakat Indonesia yang bineka dari segi suku, bahasa, dan budaya disatukan oleh semangat persatuan nasional.",
+        "tr": "民族・言語・文化の面で多様なインドネシア社会は、国民統合の精神によって結びつけられている。",
+        "note": "■ 【表記・語源】：\n・サンスクリット語由来（bhinna「異なる」+ ika「それ」）。標準現代綴りは h のない『bineka』だが、国是の標語では古ジャワ語由来の綴り『Bhinneka Tunggal Ika（多様性の中の統一）』がそのまま使われる。\n■ 【コロケーション】：\n・masyarakat / bangsa yang bineka：多様な社会 ／ 民族\n・Bhinneka Tunggal Ika：多様性の中の統一（インドネシア共和国国是）\n■ 【関連語】：\n・kebinekaan（名詞）：多様性（merawat kebinekaan＝多様性を守り育てる）\n・beragam / keberagaman（類義語）：多様な ／ 多様性"
+      },
+      {
+        "p": "v",
+        "w": "melepasliarkan",
+        "r": "lepas",
+        "tier": 1,
+        "topicCat": "🌿 自然・天気・動植物",
+        "m": "（保護・リハビリした野生動物を自然の生息地へ）放獣する、野生に返す、放流する",
+        "ex": "Tim konservasi melepasliarkan tiga ekor orangutan yang telah menyelesaikan masa rehabilitasi ke kawasan hutan lindung.",
+        "tr": "自然保護チームは、リハビリ期間を終えた3頭のオランウータンを保護林エリアへ放獣した（野生に返した）。",
+        "note": "■ 【語構成】：\n・複合語『lepas liar（野生へ放す）』に me- -kan が付き1語に結合した他動詞。自然保護・環境保全の分野で広く使われる。\n■ 【コロケーション】：\n・melepasliarkan satwa langka / dilindungi：希少動物 ／ 保護動物を野生に返す\n・melepasliarkan tukik / burung / orangutan：ウミガメの赤ちゃん ／ 鳥 ／ オランウータンを放流・放獣する\n・dilepasliarkan ke habitat alami：自然の生息地へ放たれる\n■ 【関連語】：\n・pelepasliaran（名詞）：放獣、野生復帰のための放流\n・melepaskan（他動詞）：離す、解放する、手放す"
+      },
+      {
+        "p": "n",
+        "w": "amplop",
+        "r": "amplop",
+        "tier": 1,
+        "topicCat": "🏠 日常・生活・移動",
+        "m": "①封筒 ②（祝儀・謝礼・賄賂などの現金が入った）金封、袖の下（uang amplop＝口止め料・裏謝礼）",
+        "ex": "Setiap peserta diminta memasukkan berkas lamaran yang telah lengkap ke dalam amplop cokelat sebelum diserahkan ke panitia.",
+        "tr": "各応募者は、委員会へ提出する前に揃えた応募書類を茶封筒に入れるよう求められた。",
+        "note": "■ 【コロケーション】：\n・amplop surat / cokelat / putih：手紙用封筒 ／ 茶封筒 ／ 白封筒\n・amplop kondangan / Lebaran：ご祝儀袋（結婚式） ／ レバランのお年玉袋\n・uang amplop / budaya amplop：現金入りの裏謝礼（記者や役人への袖の下・賄賂の隠語）\n■ 【関連語】：\n・mengamplopi（他動詞・口語）：封筒に入れる、金封（賄賂や謝礼）を渡す"
+      },
+      {
+        "p": "n",
+        "w": "cikal bakal",
+        "r": "cikal",
+        "tier": 1,
+        "topicCat": "📚 教育・学術・文化",
+        "m": "（国家・組織・大学・制度・文化などの）起源、前身、創始、最初の礎となったもの",
+        "ex": "Sekolah kedokteran zaman kolonial tersebut dikenal sebagai cikal bakal berdirinya fakultas kedokteran modern di Indonesia.",
+        "tr": "植民地時代のその医学校は、インドネシアにおける近代医学部の創設の前身（起源）として知られている。",
+        "note": "■ 【語源】：\n・cikal は本来「ココナッツの芽（苗）」を指す語。そこから転じて、のちに大きな組織・歴史・制度へと育つ「最初の種・前身・創始者」を意味する複合名詞になった。\n■ 【コロケーション】：\n・menjadi cikal bakal ~：〜の起源・前身となる\n・cikal bakal organisasi / kota / industri：組織 ／ 都市 ／ 産業の起源・礎\n■ 【類義語】：\n・asal-usul：由来、起源\n・embrio / pelopor：萌芽・前身 ／ 先駆者"
+      },
+      {
+        "p": "n",
+        "w": "vas",
+        "r": "vas",
+        "tier": 1,
+        "topicCat": "🏠 日常・生活・移動",
+        "m": "花瓶、フラワーベース（vas bunga）",
+        "ex": "Ibu menata bunga melati dan mawar segar di dalam vas keramik putih lalu meletakkannya di meja ruang tamu.",
+        "tr": "母は新鮮なジャスミンとバラの花を白い陶器の花瓶に活け、リビングのテーブルに置いた。",
+        "note": "■ 【コロケーション】：\n・vas bunga：花瓶\n・vas keramik / kaca / tanah liat：陶器の花瓶 ／ ガラス花瓶 ／ 素焼きの花瓶\n■ 【似た綴り注意】：\n・vas（名詞）：花瓶（オランダ語 vaas 由来）\n・pas（形容詞・副詞）：ぴったり合う、ちょうど（jam 12 pas＝12時ちょうど）"
+      },
+      {
+        "p": "n",
+        "w": "keping darah",
+        "r": "keping",
+        "tier": 1,
+        "topicCat": "🏥 健康・身体・感情",
+        "m": "血小板（血液凝固を担う血球成分。医学用語の『trombosit』に対応するインドネシア語表現）",
+        "ex": "Pasien demam berdarah perlu menjalani pemeriksaan laboratorium berkala untuk memantau penurunan kadar keping darah.",
+        "tr": "デング熱の患者は、血小板数の低下を監視するため定期的な臨床検査を受ける必要がある。",
+        "note": "■ 【語構成】：\n・keping（薄片・かけら）+ darah（血）。デング熱（demam berdarah / DBD）の症状説明で『trombosit（血小板）』と並んでよく登場する。\n■ 【コロケーション】：\n・kadar / jumlah keping darah：血小板数\n・penurunan keping darah：血小板の減少\n・pembekuan darah：血液凝固\n■ 【血液成分のセット】：\n・sel darah merah (eritrosit)：赤血球\n・sel darah putih (leukosit)：白血球\n・keping darah (trombosit)：血小板\n・plasma darah：血漿"
+      },
+      {
+        "p": "a",
+        "w": "goblok",
+        "r": "goblok",
+        "tier": 1,
+        "topicCat": "💬 スラング・口語",
+        "m": "（強い口語・俗語）ばかな、間抜けな、ひどく愚かな（bodoh よりずっと乱暴で攻撃的な罵倒表現）",
+        "ex": "Ia menyesal karena sempat melontarkan kata goblok saat terpancing emosi dalam perdebatan sengit di media sosial.",
+        "tr": "彼はSNS上の激しい口論で感情的になった際、思わず「ばか」と暴言を吐いてしまったことを後悔している。",
+        "note": "■ 【語感・使用注意】：\n・『bodoh（愚かな・勉強ができない）』よりはるかに攻撃的で下品な罵倒語。親しい仲間内の強いツッコミ以外で他人に使うと深刻な侮辱になる。\n■ 【似た語・強さ比較】：\n・kurang pintar / kurang paham：婉曲な表現\n・bodoh：一般的な「愚かな、ばかな」\n・tolol / bego / goblok：強い口語の「まぬけ、ドジ、ばか野郎」\n■ 【関連語】：\n・kegoblokan（名詞）：愚かさ、間抜けな行為"
+      },
+      {
+        "p": "v",
+        "w": "menghalau",
+        "r": "halau",
+        "tier": 1,
+        "topicCat": "🌿 自然・天気・動植物",
+        "m": "①（動物・害鳥・侵入者・群衆・暴徒などを）追い払う、駆逐する、撃退する ②（スポーツでシュート・ボールを）弾き返す、クリアする ③（雲・霧・不安などを）吹き払う",
+        "ex": "Penjaga gawang itu melakukan penyelamatan gemilang untuk menghalau tendangan keras lawan pada menit terakhir pertandingan.",
+        "tr": "そのゴールキーパーは試合終了間際、相手の強烈なシュートを弾き返す見事なセーブを見せた。",
+        "note": "■ 【語構成】：\n・meng- + halau（追い払う）。害獣・不法侵入船・暴徒の排除から、サッカーの「ボールをクリアする・弾く」まで幅広く使われる。\n■ 【コロケーション】：\n・menghalau hama / kawanan gajah / burung：害虫 ／ ゾウの群れ ／ 鳥を追い払う\n・menghalau massa / pengunjuk rasa：群衆 ／ デモ隊を押し戻す・解散させる\n・menghalau bola / tendangan：ボールをクリアする ／ シュートを弾き返す\n・menghalau kapal asing ilegal：違法外国船を領海から追い払う\n■ 【関連語】：\n・penghalau（名詞）：追い払う道具・装置（penghalau serangga＝虫除け）"
+      },
+      {
+        "p": "n",
+        "w": "takhta",
+        "r": "takhta",
+        "tier": 1,
+        "topicCat": "⚖️ 政治・法律・社会",
+        "m": "王位、玉座、王座、王権（＝singgasana：スポーツや市場の「王座・頂点」の比喩にも使う）",
+        "ex": "Setelah masa berkabung selesai, putra mahkota secara resmi naik takhta memimpin kerajaan dengan penuh kebijaksanaan.",
+        "tr": "喪の期間が終わった後、皇太子は正式に王位に就き、深い見識をもって王国を率いることになった。",
+        "note": "■ 【表記】：\n・標準綴りは kh を使う『takhta』（日常では『tahta』表記もよく見られるが、公的・標準表記は takhta）。\n■ 【コロケーション】：\n・naik takhta ⇔ turun takhta：即位する ⇔ 退位する\n・pewaris takhta：王位継承者\n・perebutan takhta：王位継承争い、覇権争い\n・mempertahankan takhta juara：王者の座（タイトル）を防衛する\n■ 【関連語】：\n・bertakhta（自動詞）：王位に就いている、君臨している、心に宿る\n・tahta（非標準綴り）：takhta の異表記"
+      },
+      {
+        "p": "n",
+        "w": "pajangan",
+        "r": "pajang",
+        "tier": 1,
+        "topicCat": "🏠 日常・生活・移動",
+        "m": "①陳列品、展示品、ディスプレイ、置物・インテリア飾り ②（比喩）お飾り、名目だけで実権や機能がないもの",
+        "ex": "Toko kerajinan itu menata aneka keramik dan wayang kulit sebagai pajangan menarik di balik jendela kaca depan.",
+        "tr": "その工芸品店は、さまざまな陶器やワヤン・クリットを正面ガラス窓の奥に魅力的なディスプレイとして並べている。",
+        "note": "■ 【語構成】：\n・pajang（飾る・陳列する）+ -an。店のショーウィンドウの展示品や部屋の置物に加え、「ただのお飾り（実働しない役職・規則）」という比喩でも使われる。\n■ 【コロケーション】：\n・barang / rak / lemari pajangan：展示品・ディスプレイ商品 ／ 陳列棚 ／ 飾り棚\n・hiasan pajangan：置物、インテリア飾り\n・hanya menjadi pajangan：ただのお飾りになっている（機能していない）\n■ 【関連語】：\n・pajang / memajang（他動詞）：陳列する、展示する、飾る\n・terpajang（受動・状態）：飾られている、展示されている"
+      },
+      {
+        "p": "n",
+        "w": "Dewi",
+        "r": "dewi",
+        "tier": 1,
+        "topicCat": "📚 教育・学術・文化",
+        "m": "①女神（⇔ dewa＝男神） ②（比喩）女神のように美しい女性、最愛の人、幸運・正義などの擬人化（dewi fortuna＝幸運の女神）",
+        "ex": "Dalam tradisi agraris Jawa dan Bali, Dewi Sri dihormati sebagai lambang kesuburan padi dan kemakmuran hasil panen.",
+        "tr": "ジャワやバリの農耕伝統において、デウィ・スリは稲の豊穣と収穫の繁栄の象徴として敬われている。",
+        "note": "■ 【コロケーション】：\n・Dewi Sri：デウィ・スリ（ジャワ・バリの稲と豊穣の女神）\n・dewi fortuna：幸運の女神（スポーツや勝負事でよく使われる）\n・dewi keadilan：正義の女神（法曹・裁判の象徴）\n・dewi malam：夜の女神（月の詩的表現）\n■ 【関連語】：\n・dewa（名詞）：神、男神（dewa-dewi＝神々・男女の神々）\n・mendewakan（他動詞）：神格化する、盲目的に崇拝する"
+      },
+      {
+        "p": "v",
+        "w": "menaklukkan",
+        "r": "takluk",
+        "tier": 1,
+        "topicCat": "⚖️ 政治・法律・社会",
+        "m": "①（敵・国・強豪チームなどを）征服する、打ち負かす、屈服させる ②（高峰・難関・恐怖心・自然の厳しさなどを）制覇する、克服する",
+        "ex": "Tim pendaki asal Indonesia akhirnya berhasil menaklukkan puncak bersalju tersebut meski menghadapi badai angin dingin.",
+        "tr": "インドネシア出身の登山チームは、冷たい暴風に直面しながらもついにその雪に覆われた山頂を制覇することに成功した。",
+        "note": "■ 【語構成】：\n・meN- + takluk（降伏する・服従する：t が鼻音化して n、k が2つ重なる）+ -kan。\n■ 【コロケーション】：\n・menaklukkan lawan / musuh：対戦相手を打ち負かす ／ 敵を征服する\n・menaklukkan puncak gunung / jalur ekstrem：山頂を制覇する ／ 難関コースを攻略する\n・menaklukkan rasa takut / tantangan：恐怖心を克服する ／ 試練を乗り越える\n・menaklukkan pasar internasional：国際市場を制覇する・攻略する\n■ 【関連語】：\n・takluk（自動詞）：降伏する、屈服する、従う\n・penaklukan（名詞）：征服、攻略、制覇\n・penakluk（名詞）：征服者、制覇者"
+      },
+      {
+        "p": "v",
+        "w": "nampak",
+        "r": "nampak",
+        "tier": 1,
+        "topicCat": "🏠 日常・生活・移動",
+        "m": "見える、〜のように見える、姿が現れる（※標準語形は『tampak』だが、日常会話やメディアでは『nampak』も広く使われる）",
+        "ex": "Dari kejauhan, kepulan asap tipis mulai nampak membubung dari arah lereng gunung pada pagi hari.",
+        "tr": "遠くから見ると、朝方に山の斜面の方角から薄い煙が立ち上るのが見え始めた。",
+        "note": "■ 【表記・使い分け】：\n・標準綴りは『tampak』（動詞 tampak、他動詞 menampakkan、名詞 penampakan）。『nampak』は口語・非標準の異形だが日常会話や報道記事でも頻繁に目にするため、両方知っておくと安心。\n■ 【コロケーション】：\n・nampak (tampak) jelas / samar：はっきり見える ／ かすかに見える\n・nampak (tampak) lelah / ceria：疲れているように見える ／ 明るそうに見える\n■ 【関連語】：\n・tampak（自動詞）：標準形（同義）\n・terlihat / kelihatan（類義語）：見える、見受けられる"
+      },
+      {
+        "p": "v",
+        "w": "meninju",
+        "r": "tinju",
+        "tier": 1,
+        "topicCat": "🏠 日常・生活・移動",
+        "m": "こぶしで殴る、パンチを打つ、拳で叩く",
+        "ex": "Wasit segera menghentikan pertandingan setelah salah satu petinju meninju lawannya di luar ketentuan yang berlaku.",
+        "tr": "選手の一人が現行ルール外の箇所を殴った直後、審判は即座に試合を止めた。",
+        "note": "■ 【語構成】：\n・meN- + tinju（こぶし・ボクシング：t が鼻音化して n）。\n■ 【コロケーション】：\n・meninju wajah / rahang / samsak：顔 ／ 顎 ／ サンドバッグを殴る\n・meninju udara：ガッツポーズで空中に拳を突き上げる\n■ 【関連語】：\n・tinju（名詞）：ボクシング、拳（adu tinju＝殴り合い・ボクシング試合）\n・bertinju（自動詞）：ボクシングをする、拳で打ち合う\n・petinju（名詞）：ボクサー、拳闘選手"
+      },
+      {
+        "p": "v",
+        "w": "berkecap-kecap",
+        "r": "kecap",
+        "tier": 1,
+        "topicCat": "🍽️ 食・料理・味",
+        "m": "（食事のときや味を確かめるときに）くちゃくちゃ音を立てる、舌鼓を打つ、口をぱくぱく鳴らす",
+        "ex": "Dalam etiket makan bersama, seseorang sebaiknya mengunyah dengan mulut tertutup agar tidak terdengar berkecap-kecap.",
+        "tr": "会食のマナーでは、くちゃくちゃと咀嚼音が聞こえないよう口を閉じて噛むのが望ましい。",
+        "note": "■ 【語構成】：\n・ber- + kecap（舌を鳴らす・味わう）の重複形。発音はあいまい母音 e（ə）の『kəcap』で、甘口醤油の『kecap（ケチャップ：e はエ）』とは発音も語幹も異なる同綴異義語。\n■ 【コロケーション】：\n・makan sambil berkecap-kecap：くちゃくちゃ音を立てて食べる\n・mulutnya berkecap-kecap：口をもぐもぐ・ぱくぱくさせる\n■ 【同綴異義語注意】：\n・¹kecap（kəcap）：舌を鳴らす音、味わうこと（mengecap＝味わう・体験する、pengecap＝味覚器官）\n・²kecap（kecap）：インドネシアの醤油（kecap manis＝甘口醤油、kecap asin＝塩醤油）"
+      },
+      {
+        "p": "v",
+        "w": "mengecap",
+        "r": "kecap",
+        "tier": 1,
+        "topicCat": "🎓 教育・学術・IT",
+        "m": "①（語幹 kecap：味わう）（料理・教育・自由・成功・苦労などを）味わう、享受する、体験する（mengecap pendidikan＝教育を受ける） ②（語幹 cap：印）（書類に）押印する、（人や集団にレッテルを）貼る、決めつける",
+        "ex": "Berkat program beasiswa daerah, semakin banyak anak dari keluarga sederhana mampu mengecap pendidikan hingga jenjang perguruan tinggi.",
+        "tr": "地方奨学金プログラムのおかげで、質素な家庭の子どもたちが大学段階まで教育を受けられる（享受できる）ケースが増えている。",
+        "note": "■ 【2つの同綴語幹・使い分け】：\n・① 語幹 kecap（味わう：k が鼻音化して ng）：料理を味見するほか、『mengecap pendidikan（教育を受ける）』『mengecap kebebasan（自由を味わう）』『mengecap manis pahitnya hidup（人生の酸いも甘いも味わう）』と抽象名詞をとる比喩が豊富\n・② 語幹 cap（印・スタンプ：menge- + cap）：書類にハンコを押す、または『mengecap seseorang sebagai ~（誰かに〜というレッテルを貼る・決めつける）』\n■ 【コロケーション】：\n・mengecap pendidikan / bangku kuliah：教育を受ける ／ 大学教育を経験する\n・mengecap kesuksesan / kebebasan：成功 ／ 自由を味わう\n・mengecap dokumen / paspor：書類 ／ パスポートに押印する\n■ 【関連語】：\n・pengecap（名詞）：味覚器官（indera pengecap＝味覚）\n・berkecap-kecap（自動詞）：くちゃくちゃ音を立てる、舌鼓を打つ"
+      },
+
+      // ==================== ご指名・辞書専用（23語・dictOnly: true, tier: 3） ====================
+      {
+        "p": "n",
+        "w": "pendakwah",
+        "r": "dakwah",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "📚 教育・学術・文化",
+        "m": "布教者、伝道師、説教師（イスラームの教えや道徳を説く人物。＝dai / mubalig）",
+        "ex": "Pendakwah kondang itu dikenal selalu menekankan pentingnya kerukunan antarumat beragama dalam setiap ceramahnya.",
+        "tr": "その著名な説教師は、どの講話でも宗教間の調和の重要性を常に強調することで知られている。",
+        "note": "■ 【語構成】：\n・peN- + dakwah（布教・伝道：d の前で pen-）。\n■ 【コロケーション】：\n・pendakwah muda / kondang：若手説教師 ／ 著名な布教者\n・ceramah pendakwah：説教師の講話\n■ 【関連語】：\n・dakwah（名詞）：布教、伝道、講話\n・berdakwah（自動詞）：布教する\n・dai（類義語）：伝道師、布教者（アラビア語由来）"
+      },
+      {
+        "p": "n",
+        "w": "dai",
+        "r": "dai",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "📚 教育・学術・文化",
+        "m": "（イスラームの）伝道師、布教者、説教師（＝pendakwah / mubalig。女性形は daiah）",
+        "ex": "Sejumlah dai dikirim ke wilayah kepulauan terluar untuk mendampingi kegiatan keagamaan dan sosial warga setempat.",
+        "tr": "地域住民の宗教・社会活動に伴走するため、複数の伝道師が最外縁の離島地域へ派遣された。",
+        "note": "■ 【表記・語源】：\n・アラビア語由来の標準綴りは『dai』（アポストロフィなしの 1 語表記。日常では da'i とも書かれる）。\n■ 【コロケーション】：\n・dai muda / kondang / cilik：若手伝道師 ／ 著名な説教師 ／ 子ども説教師\n・dakwah para dai：伝道師たちの布教活動\n■ 【関連語】：\n・dakwah（名詞）：布教、伝道\n・pendakwah（類義語）：布教者、説教師"
+      },
+      {
+        "p": "v",
+        "w": "berdakwah",
+        "r": "dakwah",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "📚 教育・学術・文化",
+        "m": "布教する、伝道する、説法・講話をして教えや善行を広める",
+        "ex": "Selain melalui mimbar masjid, ia juga berdakwah lewat tulisan buku dan saluran video edukatif.",
+        "tr": "モスクの説教壇を通じてだけでなく、彼は書籍の執筆や教育動画チャンネルを通じても布教活動を行っている。",
+        "note": "■ 【語構成】：\n・ber- + dakwah（布教）。\n■ 【コロケーション】：\n・berdakwah dengan santun / bijak：礼儀正しく ／ 賢明に教えを説く\n・berdakwah lewat media sosial / seni：SNS ／ 芸術を通じて伝道する\n■ 【関連語】：\n・dakwah（名詞）：布教、伝道\n・pendakwah / dai（名詞）：布教者、伝道師"
+      },
+      {
+        "p": "n",
+        "w": "kilau",
+        "r": "kilau",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "🌿 自然・天気・動植物",
+        "m": "きらめき、光沢、輝き、まばゆい反射光（kilau emas＝金の輝き）",
+        "ex": "Kilau permukaan danau yang memantulkan sinar matahari pagi menciptakan pemandangan yang sangat menenangkan.",
+        "tr": "朝の陽光を反射する湖面のきらめきが、とても心を落ち着かせる景色を作り出している。",
+        "note": "■ 【コロケーション】：\n・kilau emas / permata / matahari：金の輝き ／ 宝石のきらめき ／ 陽光のきらめき\n・kilau prestasi：輝かしい功績のきらめき\n■ 【似た綴り注意】：\n・kilau（名詞）：きらめき、光沢\n・kilang（名詞）：製油所、精製工場（kilang minyak）\n・kilat（名詞・形容詞）：稲妻、雷光 ／ 電光石火の（kursus kilat＝短期集中講座）\n■ 【関連語】：\n・berkilau / berkilauan（自動詞）：きらめく、光り輝く\n・kilauan（名詞）：光り輝く光、光彩"
+      },
+      {
+        "p": "n",
+        "w": "kepahlawanan",
+        "r": "pahlawan",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "📚 教育・学術・文化",
+        "m": "英雄的行為、英雄精神、勇敢さ・献身性（nilai-nilai kepahlawanan＝英雄精神・崇高な献身）",
+        "ex": "Peringatan Hari Pahlawan setiap 10 November menjadi momen refleksi untuk meneladani nilai-nilai kepahlawanan para pendahulu.",
+        "tr": "毎年11月10日の英雄記念日は、先人たちの英雄精神を手本として振り返る契機となっている。",
+        "note": "■ 【語構成】：\n・ke- + pahlawan（英雄）+ -an。\n■ 【コロケーション】：\n・nilai-nilai / semangat kepahlawanan：英雄的な価値観 ／ 英雄精神\n・kisah / aksi kepahlawanan：英雄譚 ／ 勇敢な救出・献身行為\n■ 【関連語】：\n・pahlawan（名詞）：英雄（pahlawan nasional＝国家英雄、pahlawan devisa＝海外出稼ぎ労働者の美称）"
+      },
+      {
+        "p": "v",
+        "w": "berkencan",
+        "r": "kencan",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "❤️ 感情・性格・人間関係",
+        "m": "デートする、恋人と待ち合わせて出かける、交際する",
+        "ex": "Pasangan muda itu sering berkencan di kafe buku yang tenang setiap akhir pekan.",
+        "tr": "その若いカップルは毎週末、静かなブックカフェでよくデートをしている。",
+        "note": "■ 【語構成】：\n・ber- + kencan（デート）。自動詞として『berkencan dengan ~（〜とデートする）』の形で使う。\n■ 【関連語】：\n・kencan（名詞）：デート（kencan pertama＝初デート、kencan buta＝ブラインドデート）\n・mengencani（他動詞）：〜とデートする、〜と交際する"
+      },
+      {
+        "p": "n",
+        "w": "pelepasliaran",
+        "r": "lepas",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "🌿 自然・天気・動植物",
+        "m": "（保護・繁殖させた野生動物の）放獣、放流、野生復帰の実施",
+        "ex": "Pelepasliaran satwa endemik dilakukan setelah tim dokter hewan memastikan kondisi kesehatan dan kemampuan berburu mereka pulih.",
+        "tr": "固有種動物の放獣は、獣医師チームが健康状態と狩猟能力の回復を確認した上で実施された。",
+        "note": "■ 【語構成】：\n・pe- + lepas liar + -an。他動詞『melepasliarkan』に対応する行為名詞（1語に結合して綴る）。\n■ 【コロケーション】：\n・program / kegiatan pelepasliaran satwa：野生動物の放獣プログラム ／ 放流活動\n・lokasi pelepasliaran：放獣地\n■ 【関連語】：\n・melepasliarkan（他動詞）：放獣する、野生に返す"
+      },
+      {
+        "p": "n",
+        "w": "ketokohan",
+        "r": "tokoh",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "⚖️ 政治・法律・社会",
+        "m": "指導者・有力者としての資質、カリスマ性、人物としての格・重み・存在感",
+        "ex": "Ketokohan beliau yang tegas namun merangkul semua kalangan membuatnya dihormati lintas partai politik.",
+        "tr": "毅然としながらもあらゆる層を包み込む彼の人物としての格（指導者的存在感）により、彼は政党の枠を超えて敬われている。",
+        "note": "■ 【語構成】：\n・ke- + tokoh（人物・有力者・登場人物）+ -an。政治・社会・歴史の分野で「大物としての器量・人望・影響力」を表す。\n■ 【コロケーション】：\n・faktor ketokohan：人物本位・候補者の人望やカリスマ性（選挙分析でよく使われる）\n・ketokohan nasional / lokal：全国区 ／ 地域レベルの有力者としての格\n■ 【関連語】：\n・tokoh（名詞）：①有力者、著名人（tokoh masyarakat＝地域有力者） ②物語の登場人物\n・penokohan（名詞）：（文学・映画における）キャラクター造形・人物描写"
+      },
+      {
+        "p": "v",
+        "w": "berasumsi",
+        "r": "asumsi",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "🎓 教育・学術・IT",
+        "m": "仮定する、想定する、前提を置く、推測・思い込みをする（berasumsi bahwa ~）",
+        "ex": "Peneliti tidak boleh berasumsi tanpa dukungan data lapangan yang terukur dan dapat diuji ulang.",
+        "tr": "研究者は、測定可能で再検証できる現場データの裏付けなしに思い込み（仮定）をしてはならない。",
+        "note": "■ 【語構成】：\n・ber- + asumsi（仮定・前提・推測）。自動詞として『berasumsi bahwa ~（〜だと仮定する・思い込む）』の形で使う。\n■ 【コロケーション】：\n・berasumsi bahwa ~：〜であると仮定する・想定する\n・jangan mudah berasumsi：安易に決めつけたり思い込んだりするな\n■ 【関連語】：\n・asumsi（名詞）：仮定、前提、想定（asumsi makro ekonomi＝マクロ経済前提）\n・mengasumsikan（他動詞）：〜を仮定する、前提とする"
+      },
+      {
+        "p": "n",
+        "w": "pemanenan",
+        "r": "panen",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "🌿 自然・天気・動植物",
+        "m": "収穫作業、刈り取り工程、取り入れ（農業・林業・養殖や雨水収集などの収穫プロセス）",
+        "ex": "Penggunaan mesin pemanen modern mempercepat proses pemanenan padi sekaligus menekan susut hasil di sawah.",
+        "tr": "近代的な収穫機の使用は、稲の収穫工程をスピードアップさせると同時に、水田での収穫ロスを抑えている。",
+        "note": "■ 【語構成】：\n・peN- + panen（収穫：p が鼻音化して m）+ -an。他動詞『memanen（収穫する）』に対応する工程・作業名詞。\n■ 【コロケーション】：\n・proses / masa pemanenan：収穫工程 ／ 収穫期\n・pemanenan hasil pertanian / perikanan：農産物 ／ 水産物の収穫・水揚げ\n・pemanenan air hujan：雨水収集（レインウォーター・ハーベスティング）\n■ 【関連語】：\n・panen（名詞・動詞）：収穫、豊作（panen raya＝大収穫期、gagal panen＝不作）\n・memanen（他動詞）：収穫する、刈り取る"
+      },
+      {
+        "p": "v",
+        "w": "berduri",
+        "r": "duri",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "🌿 自然・天気・動植物",
+        "m": "①トゲがある、イバラのある（tanaman berduri） ②（魚に）小骨が多い ③（比喩）険しい、苦難や罠に満ちた（jalan berduri）",
+        "ex": "Petani menanam pagar tanaman berduri di tepi kebun untuk mencegah ternak liar masuk merusak bibit.",
+        "tr": "農家は野生の家畜が入り込んで苗を荒らすのを防ぐため、畑の縁にトゲのある生垣植物を植えている。",
+        "note": "■ 【語構成】：\n・ber- + duri（トゲ・小骨）。植物や魚の物理的特徴のほか、比喩で「いばらの道・厳しい試練」を表す。\n■ 【コロケーション】：\n・kawat berduri：有刺鉄線\n・tanaman / buah berduri：トゲのある植物 ／ 果物（ドリアン・サラックなど）\n・jalan berduri：いばらの道、苦難に満ちた道のり\n■ 【関連語】：\n・duri（名詞）：トゲ、小骨（duri dalam daging＝目の上のたんこぶ・厄介な悩み）"
+      },
+      {
+        "p": "n",
+        "w": "tahta",
+        "r": "takhta",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "⚖️ 政治・法律・社会",
+        "m": "王位、玉座、王座（※『takhta』の非標準・日常表記。公的文書や正式表記では kh の『takhta』を使う）",
+        "ex": "Dalam tulisan sehari-hari kata tahta masih sering digunakan, tetapi bentuk bakunya adalah takhta.",
+        "tr": "日常の文章では tahta という綴りもまだよく使われるが、標準語形は takhta である。",
+        "note": "■ 【表記の注意】：\n・標準綴りは『takhta』（naik takhta＝即位する、turun takhta＝退位する、bertakhta＝君臨する）。日常メディアや小説では『tahta』表記も見かけるため、検索時の確認用に収録。\n■ 【関連語】：\n・takhta（名詞）：標準綴り（王位、玉座、王座）"
+      },
+      {
+        "p": "v",
+        "w": "pajang",
+        "r": "pajang",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "🏠 日常・生活・移動",
+        "m": "（商品・作品・飾りなどを人目に付くように）陳列する、展示する、飾る（※主に派生形『memajang』『terpajang』『pajangan』で使われる語幹）",
+        "ex": "Penjual itu menata buah-buahan segar di meja pajang bagian depan kios agar langsung terlihat oleh pembeli.",
+        "tr": "その売り手は、買い物客の目にすぐ留まるよう、売店前方の陳列台に新鮮な果物を並べた。",
+        "note": "■ 【コロケーション】：\n・meja / rak / ruang pajang：陳列台 ／ 展示棚 ／ ショールーム\n・pajang barang：商品の陳列・ディスプレイ\n■ 【似た綴り注意】：\n・pajang（語幹）：飾る、陳列する\n・panjang（形容詞）：長い（panjang lebar＝長々と詳しく）\n・pajak（名詞）：税金（wajib pajak＝納税者）\n■ 【関連語】：\n・memajang（他動詞）：展示する、陳列する、飾る\n・pajangan（名詞）：展示品、置物、お飾り\n・terpajang（受動・状態）：展示されている、飾られている"
+      },
+      {
+        "p": "n",
+        "w": "kahyangan",
+        "r": "hyang",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "📚 教育・学術・文化",
+        "m": "神々の住む天界、神域、天国、極楽浄土（ワヤン物語・ジャワやバリの伝統文化・神話に登場する天上界）",
+        "ex": "Dalam kisah pewayangan Jawa, para dewa dikisahkan bersemayam di kahyangan yang terletak di atas awan.",
+        "tr": "ジャワのワヤン物語では、神々は雲の上にある天界（カヒャンガン）に鎮座していると語り継がれている。",
+        "note": "■ 【語源・異表記まとめ】：\n・古ジャワ語の『hyang（神霊・尊い存在）』に ke- -an が付いた語。以下の3表記がすべて同じ「天界・神域」を指す\n・kayangan：現代インドネシア語の標準綴り\n・kahyangan：ジャワ・バリの伝統文化やワヤン・地名（例：Kahyangan Tiga＝バリ村落の三大寺院）で最もよく使われる表記\n・kehyangan：接頭辞 ke- + hyang + -an の形を残した異表記\n■ 【コロケーション】：\n・negeri / alam kahyangan：天界、神々の世界\n・bidadari dari kahyangan：天界から舞い降りた天女\n・bagai di kahyangan：まるで天国・別世界にいるかのようだ"
+      },
+      {
+        "p": "v",
+        "w": "takluk",
+        "r": "takluk",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "⚖️ 政治・法律・社会",
+        "m": "①降伏する、屈服する、白旗を揚げる ②（試合・競争で）敗れる、屈する（takluk dari / kepada ~） ③服従する、従属する",
+        "ex": "Tim tamu terpaksa takluk dua gol tanpa balas dari tuan rumah dalam laga persahabatan semalam.",
+        "tr": "アウェーチームは昨夜の親善試合で、ホームチームに0対2で敗れざるを得なかった。",
+        "note": "■ 【コロケーション】：\n・takluk dari / kepada ~：〜に敗れる、〜に屈する・降伏する\n・takluk tanpa syarat：無条件降伏する\n・tidak mudah takluk：簡単には屈しない\n■ 【関連語】：\n・menaklukkan（他動詞）：征服する、打ち負かす、制覇する\n・penaklukan（名詞）：征服、制覇\n・menyerah / tunduk（類義語）：降伏する ／ 従う・頭を下げる"
+      },
+      {
+        "p": "v",
+        "w": "bermandikan",
+        "r": "mandi",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "📚 教育・学術・文化",
+        "m": "（光・汗・血・涙・富などを全身に）浴びている、〜まみれになっている、〜に包まれている（比喩的・文語的表現）",
+        "ex": "Saat matahari mulai terbenam, puncak bukit dan permukaan laut di bawahnya tampak bermandikan cahaya keemasan.",
+        "tr": "太陽が沈み始めると、丘の頂とその下の海面は黄金色の光に包まれているように見えた。",
+        "note": "■ 【語構成】：\n・ber- + mandi（水浴びする・入浴する）+ -kan。物理的な入浴ではなく、「まるで水浴びするように光・汗・血・富などをたっぷり全身に浴びている」という情景描写で使う。\n■ 【コロケーション】：\n・bermandikan cahaya / sinar matahari：光 ／ 陽光をたっぷり浴びている\n・bermandikan keringat / darah / air mata：汗だくになっている ／ 血まみれになっている ／ 涙に暮れる\n・bermandikan harta / kemewahan：富 ／ 贅沢に囲まれて暮らす\n■ 【関連語】：\n・mandi（自動詞）：水浴びする、シャワーを浴びる\n・memandikan（他動詞）：（子どもやペットなどに）水浴びさせる、洗ってあげる"
+      },
+      {
+        "p": "n",
+        "w": "pertapa",
+        "r": "tapa",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "📚 教育・学術・文化",
+        "m": "修行者、苦行者、隠者、仙人（俗世を離れて山林や洞窟などで瞑想・修行に励む人）",
+        "ex": "Legenda rakyat itu menceritakan seorang pertapa bijaksana yang tinggal menyendiri di gua lereng gunung.",
+        "tr": "その民話は、山の斜面の洞窟で一人静かに暮らす賢明な修行者（隠者）の物語を伝えている。",
+        "note": "■ 【語構成】：\n・per- + tapa（修行・瞑想・苦行）。\n■ 【コロケーション】：\n・pertapa sakti / bijaksana：神通力を持つ修行者 ／ 賢明な隠者\n・gua pertapa：修行者の洞窟\n■ 【関連語】：\n・bertapa（自動詞）：俗世を離れて修行・瞑想する、籠もる\n・pertapaan（名詞）：修行場、庵、隠遁生活"
+      },
+      {
+        "p": "v",
+        "w": "santap",
+        "r": "santap",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "🍽️ 食・料理・味",
+        "m": "（丁寧語・改まった表現）召し上がる、食べる、いただく（＝makan の上品な語）",
+        "ex": "Hidangan tradisional yang baru matang itu siap santap dan langsung disajikan kepada para tamu kehormatan.",
+        "tr": "出来立てのその伝統料理はすぐに食べられる状態（調理済み）で、直ちに貴賓客へ提供された。",
+        "note": "■ 【コロケーション】：\n・siap santap：すぐ食べられる、調理済みの（makanan siap santap＝レトルト・惣菜など）\n・santap siang / malam / sahur：昼食 ／ 夕食 ／ サフール（断食前の食事）をいただく\n・selamat bersantap：どうぞお召し上がりください（改まった挨拶）\n■ 【関連語】：\n・bersantap（自動詞）：召し上がる、会食する\n・menyantap（他動詞）：（料理を）味わって食べる、平らげる\n・santapan（名詞）：ごちそう、料理、（心の）糧（santapan rohani）"
+      },
+      {
+        "p": "v",
+        "w": "bersantap",
+        "r": "santap",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "🍽️ 食・料理・味",
+        "m": "（丁寧・上品な表現）食事をする、召し上がる、会食する",
+        "ex": "Setelah acara pembukaan selesai, seluruh delegasi diundang untuk bersantap siang bersama di ruang jamuan.",
+        "tr": "開会式が終わった後、全代表団は宴会場で共に昼食を召し上がるよう招待された。",
+        "note": "■ 【語構成】：\n・ber- + santap（食べる・召し上がる）。公式な晩餐会やレストラン案内、丁寧な文章で『makan』の代わりに使われる自動詞。\n■ 【コロケーション】：\n・bersantap siang / malam bersama：共に昼食 ／ 夕食をとる\n・ruang / tempat bersantap：ダイニング、食事会場\n■ 【使い分け】：\n・bersantap（自動詞）：食事をする、会食する（目的語を直接置かない）\n・menyantap（他動詞）：具体的な料理名などを後ろに置き「〜を味わって食べる」\n■ 【関連語】：\n・santapan（名詞）：料理、ごちそう、糧"
+      },
+      {
+        "p": "v",
+        "w": "bertinju",
+        "r": "tinju",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "🏠 日常・生活・移動",
+        "m": "ボクシングをする、拳闘の試合をする、拳で打ち合う",
+        "ex": "Sejak remaja ia berlatih bertinju di sasana lokal sebelum akhirnya mewakili provinsinya di pekan olahraga nasional.",
+        "tr": "10代の頃から彼は地元のジムでボクシングの練習を積み、ついに全国スポーツ大会で州代表となった。",
+        "note": "■ 【語構成】：\n・ber- + tinju（ボクシング・こぶし）。\n■ 【コロケーション】：\n・berlatih bertinju：ボクシングの練習をする\n・ring / sasana tinju：ボクシングリング ／ ボクシングジム\n■ 【関連語】：\n・tinju（名詞）：ボクシング、こぶし\n・meninju（他動詞）：こぶしで殴る、パンチを打つ\n・petinju（名詞）：ボクサー、拳闘選手"
+      },
+      {
+        "p": "n",
+        "w": "petinju",
+        "r": "tinju",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "🏠 日常・生活・移動",
+        "m": "ボクサー、拳闘選手",
+        "ex": "Petinju muda itu berhasil mempertahankan sabuk juara nasional setelah menang angka mutlak atas penantangnya.",
+        "tr": "その若手ボクサーは挑戦者に判定で完勝し、国内王者ベルトの防衛に成功した。",
+        "note": "■ 【語構成】：\n・pe- + tinju（ボクシング：スポーツ選手を表す『pe- + 競技名』のパターン。例：perenang＝水泳選手、pesilat＝シラット選手、pebulu tangkis＝バドミントン選手）。\n■ 【コロケーション】：\n・petinju profesional / amatir：プロボクサー ／ アマチュアボクサー\n・petinju kelas berat / ringan：ヘビー級 ／ ライト級ボクサー\n■ 【関連語】：\n・tinju（名詞）：ボクシング、こぶし\n・meninju（他動詞）：殴る ／ bertinju（自動詞）：ボクシングをする"
+      },
+      {
+        "p": "v",
+        "w": "meringis",
+        "r": "ringis",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "🏥 健康・身体・感情",
+        "m": "①（痛み・苦しみ・酸っぱさ・気まずさなどで）顔をしかめる、歯を食いしばって苦笑・顔をゆがめる ②（口をわずかに開いて）ニヤリと歯を見せて笑う",
+        "ex": "Pemain sayap itu meringis kesakitan sambil memegangi pergelangan kakinya setelah terjatuh di tepi lapangan.",
+        "tr": "そのウイング選手はピッチ際で転倒した後、足首を押さえながら痛みに顔をしかめた。",
+        "note": "■ 【語構成】：\n・me- + ringis（顔をしかめる）。スポーツの負傷シーンや小説で『meringis kesakitan（痛みに顔をしかめる）』として非常に多く使われる。\n■ 【コロケーション】：\n・meringis kesakitan / menahan sakit：痛みに顔をしかめる ／ 痛みをこらえて顔をゆがめる\n・meringis kecut / malu：気まずそうに苦笑いする ／ 恥ずかしそうにニヤッとする\n■ 【似た語・使い分け】：\n・meringis：歯を見せるように口元を引いて「顔をしかめる・苦笑する」\n・mengerutkan dahi / kening：眉間にしわを寄せる、しかめっ面をする"
+      },
+      {
+        "p": "other",
+        "w": "aduhai",
+        "r": "aduhai",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "❤️ 感情・性格・人間関係",
+        "m": "（感嘆詞・文語形容詞的）ああ何と素晴らしい！、うっとりするほど美しい、極めて魅力的な、見事な（※文脈により皮肉・ため息の「やれやれ」にも使う）",
+        "ex": "Pemandangan matahari terbenam di balik gugusan pulau kecil itu sungguh aduhai dan membuat semua wisatawan terpukau.",
+        "tr": "小さな島々の連なりの向こうに沈む夕日の景色は本当にうっとりするほど美しく、すべての観光客を魅了した。",
+        "note": "■ 【語感】：\n・古典マレー文学や詩的表現に由来する感嘆詞・形容詞的表現。絶景・美しい音楽・魅力的な容姿などを称賛するときに使う。\n■ 【コロケーション】：\n・pemandangan yang sungguh aduhai：本当に見事なうっとりする景色\n・suara / paras yang aduhai：うっとりする歌声 ／ 魅力的な容姿\n■ 【似た語】：\n・aduh（感嘆詞）：痛い！、しまった！、ああ大変だ！（日常の痛み・驚きの声）\n・alangkah / betapa（副詞）：なんと〜なことだろう！"
+      },
+
+      // ==================== 関連ボーナス追加（3語・dictOnly: true, tier: 3） ====================
+      {
+        "p": "v",
+        "w": "memajang",
+        "r": "pajang",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "🏠 日常・生活・移動",
+        "m": "（商品・写真・美術品・ポスターなどを人目に付くように）陳列する、展示する、飾る、掲げる",
+        "ex": "Museum kota memajang puluhan foto arsip bersejarah yang merekam perkembangan transportasi umum sejak tahun 1950-an.",
+        "tr": "市立博物館は、1950年代以来の公共交通機関の発展を記録した数十点の歴史アーカイブ写真を展示している。",
+        "note": "■ 【語構成】：\n・meN- + pajang（飾る・陳列する：p が鼻音化して m）。店頭に商品を並べたり、壁や美術館に写真・作品を飾ったりする他動詞。\n■ 【コロケーション】：\n・memajang foto / lukisan / produk：写真 ／ 絵画 ／ 商品を飾る・陳列する\n・memajang di etalase：ショーケースに陳列する\n■ 【関連語】：\n・pajangan（名詞）：展示品、ディスプレイ、置物、お飾り\n・terpajang（受動・状態）：展示されている、飾られている"
+      },
+      {
+        "p": "v",
+        "w": "bertapa",
+        "r": "tapa",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "📚 教育・学術・文化",
+        "m": "①（俗世を離れて山や洞窟などで）修行する、瞑想する、苦行に励む ②（比喩・口語）部屋や研究室にじっと引きこもって集中する",
+        "ex": "Dalam cerita rakyat setempat, sang kesatria dikisahkan bertapa di puncak bukit selama empat puluh hari untuk mencari petunjuk.",
+        "tr": "地元の民話では、その騎士は導きを求めて丘の頂で40日間修行したと語り継がれている。",
+        "note": "■ 【語構成】：\n・ber- + tapa（修行・苦行・禁欲瞑想）。\n■ 【コロケーション】：\n・bertapa di gua / gunung：洞窟 ／ 山で修行する\n・bertapa di kamar / perpustakaan（口語比喩）：部屋 ／ 図書館に籠もって勉強・作業に没頭する\n■ 【関連語】：\n・pertapa（名詞）：修行者、隠者、仙人\n・pertapaan（名詞）：修行場、庵"
+      },
+      {
+        "p": "n",
+        "w": "sesepuh",
+        "r": "sepuh",
+        "tier": 3,
+        "dictOnly": true,
+        "topicCat": "⚖️ 政治・法律・社会",
+        "m": "長老、重鎮、大先輩、村や組織・政党の中で敬われる年長の指導的立場の人",
+        "ex": "Para sesepuh kampung berkumpul bersama warga muda untuk membahas rencana pelestarian bangunan bersejarah setempat.",
+        "tr": "集落の長老たちは、地域の歴史的建造物の保存計画を話し合うため若い住民たちと共に集まった。",
+        "note": "■ 【語構成】：\n・sepuh（年老いた・敬うべき年長者）の前部重複形（dwipurwa）。村・伝統社会・政党・同窓会などで重んじられる「ご意見番・長老・重鎮」を指す。\n■ 【コロケーション】：\n・sesepuh desa / kampung / adat：村の長老 ／ 集落の重鎮 ／ 慣習指導者\n・sesepuh partai / organisasi：政党の重鎮 ／ 組織の大先輩\n■ 【関連語】：\n・sepuh（形容詞・名詞）：①年老いた、年長の ②金属メッキ、焼き入れ"
+      }
+    ];
+
+    const idxListByPosWord = new Map();
+    for (let i = 0; i < d.vocab.length; i++) {
+      const it = d.vocab[i];
+      if (!it || !it.w) continue;
+      const pk = String(it.p || "other").trim().toLowerCase() + "::" + String(it.w).trim().toLowerCase();
+      if (!idxListByPosWord.has(pk)) idxListByPosWord.set(pk, []);
+      idxListByPosWord.get(pk).push(i);
+    }
+
+    const newlyDictOnlyKeys = new Set();
+
+    for (let i = 0; i < NEW_ITEMS_ADV_U54.length; i++) {
+      const item = NEW_ITEMS_ADV_U54[i];
+      const key = String(item.w).trim().toLowerCase();
+      const posKey = String(item.p || "other").trim().toLowerCase() + "::" + key;
+
+      if (item.dictOnly) {
+        item.dictOnly = true;
+        item.tier = 3;
+        dictOnlySet.add(key);
+        newlyDictOnlyKeys.add(key);
+      } else {
+        delete item.dictOnly;
+        item.tier = 1;
+        dictOnlySet.delete(key);
+      }
+      if (item.topicCat) {
+        catMap.set(key, item.topicCat);
+      }
+
+      if (idxListByPosWord.has(posKey)) {
+        const positions = idxListByPosWord.get(posKey);
+        for (let p = 0; p < positions.length; p++) {
+          const pos = positions[p];
+          Object.assign(d.vocab[pos], item);
+          if (item.tier === 1) {
+            delete d.vocab[pos].dictOnly;
+          }
+        }
+        const latestObj = d.vocab[positions[positions.length - 1]];
+        vMap.set(posKey, latestObj);
+        vMap.set(key, latestObj);
+        persistentAdded.set(posKey, latestObj);
+        persistentAdded.set(key, latestObj);
+      } else {
+        d.vocab.push(item);
+        idxListByPosWord.set(posKey, [d.vocab.length - 1]);
+        vMap.set(posKey, item);
+        vMap.set(key, item);
+        persistentAdded.set(posKey, item);
+        persistentAdded.set(key, item);
+      }
+    }
+
+    window.__wiDataRevision = (window.__wiDataRevision || 0) + 1;
+
+    ["wi_wrongs_v2", "wi_stars_v2", "wi_master_stars_v5"].forEach(function(storageKey) {
+      try {
+        const raw = localStorage.getItem(storageKey);
+        if (!raw) return;
+        const list = JSON.parse(raw);
+        if (!Array.isArray(list)) return;
+        const cleaned = list.filter(function(it) {
+          if (!it || typeof it !== "object") return false;
+          const qid = String(it.id || "");
+          const m = qid.match(/^(?:voc|voc_ja2id|ctx::voc|abbr_ja|abbr_full)::(.+)$/i);
+          const w = (m ? m[1] : (it.w || it.ttsWord || "")).trim().toLowerCase();
+          return !newlyDictOnlyKeys.has(w);
+        });
+        if (cleaned.length !== list.length) {
+          localStorage.setItem(storageKey, JSON.stringify(cleaned));
+        }
+      } catch (err) {}
+    });
+  } catch (e) {
+    console.error("WhatsIndo ADV_U54 pack error:", e);
+  }
+})();
+/* =====================================================================
+   WhatsIndo 「未収録語リクエスト（WhatsApp風シンプルUI ＆ HTTP一覧連携）」パッチ (V4.0)
+   - 既存要素・既存ボタン・既存機能・既存単語データは一切削除・改変しません
+   - V3.8 のテーマ色・角丸設定に連動（ダークモード対応）
+   - 余計な説明文・装飾を排除し、本物のWhatsAppチャット画面と同じ質感で統一
+   ===================================================================== */
+(function() {
+  try {
+    // ★ここに Google Apps Script のウェブアプリURLを貼り付けてください
+    const GAS_WEBAPP_URL = "https://script.google.com/macros/s/AKfycbyHBJ6_W9YmOlIxXHajnAeHovX7JXCBtHiemWP5JwytbtLKqRMmofOtA_JpiHiRvQxr/exec";
+
+    const DRAFT_KEY  = "wi_missing_draft_v40";
+    const SENDER_KEY = "wi_missing_sender_v40";
+
+    function isUrlConfigured() {
+      return /^https:\/\/script\.google\.com\/macros\/s\/.+/.test(String(GAS_WEBAPP_URL || "").trim());
+    }
+
+    function escHtmlV40(s) {
+      return String(s || "").replace(/[&<>"']/g, function(ch) {
+        return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch];
+      });
+    }
+
+    // -----------------------------------------------------------------
+    // 1. 収録済み単語の高速キャッシュ検索
+    // -----------------------------------------------------------------
+    let dictLookupMap = new Map();
+    let dictLookupSig = "";
+
+    function ensureDictLookupV40() {
+      const d = window.WHATSINDO_EXTERNAL_DATA;
+      if (!d) return dictLookupMap;
+      const vArr = Array.isArray(d.vocab) ? d.vocab : [];
+      const sArr = Array.isArray(d.singkatan) ? d.singkatan : [];
+      const aArr = Array.isArray(d.acro) ? d.acro : [];
+      const sig = vArr.length + "_" + sArr.length + "_" + aArr.length + "_" + (window.__wiDataRevision || 0);
+      if (sig === dictLookupSig && dictLookupMap.size > 0) return dictLookupMap;
+
+      const map = new Map();
+      for (let i = 0; i < vArr.length; i++) {
+        const it = vArr[i];
+        if (!it || !it.w || it.isDup) continue;
+        const k = String(it.w).trim().toLowerCase();
+        if (k) map.set(k, it.w);
+      }
+      for (let i = 0; i < sArr.length; i++) {
+        const it = sArr[i];
+        if (!it || !it.w) continue;
+        const k = String(it.w).trim().toLowerCase();
+        if (k && !map.has(k)) map.set(k, it.w);
+      }
+      for (let i = 0; i < aArr.length; i++) {
+        const it = aArr[i];
+        if (!it || !it.acro) continue;
+        const k = String(it.acro).trim().toLowerCase();
+        if (k && !map.has(k)) map.set(k, it.acro);
+      }
+      dictLookupMap = map;
+      dictLookupSig = sig;
+      return dictLookupMap;
+    }
+
+    function findExistingWordV40(word) {
+      const k = String(word || "").trim().toLowerCase();
+      if (!k) return null;
+      const map = ensureDictLookupV40();
+      return map.has(k) ? map.get(k) : null;
+    }
+
+    function openExistingWordCardV40(targetWord) {
+      const dIn   = document.getElementById("dict-input");
+      const dDrop = document.getElementById("dict-dropdown");
+      const dClr  = document.getElementById("dict-clear");
+      if (!dIn || !dDrop || !targetWord) return false;
+
+      const prevVal = dIn.value;
+      const prevVis = dDrop.style.visibility;
+      const low = String(targetWord).trim().toLowerCase();
+      let opened = false;
+
+      dDrop.style.visibility = "hidden";
+      try {
+        dIn.value = targetWord;
+        dIn.dispatchEvent(new Event("input"));
+        const rows = dDrop.querySelectorAll(".dict-item");
+        for (let i = 0; i < rows.length; i++) {
+          const st = rows[i].querySelector("strong");
+          if (st && st.textContent.trim().toLowerCase() === low) {
+            rows[i].click();
+            opened = true;
+            break;
+          }
+        }
+        if (!opened && rows.length > 0) {
+          rows[0].click();
+          opened = true;
+        }
+      } finally {
+        dIn.value = prevVal;
+        if (!prevVal) {
+          dDrop.style.display = "none";
+          if (dClr) dClr.style.display = "none";
+        } else {
+          dIn.dispatchEvent(new Event("input"));
+        }
+        dDrop.style.visibility = prevVis || "";
+      }
+      return opened;
+    }
+
+    // -----------------------------------------------------------------
+    // 2. 下書き状態の管理（localStorage自動保存）
+    // -----------------------------------------------------------------
+    function loadDraftRowsV40() {
+      try {
+        const raw = localStorage.getItem(DRAFT_KEY);
+        if (raw) {
+          const arr = JSON.parse(raw);
+          if (Array.isArray(arr) && arr.length > 0) {
+            return arr.map(function(r) {
+              return { word: String(r && r.word || ""), memo: String(r && r.memo || "") };
+            });
+          }
+        }
+      } catch (e) {}
+      return [{ word: "", memo: "" }];
+    }
+
+    let draftRows = loadDraftRowsV40();
+    let senderName = "";
+    try { senderName = localStorage.getItem(SENDER_KEY) || ""; } catch (e) {}
+    let isSending = false;
+
+    function saveDraftV40() {
+      try {
+        localStorage.setItem(DRAFT_KEY, JSON.stringify(draftRows));
+        localStorage.setItem(SENDER_KEY, senderName);
+      } catch (e) {}
+      syncTopBadgeV40();
+    }
+
+    function countFilledRowsV40() {
+      let c = 0;
+      for (let i = 0; i < draftRows.length; i++) {
+        if (String(draftRows[i].word || "").trim()) c++;
+      }
+      return c;
+    }
+
+    function syncTopBadgeV40() {
+      const badge = document.getElementById("wi-missing-draft-badge");
+      if (!badge) return;
+      const n = countFilledRowsV40();
+      if (n > 0) {
+        badge.textContent = String(n);
+        badge.style.display = "inline-flex";
+      } else {
+        badge.style.display = "none";
+      }
+    }
+
+    // -----------------------------------------------------------------
+    // 3. スタイル注入（本物のWhatsAppチャット風 ＆ V3.8テーマ連動）
+    // -----------------------------------------------------------------
+    const oldStyle = document.getElementById("wi-missing-v40-style");
+    if (oldStyle) oldStyle.remove();
+
+    const styleEl = document.createElement("style");
+    styleEl.id = "wi-missing-v40-style";
+    styleEl.textContent = `
+      /* 左上ロゴ直下の余白に収まる「未収録語」ボタン */
+      .wi-brand-stack-v40 {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 4px;
+        flex-shrink: 0;
+      }
+      .wi-missing-top-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        padding: 3px 9px;
+        border-radius: 999px;
+        font-size: 0.71rem;
+        font-weight: 600;
+        cursor: pointer;
+        border: 1px solid #d1d7db;
+        background: #f0f2f5;
+        color: #3b4a54;
+        transition: background 0.12s;
+        white-space: nowrap;
+        line-height: 1.35;
+      }
+      .wi-missing-top-btn:hover {
+        background: #e2e8f0;
+      }
+      .wi-missing-top-btn .wi-m-ico {
+        width: 12px;
+        height: 12px;
+        color: var(--wc-meaning-accent, #008069);
+        flex-shrink: 0;
+      }
+      .wi-missing-draft-badge {
+        display: none;
+        align-items: center;
+        justify-content: center;
+        min-width: 16px;
+        height: 16px;
+        padding: 0 4px;
+        border-radius: 999px;
+        font-size: 0.65rem;
+        font-weight: 700;
+        background: var(--wc-meaning-accent, #008069);
+        color: #ffffff;
+      }
+      body.wi-dark .wi-missing-top-btn {
+        background: #202c33;
+        border-color: #334155;
+        color: #e2e8f0;
+      }
+      body.wi-dark .wi-missing-top-btn:hover {
+        background: #2a3942;
+      }
+
+      /* 検索0件エリアのワンタップ連携ボタン */
+      .wi-miss-zero-btn {
+        margin-top: 8px;
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        padding: 6px 12px;
+        border-radius: 8px;
+        border: 1px solid #cbd5e1;
+        background: #ffffff;
+        color: #111b21;
+        font-size: 0.78rem;
+        font-weight: 600;
+        cursor: pointer;
+      }
+      .wi-miss-zero-btn:hover { background: #f0f2f5; }
+      body.wi-dark .wi-miss-zero-btn {
+        background: #202c33;
+        border-color: #3b4a54;
+        color: #e9edef;
+      }
+
+      /* モーダル背景 */
+      #wi-missing-modal {
+        position: fixed;
+        inset: 0;
+        z-index: 100020;
+        background: var(--wc-overlay, rgba(11, 20, 26, 0.48));
+        display: none;
+        align-items: center;
+        justify-content: center;
+        padding: 14px;
+      }
+      #wi-missing-modal.open {
+        display: flex;
+      }
+
+      /* WhatsAppウィンドウ本体 */
+      .wi-miss-box {
+        width: 100%;
+        max-width: 560px;
+        max-height: 86vh;
+        display: flex;
+        flex-direction: column;
+        background-color: var(--wc-chat-bg, #ece5dd);
+        background-image: radial-gradient(rgba(0, 0, 0, 0.032) 1px, transparent 0);
+        background-size: 18px 18px;
+        border-radius: var(--wc-box-radius, 12px);
+        box-shadow: 0 12px 36px rgba(0, 0, 0, 0.24);
+        overflow: hidden;
+        color: #111b21;
+      }
+      body.wi-dark .wi-miss-box {
+        background-color: #0b141a;
+        background-image: radial-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 0);
+        color: #e9edef;
+      }
+
+      /* WhatsAppトークヘッダー */
+      .wi-miss-hdr {
+        height: 54px;
+        padding: 0 14px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        background: var(--wc-chat-hdr-bg, #075e54);
+        color: #ffffff;
+        flex-shrink: 0;
+        box-shadow: 0 1px 2px rgba(0, 0, 0, 0.16);
+      }
+      body.wi-dark .wi-miss-hdr {
+        background: #202c33;
+      }
+      .wi-miss-hdr-left {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        min-width: 0;
+      }
+      .wi-miss-ava {
+        width: 34px;
+        height: 34px;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.92);
+        color: var(--wc-chat-hdr-bg, #075e54);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 0.88rem;
+        font-weight: 700;
+        flex-shrink: 0;
+      }
+      body.wi-dark .wi-miss-ava {
+        background: #00a884;
+        color: #111b21;
+      }
+      .wi-miss-title {
+        font-size: 0.95rem;
+        font-weight: 600;
+        color: #ffffff;
+        white-space: nowrap;
+      }
+      .wi-miss-hdr-acts {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        flex-shrink: 0;
+      }
+      .wi-miss-hdr-btn {
+        background: rgba(255, 255, 255, 0.14);
+        border: 1px solid rgba(255, 255, 255, 0.24);
+        color: #ffffff;
+        font-size: 0.74rem;
+        font-weight: 600;
+        padding: 4px 10px;
+        border-radius: 999px;
+        cursor: pointer;
+        white-space: nowrap;
+      }
+      .wi-miss-hdr-btn:hover {
+        background: rgba(255, 255, 255, 0.24);
+      }
+      .wi-miss-hdr-close {
+        width: 30px;
+        height: 30px;
+        border-radius: 50%;
+        border: none;
+        background: transparent;
+        color: #ffffff;
+        font-size: 1rem;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .wi-miss-hdr-close:hover {
+        background: rgba(255, 255, 255, 0.16);
+      }
+
+      /* サブバー（名前入力のみ・スリム1行） */
+      .wi-miss-subbar {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 7px 14px;
+        background: #ffffff;
+        border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+        flex-shrink: 0;
+      }
+      body.wi-dark .wi-miss-subbar {
+        background: #111b21;
+        border-bottom-color: #222e35;
+      }
+      .wi-miss-sub-lbl {
+        font-size: 0.76rem;
+        font-weight: 600;
+        color: #667781;
+        white-space: nowrap;
+      }
+      .wi-miss-sender-in {
+        flex: 1;
+        min-width: 0;
+        border: none;
+        background: transparent;
+        color: #111b21;
+        font-size: 0.84rem;
+        padding: 2px 4px;
+        outline: none;
+      }
+      body.wi-dark .wi-miss-sender-in {
+        color: #e9edef;
+      }
+
+      /* チャット本文エリア */
+      .wi-miss-body {
+        flex: 1;
+        overflow-y: auto;
+        padding: 12px 14px;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+
+      /* システム通知チップ（WhatsAppの日付バッジ風） */
+      .wi-miss-sys {
+        display: none;
+        align-self: center;
+        background: #ffffff;
+        color: #111b21;
+        font-size: 0.78rem;
+        font-weight: 500;
+        padding: 7px 12px;
+        border-radius: 8px;
+        box-shadow: 0 1px 1.5px rgba(0, 0, 0, 0.1);
+        align-items: center;
+        gap: 8px;
+        flex-wrap: wrap;
+        max-width: 100%;
+      }
+      .wi-miss-sys.show { display: inline-flex; }
+      .wi-miss-sys.ok { background: #dcf8c6; color: #064e3b; }
+      .wi-miss-sys.err { background: #fee2e2; color: #991b1b; }
+      body.wi-dark .wi-miss-sys { background: #182229; color: #e9edef; }
+      body.wi-dark .wi-miss-sys.ok { background: #005c4b; color: #e9edef; }
+      body.wi-dark .wi-miss-sys.err { background: #450a0a; color: #fecaca; }
+
+      .wi-miss-sys-link {
+        border: none;
+        background: transparent;
+        color: inherit;
+        font-size: 0.76rem;
+        font-weight: 700;
+        text-decoration: underline;
+        cursor: pointer;
+        padding: 0 2px;
+      }
+
+      /* 単語リスト（白いWhatsApp吹き出し風カード） */
+      .wi-miss-card {
+        background: #ffffff;
+        border-radius: 9px;
+        box-shadow: 0 1px 1.5px rgba(0, 0, 0, 0.1);
+        padding: 8px 10px;
+        display: flex;
+        flex-direction: column;
+        gap: 0;
+      }
+      body.wi-dark .wi-miss-card {
+        background: #202c33;
+      }
+
+      .wi-miss-rows {
+        display: flex;
+        flex-direction: column;
+      }
+      .wi-miss-row-wrap {
+        padding: 6px 2px;
+        border-bottom: 1px solid #f0f2f5;
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+      }
+      .wi-miss-row-wrap:last-child {
+        border-bottom: none;
+      }
+      body.wi-dark .wi-miss-row-wrap {
+        border-bottom-color: #2a3942;
+      }
+
+      .wi-miss-row {
+        display: grid;
+        grid-template-columns: 20px 1fr 1.1fr 26px;
+        gap: 8px;
+        align-items: center;
+      }
+      @media (max-width: 500px) {
+        .wi-miss-row {
+          grid-template-columns: 18px 1fr 26px;
+          grid-template-rows: auto auto;
+        }
+        .wi-miss-memo-in {
+          grid-column: 2 / 3;
+        }
+      }
+      .wi-miss-num {
+        font-size: 0.74rem;
+        font-weight: 600;
+        color: #8696a0;
+        text-align: center;
+        user-select: none;
+      }
+      .wi-miss-in {
+        width: 100%;
+        padding: 6px 8px;
+        border: 1px solid #e2e8f0;
+        border-radius: 7px;
+        background: #f8fafc;
+        color: #111b21;
+        font-size: 0.87rem;
+        outline: none;
+      }
+      .wi-miss-in:focus {
+        background: #ffffff;
+        border-color: var(--wc-meaning-accent, #008069);
+      }
+      .wi-miss-in::placeholder {
+        color: #8696a0;
+      }
+      body.wi-dark .wi-miss-in {
+        background: #2a3942;
+        border-color: #3b4a54;
+        color: #e9edef;
+      }
+      body.wi-dark .wi-miss-in:focus {
+        background: #111b21;
+        border-color: #00a884;
+      }
+
+      .wi-miss-del-btn {
+        width: 26px;
+        height: 26px;
+        border: none;
+        border-radius: 50%;
+        background: transparent;
+        color: #8696a0;
+        font-size: 0.82rem;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .wi-miss-del-btn:hover {
+        background: #f1f5f9;
+        color: #dc2626;
+      }
+      body.wi-dark .wi-miss-del-btn:hover {
+        background: #2a3942;
+        color: #f87171;
+      }
+
+      /* 収録済み・重複の控えめ1行ヒント */
+      .wi-miss-row-hint {
+        margin-left: 28px;
+        font-size: 0.73rem;
+        display: none;
+        align-items: center;
+        gap: 6px;
+      }
+      .wi-miss-row-hint.exists {
+        display: flex;
+        color: #008069;
+      }
+      .wi-miss-row-hint.dup {
+        display: flex;
+        color: #b45309;
+      }
+      body.wi-dark .wi-miss-row-hint.exists { color: #25d366; }
+      body.wi-dark .wi-miss-row-hint.dup { color: #fbbf24; }
+      .wi-miss-open-card-btn {
+        border: none;
+        background: transparent;
+        color: inherit;
+        font-size: 0.73rem;
+        font-weight: 700;
+        text-decoration: underline;
+        cursor: pointer;
+        padding: 0;
+      }
+
+      /* ＋追加行（カード下部の一体型フラット行） */
+      .wi-miss-add-row-btn {
+        margin-top: 4px;
+        padding: 7px 6px;
+        border: none;
+        border-top: 1px solid #f0f2f5;
+        background: transparent;
+        color: var(--wc-meaning-accent, #008069);
+        font-size: 0.82rem;
+        font-weight: 600;
+        cursor: pointer;
+        text-align: left;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+      }
+      .wi-miss-add-row-btn:hover {
+        opacity: 0.78;
+      }
+      body.wi-dark .wi-miss-add-row-btn {
+        border-top-color: #2a3942;
+        color: #00a884;
+      }
+
+      /* 下部ドック（本物のWhatsApp下部バー完全再現） */
+      .wi-miss-ftr {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 8px 12px;
+        background: var(--wc-chat-dock-bg, rgba(239, 234, 226, 0.96));
+        border-top: 1px solid rgba(0, 0, 0, 0.08);
+        flex-shrink: 0;
+      }
+      body.wi-dark .wi-miss-ftr {
+        background: #202c33;
+        border-top-color: #2a3942;
+      }
+      .wi-miss-dock-pill {
+        flex: 1;
+        height: 40px;
+        background: #ffffff;
+        border-radius: 999px;
+        padding: 0 14px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06);
+      }
+      body.wi-dark .wi-miss-dock-pill {
+        background: #2a3942;
+      }
+      .wi-miss-reset-btn {
+        border: none;
+        background: transparent;
+        color: #667781;
+        font-size: 0.78rem;
+        font-weight: 600;
+        cursor: pointer;
+        padding: 4px 6px;
+        border-radius: 6px;
+      }
+      .wi-miss-reset-btn:hover {
+        background: #f0f2f5;
+        color: #dc2626;
+      }
+      body.wi-dark .wi-miss-reset-btn {
+        color: #8696a0;
+      }
+      body.wi-dark .wi-miss-reset-btn:hover {
+        background: #202c33;
+        color: #f87171;
+      }
+      .wi-miss-count-txt {
+        font-size: 0.78rem;
+        font-weight: 600;
+        color: #667781;
+        white-space: nowrap;
+      }
+      body.wi-dark .wi-miss-count-txt {
+        color: #aebac1;
+      }
+      .wi-miss-send-btn {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        border: none;
+        background: var(--wc-meaning-accent, #00897b);
+        color: #ffffff;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+        flex-shrink: 0;
+        transition: opacity 0.12s, transform 0.08s;
+      }
+      .wi-miss-send-btn:hover:not(:disabled) { opacity: 0.92; }
+      .wi-miss-send-btn:active:not(:disabled) { transform: scale(0.95); }
+      .wi-miss-send-btn:disabled {
+        opacity: 0.42;
+        cursor: not-allowed;
+        box-shadow: none;
+      }
+    `;
+    document.head.appendChild(styleEl);
+
+    // -----------------------------------------------------------------
+    // 4. モーダルDOM生成（WhatsApp風シンプル構成）
+    // -----------------------------------------------------------------
+    let modalEl = document.getElementById("wi-missing-modal");
+    if (modalEl) modalEl.remove();
+
+    modalEl = document.createElement("div");
+    modalEl.id = "wi-missing-modal";
+    modalEl.innerHTML = `
+      <div class="wi-miss-box" role="dialog" aria-modal="true" aria-label="未収録語">
+        <div class="wi-miss-hdr">
+          <div class="wi-miss-hdr-left">
+            <span class="wi-miss-ava">未</span>
+            <div class="wi-miss-title">未収録語</div>
+          </div>
+          <div class="wi-miss-hdr-acts">
+            <button type="button" class="wi-miss-hdr-btn" id="wi-miss-http-btn">未収録語HTTP</button>
+            <button type="button" class="wi-miss-hdr-close" id="wi-miss-close-btn" title="閉じる">✕</button>
+          </div>
+        </div>
+
+        <div class="wi-miss-subbar">
+          <span class="wi-miss-sub-lbl">差出人</span>
+          <input type="text" class="wi-miss-sender-in" id="wi-miss-sender-in" placeholder="名前（任意）" maxlength="50" />
+        </div>
+
+        <div class="wi-miss-body">
+          <div class="wi-miss-sys" id="wi-miss-banner"></div>
+
+          <div class="wi-miss-card">
+            <div class="wi-miss-rows" id="wi-miss-rows"></div>
+            <button type="button" class="wi-miss-add-row-btn" id="wi-miss-add-btn">＋ 追加</button>
+          </div>
+        </div>
+
+        <div class="wi-miss-ftr">
+          <div class="wi-miss-dock-pill">
+            <button type="button" class="wi-miss-reset-btn" id="wi-miss-reset-btn">リセット</button>
+            <span class="wi-miss-count-txt" id="wi-miss-count-txt">0語</span>
+          </div>
+          <button type="button" class="wi-miss-send-btn" id="wi-miss-send-btn" title="送信">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg>
+          </button>
+        </div>
+      </div>
+    `;
+    document.body.appendChild(modalEl);
+
+    const rowsContainer = modalEl.querySelector("#wi-miss-rows");
+    const senderInput   = modalEl.querySelector("#wi-miss-sender-in");
+    const bannerEl      = modalEl.querySelector("#wi-miss-banner");
+    const countTxtEl    = modalEl.querySelector("#wi-miss-count-txt");
+    const sendBtn       = modalEl.querySelector("#wi-miss-send-btn");
+    const addBtn        = modalEl.querySelector("#wi-miss-add-btn");
+    const resetBtn      = modalEl.querySelector("#wi-miss-reset-btn");
+    const httpBtn       = modalEl.querySelector("#wi-miss-http-btn");
+    const closeBtn      = modalEl.querySelector("#wi-miss-close-btn");
+
+    senderInput.value = senderName;
+    senderInput.addEventListener("input", function() {
+      senderName = senderInput.value;
+      saveDraftV40();
+    });
+
+    function clearBannerV40() {
+      bannerEl.className = "wi-miss-sys";
+      bannerEl.innerHTML = "";
+    }
+
+    function showBannerV40(kind, msgHtml, actionsHtml) {
+      bannerEl.className = "wi-miss-sys show " + kind;
+      bannerEl.innerHTML = "<span>" + msgHtml + "</span>" + (actionsHtml || "");
+    }
+
+    function getSendableItemsV40() {
+      const seen = new Set();
+      const sendable = [];
+      let existingCount = 0;
+      for (let i = 0; i < draftRows.length; i++) {
+        const w = String(draftRows[i].word || "").trim();
+        const m = String(draftRows[i].memo || "").trim();
+        if (!w) continue;
+        const low = w.toLowerCase();
+        if (seen.has(low)) continue;
+        seen.add(low);
+        if (findExistingWordV40(w)) {
+          existingCount++;
+          continue;
+        }
+        sendable.push({ word: w, memo: m });
+      }
+      return { sendable: sendable, existingCount: existingCount };
+    }
+
+    function updateRowStatesAndCountV40() {
+      const seenWords = new Set();
+      const rowWraps = rowsContainer.querySelectorAll(".wi-miss-row-wrap");
+      for (let i = 0; i < rowWraps.length; i++) {
+        const wrap = rowWraps[i];
+        const hintEl = wrap.querySelector(".wi-miss-row-hint");
+        const w = String((draftRows[i] && draftRows[i].word) || "").trim();
+        const low = w.toLowerCase();
+
+        if (!w) {
+          hintEl.className = "wi-miss-row-hint";
+          hintEl.innerHTML = "";
+          continue;
+        }
+        const matched = findExistingWordV40(w);
+        if (matched) {
+          hintEl.className = "wi-miss-row-hint exists";
+          hintEl.innerHTML = '<span>収録済み：' + escHtmlV40(matched) + '</span>'
+            + '<button type="button" class="wi-miss-open-card-btn">開く</button>';
+          const ob = hintEl.querySelector(".wi-miss-open-card-btn");
+          if (ob) {
+            ob.addEventListener("click", function() {
+              openExistingWordCardV40(matched);
+            });
+          }
+        } else if (seenWords.has(low)) {
+          hintEl.className = "wi-miss-row-hint dup";
+          hintEl.textContent = "重複しています";
+        } else {
+          hintEl.className = "wi-miss-row-hint";
+          hintEl.innerHTML = "";
+        }
+        seenWords.add(low);
+      }
+
+      const info = getSendableItemsV40();
+      if (info.existingCount > 0) {
+        countTxtEl.textContent = info.sendable.length + "語（収録済 " + info.existingCount + "）";
+      } else {
+        countTxtEl.textContent = info.sendable.length + "語";
+      }
+      sendBtn.disabled = isSending || info.sendable.length === 0;
+    }
+
+    function renderRowsV40(focusIndex, focusField) {
+      if (!draftRows.length) draftRows = [{ word: "", memo: "" }];
+      rowsContainer.innerHTML = "";
+
+      for (let i = 0; i < draftRows.length; i++) {
+        (function(idx) {
+          const wrap = document.createElement("div");
+          wrap.className = "wi-miss-row-wrap";
+
+          const row = document.createElement("div");
+          row.className = "wi-miss-row";
+
+          const num = document.createElement("span");
+          num.className = "wi-miss-num";
+          num.textContent = String(idx + 1);
+
+          const wordIn = document.createElement("input");
+          wordIn.type = "text";
+          wordIn.className = "wi-miss-in wi-miss-word-in";
+          wordIn.placeholder = "単語";
+          wordIn.value = draftRows[idx].word || "";
+          wordIn.autocomplete = "off";
+
+          const memoIn = document.createElement("input");
+          memoIn.type = "text";
+          memoIn.className = "wi-miss-in wi-miss-memo-in";
+          memoIn.placeholder = "メモ";
+          memoIn.value = draftRows[idx].memo || "";
+          memoIn.autocomplete = "off";
+
+          const delBtn = document.createElement("button");
+          delBtn.type = "button";
+          delBtn.className = "wi-miss-del-btn";
+          delBtn.title = "削除";
+          delBtn.textContent = "✕";
+
+          const hint = document.createElement("div");
+          hint.className = "wi-miss-row-hint";
+
+          wordIn.addEventListener("input", function() {
+            draftRows[idx].word = wordIn.value;
+            saveDraftV40();
+            updateRowStatesAndCountV40();
+          });
+          memoIn.addEventListener("input", function() {
+            draftRows[idx].memo = memoIn.value;
+            saveDraftV40();
+          });
+
+          // まとめ貼り付け（改行・カンマ・読点区切り）を自動で行分割
+          wordIn.addEventListener("paste", function(e) {
+            const clip = (e.clipboardData || window.clipboardData);
+            if (!clip) return;
+            const txt = clip.getData("text");
+            if (!txt) return;
+            const parts = txt.split(/[\r\n,、，]+/).map(function(s) { return s.trim(); }).filter(Boolean);
+            if (parts.length <= 1) return;
+            e.preventDefault();
+            const firstEmpty = !String(draftRows[idx].word || "").trim() && !String(draftRows[idx].memo || "").trim();
+            const insertAt = firstEmpty ? idx : idx + 1;
+            const newObjs = parts.map(function(p) { return { word: p, memo: "" }; });
+            if (firstEmpty) draftRows.splice(idx, 1);
+            Array.prototype.splice.apply(draftRows, [insertAt, 0].concat(newObjs));
+            saveDraftV40();
+            renderRowsV40(insertAt + newObjs.length - 1, "word");
+          });
+
+          wordIn.addEventListener("keydown", function(e) {
+            if (e.isComposing || e.keyCode === 229) return;
+            if (e.key === "Enter") {
+              e.preventDefault();
+              memoIn.focus();
+            }
+          });
+          memoIn.addEventListener("keydown", function(e) {
+            if (e.isComposing || e.keyCode === 229) return;
+            if (e.key === "Enter") {
+              e.preventDefault();
+              if (idx === draftRows.length - 1) {
+                draftRows.push({ word: "", memo: "" });
+                saveDraftV40();
+                renderRowsV40(draftRows.length - 1, "word");
+              } else {
+                const nextW = rowsContainer.querySelectorAll(".wi-miss-word-in")[idx + 1];
+                if (nextW) nextW.focus();
+              }
+            }
+          });
+
+          delBtn.addEventListener("click", function() {
+            if (draftRows.length <= 1) {
+              draftRows[0] = { word: "", memo: "" };
+              saveDraftV40();
+              renderRowsV40(0, "word");
+            } else {
+              draftRows.splice(idx, 1);
+              saveDraftV40();
+              renderRowsV40(Math.min(idx, draftRows.length - 1), "word");
+            }
+          });
+
+          row.appendChild(num);
+          row.appendChild(wordIn);
+          row.appendChild(memoIn);
+          row.appendChild(delBtn);
+          wrap.appendChild(row);
+          wrap.appendChild(hint);
+          rowsContainer.appendChild(wrap);
+        })(i);
+      }
+
+      updateRowStatesAndCountV40();
+
+      if (typeof focusIndex === "number" && focusIndex >= 0 && focusIndex < draftRows.length) {
+        const cls = focusField === "memo" ? ".wi-miss-memo-in" : ".wi-miss-word-in";
+        const targetEl = rowsContainer.querySelectorAll(cls)[focusIndex];
+        if (targetEl) {
+          targetEl.focus();
+          try { targetEl.scrollIntoView({ block: "nearest" }); } catch (e) {}
+        }
+      }
+    }
+
+    function openMissingModalV40(prefillWord) {
+      clearBannerV40();
+      let focusIdx = draftRows.length - 1;
+
+      if (prefillWord && String(prefillWord).trim()) {
+        const cleanW = String(prefillWord).trim();
+        const low = cleanW.toLowerCase();
+        const existingIdx = draftRows.findIndex(function(r) {
+          return String(r.word || "").trim().toLowerCase() === low;
+        });
+        if (existingIdx !== -1) {
+          focusIdx = existingIdx;
+        } else if (draftRows.length === 1 && !String(draftRows[0].word || "").trim() && !String(draftRows[0].memo || "").trim()) {
+          draftRows[0].word = cleanW;
+          focusIdx = 0;
+        } else {
+          draftRows.push({ word: cleanW, memo: "" });
+          focusIdx = draftRows.length - 1;
+        }
+        saveDraftV40();
+      }
+
+      modalEl.classList.add("open");
+      if (document.body) document.body.classList.remove("wi-card-bg-blur-active");
+      renderRowsV40(focusIdx, prefillWord ? "memo" : "word");
+    }
+
+    function closeMissingModalV40() {
+      modalEl.classList.remove("open");
+    }
+
+    function resetFormV40(skipConfirm) {
+      const filled = countFilledRowsV40();
+      if (!skipConfirm && filled >= 2) {
+        if (!window.confirm(filled + "語をリセットしますか？")) return;
+      }
+      draftRows = [{ word: "", memo: "" }];
+      clearBannerV40();
+      saveDraftV40();
+      renderRowsV40(0, "word");
+    }
+
+    function formatFallbackCopyTextV40(items) {
+      return items.map(function(it) {
+        return it.memo ? (it.word + "（" + it.memo + "）") : it.word;
+      }).join(", ");
+    }
+
+    function copyTextSafeV40(txt) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        return navigator.clipboard.writeText(txt).catch(function() {
+          const ta = document.createElement("textarea");
+          ta.value = txt;
+          document.body.appendChild(ta);
+          ta.select();
+          try { document.execCommand("copy"); } catch (e) {}
+          ta.remove();
+        });
+      }
+      const ta = document.createElement("textarea");
+      ta.value = txt;
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand("copy"); } catch (e) {}
+      ta.remove();
+      return Promise.resolve();
+    }
+
+    function handleSendV40() {
+      if (isSending) return;
+      const info = getSendableItemsV40();
+      if (!info.sendable.length) return;
+
+      const copyStr = formatFallbackCopyTextV40(info.sendable);
+
+      if (!isUrlConfigured()) {
+        showBannerV40(
+          "err",
+          "送信先URLが未設定です",
+          '<button type="button" class="wi-miss-sys-link" id="wi-miss-copy-fb">コピーする</button>'
+        );
+        const cb = bannerEl.querySelector("#wi-miss-copy-fb");
+        if (cb) {
+          cb.addEventListener("click", function() {
+            copyTextSafeV40(copyStr).then(function() { cb.textContent = "コピー済み"; });
+          });
+        }
+        return;
+      }
+
+      isSending = true;
+      sendBtn.disabled = true;
+      const origSendHtml = sendBtn.innerHTML;
+      sendBtn.innerHTML = '<span style="font-size:0.75rem;">…</span>';
+      clearBannerV40();
+
+      fetch(GAS_WEBAPP_URL, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify({
+          sender: String(senderName || "").trim() || "匿名",
+          items: info.sendable
+        })
+      })
+      .then(function(res) {
+        return res.text().then(function(txt) {
+          try { return JSON.parse(txt); } catch (e) { return { ok: res.ok }; }
+        });
+      })
+      .then(function(data) {
+        if (data && data.ok === false) throw new Error(data.error || "送信エラー");
+        const sentCount = info.sendable.length;
+        draftRows = [{ word: "", memo: "" }];
+        saveDraftV40();
+        renderRowsV40(-1);
+        showBannerV40(
+          "ok",
+          sentCount + "語を送信しました",
+          '<button type="button" class="wi-miss-sys-link" id="wi-miss-after-http">一覧を見る</button>'
+        );
+        const openHttp = bannerEl.querySelector("#wi-miss-after-http");
+        if (openHttp) openHttp.addEventListener("click", function() { window.open(GAS_WEBAPP_URL, "_blank", "noopener"); });
+      })
+      .catch(function() {
+        showBannerV40(
+          "err",
+          "送信できませんでした",
+          '<button type="button" class="wi-miss-sys-link" id="wi-miss-copy-err">コピーする</button>'
+        );
+        const cb = bannerEl.querySelector("#wi-miss-copy-err");
+        if (cb) {
+          cb.addEventListener("click", function() {
+            copyTextSafeV40(copyStr).then(function() { cb.textContent = "コピー済み"; });
+          });
+        }
+      })
+      .finally(function() {
+        isSending = false;
+        sendBtn.innerHTML = origSendHtml;
+        updateRowStatesAndCountV40();
+      });
+    }
+
+    addBtn.addEventListener("click", function() {
+      draftRows.push({ word: "", memo: "" });
+      saveDraftV40();
+      renderRowsV40(draftRows.length - 1, "word");
+    });
+    resetBtn.addEventListener("click", function() { resetFormV40(false); });
+    sendBtn.addEventListener("click", handleSendV40);
+    closeBtn.addEventListener("click", closeMissingModalV40);
+    modalEl.addEventListener("click", function(e) {
+      if (e.target === modalEl) closeMissingModalV40();
+    });
+    httpBtn.addEventListener("click", function() {
+      if (!isUrlConfigured()) {
+        showBannerV40("err", "送信先URLが未設定です");
+        return;
+      }
+      window.open(GAS_WEBAPP_URL, "_blank", "noopener");
+    });
+
+    // -----------------------------------------------------------------
+    // 5. キーボード誤爆の完全遮断
+    // -----------------------------------------------------------------
+    if (!window.__wiMissingKeyGuardBoundV40) {
+      window.__wiMissingKeyGuardBoundV40 = true;
+      window.addEventListener("keydown", function(e) {
+        if (!modalEl.classList.contains("open")) return;
+        const dModal = document.getElementById("dict-detail-modal");
+        if (dModal && dModal.classList.contains("open")) return;
+
+        if (e.key === "Escape") {
+          if (e.isComposing || e.keyCode === 229) return;
+          e.preventDefault();
+          e.stopPropagation();
+          if (typeof e.stopImmediatePropagation === "function") e.stopImmediatePropagation();
+          closeMissingModalV40();
+          return;
+        }
+        e.stopPropagation();
+        if (typeof e.stopImmediatePropagation === "function") e.stopImmediatePropagation();
+      }, true);
+
+      window.addEventListener("keyup", function(e) {
+        if (!modalEl.classList.contains("open")) return;
+        const dModal = document.getElementById("dict-detail-modal");
+        if (dModal && dModal.classList.contains("open")) return;
+        e.stopPropagation();
+        if (typeof e.stopImmediatePropagation === "function") e.stopImmediatePropagation();
+      }, true);
+    }
+
+    // -----------------------------------------------------------------
+    // 6. 左上「WhatsIndo」ロゴ直下へのボタン配置
+    // -----------------------------------------------------------------
+    function mountTopMissingButtonV40() {
+      if (document.getElementById("btn-missing-word-top")) {
+        syncTopBadgeV40();
+        return;
+      }
+      const brand = document.getElementById("brand-title");
+      if (!brand || !brand.parentNode) return;
+
+      let stack = brand.parentNode;
+      if (!stack.classList.contains("wi-brand-stack-v40")) {
+        stack = document.createElement("div");
+        stack.className = "wi-brand-stack-v40";
+        brand.parentNode.insertBefore(stack, brand);
+        stack.appendChild(brand);
+      }
+
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.id = "btn-missing-word-top";
+      btn.className = "wi-missing-top-btn";
+      btn.innerHTML =
+        '<svg class="wi-m-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>'
+        + '<span>未収録語</span>'
+        + '<span class="wi-missing-draft-badge" id="wi-missing-draft-badge">0</span>';
+      btn.addEventListener("click", function() { openMissingModalV40(""); });
+      stack.appendChild(btn);
+      syncTopBadgeV40();
+    }
+
+    // -----------------------------------------------------------------
+    // 7. 検索ヒット0件からのワンタップ連携（サイドバー ＆ 辞書モード）
+    // -----------------------------------------------------------------
+    function injectZeroHitQuickButtonV40() {
+      const dDrop = document.getElementById("dict-dropdown");
+      const dIn   = document.getElementById("dict-input");
+      if (dDrop && dIn && dDrop.style.display !== "none") {
+        const q = String(dIn.value || "").trim();
+        const txt = dDrop.textContent || "";
+        if (q && txt.indexOf("見つかりませんでした") !== -1 && !dDrop.querySelector("[data-wi-miss-zero]")) {
+          const wrap = document.createElement("div");
+          wrap.setAttribute("data-wi-miss-zero", "1");
+          wrap.style.cssText = "padding:0 10px 10px 10px;";
+          const b = document.createElement("button");
+          b.type = "button";
+          b.className = "wi-miss-zero-btn";
+          b.textContent = "＋「" + q + "」を未収録語に追加";
+          b.addEventListener("click", function(e) {
+            e.stopPropagation();
+            dDrop.style.display = "none";
+            openMissingModalV40(q);
+          });
+          wrap.appendChild(b);
+          dDrop.appendChild(wrap);
+        }
+      }
+
+      const kmEmpty = document.getElementById("km-empty-state");
+      const kmIn    = document.getElementById("km-search-input");
+      if (kmEmpty && kmIn && kmEmpty.classList.contains("show")) {
+        const q = String(kmIn.value || "").trim();
+        if (q && !kmEmpty.querySelector("[data-wi-miss-zero]")) {
+          const btnRow = kmEmpty.querySelector("div:last-child");
+          const b = document.createElement("button");
+          b.type = "button";
+          b.setAttribute("data-wi-miss-zero", "1");
+          b.className = "wi-miss-zero-btn";
+          b.style.marginTop = "0";
+          b.textContent = "＋「" + q + "」を未収録語に追加";
+          b.addEventListener("click", function() { openMissingModalV40(q); });
+          if (btnRow) btnRow.appendChild(b);
+          else kmEmpty.appendChild(b);
+        }
+      }
+    }
+
+    function bootMissingWordsV40() {
+      mountTopMissingButtonV40();
+
+      const dDrop = document.getElementById("dict-dropdown");
+      if (dDrop && !dDrop.__wiMissDropObs) {
+        dDrop.__wiMissDropObs = true;
+        new MutationObserver(injectZeroHitQuickButtonV40).observe(dDrop, { childList: true });
+      }
+      const kmEmpty = document.getElementById("km-empty-state");
+      if (kmEmpty && !kmEmpty.__wiMissKmObs) {
+        kmEmpty.__wiMissKmObs = true;
+        new MutationObserver(injectZeroHitQuickButtonV40).observe(kmEmpty, { childList: true, attributes: true, attributeFilter: ["class"] });
+      }
+      document.addEventListener("click", function(e) {
+        if (e.target && e.target.closest && e.target.closest("#btn-kamus-mode-top")) {
+          setTimeout(function() {
+            const ke = document.getElementById("km-empty-state");
+            if (ke && !ke.__wiMissKmObs) {
+              ke.__wiMissKmObs = true;
+              new MutationObserver(injectZeroHitQuickButtonV40).observe(ke, { childList: true, attributes: true, attributeFilter: ["class"] });
+            }
+          }, 150);
+        }
+      }, true);
+    }
+
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", function() { setTimeout(bootMissingWordsV40, 220); });
+    } else {
+      setTimeout(bootMissingWordsV40, 220);
+    }
+  } catch (e) {
+    console.error("WhatsIndo V4.0 missing words patch error:", e);
+  }
+})();
+/* =====================================================================
+   WhatsIndo 「Gemini AI 学習ハブ 完全版 (V4.4)」
+   - GAS v5 専用（Fast / Deep 思考モード切替・写真送受信・実写真返信対応）
+   - 既存要素・既存ボタン・ペン書き込み・V3.8/V3.9/V4.0 に一切干渉しません
+   - 問題画面 ＆ 辞書モード（Kamus）両方の上部にボタン自動配置
+   - V3.8 の色・角丸・背景ぼかし設定へ完全連動
+   - フルキーボード操作（辞書モードでも横取りゼロ・全4モード完全統一）：
+     * @キー       : Geminiを開く（入力欄フォーカス中・他モーダル表示中は無効）
+     * 1〜4キー    : メニューの4択を左上から即起動
+     * ↑ / ↓キー   : 添削モードの上下2欄移動（送信待機中は入力欄へ復帰）
+     * Esc (1回目) : 入力解除 → 送信待機状態（ここで Enter で即送信）
+     * Esc (2回目) : メニューへ戻る
+     * Esc (3回目) : Geminiを閉じる
+   - 解説・添削・構造分解・チャット内の単語ダブルクリックで単語カードへ即ジャンプ
+   ===================================================================== */
+(function() {
+  try {
+    // ★ここに Google Apps Script (v5) のウェブアプリURLを貼り付けてください
+    const GAS_WEBAPP_URL = "https://script.google.com/macros/s/AKfycbyHBJ6_W9YmOlIxXHajnAeHovX7JXCBtHiemWP5JwytbtLKqRMmofOtA_JpiHiRvQxr/exec";
+
+    const V38_CFG_KEY = "wi_card_custom_v38";
+    const THINK_PREF_KEY = "wi_gemini_think_v44";
+
+    // 旧 V4.1〜V4.4 の要素が残っていればクリーンアップ（V4.0 未収録語本体には触れない）
+    [
+      "wi-gemini-v41-style", "wi-gemini-v42-style", "wi-gemini-v43-style", "wi-gemini-v44-style",
+      "wi-gemini-modal", "btn-gemini-hub-top", "km-btn-gemini-v43", "km-btn-gemini-v44",
+      "btn-dict-modal-gemini-v41"
+    ].forEach(function(id) {
+      const el = document.getElementById(id);
+      if (el) el.remove();
+    });
+
+    function isAiUrlReady() {
+      return /^https:\/\/script\.google\.com\/macros\/s\/.+/.test(String(GAS_WEBAPP_URL || "").trim());
+    }
+
+    function escH(s) {
+      return String(s || "").replace(/[&<>"']/g, function(ch) {
+        return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch];
+      });
+    }
+
+    // AI特有の記号(#, *, `)を除去し、見出し【...】と「・」箇条書きを見やすくHTML化
+    function formatCleanReplyHtml(rawStr) {
+      let s = String(rawStr || "").replace(/\r\n/g, "\n");
+      s = s.replace(/^[ \t]*#{1,6}[ \t]*(.+)$/gm, "【$1】");
+      s = s.replace(/^[ \t]*[\*\-•][ \t]+/gm, "・");
+      s = s.replace(/\*\*([^*\n]+)\*\*/g, "$1");
+      s = s.replace(/(^|[\s（(「『])\*([^*\n]+)\*(?=[\s）)」』、。.,!?]|$)/g, "$1$2");
+      s = s.replace(/`([^`\n]+)`/g, "$1");
+      s = s.replace(/\n{3,}/g, "\n\n").trim();
+
+      const lines = s.split("\n");
+      const out = [];
+      for (let i = 0; i < lines.length; i++) {
+        const ln = lines[i].trim();
+        if (!ln) {
+          out.push('<div class="wi-g44-gap"></div>');
+        } else if (/^【[^】]+】$/.test(ln)) {
+          out.push('<div class="wi-g44-chat-h">' + escH(ln.slice(1, -1)) + '</div>');
+        } else if (ln.charAt(0) === "・") {
+          out.push('<div class="wi-g44-chat-li"><span class="wi-g44-dot">・</span><span>' + escH(ln.slice(1).trim()) + '</span></div>');
+        } else {
+          out.push('<div class="wi-g44-chat-p">' + escH(ln) + '</div>');
+        }
+      }
+      return out.join("");
+    }
+
+    function geminiIconSvg(size, gradId) {
+      const sz = size || 14;
+      const gid = gradId || "wi-gem44-g";
+      return (
+        '<svg class="wi-gem-star" width="' + sz + '" height="' + sz + '" viewBox="0 0 24 24" fill="none" aria-hidden="true">' +
+          '<defs><linearGradient id="' + gid + '" x1="0%" y1="0%" x2="100%" y2="100%">' +
+            '<stop offset="0%" stop-color="#4285f4"/>' +
+            '<stop offset="50%" stop-color="#9b72cb"/>' +
+            '<stop offset="100%" stop-color="#d96570"/>' +
+          '</linearGradient></defs>' +
+          '<path d="M12 2C12.35 7.45 16.55 11.65 22 12C16.55 12.35 12.35 16.55 12 22C11.65 16.55 7.45 12.35 2 12C7.45 11.65 11.65 7.45 12 2Z" fill="url(#' + gid + ')"/>' +
+        '</svg>'
+      );
+    }
+
+    function photoIconSvg(size) {
+      const sz = size || 15;
+      return (
+        '<svg width="' + sz + '" height="' + sz + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+          '<rect x="3" y="3" width="18" height="18" rx="3" ry="3"/>' +
+          '<circle cx="8.5" cy="8.5" r="1.5"/>' +
+          '<polyline points="21 15 16 10 5 21"/>' +
+        '</svg>'
+      );
+    }
+
+    function sendArrowSvg(size) {
+      const sz = size || 15;
+      return '<svg width="' + sz + '" height="' + sz + '" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg>';
+    }
+
+    // -----------------------------------------------------------------
+    // 1. V3.8 ぼかし設定の取得 ＆ 同期
+    // -----------------------------------------------------------------
+    function isV38BlurEnabled() {
+      try {
+        const raw = localStorage.getItem(V38_CFG_KEY);
+        if (!raw) return true;
+        const parsed = JSON.parse(raw);
+        return parsed.blurEnabled !== false;
+      } catch (e) {
+        return true;
+      }
+    }
+
+    function syncModalBlurV44() {
+      const on = isV38BlurEnabled();
+      const gMod = document.getElementById("wi-gemini-modal");
+      const mMod = document.getElementById("wi-missing-modal");
+      if (gMod) gMod.classList.toggle("wi-v44-blur-on", on);
+      if (mMod) mMod.classList.toggle("wi-v44-blur-on", on);
+    }
+
+    // -----------------------------------------------------------------
+    // 2. 収録語照合（接尾辞 -nya/-ku/-mu・重複語対応）＆ カード直開き ＆ 音声
+    // -----------------------------------------------------------------
+    let dictCacheMap = new Map();
+    let dictCacheSig = "";
+
+    function getDictMapV44() {
+      const d = window.WHATSINDO_EXTERNAL_DATA;
+      if (!d) return dictCacheMap;
+      const vArr = Array.isArray(d.vocab) ? d.vocab : [];
+      const sArr = Array.isArray(d.singkatan) ? d.singkatan : [];
+      const aArr = Array.isArray(d.acro) ? d.acro : [];
+      const sig = vArr.length + "_" + sArr.length + "_" + aArr.length + "_" + (window.__wiDataRevision || 0);
+      if (sig === dictCacheSig && dictCacheMap.size > 0) return dictCacheMap;
+
+      const map = new Map();
+      for (let i = 0; i < vArr.length; i++) {
+        const it = vArr[i];
+        if (!it || !it.w || it.isDup) continue;
+        const k = String(it.w).trim().toLowerCase();
+        if (k) map.set(k, { w: it.w, r: it.r || it.w, m: it.m || "" });
+      }
+      for (let i = 0; i < sArr.length; i++) {
+        const it = sArr[i];
+        if (!it || !it.w) continue;
+        const k = String(it.w).trim().toLowerCase();
+        if (k && !map.has(k)) map.set(k, { w: it.w, r: it.r || it.w, m: it.m || "" });
+      }
+      for (let i = 0; i < aArr.length; i++) {
+        const it = aArr[i];
+        if (!it || !it.acro) continue;
+        const k = String(it.acro).trim().toLowerCase();
+        if (k && !map.has(k)) map.set(k, { w: it.acro, r: it.full || it.acro, m: it.tr || "" });
+      }
+      dictCacheMap = map;
+      dictCacheSig = sig;
+      return dictCacheMap;
+    }
+
+    function resolveDictWordV44(rawSel) {
+      const cleaned = String(rawSel || "").replace(/^[^a-zA-Z]+|[^a-zA-Z]+$/g, "").trim();
+      if (!cleaned || cleaned.length > 42) return null;
+      const map = getDictMapV44();
+      const low = cleaned.toLowerCase();
+      if (map.has(low)) return map.get(low);
+      const stripped = low.replace(/(nya|ku|mu|lah|kah|pun)$/i, "");
+      if (stripped.length >= 3 && map.has(stripped)) return map.get(stripped);
+      const parts = low.split("-");
+      if (parts.length === 2 && parts[0] === parts[1] && map.has(parts[0])) return map.get(parts[0]);
+      return null;
+    }
+
+    function openNativeCardV44(targetWord) {
+      const dIn   = document.getElementById("dict-input");
+      const dDrop = document.getElementById("dict-dropdown");
+      const dClr  = document.getElementById("dict-clear");
+      if (!dIn || !dDrop || !targetWord) return false;
+
+      const prevVal = dIn.value;
+      const prevVis = dDrop.style.visibility;
+      const low = String(targetWord).trim().toLowerCase();
+      let ok = false;
+
+      dDrop.style.visibility = "hidden";
+      try {
+        dIn.value = targetWord;
+        dIn.dispatchEvent(new Event("input"));
+        const rows = dDrop.querySelectorAll(".dict-item");
+        for (let i = 0; i < rows.length; i++) {
+          const st = rows[i].querySelector("strong");
+          if (st && st.textContent.trim().toLowerCase() === low) {
+            rows[i].click();
+            ok = true;
+            break;
+          }
+        }
+        if (!ok && rows.length > 0) {
+          rows[0].click();
+          ok = true;
+        }
+      } finally {
+        dIn.value = prevVal;
+        if (!prevVal) {
+          dDrop.style.display = "none";
+          if (dClr) dClr.style.display = "none";
+        } else {
+          dIn.dispatchEvent(new Event("input"));
+        }
+        dDrop.style.visibility = prevVis || "";
+      }
+      return ok;
+    }
+
+    function speakIdV44(text) {
+      if (!text || !window.speechSynthesis) return;
+      try {
+        window.speechSynthesis.cancel();
+        const u = new SpeechSynthesisUtterance(String(text));
+        u.lang = "id-ID";
+        u.rate = 1.0;
+        const voices = window.speechSynthesis.getVoices() || [];
+        const idVoices = voices.filter(function(v) { return /^id([-_]|$)/i.test(v.lang) || /indones/i.test(v.name); });
+        const best = idVoices.find(function(v) { return /Google/i.test(v.name); })
+          || idVoices.find(function(v) { return /Gadis|Damayanti|Female/i.test(v.name); })
+          || idVoices[0];
+        if (best) u.voice = best;
+        window.speechSynthesis.speak(u);
+      } catch (e) {}
+    }
+
+    function highlightWordV44(sentence, word) {
+      const safe = escH(sentence || "");
+      const w = String(word || "").trim();
+      if (!w || w.length < 2) return safe;
+      const reStr = w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+      try {
+        return safe.replace(new RegExp("(" + reStr + ")", "gi"), '<span class="wi-g44-hl">$1</span>');
+      } catch (e) {
+        return safe;
+      }
+    }
+
+    // -----------------------------------------------------------------
+    // 3. クライアント側 自動画像リサイズ ＆ JPEG圧縮（最大長辺1024px）
+    // -----------------------------------------------------------------
+    function compressImageFileV44(file) {
+      return new Promise(function(resolve, reject) {
+        if (!file || !/^image\//i.test(file.type || "")) {
+          reject(new Error("画像ファイルを選択してください。"));
+          return;
+        }
+        const reader = new FileReader();
+        reader.onerror = function() { reject(new Error("画像の読み込みに失敗しました。")); };
+        reader.onload = function() {
+          const img = new Image();
+          img.onerror = function() { reject(new Error("画像のデコードに失敗しました。")); };
+          img.onload = function() {
+            const MAX_SIDE = 1024;
+            let w = img.naturalWidth || img.width || 1;
+            let h = img.naturalHeight || img.height || 1;
+            if (w > MAX_SIDE || h > MAX_SIDE) {
+              if (w >= h) {
+                h = Math.max(1, Math.round(h * (MAX_SIDE / w)));
+                w = MAX_SIDE;
+              } else {
+                w = Math.max(1, Math.round(w * (MAX_SIDE / h)));
+                h = MAX_SIDE;
+              }
+            }
+            const canvas = document.createElement("canvas");
+            canvas.width = w;
+            canvas.height = h;
+            const ctx = canvas.getContext("2d");
+            ctx.fillStyle = "#ffffff";
+            ctx.fillRect(0, 0, w, h);
+            ctx.drawImage(img, 0, 0, w, h);
+            const dataUrl = canvas.toDataURL("image/jpeg", 0.82);
+            const commaIdx = dataUrl.indexOf(",");
+            const base64 = commaIdx !== -1 ? dataUrl.slice(commaIdx + 1) : dataUrl;
+            resolve({
+              mime: "image/jpeg",
+              data: base64,
+              previewUrl: dataUrl,
+              name: file.name || "image.jpg"
+            });
+          };
+          img.src = reader.result;
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    // -----------------------------------------------------------------
+    // 4. スタイル注入（3段完全分離レイアウト・V3.8テーマ＆ぼかし完全連動）
+    // -----------------------------------------------------------------
+    const st = document.createElement("style");
+    st.id = "wi-gemini-v44-style";
+    st.textContent = `
+      .wi-gem-star { display: inline-block; vertical-align: middle; flex-shrink: 0; }
+
+      /* 問題画面：左上「未収録語」の隣の Gemini ボタン */
+      .wi-brand-subrow-v44 {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+      }
+      #btn-gemini-hub-top {
+        width: 26px;
+        height: 24px;
+        padding: 0;
+        border-radius: 999px;
+        border: 1px solid #d1d7db;
+        background: #f0f2f5;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        transition: background 0.12s, border-color 0.12s, transform 0.08s;
+        flex-shrink: 0;
+      }
+      #btn-gemini-hub-top:hover { background: #e2e8f0; border-color: #94a3b8; }
+      #btn-gemini-hub-top:active { transform: scale(0.95); }
+      body.wi-dark #btn-gemini-hub-top { background: #202c33; border-color: #334155; }
+      body.wi-dark #btn-gemini-hub-top:hover { background: #2a3942; }
+
+      /* 辞書モード（Kamus）上部ヘッダー用ボタン */
+      #km-btn-missing-v43 { gap: 5px; }
+      #km-btn-gemini-v44 { width: 35px; padding: 0 !important; justify-content: center; }
+
+      /* 単語カード内の「詳しく解説」ボタン */
+      #dict-detail-box #btn-dict-modal-gemini-v41 {
+        display: inline-flex !important;
+        align-items: center !important;
+        gap: 5px !important;
+        background: var(--wc-btn-bg, #eaf3f9) !important;
+        color: var(--wc-ink-main, #182229) !important;
+        border: 1px solid var(--wc-btn-border, #c5dce9) !important;
+        padding: 5px 10px !important;
+        border-radius: 8px !important;
+        font-size: 0.78rem !important;
+        font-weight: 600 !important;
+        cursor: pointer !important;
+        line-height: 1.3 !important;
+      }
+      #dict-detail-box #btn-dict-modal-gemini-v41:hover {
+        background: var(--wc-btn-hover, #dcebf5) !important;
+        border-color: var(--wc-btn-hover-border, #9dc4dc) !important;
+      }
+      body.wi-dark #dict-detail-box #btn-dict-modal-gemini-v41 {
+        background: #22303c !important;
+        color: #e9edef !important;
+        border-color: #364a5b !important;
+      }
+
+      /* 検索0件エリアの Gemini ボタン */
+      .wi-gem-zero-btn {
+        margin-top: 8px;
+        margin-left: 6px;
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        padding: 6px 12px;
+        border-radius: 8px;
+        border: 1px solid var(--wc-meaning-border, #b9d9ec);
+        background: var(--wc-meaning-bg, #eef6fb);
+        color: var(--wc-ink-main, #111b21);
+        font-size: 0.78rem;
+        font-weight: 600;
+        cursor: pointer;
+      }
+      .wi-gem-zero-btn:hover { opacity: 0.88; }
+      body.wi-dark .wi-gem-zero-btn { background: #1d2d3a; border-color: #385870; color: #e9edef; }
+
+      /* V3.8 ぼかし設定の完全反映 */
+      #wi-gemini-modal.wi-v44-blur-on,
+      #wi-missing-modal.wi-v44-blur-on {
+        -webkit-backdrop-filter: blur(var(--wc-blur-px, 4.5px)) !important;
+        backdrop-filter: blur(var(--wc-blur-px, 4.5px)) !important;
+      }
+
+      /* Gemini 統合モーダル（3段完全分離構造） */
+      #wi-gemini-modal {
+        position: fixed;
+        inset: 0;
+        z-index: 100080;
+        background: var(--wc-overlay, rgba(11, 20, 26, 0.44));
+        display: none;
+        align-items: center;
+        justify-content: center;
+        padding: 14px;
+      }
+      #wi-gemini-modal.open { display: flex; }
+
+      .wi-g44-box {
+        width: 100%;
+        max-width: min(var(--wc-card-width, 640px), 96vw);
+        height: min(86vh, 720px);
+        max-height: 88vh;
+        display: flex;
+        flex-direction: column;
+        background: var(--wc-box-bg, #f6fafd);
+        border: 1px solid var(--wc-box-border, #cde0ec);
+        border-radius: var(--wc-box-radius, 15px);
+        box-shadow: 0 16px 42px rgba(15, 23, 42, 0.24);
+        overflow: hidden;
+        color: var(--wc-ink-body, #182229);
+        position: relative;
+      }
+      .wi-g44-box.is-home {
+        height: auto;
+      }
+      .wi-g44-box.drag-over {
+        outline: 2px dashed var(--wc-meaning-accent, #008069);
+        outline-offset: -4px;
+      }
+      body.wi-dark .wi-g44-box {
+        background: #172027;
+        border-color: #2a3c4a;
+        color: #e2edf5;
+      }
+
+      /* 辞書モードの既存ショートカットを無干渉で停止させるための隠し待機トラップ */
+      #wi-g44-kb-trap {
+        position: fixed;
+        top: -9999px;
+        left: -9999px;
+        width: 1px;
+        height: 1px;
+        opacity: 0;
+        pointer-events: none;
+        border: 0;
+        padding: 0;
+      }
+
+      /* ① 固定ヘッダー */
+      .wi-g44-hdr {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        padding: 11px 15px;
+        border-bottom: 1px solid var(--wc-divider, #d8e6ef);
+        background: var(--wc-meaning-bg, #eaf4fa);
+        flex-shrink: 0;
+      }
+      body.wi-dark .wi-g44-hdr { background: #1c2934; border-bottom-color: #2a3c4a; }
+      .wi-g44-hdr-l { display: flex; align-items: center; gap: 8px; min-width: 0; }
+      .wi-g44-hdr-r { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+
+      .wi-g44-back-btn {
+        border: 1px solid var(--wc-btn-border, #cbd5e1);
+        background: var(--wc-btn-bg, #ffffff);
+        color: var(--wc-ink-main, #182229);
+        border-radius: 7px;
+        font-size: 0.74rem;
+        font-weight: 600;
+        padding: 4px 8px;
+        cursor: pointer;
+        display: none;
+        white-space: nowrap;
+      }
+      .wi-g44-back-btn.show { display: inline-flex; align-items: center; gap: 3px; }
+      body.wi-dark .wi-g44-back-btn { background: #22303c; border-color: #364a5b; color: #e2edf5; }
+
+      .wi-g44-hdr-title {
+        font-size: 0.95rem;
+        font-weight: 700;
+        color: var(--wc-ink-main, #0f172a);
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      body.wi-dark .wi-g44-hdr-title { color: #f8fafc; }
+
+      /* Fast / Deep 思考モード切替セグメント（余計な絵文字なし） */
+      .wi-g44-think-seg {
+        display: inline-flex;
+        align-items: center;
+        padding: 2px;
+        border-radius: 999px;
+        border: 1px solid var(--wc-btn-border, #cbd5e1);
+        background: var(--wc-box-bg, #ffffff);
+      }
+      body.wi-dark .wi-g44-think-seg { background: #111b21; border-color: #364a5b; }
+      .wi-g44-think-opt {
+        border: none;
+        background: transparent;
+        color: var(--wc-ink-sub, #64748b);
+        font-size: 0.72rem;
+        font-weight: 700;
+        padding: 3px 9px;
+        border-radius: 999px;
+        cursor: pointer;
+        transition: background 0.12s, color 0.12s;
+        line-height: 1.25;
+      }
+      .wi-g44-think-opt.active {
+        background: var(--wc-meaning-accent, #008069);
+        color: #ffffff;
+      }
+      body.wi-dark .wi-g44-think-opt { color: #94a3b8; }
+      body.wi-dark .wi-g44-think-opt.active { background: #008069; color: #ffffff; }
+
+      .wi-g44-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 4px;
+        padding: 5px 10px;
+        border-radius: 8px;
+        font-size: 0.76rem;
+        font-weight: 600;
+        cursor: pointer;
+        border: 1px solid var(--wc-btn-border, #cbd5e1);
+        background: var(--wc-btn-bg, #ffffff);
+        color: var(--wc-ink-main, #182229);
+        white-space: nowrap;
+      }
+      .wi-g44-btn:hover:not(:disabled) {
+        background: var(--wc-btn-hover, #e8f1f8);
+        border-color: var(--wc-btn-hover-border, #94b8d0);
+      }
+      .wi-g44-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+      .wi-g44-btn.primary {
+        background: var(--wc-meaning-accent, #008069);
+        border-color: var(--wc-meaning-accent, #008069);
+        color: #ffffff;
+      }
+      .wi-g44-btn.primary:hover:not(:disabled) { opacity: 0.9; background: var(--wc-meaning-accent, #008069); }
+      .wi-g44-btn.ready-glow {
+        box-shadow: 0 0 0 3px rgba(0, 128, 105, 0.28);
+      }
+      body.wi-dark .wi-g44-btn { background: #22303c; border-color: #364a5b; color: #e2edf5; }
+      body.wi-dark .wi-g44-btn.primary { background: #008069; border-color: #008069; color: #ffffff; }
+
+      /* ② スクロール専用メイン領域（入力欄とは完全分離で絶対にかぶらない） */
+      .wi-g44-body {
+        flex: 1;
+        min-height: 0;
+        overflow-y: auto;
+        padding: 14px 16px;
+        display: flex;
+        flex-direction: column;
+        gap: 11px;
+      }
+
+      /* ③ 固定フッター（モード1〜4の入力エリア） */
+      .wi-g44-ftr {
+        flex-shrink: 0;
+        border-top: 1px solid var(--wc-divider, #d8e6ef);
+        background: var(--wc-note-bg, #f1f7fb);
+        padding: 10px 14px 11px;
+        display: none;
+        flex-direction: column;
+        gap: 7px;
+      }
+      .wi-g44-ftr.show { display: flex; }
+      body.wi-dark .wi-g44-ftr { background: #131b21; border-top-color: #2a3c4a; }
+
+      /* 送信待機ステータスバー */
+      .wi-g44-keybar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        font-size: 0.72rem;
+        color: var(--wc-ink-sub, #64748b);
+        min-height: 18px;
+      }
+      .wi-g44-ready-pill {
+        display: none;
+        align-items: center;
+        gap: 6px;
+        padding: 2px 9px;
+        border-radius: 999px;
+        background: var(--wc-meaning-bg, #e7f3fa);
+        border: 1px solid var(--wc-meaning-accent, #008069);
+        color: var(--wc-ink-main, #0f172a);
+        font-weight: 700;
+        font-size: 0.72rem;
+      }
+      .wi-g44-ftr.send-ready .wi-g44-ready-pill { display: inline-flex; }
+      .wi-g44-ftr.send-ready .wi-g44-edit-hint { display: none; }
+      body.wi-dark .wi-g44-ready-pill { background: #134e4a; border-color: #2dd4bf; color: #f0fdfa; }
+
+      /* 添付画像プレビュー */
+      .wi-g44-attach-bar {
+        display: none;
+        align-items: center;
+        gap: 8px;
+        padding: 6px 8px;
+        border-radius: 9px;
+        border: 1px solid var(--wc-ex-border, #d2e3ee);
+        background: var(--wc-ex-bg, #ffffff);
+      }
+      .wi-g44-attach-bar.show { display: flex; }
+      body.wi-dark .wi-g44-attach-bar { background: #1e2a34; border-color: #364a5b; }
+      .wi-g44-attach-thumb {
+        width: 44px;
+        height: 44px;
+        border-radius: 6px;
+        object-fit: cover;
+        border: 1px solid var(--wc-divider, #cbd5e1);
+        flex-shrink: 0;
+      }
+      .wi-g44-attach-name {
+        flex: 1;
+        min-width: 0;
+        font-size: 0.76rem;
+        color: var(--wc-ink-sub, #475569);
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      body.wi-dark .wi-g44-attach-name { color: #cbd5e1; }
+
+      /* フッター入力欄 */
+      .wi-g44-in-row { display: flex; gap: 7px; align-items: flex-end; }
+      .wi-g44-in {
+        flex: 1;
+        min-width: 0;
+        padding: 8px 11px;
+        border-radius: var(--wc-sec-radius, 9px);
+        border: 1px solid var(--wc-ex-border, #cbd5e1);
+        background: var(--wc-ex-bg, #ffffff);
+        color: var(--wc-ink-main, #0f172a);
+        font-size: 0.88rem;
+        outline: none;
+        font-family: inherit;
+        line-height: 1.5;
+      }
+      .wi-g44-in:focus { border-color: var(--wc-meaning-accent, #008069); }
+      textarea.wi-g44-in { resize: none; min-height: 40px; max-height: 120px; overflow-y: auto; }
+      textarea.wi-g44-in.tall { min-height: 68px; max-height: 140px; }
+      body.wi-dark .wi-g44-in { background: #202c33; border-color: #364a5b; color: #f8fafc; }
+
+      .wi-g44-icon-btn {
+        height: 36px;
+        padding: 0 9px;
+        border-radius: 8px;
+        border: 1px solid var(--wc-btn-border, #cbd5e1);
+        background: var(--wc-btn-bg, #ffffff);
+        color: var(--wc-ink-main, #182229);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 4px;
+        font-size: 0.75rem;
+        font-weight: 600;
+        cursor: pointer;
+        flex-shrink: 0;
+      }
+      .wi-g44-icon-btn:hover:not(:disabled) {
+        background: var(--wc-btn-hover, #e8f1f8);
+        border-color: var(--wc-btn-hover-border, #94b8d0);
+      }
+      body.wi-dark .wi-g44-icon-btn { background: #22303c; border-color: #364a5b; color: #e2edf5; }
+
+      .wi-g44-send-btn {
+        height: 36px;
+        padding: 0 14px;
+        border-radius: 8px;
+        border: none;
+        background: var(--wc-meaning-accent, #008069);
+        color: #ffffff;
+        font-size: 0.8rem;
+        font-weight: 700;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 5px;
+        cursor: pointer;
+        flex-shrink: 0;
+      }
+      .wi-g44-send-btn:hover:not(:disabled) { opacity: 0.92; }
+      .wi-g44-send-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+      .wi-g44-ftr.send-ready .wi-g44-send-btn:not(:disabled) {
+        box-shadow: 0 0 0 3px rgba(0, 128, 105, 0.32);
+      }
+
+      /* ホーム画面（4択カード） */
+      .wi-g44-menu-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 9px;
+      }
+      @media (max-width: 520px) {
+        .wi-g44-menu-grid { grid-template-columns: 1fr; }
+      }
+      .wi-g44-menu-card {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 5px;
+        padding: 13px 14px;
+        border-radius: var(--wc-sec-radius, 11px);
+        border: 1px solid var(--wc-ex-border, #d2e3ee);
+        background: var(--wc-ex-bg, #ffffff);
+        color: var(--wc-ink-body, #182229);
+        text-align: left;
+        cursor: pointer;
+        transition: border-color 0.12s, background 0.12s;
+      }
+      .wi-g44-menu-card:hover {
+        border-color: var(--wc-meaning-accent, #008069);
+        background: var(--wc-meaning-bg, #eef7fb);
+      }
+      .wi-g44-menu-top { display: flex; align-items: center; gap: 7px; width: 100%; }
+      .wi-g44-kbd {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-width: 20px;
+        height: 20px;
+        padding: 0 5px;
+        border-radius: 5px;
+        font-size: 0.72rem;
+        font-weight: 700;
+        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+        background: var(--wc-badge-bg, #e1f0f9);
+        color: var(--wc-badge-fg, #0e4e75);
+        border: 1px solid var(--wc-badge-border, #bdd9eb);
+        flex-shrink: 0;
+      }
+      body.wi-dark .wi-g44-kbd { background: #1e3344; color: #93c5fd; border-color: #33536d; }
+      .wi-g44-menu-name { font-size: 0.92rem; font-weight: 700; color: var(--wc-ink-main, #0f172a); }
+      .wi-g44-menu-desc { font-size: 0.77rem; line-height: 1.5; color: var(--wc-ink-sub, #475569); }
+      body.wi-dark .wi-g44-menu-card { background: #1e2a34; border-color: #2f4252; }
+      body.wi-dark .wi-g44-menu-card:hover { background: #233340; border-color: #38bdf8; }
+      body.wi-dark .wi-g44-menu-name { color: #f8fafc; }
+      body.wi-dark .wi-g44-menu-desc { color: #94a3b8; }
+
+      /* ロード・中止・エラー */
+      .wi-g44-loading {
+        padding: 26px 14px;
+        text-align: center;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 9px;
+        color: var(--wc-ink-sub, #475569);
+        font-size: 0.85rem;
+        font-weight: 600;
+      }
+      .wi-g44-spin { animation: wiG44Pulse 1.15s ease-in-out infinite; }
+      @keyframes wiG44Pulse {
+        0%, 100% { transform: scale(0.92); opacity: 0.72; }
+        50% { transform: scale(1.12); opacity: 1; }
+      }
+      .wi-g44-err {
+        padding: 11px 14px;
+        border-radius: var(--wc-sec-radius, 10px);
+        background: #fef2f2;
+        border: 1px solid #fecaca;
+        color: #991b1b;
+        font-size: 0.83rem;
+        line-height: 1.6;
+      }
+      body.wi-dark .wi-g44-err { background: #450a0a; border-color: #f87171; color: #fecaca; }
+
+      /* 結果カード */
+      .wi-g44-res-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; flex-wrap: wrap; padding-bottom: 4px; }
+      .wi-g44-hw { font-size: 1.44rem; font-weight: 800; color: var(--wc-ink-main, #0f172a); line-height: 1.2; }
+      body.wi-dark .wi-g44-hw { color: #f8fafc; }
+      .wi-g44-tag {
+        display: inline-flex;
+        align-items: center;
+        padding: 2px 8px;
+        border-radius: 999px;
+        font-size: 0.71rem;
+        font-weight: 700;
+        background: var(--wc-badge-bg, #e1f0f9);
+        color: var(--wc-badge-fg, #0e4e75);
+        border: 1px solid var(--wc-badge-border, #bdd9eb);
+      }
+      .wi-g44-tag.sub { background: var(--wc-morph-badge-bg, #edf2f6); color: var(--wc-morph-badge-fg, #334155); border-color: var(--wc-morph-badge-border, #cbd5e1); }
+      body.wi-dark .wi-g44-tag { background: #1e3344; color: #93c5fd; border-color: #33536d; }
+      .wi-g44-subline { margin-top: 3px; font-size: 0.82rem; font-weight: 500; color: var(--wc-ink-sub, #475569); }
+      body.wi-dark .wi-g44-subline { color: #94a3b8; }
+
+      .wi-g44-sec {
+        border-radius: var(--wc-sec-radius, 11px);
+        padding: 11px 14px;
+        display: flex;
+        flex-direction: column;
+        gap: 7px;
+      }
+      .wi-g44-sec.meaning { background: var(--wc-meaning-bg, #e7f3fa); border: 1px solid var(--wc-meaning-border, #b9d9ec); border-left: 4px solid var(--wc-meaning-accent, #1c73a8); }
+      .wi-g44-sec.example { background: var(--wc-ex-bg, #fafcfe); border: 1px solid var(--wc-ex-border, #d2e3ee); }
+      .wi-g44-sec.note { background: var(--wc-note-bg, #f1f7fb); border: 1px solid var(--wc-note-border, #cde0ed); }
+      .wi-g44-sec.rel { background: var(--wc-rel-bg, #ebf3f9); border: 1px solid var(--wc-rel-border, #c8ddeb); }
+      body.wi-dark .wi-g44-sec.meaning { background: #1a2a36; border-color: #2b485e; border-left-color: #3898cf; }
+      body.wi-dark .wi-g44-sec.example { background: #1c262e; border-color: #2c3d4a; }
+      body.wi-dark .wi-g44-sec.note { background: #19242d; border-color: #2b3e4d; }
+      body.wi-dark .wi-g44-sec.rel { background: #1a2630; border-color: #2c3e4d; }
+
+      .wi-g44-sec-h { font-size: 0.76rem; font-weight: 700; color: var(--wc-badge-fg, #0e4e75); }
+      body.wi-dark .wi-g44-sec-h { color: #7dd3fc; }
+
+      .wi-g44-mean-row { display: flex; align-items: baseline; gap: 7px; line-height: 1.62; }
+      .wi-g44-mean-num { font-weight: 700; color: var(--wc-meaning-accent, #1c73a8); flex-shrink: 0; }
+      .wi-g44-mean-core { font-size: 1.03rem; font-weight: 700; color: var(--wc-ink-main, #0f172a); }
+      .wi-g44-mean-det { font-size: 0.87rem; font-weight: 500; color: var(--wc-ink-paren, #233747); margin-left: 3px; }
+      body.wi-dark .wi-g44-mean-core { color: #f8fafc; }
+      body.wi-dark .wi-g44-mean-det { color: #cbd5e1; }
+
+      .wi-g44-line { border-left: 3px solid var(--wc-note-accent, #1c73a8); padding-left: 10px; font-size: 0.9rem; font-weight: 500; line-height: 1.7; color: var(--wc-ink-body, #182229); }
+      .wi-g44-line.morph { border-left-color: var(--wc-morph-accent, #6b8ca8); color: var(--wc-ink-morph, #263947); }
+      body.wi-dark .wi-g44-line { color: #e2edf5; }
+
+      .wi-g44-ex-item { padding: 7px 0; border-bottom: 1px dashed var(--wc-divider, #d8e6ef); display: flex; flex-direction: column; gap: 3px; }
+      .wi-g44-ex-item:first-of-type { padding-top: 0; }
+      .wi-g44-ex-item:last-of-type { border-bottom: none; padding-bottom: 0; }
+      .wi-g44-ex-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+      .wi-g44-ex-id { font-size: 0.94rem; font-weight: 600; line-height: 1.62; color: var(--wc-ink-main, #0f172a); }
+      .wi-g44-ex-ja { font-size: 0.86rem; font-weight: 500; line-height: 1.58; color: var(--wc-ink-sub, #334155); }
+      body.wi-dark .wi-g44-ex-id { color: #f8fafc; }
+      body.wi-dark .wi-g44-ex-ja { color: #cbd5e1; }
+
+      .wi-g44-hl { background: var(--wc-ex-hl-bg, #dbeeff); border-bottom: 2px solid var(--wc-ex-hl-line, #2b7eb3); border-radius: 3px; padding: 0 3px; font-weight: 700; }
+      body.wi-dark .wi-g44-hl { background: rgba(56, 152, 207, 0.28); border-bottom-color: #60a5fa; }
+
+      .wi-g44-bullets { display: flex; flex-direction: column; gap: 5px; border-left: 3px solid var(--wc-note-accent, #1c73a8); padding-left: 10px; }
+      .wi-g44-bullet { font-size: 0.89rem; line-height: 1.62; color: var(--wc-ink-body, #182229); }
+      .wi-g44-bullet strong { color: var(--wc-ink-main, #0f172a); font-weight: 700; }
+      body.wi-dark .wi-g44-bullet { color: #cbd5e1; }
+      body.wi-dark .wi-g44-bullet strong { color: #f8fafc; }
+
+      .wi-g44-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+      .wi-g44-chip {
+        background: var(--wc-chip-bg, #ffffff);
+        border: 1px solid var(--wc-chip-border, #c5d9e8);
+        border-radius: 8px;
+        padding: 5px 10px;
+        font-size: 0.82rem;
+        color: var(--wc-ink-body, #182229);
+        cursor: pointer;
+        text-align: left;
+      }
+      .wi-g44-chip:hover { background: var(--wc-chip-hover-bg, #e3f1fa); border-color: var(--wc-chip-hover-border, #1c73a8); }
+      .wi-g44-chip strong { color: var(--wc-ink-main, #0f172a); font-weight: 700; }
+      .wi-g44-chip-pos { font-size: 0.71rem; color: var(--wc-ink-sub, #64748b); margin-left: 3px; }
+      body.wi-dark .wi-g44-chip { background: #22303c; border-color: #364a5b; color: #cbd5e1; }
+      body.wi-dark .wi-g44-chip strong { color: #f8fafc; }
+
+      .wi-g44-chunk { display: flex; flex-direction: column; gap: 2px; padding: 6px 0; border-bottom: 1px dashed var(--wc-divider, #d8e6ef); }
+      .wi-g44-chunk:last-of-type { border-bottom: none; padding-bottom: 0; }
+
+      /* チャットログ（独立スクロール内なので絶対にかぶらない） */
+      .wi-g44-chat-log { display: flex; flex-direction: column; gap: 10px; }
+      .wi-g44-msg {
+        max-width: 92%;
+        padding: 10px 13px;
+        border-radius: 11px;
+        font-size: 0.89rem;
+        line-height: 1.66;
+        word-break: break-word;
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+      }
+      .wi-g44-msg.user {
+        align-self: flex-end;
+        background: var(--wc-meaning-bg, #dff2ec);
+        border: 1px solid var(--wc-meaning-border, #b7dfcf);
+        color: var(--wc-ink-main, #0f172a);
+      }
+      .wi-g44-msg.ai {
+        align-self: flex-start;
+        background: var(--wc-ex-bg, #ffffff);
+        border: 1px solid var(--wc-ex-border, #d2e3ee);
+        color: var(--wc-ink-body, #182229);
+      }
+      body.wi-dark .wi-g44-msg.user { background: #005c4b; border-color: #0f766e; color: #f0fdfa; }
+      body.wi-dark .wi-g44-msg.ai { background: #1e2a34; border-color: #2f4252; color: #e2edf5; }
+
+      .wi-g44-chat-h {
+        font-size: 0.88rem;
+        font-weight: 700;
+        color: var(--wc-badge-fg, #0e4e75);
+        margin-top: 6px;
+        padding-bottom: 2px;
+        border-bottom: 1px dashed var(--wc-divider, #d8e6ef);
+      }
+      .wi-g44-chat-h:first-child { margin-top: 0; }
+      body.wi-dark .wi-g44-chat-h { color: #7dd3fc; border-bottom-color: #364a5b; }
+      .wi-g44-chat-p { margin: 0; }
+      .wi-g44-chat-li { display: flex; align-items: flex-start; gap: 4px; padding-left: 2px; }
+      .wi-g44-dot { color: var(--wc-meaning-accent, #1c73a8); font-weight: 700; flex-shrink: 0; }
+      .wi-g44-gap { height: 5px; }
+
+      /* ユーザー添付画像・Gemini返信写真カード */
+      .wi-g44-user-img {
+        max-width: 220px;
+        max-height: 180px;
+        border-radius: 8px;
+        object-fit: cover;
+        border: 1px solid rgba(0, 0, 0, 0.08);
+      }
+      .wi-g44-photo-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+        gap: 8px;
+        margin-top: 4px;
+      }
+      .wi-g44-photo-card {
+        display: flex;
+        flex-direction: column;
+        border-radius: 9px;
+        overflow: hidden;
+        border: 1px solid var(--wc-divider, #d8e6ef);
+        background: var(--wc-box-bg, #ffffff);
+        text-decoration: none;
+        color: inherit;
+      }
+      body.wi-dark .wi-g44-photo-card { background: #141d24; border-color: #2f4252; }
+      .wi-g44-photo-card img {
+        width: 100%;
+        height: 155px;
+        object-fit: cover;
+        display: block;
+        background: #e2e8f0;
+      }
+      .wi-g44-photo-cap {
+        padding: 5px 8px;
+        font-size: 0.72rem;
+        color: var(--wc-ink-sub, #475569);
+        display: flex;
+        justify-content: space-between;
+        gap: 6px;
+      }
+      body.wi-dark .wi-g44-photo-cap { color: #94a3b8; }
+
+      .wi-g44-foot-meta { font-size: 0.71rem; color: var(--wc-ink-sub, #64748b); text-align: right; }
+    `;
+    document.head.appendChild(st);
+
+    // -----------------------------------------------------------------
+    // 5. モーダルDOM（固定ヘッダー / スクロール本文 / 固定フッター / 隠し待機トラップ）
+    // -----------------------------------------------------------------
+    const aiModal = document.createElement("div");
+    aiModal.id = "wi-gemini-modal";
+    aiModal.innerHTML = `
+      <input type="text" id="wi-g44-kb-trap" readonly tabindex="-1" aria-hidden="true" />
+      <div class="wi-g44-box is-home" role="dialog" aria-modal="true" aria-label="Gemini AI">
+        <div class="wi-g44-hdr">
+          <div class="wi-g44-hdr-l">
+            <button type="button" class="wi-g44-back-btn" id="wi-g44-back">← メニュー</button>
+            <span id="wi-g44-hdr-ico"></span>
+            <span class="wi-g44-hdr-title" id="wi-g44-hdr-title">Gemini</span>
+          </div>
+          <div class="wi-g44-hdr-r">
+            <div class="wi-g44-think-seg" role="group" aria-label="思考モード">
+              <button type="button" class="wi-g44-think-opt" data-think="fast">Fast</button>
+              <button type="button" class="wi-g44-think-opt" data-think="think">Deep</button>
+            </div>
+            <button type="button" class="wi-g44-btn" id="wi-g44-close">✕ 閉じる</button>
+          </div>
+        </div>
+        <div class="wi-g44-body" id="wi-g44-body"></div>
+        <div class="wi-g44-ftr" id="wi-g44-ftr"></div>
+      </div>
+    `;
+    document.body.appendChild(aiModal);
+
+    const kbTrapEl = aiModal.querySelector("#wi-g44-kb-trap");
+    const boxEl    = aiModal.querySelector(".wi-g44-box");
+    const backBtn  = aiModal.querySelector("#wi-g44-back");
+    const hdrIco   = aiModal.querySelector("#wi-g44-hdr-ico");
+    const hdrTitle = aiModal.querySelector("#wi-g44-hdr-title");
+    const closeBtn = aiModal.querySelector("#wi-g44-close");
+    const bodyEl   = aiModal.querySelector("#wi-g44-body");
+    const ftrEl    = aiModal.querySelector("#wi-g44-ftr");
+
+    hdrIco.innerHTML = geminiIconSvg(18, "wi-g44-hdr-grad");
+
+    // 状態管理
+    let thinkingMode = "fast";
+    try {
+      const savedT = localStorage.getItem(THINK_PREF_KEY);
+      if (savedT === "think" || savedT === "fast") thinkingMode = savedT;
+    } catch (e) {}
+
+    const explainSessionCache = new Map();
+    let activeView = "home"; // "home" | "explain" | "correct" | "analyze" | "chat"
+    let sendReadyMode = false;
+    let currentSubmitFn = null;
+    let currentFocusFirstInputFn = null;
+    let activeAbortCtrl = null;
+    let activeElapsedTimer = null;
+    let pendingImage = null; // { mime, data, previewUrl, name }
+    let chatHistory = [];    // { role, text, userImgUrl?, images? }
+    let reqSerial = 0;
+
+    function syncThinkButtonsV44() {
+      aiModal.querySelectorAll(".wi-g44-think-opt").forEach(function(b) {
+        b.classList.toggle("active", b.getAttribute("data-think") === thinkingMode);
+      });
+    }
+    syncThinkButtonsV44();
+
+    aiModal.querySelectorAll(".wi-g44-think-opt").forEach(function(b) {
+      b.addEventListener("click", function() {
+        const next = b.getAttribute("data-think") === "think" ? "think" : "fast";
+        thinkingMode = next;
+        try { localStorage.setItem(THINK_PREF_KEY, thinkingMode); } catch (e) {}
+        syncThinkButtonsV44();
+        if (activeView === "home") focusKbTrapV44();
+      });
+    });
+
+    function focusKbTrapV44() {
+      try { kbTrapEl.focus({ preventScroll: true }); } catch (e) { try { kbTrapEl.focus(); } catch (e2) {} }
+    }
+
+    function setSendReadyStateV44(ready) {
+      sendReadyMode = Boolean(ready) && activeView !== "home";
+      ftrEl.classList.toggle("send-ready", sendReadyMode);
+      if (sendReadyMode) {
+        focusKbTrapV44();
+      }
+    }
+
+    function abortOngoingRequestV44() {
+      if (activeAbortCtrl) {
+        try { activeAbortCtrl.abort(); } catch (e) {}
+        activeAbortCtrl = null;
+      }
+      if (activeElapsedTimer) {
+        clearInterval(activeElapsedTimer);
+        activeElapsedTimer = null;
+      }
+    }
+
+    function closeModalV44() {
+      abortOngoingRequestV44();
+      sendReadyMode = false;
+      aiModal.classList.remove("open");
+      try { if (window.speechSynthesis) window.speechSynthesis.cancel(); } catch (e) {}
+    }
+
+    closeBtn.addEventListener("click", closeModalV44);
+    aiModal.addEventListener("click", function(e) {
+      if (e.target === aiModal) { closeModalV44(); return; }
+      if (!e.target.closest("input, textarea, button, a")) {
+        const sel = window.getSelection ? window.getSelection().toString() : "";
+        if (!sel) focusKbTrapV44();
+      }
+    });
+    backBtn.addEventListener("click", function() {
+      abortOngoingRequestV44();
+      renderHomeViewV44();
+    });
+
+    // ダブルクリック辞書ジャンプ（収録語→単語カード / 未収録語→Gemini解説）
+    aiModal.addEventListener("dblclick", function(e) {
+      if (e.target.closest("button, input, textarea, a, .wi-g44-chip")) return;
+      const sel = window.getSelection ? window.getSelection() : null;
+      const rawSel = sel ? sel.toString().trim() : "";
+      if (!rawSel) return;
+      const cleanToken = rawSel.replace(/^[^a-zA-Z-]+|[^a-zA-Z-]+$/g, "").trim();
+      if (!cleanToken || cleanToken.length < 2 || cleanToken.length > 40) return;
+      if (!/^[a-zA-Z-]+$/.test(cleanToken)) return;
+
+      e.stopPropagation();
+      if (typeof e.stopImmediatePropagation === "function") e.stopImmediatePropagation();
+
+      const hit = resolveDictWordV44(cleanToken);
+      if (hit && hit.w) {
+        closeModalV44();
+        openNativeCardV44(hit.w);
+      } else {
+        renderExplainViewV44(cleanToken, false, false);
+      }
+    }, true);
+
+    // -----------------------------------------------------------------
+    // 6. GAS通信（タイムアウト ＆ 中止ボタン ＆ 経過秒表示）
+    // -----------------------------------------------------------------
+    function postGasV44(payloadObj, onCancelCleanup) {
+      if (!isAiUrlReady()) {
+        return Promise.reject(new Error("GAS_WEBAPP_URL が未設定です。"));
+      }
+      abortOngoingRequestV44();
+      const ctrl = typeof AbortController !== "undefined" ? new AbortController() : null;
+      activeAbortCtrl = ctrl;
+
+      const isDeep = payloadObj.thinkingMode === "think";
+      const timeoutMs = isDeep ? 42000 : 24000;
+      let timedOut = false;
+
+      const timer = setTimeout(function() {
+        timedOut = true;
+        if (ctrl) { try { ctrl.abort(); } catch (e) {} }
+      }, timeoutMs);
+
+      return fetch(GAS_WEBAPP_URL, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify(payloadObj),
+        signal: ctrl ? ctrl.signal : undefined
+      }).then(function(res) {
+        clearTimeout(timer);
+        return res.text().then(function(txt) {
+          try { return JSON.parse(txt); } catch (e) { throw new Error("サーバー応答の解析に失敗しました。"); }
+        });
+      }).then(function(json) {
+        if (!json || !json.ok) {
+          throw new Error((json && json.error) || "処理に失敗しました。");
+        }
+        return json;
+      }).catch(function(err) {
+        clearTimeout(timer);
+        if (timedOut) {
+          throw new Error("時間がかかりすぎたため中断しました。Fastモードにするか、もう一度お試しください。");
+        }
+        if (err && err.name === "AbortError") {
+          const aborted = new Error("中止しました。");
+          aborted.isUserAbort = true;
+          throw aborted;
+        }
+        throw err;
+      }).finally(function() {
+        if (activeAbortCtrl === ctrl) activeAbortCtrl = null;
+        if (activeElapsedTimer) {
+          clearInterval(activeElapsedTimer);
+          activeElapsedTimer = null;
+        }
+        if (typeof onCancelCleanup === "function") onCancelCleanup();
+      });
+    }
+
+    function mountLoadingBoxV44(containerEl, labelText, onAbortClick) {
+      if (activeElapsedTimer) {
+        clearInterval(activeElapsedTimer);
+        activeElapsedTimer = null;
+      }
+      containerEl.innerHTML =
+        '<div class="wi-g44-loading">' +
+          '<span class="wi-g44-spin">' + geminiIconSvg(26, "wi-g44-sp") + '</span>' +
+          '<span id="wi-g44-load-msg">' + escH(labelText) + '</span>' +
+          '<button type="button" class="wi-g44-btn" id="wi-g44-abort-btn">中止する</button>' +
+        '</div>';
+      const abBtn = containerEl.querySelector("#wi-g44-abort-btn");
+      if (abBtn) {
+        abBtn.addEventListener("click", function() {
+          abortOngoingRequestV44();
+          if (typeof onAbortClick === "function") onAbortClick();
+        });
+      }
+    }
+
+    // -----------------------------------------------------------------
+    // 7. 共通：画像添付コントロール（ファイル選択 / Ctrl+V貼り付け / ドラッグ＆ドロップ）
+    // -----------------------------------------------------------------
+    function setupImageAttachV44(fileInputEl, attachBtnEl, barEl, pasteTargets) {
+      pendingImage = null;
+
+      function refreshBar() {
+        if (pendingImage) {
+          barEl.classList.add("show");
+          barEl.innerHTML =
+            '<img class="wi-g44-attach-thumb" src="' + pendingImage.previewUrl + '" alt="" />' +
+            '<span class="wi-g44-attach-name">' + escH(pendingImage.name) + '</span>' +
+            '<button type="button" class="wi-g44-btn" id="wi-g44-img-rm" style="padding:3px 8px;font-size:0.72rem;">✕</button>';
+          const rm = barEl.querySelector("#wi-g44-img-rm");
+          if (rm) rm.addEventListener("click", function() { pendingImage = null; refreshBar(); });
+        } else {
+          barEl.classList.remove("show");
+          barEl.innerHTML = "";
+        }
+      }
+
+      function loadFile(file) {
+        if (!file) return;
+        barEl.classList.add("show");
+        barEl.innerHTML = '<span class="wi-g44-attach-name">画像を処理中...</span>';
+        compressImageFileV44(file).then(function(imgObj) {
+          pendingImage = imgObj;
+          refreshBar();
+        }).catch(function(err) {
+          pendingImage = null;
+          barEl.classList.add("show");
+          barEl.innerHTML = '<span class="wi-g44-attach-name" style="color:#b91c1c;">' + escH(err.message || "画像を読み込めませんでした") + '</span>';
+        });
+      }
+
+      if (attachBtnEl && fileInputEl) {
+        attachBtnEl.addEventListener("click", function() { fileInputEl.click(); });
+        fileInputEl.addEventListener("change", function() {
+          const f = fileInputEl.files && fileInputEl.files[0];
+          fileInputEl.value = "";
+          if (f) loadFile(f);
+        });
+      }
+
+      (pasteTargets || []).forEach(function(el) {
+        if (!el) return;
+        el.addEventListener("paste", function(e) {
+          const items = e.clipboardData && e.clipboardData.items;
+          if (!items) return;
+          for (let i = 0; i < items.length; i++) {
+            if (items[i].type && items[i].type.indexOf("image/") === 0) {
+              const f = items[i].getAsFile();
+              if (f) {
+                e.preventDefault();
+                loadFile(f);
+                return;
+              }
+            }
+          }
+        });
+      });
+
+      // モーダル全体へのドラッグ＆ドロップ
+      boxEl.ondragover = function(e) {
+        if (activeView === "home" || activeView === "explain") return;
+        e.preventDefault();
+        boxEl.classList.add("drag-over");
+      };
+      boxEl.ondragleave = function() { boxEl.classList.remove("drag-over"); };
+      boxEl.ondrop = function(e) {
+        boxEl.classList.remove("drag-over");
+        if (activeView === "home" || activeView === "explain") return;
+        const f = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+        if (f && /^image\//i.test(f.type || "")) {
+          e.preventDefault();
+          loadFile(f);
+        }
+      };
+
+      return {
+        clear: function() { pendingImage = null; refreshBar(); },
+        get: function() { return pendingImage; }
+      };
+    }
+
+    // -----------------------------------------------------------------
+    // 8-A. ホーム画面（1〜4キーで即選択）
+    // -----------------------------------------------------------------
+    function renderHomeViewV44() {
+      activeView = "home";
+      sendReadyMode = false;
+      currentSubmitFn = null;
+      currentFocusFirstInputFn = null;
+      pendingImage = null;
+
+      boxEl.classList.add("is-home");
+      backBtn.classList.remove("show");
+      hdrTitle.textContent = "Gemini";
+      ftrEl.classList.remove("show", "send-ready");
+      ftrEl.innerHTML = "";
+
+      bodyEl.innerHTML = `
+        <div class="wi-g44-menu-grid">
+          <button type="button" class="wi-g44-menu-card" data-mode="explain">
+            <div class="wi-g44-menu-top"><span class="wi-g44-kbd">1</span><span class="wi-g44-menu-name">単語・表現の詳しい解説</span></div>
+            <span class="wi-g44-menu-desc">意味・例文・接辞と語構成・コロケーション・使い分け・派生語を整理</span>
+          </button>
+          <button type="button" class="wi-g44-menu-card" data-mode="correct">
+            <div class="wi-g44-menu-top"><span class="wi-g44-kbd">2</span><span class="wi-g44-menu-name">インドネシア文を添削</span></div>
+            <span class="wi-g44-menu-desc">書いた文の文法や接辞を直し、フォーマル／カジュアル版も提案（画像対応）</span>
+          </button>
+          <button type="button" class="wi-g44-menu-card" data-mode="analyze">
+            <div class="wi-g44-menu-top"><span class="wi-g44-kbd">3</span><span class="wi-g44-menu-name">長文・ニュースを構造分解</span></div>
+            <span class="wi-g44-menu-desc">難しい1文やスクショをカタマリごとに分解＆和訳し、重要語を抽出</span>
+          </button>
+          <button type="button" class="wi-g44-menu-card" data-mode="chat">
+            <div class="wi-g44-menu-top"><span class="wi-g44-kbd">4</span><span class="wi-g44-menu-name">自由に質問する</span></div>
+            <span class="wi-g44-menu-desc">ニュアンス・文法・文化を質問（画像送信＆実写真付き回答に対応）</span>
+          </button>
+        </div>
+      `;
+
+      bodyEl.querySelectorAll("[data-mode]").forEach(function(btn) {
+        btn.addEventListener("click", function() {
+          const m = btn.getAttribute("data-mode");
+          if (m === "explain") renderExplainViewV44("", null, false);
+          else if (m === "correct") renderCorrectViewV44();
+          else if (m === "analyze") renderAnalyzeViewV44();
+          else if (m === "chat") renderChatViewV44();
+        });
+      });
+
+      // メニュー画面では隠しトラップへフォーカス → 辞書モードでも 1〜4 と Esc が100%効く
+      focusKbTrapV44();
+    }
+
+    // -----------------------------------------------------------------
+    // 8-B. モード1：単語・表現の詳しい解説（完全統一：Escで入力解除→Enter送信）
+    // -----------------------------------------------------------------
+    function renderExplainViewV44(initialWord, isRecordedOpt, forceRefresh) {
+      activeView = "explain";
+      sendReadyMode = false;
+      pendingImage = null;
+      boxEl.classList.remove("is-home");
+      backBtn.classList.add("show");
+      hdrTitle.textContent = "単語・表現の詳しい解説";
+
+      bodyEl.innerHTML = '<div id="wi-g44-exp-out" style="display:flex;flex-direction:column;gap:10px;"><div class="wi-g44-subline" style="padding:8px 2px;">下の欄にインドネシア語の単語・表現を入力してください。</div></div>';
+
+      ftrEl.classList.add("show");
+      ftrEl.classList.remove("send-ready");
+      ftrEl.innerHTML = `
+        <div class="wi-g44-keybar">
+          <span class="wi-g44-edit-hint">入力後 Esc → Enter で解説（Ctrl+Enter でも即送信）</span>
+          <span class="wi-g44-ready-pill">送信待機中：Enter で送信 ／ Esc でメニュー</span>
+        </div>
+        <div class="wi-g44-in-row">
+          <textarea class="wi-g44-in" id="wi-g44-exp-in" rows="1" placeholder="インドネシア語の単語・表現を入力..."></textarea>
+          <button type="button" class="wi-g44-send-btn" id="wi-g44-exp-go"><span>解説</span>${sendArrowSvg(14)}</button>
+        </div>
+      `;
+
+      const out   = bodyEl.querySelector("#wi-g44-exp-out");
+      const inp   = ftrEl.querySelector("#wi-g44-exp-in");
+      const goBtn = ftrEl.querySelector("#wi-g44-exp-go");
+      inp.value = String(initialWord || "");
+
+      function runExplain(wRaw, recOpt, doForce) {
+        const w = String(wRaw || "").replace(/\s+/g, " ").trim();
+        if (!w) { inp.focus(); return; }
+        inp.value = w;
+        setSendReadyStateV44(false);
+
+        const entry = resolveDictWordV44(w);
+        const isRec = typeof recOpt === "boolean" ? recOpt : Boolean(entry);
+        const curMode = thinkingMode;
+        const cacheKey = (isRec ? "deep_" : "unknown_") + curMode + "::" + w.toLowerCase();
+
+        if (!doForce && explainSessionCache.has(cacheKey)) {
+          const hit = explainSessionCache.get(cacheKey);
+          drawExplainResult(hit.data, isRec, { cached: true, model: hit.model, mode: curMode }, w);
+          focusKbTrapV44();
+          return;
+        }
+
+        const myReq = ++reqSerial;
+        goBtn.disabled = true;
+        mountLoadingBoxV44(out, "「" + w + "」を解析中...", function() {
+          if (myReq === reqSerial) {
+            goBtn.disabled = false;
+            out.innerHTML = '<div class="wi-g44-subline" style="padding:8px 2px;">中止しました。</div>';
+          }
+        });
+
+        postGasV44({
+          action: "ai_explain",
+          word: w,
+          isRecorded: isRec,
+          forceRefresh: Boolean(doForce),
+          thinkingMode: curMode,
+          existingMeaning: entry ? entry.m : "",
+          existingRoot: entry ? entry.r : ""
+        }).then(function(json) {
+          if (myReq !== reqSerial || activeView !== "explain") return;
+          explainSessionCache.set(cacheKey, { data: json.data, model: json.model || "" });
+          drawExplainResult(json.data, isRec, { cached: Boolean(json.cached), model: json.model || "", mode: curMode }, w);
+          focusKbTrapV44();
+        }).catch(function(err) {
+          if (myReq !== reqSerial || activeView !== "explain") return;
+          if (err && err.isUserAbort) return;
+          out.innerHTML = '<div class="wi-g44-err">' + escH(err.message || String(err)) + '</div>';
+        }).finally(function() {
+          if (myReq === reqSerial) goBtn.disabled = false;
+        });
+      }
+
+      function drawExplainResult(data, isRec, meta, origWord) {
+        const dw = String(data.word || origWord || "").trim();
+        const parts = [];
+
+        parts.push(
+          '<div class="wi-g44-res-head">' +
+            '<div>' +
+              '<div style="display:flex;align-items:center;gap:7px;flex-wrap:wrap;">' +
+                '<span class="wi-g44-hw">' + escH(dw) + '</span>' +
+                (data.pos ? '<span class="wi-g44-tag">' + escH(data.pos) + '</span>' : '') +
+                (data.register ? '<span class="wi-g44-tag sub">' + escH(data.register) + '</span>' : '') +
+              '</div>' +
+              (data.root ? '<div class="wi-g44-subline">語幹 (Kata Dasar)：' + escH(data.root) + '</div>' : '') +
+            '</div>' +
+            '<div style="display:flex;gap:5px;flex-wrap:wrap;">' +
+              '<button type="button" class="wi-g44-btn" id="wi-g44-res-tts">発音</button>' +
+              (!isRec ? '<button type="button" class="wi-g44-btn" id="wi-g44-res-miss">＋ 未収録語へ</button>' : '') +
+              '<button type="button" class="wi-g44-btn" id="wi-g44-res-redo" title="再生成">↻</button>' +
+            '</div>' +
+          '</div>'
+        );
+
+        const meanings = Array.isArray(data.meanings) ? data.meanings : [];
+        if (meanings.length) {
+          parts.push(
+            '<div class="wi-g44-sec meaning">' +
+              meanings.map(function(m, idx) {
+                const num = m.num || ("①②③④⑤⑥"[idx] || ((idx + 1) + "."));
+                const det = m.detail ? '<span class="wi-g44-mean-det">（' + escH(m.detail) + '）</span>' : '';
+                return '<div class="wi-g44-mean-row"><span class="wi-g44-mean-num">' + escH(num) + '</span><div><span class="wi-g44-mean-core">' + escH(m.core || "") + '</span>' + det + '</div></div>';
+              }).join("") +
+            '</div>'
+          );
+        }
+
+        const examples = Array.isArray(data.examples) ? data.examples : [];
+        if (examples.length) {
+          parts.push(
+            '<div class="wi-g44-sec example">' +
+              '<div class="wi-g44-sec-h">実用例文</div>' +
+              examples.map(function(ex, idx) {
+                return '<div class="wi-g44-ex-item">' +
+                  '<div class="wi-g44-ex-top">' +
+                    '<span class="wi-g44-tag">' + escH(ex.tag || ("例文 " + (idx + 1))) + '</span>' +
+                    '<button type="button" class="wi-g44-btn" style="padding:2px 8px;font-size:0.71rem;" data-ex-tts="' + escH(ex.id || "") + '">発音</button>' +
+                  '</div>' +
+                  '<div class="wi-g44-ex-id">' + highlightWordV44(ex.id || "", dw) + '</div>' +
+                  '<div class="wi-g44-ex-ja">' + escH(ex.ja || "") + '</div>' +
+                '</div>';
+              }).join("") +
+            '</div>'
+          );
+        }
+
+        const noteBlocks = [];
+        if (data.morphology) {
+          noteBlocks.push('<div class="wi-g44-sec-h">語構成・接辞の仕組み</div><div class="wi-g44-line morph">' + escH(data.morphology) + '</div>');
+        }
+        if (data.nuance) {
+          noteBlocks.push('<div class="wi-g44-sec-h" style="margin-top:3px;">ニュアンス・語法</div><div class="wi-g44-line">' + escH(data.nuance) + '</div>');
+        }
+        const colls = Array.isArray(data.collocations) ? data.collocations : [];
+        if (colls.length) {
+          noteBlocks.push(
+            '<div class="wi-g44-sec-h" style="margin-top:3px;">コロケーション</div>' +
+            '<div class="wi-g44-bullets">' +
+              colls.map(function(c) { return '<div class="wi-g44-bullet"><strong>' + escH(c.id || "") + '</strong>：' + escH(c.ja || "") + '</div>'; }).join("") +
+            '</div>'
+          );
+        }
+        const comps = Array.isArray(data.comparisons) ? data.comparisons : [];
+        if (comps.length) {
+          noteBlocks.push(
+            '<div class="wi-g44-sec-h" style="margin-top:3px;">似た語・使い分け</div>' +
+            '<div class="wi-g44-bullets">' +
+              comps.map(function(c) { return '<div class="wi-g44-bullet"><strong>' + escH(c.word || "") + '</strong>：' + escH(c.diff || "") + '</div>'; }).join("") +
+            '</div>'
+          );
+        }
+        if (noteBlocks.length) {
+          parts.push('<div class="wi-g44-sec note">' + noteBlocks.join("") + '</div>');
+        }
+
+        const rels = Array.isArray(data.related) ? data.related : [];
+        if (rels.length) {
+          parts.push(
+            '<div class="wi-g44-sec rel">' +
+              '<div class="wi-g44-sec-h">派生語・関連語（タップまたは単語ダブルクリックで表示）</div>' +
+              '<div class="wi-g44-chips">' +
+                rels.map(function(r) {
+                  const rw = String(r.word || "").trim();
+                  const hit = resolveDictWordV44(rw);
+                  return '<button type="button" class="wi-g44-chip" data-rel-w="' + escH(hit ? hit.w : rw) + '" data-in-dict="' + (hit ? "1" : "0") + '">' +
+                    '<strong>' + escH(rw) + '</strong>' +
+                    (r.pos ? '<span class="wi-g44-chip-pos">(' + escH(r.pos) + ')</span>' : '') +
+                    '：' + escH(r.ja || "") +
+                  '</button>';
+                }).join("") +
+              '</div>' +
+            '</div>'
+          );
+        }
+
+        if (meta) {
+          const modeLabel = meta.mode === "think" ? "Deep" : "Fast";
+          parts.push('<div class="wi-g44-foot-meta">' + (meta.cached ? ("キャッシュ表示 / " + modeLabel) : (modeLabel + " (" + (meta.model || "") + ")")) + '</div>');
+        }
+
+        out.innerHTML = parts.join("");
+        bodyEl.scrollTop = 0;
+
+        const ttsB = out.querySelector("#wi-g44-res-tts");
+        if (ttsB) ttsB.addEventListener("click", function() { speakIdV44(dw); });
+        const redoB = out.querySelector("#wi-g44-res-redo");
+        if (redoB) redoB.addEventListener("click", function() { runExplain(dw, isRec, true); });
+        const missB = out.querySelector("#wi-g44-res-miss");
+        if (missB) {
+          missB.addEventListener("click", function() {
+            missB.disabled = true;
+            missB.textContent = "送信中...";
+            const sender = (function() { try { return localStorage.getItem("wi_missing_sender_v40") || "匿名"; } catch (e) { return "匿名"; } })();
+            postGasV44({ action: "add_missing", sender: sender, items: [{ word: dw, memo: "AI解説から追加" }] })
+              .then(function() { missB.textContent = "送信済み"; })
+              .catch(function() { missB.disabled = false; missB.textContent = "＋ 未収録語へ"; });
+          });
+        }
+        out.querySelectorAll("[data-ex-tts]").forEach(function(b) {
+          b.addEventListener("click", function() { speakIdV44(b.getAttribute("data-ex-tts") || ""); });
+        });
+        out.querySelectorAll("[data-rel-w]").forEach(function(ch) {
+          ch.addEventListener("click", function() {
+            const rw = ch.getAttribute("data-rel-w") || "";
+            if (!rw) return;
+            if (ch.getAttribute("data-in-dict") === "1") {
+              closeModalV44();
+              openNativeCardV44(rw);
+            } else {
+              runExplain(rw, false, false);
+            }
+          });
+        });
+      }
+
+      currentSubmitFn = function() { runExplain(inp.value, null, false); };
+      currentFocusFirstInputFn = function() { setSendReadyStateV44(false); inp.focus(); };
+
+      inp.addEventListener("focus", function() { setSendReadyStateV44(false); });
+      goBtn.addEventListener("click", currentSubmitFn);
+
+      if (initialWord && String(initialWord).trim()) {
+        runExplain(initialWord, isRecordedOpt, Boolean(forceRefresh));
+      } else {
+        inp.focus();
+      }
+    }
+
+    // -----------------------------------------------------------------
+    // 8-C. モード2：インドネシア文を添削（↑↓移動 / 画像添付 / Esc→Enter送信）
+    // -----------------------------------------------------------------
+    function renderCorrectViewV44() {
+      activeView = "correct";
+      sendReadyMode = false;
+      boxEl.classList.remove("is-home");
+      backBtn.classList.add("show");
+      hdrTitle.textContent = "インドネシア文を添削";
+
+      bodyEl.innerHTML = '<div id="wi-g44-cor-out" style="display:flex;flex-direction:column;gap:10px;"><div class="wi-g44-subline" style="padding:8px 2px;">添削したいインドネシア語の文（または画像）を入力してください。</div></div>';
+
+      ftrEl.classList.add("show");
+      ftrEl.classList.remove("send-ready");
+      ftrEl.innerHTML = `
+        <div class="wi-g44-keybar">
+          <span class="wi-g44-edit-hint">↑↓で上下の欄を移動 ／ Esc → Enter で送信</span>
+          <span class="wi-g44-ready-pill">送信待機中：Enter で送信 ／ Esc でメニュー</span>
+        </div>
+        <div class="wi-g44-attach-bar" id="wi-g44-cor-attbar"></div>
+        <textarea class="wi-g44-in tall" id="wi-g44-cor-in" placeholder="添削したいインドネシア語の文を入力（Enterで改行 / ↓で下の欄へ）..."></textarea>
+        <div class="wi-g44-in-row">
+          <input type="file" id="wi-g44-cor-file" accept="image/*" style="display:none;" />
+          <button type="button" class="wi-g44-icon-btn" id="wi-g44-cor-imgbtn" title="画像を添付（Ctrl+V貼り付け可）">${photoIconSvg(15)}</button>
+          <textarea class="wi-g44-in" id="wi-g44-cor-intent" rows="1" placeholder="伝えたい日本語の意味（任意・↑で上の欄へ）"></textarea>
+          <button type="button" class="wi-g44-send-btn" id="wi-g44-cor-go"><span>添削</span>${sendArrowSvg(14)}</button>
+        </div>
+      `;
+
+      const out    = bodyEl.querySelector("#wi-g44-cor-out");
+      const txtIn  = ftrEl.querySelector("#wi-g44-cor-in");
+      const intIn  = ftrEl.querySelector("#wi-g44-cor-intent");
+      const goBtn  = ftrEl.querySelector("#wi-g44-cor-go");
+      const attCtl = setupImageAttachV44(
+        ftrEl.querySelector("#wi-g44-cor-file"),
+        ftrEl.querySelector("#wi-g44-cor-imgbtn"),
+        ftrEl.querySelector("#wi-g44-cor-attbar"),
+        [txtIn, intIn]
+      );
+
+      function runCorrect() {
+        const text = String(txtIn.value || "").trim();
+        const img  = attCtl.get();
+        if (!text && !img) { txtIn.focus(); return; }
+        setSendReadyStateV44(false);
+
+        const myReq = ++reqSerial;
+        const curMode = thinkingMode;
+        goBtn.disabled = true;
+        mountLoadingBoxV44(out, "添削中...", function() {
+          if (myReq === reqSerial) {
+            goBtn.disabled = false;
+            out.innerHTML = '<div class="wi-g44-subline" style="padding:8px 2px;">中止しました。</div>';
+          }
+        });
+
+        const payload = {
+          action: "ai_correct",
+          text: text,
+          intent: String(intIn.value || "").trim(),
+          thinkingMode: curMode
+        };
+        if (img) {
+          payload.imageData = img.data;
+          payload.imageMime = img.mime;
+        }
+
+        postGasV44(payload).then(function(json) {
+          if (myReq !== reqSerial || activeView !== "correct") return;
+          attCtl.clear();
+          const d = json.data || {};
+          const parts = [];
+
+          parts.push(
+            '<div class="wi-g44-sec meaning">' +
+              '<div class="wi-g44-ex-top">' +
+                '<span class="wi-g44-tag">' + escH(d.scoreLabel || "添削結果") + '</span>' +
+                '<button type="button" class="wi-g44-btn" style="padding:2px 8px;font-size:0.71rem;" data-cor-tts="' + escH(d.corrected || "") + '">発音</button>' +
+              '</div>' +
+              '<div class="wi-g44-ex-id" style="font-size:1.02rem;">' + escH(d.corrected || "") + '</div>' +
+              (d.ja ? '<div class="wi-g44-ex-ja">' + escH(d.ja) + '</div>' : '') +
+            '</div>'
+          );
+
+          const pts = Array.isArray(d.points) ? d.points : [];
+          if (pts.length) {
+            parts.push(
+              '<div class="wi-g44-sec note">' +
+                '<div class="wi-g44-sec-h">修正ポイント</div>' +
+                '<div class="wi-g44-bullets">' +
+                  pts.map(function(p) {
+                    const diffHead = (p.before || p.after) ? ('<strong>' + escH(p.before || "") + ' → ' + escH(p.after || "") + '</strong>：') : '';
+                    return '<div class="wi-g44-bullet">' + diffHead + escH(p.reason || "") + '</div>';
+                  }).join("") +
+                '</div>' +
+              '</div>'
+            );
+          }
+
+          const vars = Array.isArray(d.variants) ? d.variants : [];
+          if (vars.length) {
+            parts.push(
+              '<div class="wi-g44-sec example">' +
+                '<div class="wi-g44-sec-h">場面別の言い換え</div>' +
+                vars.map(function(v) {
+                  return '<div class="wi-g44-ex-item">' +
+                    '<div class="wi-g44-ex-top">' +
+                      '<span class="wi-g44-tag sub">' + escH(v.label || "") + '</span>' +
+                      '<button type="button" class="wi-g44-btn" style="padding:2px 8px;font-size:0.71rem;" data-cor-tts="' + escH(v.id || "") + '">発音</button>' +
+                    '</div>' +
+                    '<div class="wi-g44-ex-id">' + escH(v.id || "") + '</div>' +
+                    (v.ja ? '<div class="wi-g44-ex-ja">' + escH(v.ja) + '</div>' : '') +
+                  '</div>';
+                }).join("") +
+              '</div>'
+            );
+          }
+
+          parts.push('<div class="wi-g44-foot-meta">' + (curMode === "think" ? "Deep" : "Fast") + (json.model ? (" (" + json.model + ")") : "") + '</div>');
+          out.innerHTML = parts.join("");
+          bodyEl.scrollTop = 0;
+          out.querySelectorAll("[data-cor-tts]").forEach(function(b) {
+            b.addEventListener("click", function() { speakIdV44(b.getAttribute("data-cor-tts") || ""); });
+          });
+          focusKbTrapV44();
+        }).catch(function(err) {
+          if (myReq !== reqSerial || activeView !== "correct") return;
+          if (err && err.isUserAbort) return;
+          out.innerHTML = '<div class="wi-g44-err">' + escH(err.message || String(err)) + '</div>';
+        }).finally(function() {
+          if (myReq === reqSerial) goBtn.disabled = false;
+        });
+      }
+
+      // ↑ / ↓ で上下の入力欄をスムーズに移動
+      txtIn.addEventListener("keydown", function(e) {
+        if (e.isComposing || e.keyCode === 229) return;
+        if (e.key === "ArrowDown") {
+          const val = txtIn.value || "";
+          const pos = txtIn.selectionEnd || 0;
+          if (val.indexOf("\n", pos) === -1) {
+            e.preventDefault();
+            intIn.focus();
+          }
+        }
+      });
+      intIn.addEventListener("keydown", function(e) {
+        if (e.isComposing || e.keyCode === 229) return;
+        if (e.key === "ArrowUp") {
+          const val = intIn.value || "";
+          const pos = intIn.selectionStart || 0;
+          if (val.lastIndexOf("\n", Math.max(0, pos - 1)) === -1) {
+            e.preventDefault();
+            txtIn.focus();
+            try { txtIn.setSelectionRange(txtIn.value.length, txtIn.value.length); } catch (e2) {}
+          }
+        }
+      });
+
+      txtIn.addEventListener("focus", function() { setSendReadyStateV44(false); });
+      intIn.addEventListener("focus", function() { setSendReadyStateV44(false); });
+      currentSubmitFn = runCorrect;
+      currentFocusFirstInputFn = function() { setSendReadyStateV44(false); txtIn.focus(); };
+      goBtn.addEventListener("click", runCorrect);
+      txtIn.focus();
+    }
+
+    // -----------------------------------------------------------------
+    // 8-D. モード3：長文・ニュースを構造分解（画像・スクショ読取対応）
+    // -----------------------------------------------------------------
+    function renderAnalyzeViewV44() {
+      activeView = "analyze";
+      sendReadyMode = false;
+      boxEl.classList.remove("is-home");
+      backBtn.classList.add("show");
+      hdrTitle.textContent = "長文・ニュースを構造分解";
+
+      bodyEl.innerHTML = '<div id="wi-g44-an-out" style="display:flex;flex-direction:column;gap:10px;"><div class="wi-g44-subline" style="padding:8px 2px;">Kompas記事や課題文のテキスト、またはスクショ画像を貼ってください。</div></div>';
+
+      ftrEl.classList.add("show");
+      ftrEl.classList.remove("send-ready");
+      ftrEl.innerHTML = `
+        <div class="wi-g44-keybar">
+          <span class="wi-g44-edit-hint">Enterで改行 ／ Esc → Enter で分解（スクショの Ctrl+V 貼付可）</span>
+          <span class="wi-g44-ready-pill">送信待機中：Enter で送信 ／ Esc でメニュー</span>
+        </div>
+        <div class="wi-g44-attach-bar" id="wi-g44-an-attbar"></div>
+        <div class="wi-g44-in-row">
+          <input type="file" id="wi-g44-an-file" accept="image/*" style="display:none;" />
+          <button type="button" class="wi-g44-icon-btn" id="wi-g44-an-imgbtn" title="画像を添付（Ctrl+V貼り付け可）">${photoIconSvg(15)}</button>
+          <textarea class="wi-g44-in tall" id="wi-g44-an-in" placeholder="インドネシア語の長文を入力、または画像を貼り付け..."></textarea>
+          <button type="button" class="wi-g44-send-btn" id="wi-g44-an-go"><span>分解</span>${sendArrowSvg(14)}</button>
+        </div>
+      `;
+
+      const out    = bodyEl.querySelector("#wi-g44-an-out");
+      const txtIn  = ftrEl.querySelector("#wi-g44-an-in");
+      const goBtn  = ftrEl.querySelector("#wi-g44-an-go");
+      const attCtl = setupImageAttachV44(
+        ftrEl.querySelector("#wi-g44-an-file"),
+        ftrEl.querySelector("#wi-g44-an-imgbtn"),
+        ftrEl.querySelector("#wi-g44-an-attbar"),
+        [txtIn]
+      );
+
+      function runAnalyze() {
+        const text = String(txtIn.value || "").trim();
+        const img  = attCtl.get();
+        if (!text && !img) { txtIn.focus(); return; }
+        setSendReadyStateV44(false);
+
+        const myReq = ++reqSerial;
+        const curMode = thinkingMode;
+        goBtn.disabled = true;
+        mountLoadingBoxV44(out, "文構造を分解中...", function() {
+          if (myReq === reqSerial) {
+            goBtn.disabled = false;
+            out.innerHTML = '<div class="wi-g44-subline" style="padding:8px 2px;">中止しました。</div>';
+          }
+        });
+
+        const payload = { action: "ai_analyze", text: text, thinkingMode: curMode };
+        if (img) {
+          payload.imageData = img.data;
+          payload.imageMime = img.mime;
+        }
+
+        postGasV44(payload).then(function(json) {
+          if (myReq !== reqSerial || activeView !== "analyze") return;
+          attCtl.clear();
+          const d = json.data || {};
+          const parts = [];
+          const srcSpeak = String(d.sourceText || text || "");
+
+          if (d.translation) {
+            parts.push(
+              '<div class="wi-g44-sec meaning">' +
+                '<div class="wi-g44-ex-top">' +
+                  '<span class="wi-g44-sec-h">全体和訳</span>' +
+                  (srcSpeak ? '<button type="button" class="wi-g44-btn" style="padding:2px 8px;font-size:0.71rem;" id="wi-g44-an-tts">原文発音</button>' : '') +
+                '</div>' +
+                '<div class="wi-g44-mean-core" style="font-size:0.98rem;">' + escH(d.translation) + '</div>' +
+              '</div>'
+            );
+          }
+
+          if (d.structure) {
+            parts.push(
+              '<div class="wi-g44-sec note">' +
+                '<div class="wi-g44-sec-h">文の骨組み</div>' +
+                '<div class="wi-g44-line">' + escH(d.structure) + '</div>' +
+              '</div>'
+            );
+          }
+
+          const chunks = Array.isArray(d.chunks) ? d.chunks : [];
+          if (chunks.length) {
+            parts.push(
+              '<div class="wi-g44-sec example">' +
+                '<div class="wi-g44-sec-h">カタマリごとの分解</div>' +
+                chunks.map(function(c) {
+                  return '<div class="wi-g44-chunk">' +
+                    '<div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">' +
+                      (c.role ? '<span class="wi-g44-tag sub">' + escH(c.role) + '</span>' : '') +
+                      '<span class="wi-g44-ex-id">' + escH(c.id || "") + '</span>' +
+                    '</div>' +
+                    '<div class="wi-g44-ex-ja">' + escH(c.ja || "") + '</div>' +
+                  '</div>';
+                }).join("") +
+              '</div>'
+            );
+          }
+
+          const vocab = Array.isArray(d.vocab) ? d.vocab : [];
+          if (vocab.length) {
+            parts.push(
+              '<div class="wi-g44-sec rel">' +
+                '<div class="wi-g44-sec-h">重要語・接辞（タップで詳細）</div>' +
+                '<div class="wi-g44-chips">' +
+                  vocab.map(function(v) {
+                    const vw = String(v.word || "").trim();
+                    const hit = resolveDictWordV44(vw);
+                    const mSub = v.morph ? (" [" + v.morph + "]") : (v.root ? (" [語幹:" + v.root + "]") : "");
+                    return '<button type="button" class="wi-g44-chip" data-an-w="' + escH(hit ? hit.w : vw) + '" data-in-dict="' + (hit ? "1" : "0") + '">' +
+                      '<strong>' + escH(vw) + '</strong>' +
+                      '<span class="wi-g44-chip-pos">' + escH(mSub) + '</span>：' + escH(v.ja || "") +
+                    '</button>';
+                  }).join("") +
+                '</div>' +
+              '</div>'
+            );
+          }
+
+          parts.push('<div class="wi-g44-foot-meta">' + (curMode === "think" ? "Deep" : "Fast") + (json.model ? (" (" + json.model + ")") : "") + '</div>');
+          out.innerHTML = parts.join("");
+          bodyEl.scrollTop = 0;
+
+          const tBtn = out.querySelector("#wi-g44-an-tts");
+          if (tBtn) tBtn.addEventListener("click", function() { speakIdV44(srcSpeak); });
+          out.querySelectorAll("[data-an-w]").forEach(function(ch) {
+            ch.addEventListener("click", function() {
+              const vw = ch.getAttribute("data-an-w") || "";
+              if (!vw) return;
+              if (ch.getAttribute("data-in-dict") === "1") {
+                closeModalV44();
+                openNativeCardV44(vw);
+              } else {
+                renderExplainViewV44(vw, false, false);
+              }
+            });
+          });
+          focusKbTrapV44();
+        }).catch(function(err) {
+          if (myReq !== reqSerial || activeView !== "analyze") return;
+          if (err && err.isUserAbort) return;
+          out.innerHTML = '<div class="wi-g44-err">' + escH(err.message || String(err)) + '</div>';
+        }).finally(function() {
+          if (myReq === reqSerial) goBtn.disabled = false;
+        });
+      }
+
+      txtIn.addEventListener("focus", function() { setSendReadyStateV44(false); });
+      currentSubmitFn = runAnalyze;
+      currentFocusFirstInputFn = function() { setSendReadyStateV44(false); txtIn.focus(); };
+      goBtn.addEventListener("click", runAnalyze);
+      txtIn.focus();
+    }
+
+    // -----------------------------------------------------------------
+    // 8-E. モード4：自由に質問する（3段分離・画像送信＆実写真付き返信対応）
+    // -----------------------------------------------------------------
+    function renderChatViewV44() {
+      activeView = "chat";
+      sendReadyMode = false;
+      boxEl.classList.remove("is-home");
+      backBtn.classList.add("show");
+      hdrTitle.textContent = "自由に質問する";
+
+      bodyEl.innerHTML = '<div class="wi-g44-chat-log" id="wi-g44-chat-log"></div>';
+
+      ftrEl.classList.add("show");
+      ftrEl.classList.remove("send-ready");
+      ftrEl.innerHTML = `
+        <div class="wi-g44-keybar">
+          <span class="wi-g44-edit-hint">Enterで改行 ／ Esc → Enter で送信（画像添付・Ctrl+V可）</span>
+          <span class="wi-g44-ready-pill">送信待機中：Enter で送信 ／ Esc でメニュー</span>
+        </div>
+        <div class="wi-g44-attach-bar" id="wi-g44-chat-attbar"></div>
+        <div class="wi-g44-in-row">
+          <button type="button" class="wi-g44-icon-btn" id="wi-g44-chat-clr" title="会話履歴をクリア">↺</button>
+          <input type="file" id="wi-g44-chat-file" accept="image/*" style="display:none;" />
+          <button type="button" class="wi-g44-icon-btn" id="wi-g44-chat-imgbtn" title="画像を添付（Ctrl+V貼り付け可）">${photoIconSvg(15)}</button>
+          <textarea class="wi-g44-in" id="wi-g44-chat-in" rows="1" placeholder="質問を入力（写真付きで教えて、等もOK）..."></textarea>
+          <button type="button" class="wi-g44-send-btn" id="wi-g44-chat-send"><span>送信</span>${sendArrowSvg(14)}</button>
+        </div>
+      `;
+
+      const logEl   = bodyEl.querySelector("#wi-g44-chat-log");
+      const inp     = ftrEl.querySelector("#wi-g44-chat-in");
+      const sendBtn = ftrEl.querySelector("#wi-g44-chat-send");
+      const clrBtn  = ftrEl.querySelector("#wi-g44-chat-clr");
+      const attCtl  = setupImageAttachV44(
+        ftrEl.querySelector("#wi-g44-chat-file"),
+        ftrEl.querySelector("#wi-g44-chat-imgbtn"),
+        ftrEl.querySelector("#wi-g44-chat-attbar"),
+        [inp]
+      );
+
+      function drawLog() {
+        if (!chatHistory.length) {
+          logEl.innerHTML = '<div class="wi-g44-subline" style="padding:10px 4px;">例：「baksoの写真付きで何か教えて」「menghindari と menghindarkan の違いは？」<br>画像だけを貼って送ると、中のインドネシア語や写っているものを自動で解説します。</div>';
+          return;
+        }
+        logEl.innerHTML = chatHistory.map(function(m) {
+          if (m.role === "user") {
+            const imgHtml = m.userImgUrl ? ('<img class="wi-g44-user-img" src="' + m.userImgUrl + '" alt="" />') : "";
+            const txtHtml = m.text ? ('<div>' + escH(m.text).replace(/\n/g, "<br>") + '</div>') : "";
+            return '<div class="wi-g44-msg user">' + imgHtml + txtHtml + '</div>';
+          }
+          let photosHtml = "";
+          if (Array.isArray(m.images) && m.images.length) {
+            photosHtml = '<div class="wi-g44-photo-grid">' + m.images.map(function(im) {
+              return '<a class="wi-g44-photo-card" href="' + escH(im.sourceUrl || im.url) + '" target="_blank" rel="noopener">' +
+                '<img src="' + escH(im.url) + '" alt="' + escH(im.title || "") + '" loading="lazy" onerror="this.parentNode.style.display=\'none\'" />' +
+                '<div class="wi-g44-photo-cap"><span>' + escH(im.title || "") + '</span><span>' + escH(im.source || "") + '</span></div>' +
+              '</a>';
+            }).join("") + '</div>';
+          }
+          return '<div class="wi-g44-msg ai">' + formatCleanReplyHtml(m.text) + photosHtml + '</div>';
+        }).join("");
+        bodyEl.scrollTop = bodyEl.scrollHeight;
+      }
+
+      function sendChat() {
+        const msg = String(inp.value || "").trim();
+        const img = attCtl.get();
+        if (!msg && !img) { inp.focus(); return; }
+        setSendReadyStateV44(false);
+
+        const prevHist = chatHistory.slice(-8).map(function(h) {
+          return { role: h.role, text: h.text || "" };
+        });
+        const displayUserText = msg || "（画像を送信）";
+        chatHistory.push({
+          role: "user",
+          text: displayUserText,
+          userImgUrl: img ? img.previewUrl : ""
+        });
+        inp.value = "";
+        attCtl.clear();
+        drawLog();
+
+        const myReq = ++reqSerial;
+        const curMode = thinkingMode;
+        sendBtn.disabled = true;
+
+        const waitWrap = document.createElement("div");
+        waitWrap.className = "wi-g44-msg ai";
+        logEl.appendChild(waitWrap);
+        mountLoadingBoxV44(waitWrap, "回答を作成中...", function() {
+          if (myReq === reqSerial) {
+            waitWrap.remove();
+            sendBtn.disabled = false;
+            inp.focus();
+          }
+        });
+        bodyEl.scrollTop = bodyEl.scrollHeight;
+
+        const payload = {
+          action: "ai_chat",
+          message: msg,
+          history: prevHist,
+          thinkingMode: curMode
+        };
+        if (img) {
+          payload.imageData = img.data;
+          payload.imageMime = img.mime;
+        }
+
+        postGasV44(payload).then(function(json) {
+          if (myReq !== reqSerial || activeView !== "chat") return;
+          chatHistory.push({
+            role: "model",
+            text: String(json.reply || ""),
+            images: Array.isArray(json.images) ? json.images : []
+          });
+          drawLog();
+          focusKbTrapV44();
+        }).catch(function(err) {
+          if (myReq !== reqSerial || activeView !== "chat") return;
+          waitWrap.remove();
+          if (err && err.isUserAbort) return;
+          const errEl = document.createElement("div");
+          errEl.className = "wi-g44-err";
+          errEl.textContent = err.message || String(err);
+          logEl.appendChild(errEl);
+          bodyEl.scrollTop = bodyEl.scrollHeight;
+        }).finally(function() {
+          if (myReq === reqSerial) sendBtn.disabled = false;
+        });
+      }
+
+      inp.addEventListener("focus", function() { setSendReadyStateV44(false); });
+      clrBtn.addEventListener("click", function() {
+        abortOngoingRequestV44();
+        chatHistory = [];
+        attCtl.clear();
+        drawLog();
+        inp.focus();
+      });
+      currentSubmitFn = sendChat;
+      currentFocusFirstInputFn = function() { setSendReadyStateV44(false); inp.focus(); };
+      sendBtn.addEventListener("click", sendChat);
+
+      drawLog();
+      inp.focus();
+    }
+
+    function openGeminiHubV44(mode, word, isRecorded) {
+      syncModalBlurV44();
+      aiModal.classList.add("open");
+      if (mode === "explain" && word) {
+        renderExplainViewV44(word, isRecorded, false);
+      } else {
+        renderHomeViewV44();
+      }
+    }
+
+    // -----------------------------------------------------------------
+    // 9. フルキーボード操作（辞書モードでも完全無干渉・全モード統一Escフロー）
+    // -----------------------------------------------------------------
+    // -----------------------------------------------------------------
+    // 9. フルキーボード操作（1〜4混入防止・入力中Enter即送信・辞書モード完全無干渉）
+    // -----------------------------------------------------------------
+    function isAnyOtherModalOpenV44() {
+      const ids = [
+        "settings-modal", "wi-wordbook-modal-vfast", "wi-wordbook-modal",
+        "wi-kompas-modal-v5", "wi-exclude-modal", "wi-missing-modal", "wi-wb-popover-v5"
+      ];
+      for (let i = 0; i < ids.length; i++) {
+        const el = document.getElementById(ids[i]);
+        if (el && el.classList.contains("open")) return true;
+      }
+      return false;
+    }
+
+    function isUserEditableElV44(el) {
+      if (!el || el === kbTrapEl) return false;
+      const tag = (el.tagName || "").toUpperCase();
+      return tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT" || Boolean(el.isContentEditable);
+    }
+
+    function stopKeyCompletelyV44(e) {
+      e.preventDefault();
+      e.__wiAllowFinalStop = true;
+      e.__wiMasterFinalStop = true;
+      e.stopPropagation();
+      if (typeof e.stopImmediatePropagation === "function") e.stopImmediatePropagation();
+    }
+
+    let lastMenuKeyV44 = "";
+    let lastMenuKeyAtV44 = 0;
+
+    function launchModeFromKeyV44(modeNum) {
+      lastMenuKeyV44 = modeNum;
+      lastMenuKeyAtV44 = Date.now();
+      // keydown処理が完全に終わった次のティックで画面生成＆フォーカスすることで1〜4の混入を100%防止
+      setTimeout(function() {
+        if (!aiModal.classList.contains("open") || activeView !== "home") return;
+        if (modeNum === "1") renderExplainViewV44("", null, false);
+        else if (modeNum === "2") renderCorrectViewV44();
+        else if (modeNum === "3") renderAnalyzeViewV44();
+        else if (modeNum === "4") renderChatViewV44();
+      }, 0);
+    }
+
+    // フッターの操作ヒント文言も Enter即送信仕様へ自動同期
+    new MutationObserver(function() {
+      const hintEl = ftrEl.querySelector(".wi-g44-edit-hint");
+      if (!hintEl) return;
+      hintEl.textContent = activeView === "correct"
+        ? "Enterで送信 ／ Shift+Enterで改行 ／ ↑↓で欄移動"
+        : "Enterで送信 ／ Shift+Enterで改行 ／ Escで入力解除";
+    }).observe(ftrEl, { childList: true });
+
+    // 1) 隠し待機トラップ上でのキー処理（メニュー選択・待機Enter・Esc）
+    kbTrapEl.addEventListener("keydown", function(e) {
+      if (!aiModal.classList.contains("open")) return;
+      if (e.isComposing || e.keyCode === 229) { stopKeyCompletelyV44(e); return; }
+
+      if (e.key === "Escape") {
+        stopKeyCompletelyV44(e);
+        if (activeView === "home") {
+          closeModalV44();
+        } else {
+          abortOngoingRequestV44();
+          renderHomeViewV44();
+        }
+        return;
+      }
+
+      if (activeView === "home" && !e.repeat && !e.ctrlKey && !e.metaKey && !e.altKey) {
+        if (["1", "2", "3", "4"].includes(e.key)) {
+          stopKeyCompletelyV44(e);
+          launchModeFromKeyV44(e.key);
+          return;
+        }
+      }
+
+      if (activeView !== "home") {
+        if (e.key === "Enter" && sendReadyMode && typeof currentSubmitFn === "function") {
+          stopKeyCompletelyV44(e);
+          currentSubmitFn();
+          return;
+        }
+        if ((e.key === "ArrowUp" || e.key === "ArrowDown") && typeof currentFocusFirstInputFn === "function") {
+          stopKeyCompletelyV44(e);
+          currentFocusFirstInputFn();
+          return;
+        }
+      }
+
+      e.__wiAllowFinalStop = true;
+      e.__wiMasterFinalStop = true;
+      e.stopPropagation();
+      if (typeof e.stopImmediatePropagation === "function") e.stopImmediatePropagation();
+    });
+
+    // 2) モーダル内の入力欄でのキー制御（Enterで即送信 / Shift+Enterで改行 / Escで入力解除）
+    aiModal.addEventListener("keydown", function(e) {
+      if (!aiModal.classList.contains("open")) return;
+      if (e.target === kbTrapEl) return;
+
+      if (e.isComposing || e.keyCode === 229) {
+        e.stopPropagation();
+        return;
+      }
+
+      // メニューから1〜4で遷移した直後のキー長押しリピート混入をガード
+      if (e.repeat && e.key === lastMenuKeyV44 && (Date.now() - lastMenuKeyAtV44) < 300) {
+        stopKeyCompletelyV44(e);
+        return;
+      }
+
+      if (e.key === "Escape") {
+        stopKeyCompletelyV44(e);
+        if (activeView === "home") {
+          closeModalV44();
+        } else if (isUserEditableElV44(e.target)) {
+          setSendReadyStateV44(true);
+        } else {
+          abortOngoingRequestV44();
+          renderHomeViewV44();
+        }
+        return;
+      }
+
+      // 入力中の Enter で即送信（Shift+Enter は改行として通す）
+      if (e.key === "Enter" && !e.shiftKey && !e.altKey && activeView !== "home" && isUserEditableElV44(e.target)) {
+        if (typeof currentSubmitFn === "function") {
+          stopKeyCompletelyV44(e);
+          currentSubmitFn();
+          return;
+        }
+      }
+
+      e.stopPropagation();
+    }, false);
+
+    aiModal.addEventListener("keyup", function(e) {
+      if (!aiModal.classList.contains("open")) return;
+      e.stopPropagation();
+    }, false);
+
+    // 3) グローバル監視：「@」で起動 ＆ モーダル表示中の安全フォールバック
+    window.addEventListener("keydown", function(e) {
+      if (aiModal.classList.contains("open")) {
+        if (e.target === kbTrapEl) return;
+        if (e.isComposing || e.keyCode === 229) return;
+        if (!aiModal.contains(e.target)) {
+          if (e.key === "Escape") {
+            stopKeyCompletelyV44(e);
+            if (activeView === "home") closeModalV44();
+            else { abortOngoingRequestV44(); renderHomeViewV44(); }
+            return;
+          }
+          if (activeView === "home" && !e.repeat && !e.ctrlKey && !e.metaKey && !e.altKey && ["1", "2", "3", "4"].includes(e.key)) {
+            stopKeyCompletelyV44(e);
+            launchModeFromKeyV44(e.key);
+            return;
+          }
+          if (activeView !== "home" && sendReadyMode && e.key === "Enter" && typeof currentSubmitFn === "function") {
+            stopKeyCompletelyV44(e);
+            currentSubmitFn();
+            return;
+          }
+          stopKeyCompletelyV44(e);
+        }
+        return;
+      }
+
+      // モーダル閉鎖中：「@」キーで起動（入力欄フォーカス中・他モーダル表示中は絶対無効）
+      if (e.key === "@" && !e.ctrlKey && !e.metaKey && !e.altKey && !e.isComposing && e.keyCode !== 229) {
+        if (isUserEditableElV44(document.activeElement) || isUserEditableElV44(e.target)) return;
+        if (isAnyOtherModalOpenV44()) return;
+        stopKeyCompletelyV44(e);
+        openGeminiHubV44("home");
+      }
+    }, true);
+
+    window.addEventListener("keyup", function(e) {
+      if (!aiModal.classList.contains("open")) return;
+      e.__wiAllowFinalStop = true;
+      e.__wiMasterFinalStop = true;
+      e.stopPropagation();
+      if (typeof e.stopImmediatePropagation === "function") e.stopImmediatePropagation();
+    }, true);
+
+    // -----------------------------------------------------------------
+    // 10. ボタン配置（ゾンビボタン絶対防止：バージョン属性チェック）
+    // -----------------------------------------------------------------
+    function mountTopGeminiBtnV44() {
+      const existing = document.getElementById("btn-gemini-hub-top");
+      if (existing && existing.getAttribute("data-v44") === "1") return;
+      if (existing) existing.remove();
+
+      const missBtn = document.getElementById("btn-missing-word-top");
+      const brand   = document.getElementById("brand-title");
+
+      const gemBtn = document.createElement("button");
+      gemBtn.type = "button";
+      gemBtn.id = "btn-gemini-hub-top";
+      gemBtn.setAttribute("data-v44", "1");
+      gemBtn.title = "Gemini (@キー)";
+      gemBtn.setAttribute("aria-label", "Gemini");
+      gemBtn.innerHTML = geminiIconSvg(14, "wi-gem44-top-g");
+      gemBtn.addEventListener("click", function(e) {
+        e.stopPropagation();
+        openGeminiHubV44("home");
+      });
+
+      if (missBtn && missBtn.parentNode) {
+        let row = missBtn.parentNode;
+        if (!row.classList.contains("wi-brand-subrow-v44") && !row.classList.contains("wi-brand-subrow-v43") && !row.classList.contains("wi-brand-subrow-v42")) {
+          row = document.createElement("div");
+          row.className = "wi-brand-subrow-v44";
+          missBtn.parentNode.insertBefore(row, missBtn);
+          row.appendChild(missBtn);
+        }
+        row.appendChild(gemBtn);
+      } else if (brand && brand.parentNode) {
+        let stack = brand.parentNode;
+        if (!stack.classList.contains("wi-brand-stack-v40")) {
+          stack = document.createElement("div");
+          stack.className = "wi-brand-stack-v40";
+          brand.parentNode.insertBefore(stack, brand);
+          stack.appendChild(brand);
+        }
+        const row = document.createElement("div");
+        row.className = "wi-brand-subrow-v44";
+        row.appendChild(gemBtn);
+        stack.appendChild(row);
+      }
+    }
+
+    function mountKamusHeaderButtonsV44() {
+      const actions = document.querySelector("#wi-kamus-shell .km-hdr-actions");
+      if (!actions) return;
+
+      if (!document.getElementById("km-btn-missing-v43")) {
+        const kmMiss = document.createElement("button");
+        kmMiss.type = "button";
+        kmMiss.id = "km-btn-missing-v43";
+        kmMiss.className = "km-hdr-btn";
+        kmMiss.title = "未収録語リクエスト・一覧";
+        kmMiss.innerHTML =
+          '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="color:var(--wc-meaning-accent,#0d5c4c);flex-shrink:0;"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>'
+          + '<span>未収録語</span>';
+        kmMiss.addEventListener("click", function() {
+          syncModalBlurV44();
+          const origMissBtn = document.getElementById("btn-missing-word-top");
+          if (origMissBtn) origMissBtn.click();
+        });
+        actions.insertBefore(kmMiss, actions.firstChild);
+      }
+
+      const oldKmGem = document.getElementById("km-btn-gemini-v43");
+      if (oldKmGem) oldKmGem.remove();
+
+      if (!document.getElementById("km-btn-gemini-v44")) {
+        const kmGem = document.createElement("button");
+        kmGem.type = "button";
+        kmGem.id = "km-btn-gemini-v44";
+        kmGem.className = "km-hdr-btn";
+        kmGem.title = "Gemini (@キー)";
+        kmGem.setAttribute("aria-label", "Gemini");
+        kmGem.innerHTML = geminiIconSvg(16, "wi-gem44-km-g");
+        kmGem.addEventListener("click", function(e) {
+          e.stopPropagation();
+          openGeminiHubV44("home");
+        });
+        const missRef = document.getElementById("km-btn-missing-v43");
+        if (missRef && missRef.nextSibling) {
+          actions.insertBefore(kmGem, missRef.nextSibling);
+        } else {
+          actions.insertBefore(kmGem, actions.firstChild);
+        }
+      }
+    }
+
+    function injectCardGeminiBtnV44() {
+      const dBox = document.getElementById("dict-detail-box");
+      if (!dBox) return;
+      const oldBtn = dBox.querySelector("#btn-dict-modal-gemini-v41");
+      if (oldBtn && oldBtn.getAttribute("data-v44") === "1") return;
+      if (oldBtn) oldBtn.remove();
+
+      const wordTtsBtn = dBox.querySelector("#btn-dict-modal-word-tts");
+      const btnBar = wordTtsBtn ? wordTtsBtn.parentNode : null;
+      if (!btnBar) return;
+
+      const headSpan = dBox.querySelector("div:first-child > div:first-child > div:first-child > span:first-child");
+      const hw = headSpan ? String(headSpan.textContent || "").trim() : "";
+      if (!hw) return;
+
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.id = "btn-dict-modal-gemini-v41";
+      btn.setAttribute("data-v44", "1");
+      btn.title = "Geminiで詳しく解説";
+      btn.innerHTML = geminiIconSvg(14, "wi-gem44-card-g") + '<span>詳しく解説</span>';
+      btn.addEventListener("click", function(e) {
+        e.stopPropagation();
+        const curHead = dBox.querySelector("div:first-child > div:first-child > div:first-child > span:first-child");
+        const curW = curHead ? String(curHead.textContent || "").trim() : hw;
+        openGeminiHubV44("explain", curW, true);
+      });
+      btnBar.appendChild(btn);
+    }
+
+    function injectZeroHitGeminiBtnV44() {
+      const dDrop = document.getElementById("dict-dropdown");
+      const dIn   = document.getElementById("dict-input");
+      if (dDrop && dIn && dDrop.style.display !== "none") {
+        const q = String(dIn.value || "").trim();
+        const txt = dDrop.textContent || "";
+        if (q && txt.indexOf("見つかりませんでした") !== -1) {
+          const oldZ = dDrop.querySelector("[data-wi-gem-zero]");
+          if (oldZ && oldZ.getAttribute("data-v44") !== "1") oldZ.remove();
+          if (!dDrop.querySelector("[data-wi-gem-zero='1'][data-v44='1']")) {
+            const b = document.createElement("button");
+            b.type = "button";
+            b.setAttribute("data-wi-gem-zero", "1");
+            b.setAttribute("data-v44", "1");
+            b.className = "wi-gem-zero-btn";
+            b.innerHTML = geminiIconSvg(14, "wi-gem44-z1") + '<span>「' + escH(q) + '」を詳しく調べる</span>';
+            b.addEventListener("click", function(e) {
+              e.stopPropagation();
+              dDrop.style.display = "none";
+              openGeminiHubV44("explain", q, false);
+            });
+            const missWrap = dDrop.querySelector("[data-wi-miss-zero]");
+            if (missWrap) missWrap.appendChild(b);
+            else {
+              const w = document.createElement("div");
+              w.style.cssText = "padding:0 10px 10px 10px;";
+              b.style.marginLeft = "0";
+              w.appendChild(b);
+              dDrop.appendChild(w);
+            }
+          }
+        }
+      }
+
+      const kmEmpty = document.getElementById("km-empty-state");
+      const kmIn    = document.getElementById("km-search-input");
+      if (kmEmpty && kmIn && kmEmpty.classList.contains("show")) {
+        const q = String(kmIn.value || "").trim();
+        if (q) {
+          const oldZ = kmEmpty.querySelector("[data-wi-gem-zero]");
+          if (oldZ && oldZ.getAttribute("data-v44") !== "1") oldZ.remove();
+          if (!kmEmpty.querySelector("[data-wi-gem-zero='1'][data-v44='1']")) {
+            const btnRow = kmEmpty.querySelector("div:last-child");
+            const b = document.createElement("button");
+            b.type = "button";
+            b.setAttribute("data-wi-gem-zero", "1");
+            b.setAttribute("data-v44", "1");
+            b.className = "wi-gem-zero-btn";
+            b.style.margin = "0";
+            b.innerHTML = geminiIconSvg(14, "wi-gem44-z2") + '<span>「' + escH(q) + '」を詳しく調べる</span>';
+            b.addEventListener("click", function() { openGeminiHubV44("explain", q, false); });
+            if (btnRow) btnRow.appendChild(b);
+            else kmEmpty.appendChild(b);
+          }
+        }
+      }
+    }
+
+    function bootV44() {
+      syncModalBlurV44();
+      mountTopGeminiBtnV44();
+      mountKamusHeaderButtonsV44();
+      setTimeout(function() {
+        mountTopGeminiBtnV44();
+        mountKamusHeaderButtonsV44();
+        syncModalBlurV44();
+      }, 280);
+
+      document.addEventListener("click", function(e) {
+        if (!e.target || !e.target.closest) return;
+        if (e.target.closest("#btn-missing-word-top")) {
+          syncModalBlurV44();
+        }
+        if (e.target.closest("#btn-kamus-mode-top")) {
+          setTimeout(function() {
+            mountKamusHeaderButtonsV44();
+            const ke = document.getElementById("km-empty-state");
+            if (ke && !ke.__wiGem44KmObs) {
+              ke.__wiGem44KmObs = true;
+              new MutationObserver(injectZeroHitGeminiBtnV44).observe(ke, { childList: true, attributes: true, attributeFilter: ["class"] });
+            }
+          }, 120);
+        }
+        if (e.target.closest("#wi-v38-card-setting-grp")) {
+          setTimeout(syncModalBlurV44, 30);
+        }
+      }, true);
+
+      const dBox = document.getElementById("dict-detail-box");
+      if (dBox && !dBox.__wiGem44BoxObs) {
+        dBox.__wiGem44BoxObs = true;
+        new MutationObserver(injectCardGeminiBtnV44).observe(dBox, { childList: true });
+        injectCardGeminiBtnV44();
+      }
+      const dDrop = document.getElementById("dict-dropdown");
+      if (dDrop && !dDrop.__wiGem44DropObs) {
+        dDrop.__wiGem44DropObs = true;
+        new MutationObserver(injectZeroHitGeminiBtnV44).observe(dDrop, { childList: true });
+      }
+      const kmEmpty = document.getElementById("km-empty-state");
+      if (kmEmpty && !kmEmpty.__wiGem44KmObs) {
+        kmEmpty.__wiGem44KmObs = true;
+        new MutationObserver(injectZeroHitGeminiBtnV44).observe(kmEmpty, { childList: true, attributes: true, attributeFilter: ["class"] });
+      }
+    }
+
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", function() { setTimeout(bootV44, 360); });
+    } else {
+      setTimeout(bootV44, 360);
+    }
+  } catch (e) {
+    console.error("WhatsIndo V4.4 Gemini hub error:", e);
   }
 })();
